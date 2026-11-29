@@ -1,0 +1,4 @@
+GlamVelvetSofa — © 2021 Wayfair, LLC. Eric Chadwick. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SheenChair — © 2020 Wayfair, LLC. Eric Chadwick. CC0 https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/
+Adaptations: extracted indexed geometry, replaced materials and scaled to fit design envelopes. Not exact purchasing SKUs.
