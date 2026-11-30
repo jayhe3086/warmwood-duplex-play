@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script>try{if(window.innerWidth<=660&&window.matchMedia&&window.matchMedia('(pointer:coarse)').matches&&!/[?&]pc=1\b/.test(location.search))location.replace('mobile.html'+location.search+location.hash);}catch(_){}</script>
 <title>住宅 · 设计师激光实测尺寸与三套CAD原方案 3D 交互对比工作台（语音+逐帧复核版）</title>
-<script src="meshes.js"></script><script src="pieces.js?v=20261130d"></script><script src="three.min.js"></script>
+<script src="meshes.js"></script><script src="pieces.js?v=20261130e"></script><script src="three.min.js"></script>
 <style>
   :root {
     --paper: #f7f8f4;
@@ -226,13 +226,13 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
   .compact-schemes select{display:block;padding:2px;font-size:12px;min-height:36px;height:36px}
 }
 </style>
-<style>.catalog-link{color:#265742;text-decoration:underline;text-underline-offset:3px;font-weight:650;padding:9px;white-space:nowrap}.top-actions .catalog-link{display:inline-flex;align-items:center}</style><style>#products{width:min(760px,94vw);max-height:85dvh;overflow:auto;color:#233c30}#products>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}#products section{padding:12px;border:1px solid #d9ded7;border-radius:12px}#products img{width:100%;height:155px;object-fit:contain}#products h3{margin:.4em 0}#products a{color:#286444}#goEntry,#showPhotos{white-space:nowrap}</style><style>#piecePins{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}.piecePin{position:absolute;pointer-events:auto;border:1px solid #9fae9b;padding:2px!important;border-radius:7px;background:white;box-shadow:0 2px 8px #13271f30;transform:translate(-50%,-100%);width:48px;height:40px}.piecePin:after{content:'';position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#718773}.piecePin img{width:100%;height:100%;object-fit:contain}#pieceBook{width:min(940px,96vw);max-height:88dvh;overflow:auto;color:#263d32}#pieceBook header{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;padding:8px 10px;border-bottom:1px solid #dce4d8;z-index:3}#pieceBody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;padding:10px}#pieceBody img{width:100%;height:150px;object-fit:contain}#pieceBody button.pCard{text-align:left;background:#fafaf6;padding:9px 10px;line-height:1.45;border-radius:10px;display:flex;flex-direction:column;gap:3px}#pieceBody button.pCard small{color:#5c7065;font-size:11px}#pieceBody figure{margin:0;padding:10px;background:#fafaf7;border:1px solid #e3e8df;border-radius:10px}#pieceBody figcaption{line-height:1.6}#pieceBody a{color:#285b41}#pieceBook p{margin:8px 12px}.pFilterBar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}.pFilterBar button{padding:5px 11px;border-radius:999px;font-size:12px;background:#f3f6f2}.pFilterBar button.active{background:#2c5844;color:#fff;border-color:#2c5844;font-weight:700}.pActionRow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.pActionRow button,.pActionRow a{padding:10px 14px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:12.5px}.pSpecCard{grid-column:1/-1;background:#f5f8f5;border:1px solid #cfe0d5;border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px 16px;font-size:12.5px;line-height:1.58}.pSpecItem>b:first-child{display:block;color:#1d4733;margin-bottom:2px;font-size:12px}#detail3{width:min(780px,95vw)}.dtBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px}.dtBar button.active,#qDoors.active,#btnDoors.active{background:#d97706;color:#fff;border-color:#b45309;font-weight:700}#qLights.active,#btnLights.active{background:#f59e0b;color:#1c1917;border-color:#d97706;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.45)}#qMep.active,#btnMep.active{background:#0f766e;color:#fff;border-color:#115e59;font-weight:700;box-shadow:0 0 10px rgba(15,118,110,.38)}.buyBadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}.buyBadge.direct{background:#dcfce7;color:#166534;border:1px solid #86efac}.buyBadge.custom{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}</style><style>
+<style>.catalog-link{color:#265742;text-decoration:underline;text-underline-offset:3px;font-weight:650;padding:9px;white-space:nowrap}.top-actions .catalog-link{display:inline-flex;align-items:center}</style><style>#products{width:min(760px,94vw);max-height:85dvh;overflow:auto;color:#233c30}#products>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}#products section{padding:12px;border:1px solid #d9ded7;border-radius:12px}#products img{width:100%;height:155px;object-fit:contain}#products h3{margin:.4em 0}#products a{color:#286444}#goEntry,#showPhotos{white-space:nowrap}</style><style>#piecePins{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}.piecePin{position:absolute;pointer-events:auto;border:1px solid #9fae9b;padding:2px!important;border-radius:7px;background:white;box-shadow:0 2px 8px #13271f30;transform:translate(-50%,-100%);width:48px;height:40px}.piecePin:after{content:'';position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#718773}.piecePin img{width:100%;height:100%;object-fit:contain}#pieceBook{width:min(940px,96vw);max-height:88dvh;overflow:auto;color:#263d32}#pieceBook header{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;padding:8px 10px;border-bottom:1px solid #dce4d8;z-index:3}#pieceBody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));gap:12px;padding:10px}#pieceBody img{width:100%;height:156px;object-fit:contain}#pieceBody button.pCard{text-align:left;background:#fafaf6;padding:9px 10px;line-height:1.45;border-radius:10px;display:flex;flex-direction:column;gap:4px}.pImgBox{position:relative;width:100%;height:156px;background:#fff;border:1px solid #e2e8df;border-radius:8px;padding:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}#pieceBody .pImgBox img.mainPic{width:100%;height:100%;object-fit:contain}#pieceBody .pImgBox img.mini3d{position:absolute;right:4px;bottom:4px;width:54px;height:42px;object-fit:contain;background:rgba(246,244,238,.96);border:1px solid #cbd5ce;border-radius:6px;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.pImgBox .realTag{position:absolute;left:5px;top:5px;background:rgba(24,54,39,.88);color:#ecfdf5;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px}#pieceBody button.pCard small{color:#5c7065;font-size:11px}#pieceBody figure{margin:0;padding:10px;background:#fafaf7;border:1px solid #e3e8df;border-radius:10px}#pieceBody figcaption{line-height:1.6}#pieceBody a{color:#285b41}#pieceBook p{margin:8px 12px}.pFilterBar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}.pFilterBar button{padding:5px 11px;border-radius:999px;font-size:12px;background:#f3f6f2}.pFilterBar button.active{background:#2c5844;color:#fff;border-color:#2c5844;font-weight:700}.pActionRow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.pActionRow button,.pActionRow a{padding:10px 14px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:12.5px}.pSpecCard{grid-column:1/-1;background:#f5f8f5;border:1px solid #cfe0d5;border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px 16px;font-size:12.5px;line-height:1.58}.pSpecItem>b:first-child{display:block;color:#1d4733;margin-bottom:2px;font-size:12px}#detail3{width:min(780px,95vw)}.dtBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px}.dtBar button.active,#qDoors.active,#btnDoors.active{background:#d97706;color:#fff;border-color:#b45309;font-weight:700}#qReal.active,#btnReal.active{background:#c2410c!important;color:#fff!important;border-color:#9a3412!important;font-weight:700;box-shadow:0 0 10px rgba(234,88,12,.45)}#qPins.active,#photoLayer.active{background:#1d4ed8!important;color:#fff!important;border-color:#1e40af!important;font-weight:700}#qLights.active,#btnLights.active{background:#f59e0b;color:#1c1917;border-color:#d97706;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.45)}#qMep.active,#btnMep.active{background:#0f766e;color:#fff;border-color:#115e59;font-weight:700;box-shadow:0 0 10px rgba(15,118,110,.38)}.buyBadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}.buyBadge.direct{background:#dcfce7;color:#166534;border:1px solid #86efac}.buyBadge.custom{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}</style><style>
 #quickNav{display:flex;align-items:center;gap:8px;padding:5px 12px;background:#faf8f2;border-bottom:1px solid #d7d9cc;flex:none;overflow-x:auto;scrollbar-width:none}#quickNav::-webkit-scrollbar{display:none}#quickNav b{margin-right:auto;color:#325640;white-space:nowrap}#quickNav button,#quickNav select{font:inherit;font-size:14px;min-height:44px;padding:4px 12px;border:1px solid #bdc8bc;border-radius:9px;background:white;color:#254936;white-space:nowrap;flex-shrink:0}#pieceBook header button,.stage-toolbar button,.stage-toolbar a{white-space:nowrap;flex-shrink:0}#quickNav select{max-width:35vw}
 .quietView>header,.quietView>.scheme-ribbon,.quietView #roomListPanel,.quietView #rightDrawer,.quietView #mobRoomStrip,.quietView .stage-toolbar,.quietView #mobDock,.quietView .hud-badge{display:none!important}
 .quietView main{display:flex!important;flex:1;min-height:0}.quietView .center-stage{flex:1;min-width:0;width:100%}.quietView .hud-top{width:auto}.quietView .floor-pills button{min-height:40px}body:not(.quietView) #quickNav>:not(#qToggle){display:none}body:not(.quietView) #quickNav{justify-content:flex-end;padding-block:0} @media(max-width:480px){#quickNav{gap:4px;padding:3px 5px}#quickNav b{display:none}#quickNav select{flex:1}#quickNav button{padding:4px 8px;font-size:12.5px}}
 </style></head>
 <body class="quietView">
-<nav id="quickNav" aria-label="看房导航"><b>暖木复式</b><select id="qRoom" aria-label="跳到房间"></select><button id="qDoors" onclick="toggleDoors()">🚪 开柜门</button><button id="qLights" onclick="toggleLights()">💡 开灯</button><button id="qMep" onclick="toggleMep()">👷 施工交底</button><button onclick="openPiece()">选品与门窗交底</button><button onclick="openMobQrModal()" style="background:#e8f3ed;border-color:#98c4ab;font-weight:700">📱 手机版</button><button id="qToggle" aria-expanded="false">更多工具</button></nav>
+<nav id="quickNav" aria-label="看房导航"><b>暖木复式</b><select id="qRoom" aria-label="跳到房间"></select><button id="qReal" onclick="toggleRealScene()" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700">🖼️ 3D看实物</button><button id="qPins" onclick="flipPhotos()">📷 实物图钉</button><button id="qDoors" onclick="toggleDoors()">🚪 开柜门/窗</button><button id="qLights" onclick="toggleLights()">💡 开灯</button><button id="qMep" onclick="toggleMep()">👷 施工交底</button><button onclick="openPiece()" style="background:#ecfdf5;border-color:#86efac;font-weight:700">🖼️ 全屋实物与交底</button><button onclick="openMobQrModal()" style="background:#e8f3ed;border-color:#98c4ab;font-weight:700">📱 手机版</button><button id="qToggle" aria-expanded="false">更多工具</button></nav>
 
 <header>
   <div class="brand">
@@ -295,7 +295,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
   <section class="center-stage">
     <div id="mobRoomStrip"></div>
     <div class="stage-toolbar">
-      <button onclick=" focusRoom('stairs1') ">1F 楼梯上行</button><button onclick="focusRoom('stairs2')">2F 梯口下望</button><button id="goEntry" onclick="visitEntry()">大门入口</button><a href="model-credits.txt" target="_blank" style="font-size:11px">模型来源</a><button id="photoLayer" onclick="flipPhotos()" style="white-space:nowrap">显示商品图标</button><button id="showPhotos" onclick="openPiece()">选品与安装图册</button><button onclick="toggleDoors()" id="btnDoors" style="white-space:nowrap">🚪 开柜门</button><button onclick="toggleLights()" id="btnLights" style="white-space:nowrap">💡 开灯</button><button onclick="toggleMep()" id="btnMep" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;font-weight:700;white-space:nowrap">👷 施工点位: 关</button><div class="mode-pill">
+      <button onclick=" focusRoom('stairs1') ">1F 楼梯上行</button><button onclick="focusRoom('stairs2')">2F 梯口下望</button><button id="goEntry" onclick="visitEntry()">大门入口</button><a href="model-credits.txt" target="_blank" style="font-size:11px">模型来源</a><button id="btnReal" onclick="toggleRealScene()" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700;white-space:nowrap">🖼️ 3D看实物</button><button id="photoLayer" onclick="flipPhotos()" style="white-space:nowrap">📷 实物图钉</button><button id="showPhotos" onclick="openPiece()">🖼️ 全屋实物与交底</button><button onclick="toggleDoors()" id="btnDoors" style="white-space:nowrap">🚪 开柜门/窗</button><button onclick="toggleLights()" id="btnLights" style="white-space:nowrap">💡 开灯</button><button onclick="toggleMep()" id="btnMep" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;font-weight:700;white-space:nowrap">👷 施工点位: 关</button><div class="mode-pill">
         <button id="mOrbit" class="active" onclick="setMode('orbit')">🔄 转视角(选中即拖)</button>
         <button id="mDrag" onclick="setMode('drag')">✋ 单指拖家具</button>
         <button id="mPan" onclick="setMode('pan')">✥ 平移视角</button>
@@ -331,7 +331,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
 
       <div id="selBar" hidden>
         <div class="sel-top">
-          <button id="selPhoto" hidden>深化规格/商品图</button><button id="sel360Btn" hidden>360°近看</button><strong id="selName">已选家具</strong>
+          <img id="selRealImg" hidden alt="实物图" title="点击查看实物大图与安装交底" style="width:54px;height:50px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;border:1.5px solid #86efac;cursor:pointer;flex-shrink:0"><button id="selPhoto" hidden>🖼️ 实物大图/安装交底</button><button id="sel360Btn" hidden>360°近看</button><strong id="selName">已选家具</strong>
           <span id="selInfo">—</span>
           <button onclick="selectObj(null)" style="padding:2px 7px">×</button>
         </div>
@@ -667,6 +667,7 @@ const state = {
   selected: null,
   doorsOpen: false,
   lightsOn: false,
+  realScene: false,
   snapMm: 50
 };
 
@@ -802,6 +803,26 @@ function matStd(hex, rough = 0.68, metal = 0.04, opacity = 1) {
 }
 
 const finishMaps=new Map();
+let winGlassTex=null;
+function windowGlassMap(){
+ if(winGlassTex)return winGlassTex;
+ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ const sky=g.createLinearGradient(0,0,0,256);
+ sky.addColorStop(0,'#bdd9f7');sky.addColorStop(.48,'#eaf4ff');sky.addColorStop(1,'#cfe3f7');
+ g.fillStyle=sky;g.fillRect(0,0,256,256);
+ g.fillStyle='rgba(255,255,255,.64)';g.beginPath();g.moveTo(24,0);g.lineTo(86,0);g.lineTo(0,152);g.lineTo(0,54);g.closePath();g.fill();
+ g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.moveTo(148,0);g.lineTo(188,0);g.lineTo(44,256);g.lineTo(8,256);g.closePath();g.fill();
+ g.strokeStyle='rgba(255,255,255,.46)';g.lineWidth=4;g.strokeRect(4,4,248,248);
+ winGlassTex=new THREE.CanvasTexture(c);winGlassTex.encoding=THREE.sRGBEncoding;return winGlassTex;
+}
+function windowGlassMat(tintHex=0xdff1ff,opacity=.26){
+ const m=new THREE.MeshStandardMaterial({
+  color:new THREE.Color(tintHex).convertSRGBToLinear(),roughness:.06,metalness:.16,
+  transparent:true,opacity,depthWrite:false,side:THREE.DoubleSide
+ });
+ if(!renderer||!renderer.isSoftware)m.map=windowGlassMap();
+ return m;
+}
 function surfaceMap(type){
  if(finishMaps.has(type))return finishMaps.get(type);
  const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');
@@ -851,33 +872,131 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
     holder.add(body, cap);
   } else if (['window','sliding','door','bathDoor'].includes(kind)) {
     holder.name='opening-'+kind;
-    const alloy=matStd(0x4e534f,.36,.48), oak=matStd(0xae8865,.58),trim=matStd(0x806448,.55),gl=matStd(PAL.glass,.14,.12,.23),frost=matStd(0xcfdad4,.52,.12,.79);
-    const block=(w,h,d,x,y,z,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);holder.add(q);return q};
+    const alloy=matStd(0x4e534f,.34,.52), oak=matStd(0xb58d67,.54,.03), trim=matStd(0x886849,.52,.04), frost=matStd(0xd6e1dc,.46,.10,.76);
+    if(!renderer||!renderer.isSoftware){
+      oak.map=woodGrainMap();oak.bumpMap=woodGrainMap();oak.bumpScale=.0012;
+      trim.map=woodGrainMap();
+      frost.bumpMap=reedMap();frost.bumpScale=.0032;
+    }
+    const blockTo=(par,w,h,d,x,y,z,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);par.add(q);return q};
+    const block=(w,h,d,x,y,z,m)=>blockTo(holder,w,h,d,x,y,z,m);
     if(kind==='window'||kind==='sliding'){
-      const win=kind==='window',bal=win&&y1===-1655&&y2===-1655, sill=win?(bal?.04:thickMm===100?.63:(archMeta&&archMeta.sillMm?archMeta.sillMm/1000:.65)):.018,head=bal?Math.min(h,2.36):h-(win&&thickMm!==100?.22:.04), H=head-sill,n=Math.max(1,Math.ceil(len/1.22)),pw=len/n;
-      const sysAlu=matStd(0x383f3d,.33,.58),pa66=matStd(0x15171a,.68,.08),dripAlu=matStd(0x4c5451,.36,.52),spacer=matStd(0xcbd5e1,.28,.72),handleMat=matStd(0xc9c2b2,.24,.82),meshMat=matStd(0x252b29,.55,.35,.15);
-      if(win){const wall=matStd(PAL.wall,.8);wallMats.push(wall);block(len,sill,th,0,sill/2,0,wall);if(h-head>.05)block(len,h-head,th,0,(head+h)/2,0,wall);block(len+.016,.018,.134,0,Math.max(.012,sill-.012),.016,dripAlu);}
-      const fd=win?.102:.116;
-      for(const yy of [sill,head]){block(len,.044,fd,0,yy,0,sysAlu);block(len+.002,.046,.016,0,yy,0,pa66);}
-      for(let i=0;i<n;i++){const x=-len/2+pw*(i+.5),z=win?0:(i%2-.5)*.044;
-        for(let side of [-1,1]){block(.036,H,.058,x+side*(pw-.036)/2,(sill+head)/2,z,sysAlu);block(.012,H,.060,x+side*(pw-.036)/2,(sill+head)/2,z,pa66);}
-        for(let yy of [sill+.034,head-.034])block(pw,.036,.058,x,yy,z,sysAlu);
-        block(pw-.068,H-.086,.024,x,(sill+head)/2,z,spacer);
-        block(pw-.076,H-.094,.028,x,(sill+head)/2,z,gl);
-        const isOperable=win?(n===1||i===0||i===n-1):(i%2===0);
-        if(isOperable&&pw>.48){
-          if(win)block(pw-.084,H-.102,.004,x,(sill+head)/2,z-.022,meshMat);
-          let hx=x+(i===0&&n>1?1:-1)*(pw/2-.048),hy=win?sill+H*.38:1.04;
-          block(.022,.135,.018,hx,hy,z+.034,handleMat);block(.018,.115,.028,hx,hy-.02,z+.052,handleMat);
+      const win=kind==='window', isKitSld=!win&&archMeta&&archMeta.id&&archMeta.id.includes('kit');
+      const bal=win&&y1===-1655&&y2===-1655;
+      const sill=win?(bal?.04:thickMm===100?.63:(archMeta&&archMeta.sillMm?archMeta.sillMm/1000:.65)):(isKitSld?.004:.022);
+      const head=bal?Math.min(h,2.36):h-(win&&thickMm!==100?.22:.04), H=head-sill;
+      const n=isKitSld?3:Math.max(1,Math.ceil(len/1.18)), pw=len/n;
+      const sysAlu=matStd(isKitSld?0x2b3135:0x363d3b,.30,.62), pa66=matStd(0x14171a,.68,.08), epdm=matStd(0x1b1f22,.78,.04);
+      const dripAlu=matStd(0x4c5451,.34,.54), spacer=matStd(0xdbe2ea,.24,.78), handleMat=matStd(0xd4cec0,.22,.85), railSt=matStd(0xc4cbd2,.24,.82);
+      const glMat=windowGlassMat(isKitSld?0xecfeff:0xdff1ff,isKitSld?.21:.25);
+      const meshMat=matStd(0x232927,.58,.38,.12);
+      if(win){
+        const wall=matStd(PAL.wall,.8,.02,state.xray?.22:1);wallMats.push(wall);
+        block(len,sill,th,0,sill/2,0,wall);
+        if(h-head>.05)block(len,h-head,th,0,(head+h)/2,0,wall);
+        const drip=block(len+.020,.014,.082,0,Math.max(.012,sill-.012),th*.36,dripAlu);drip.rotation.x=.08;
+        if(!bal&&thickMm!==100){
+          const qSill=matStd(0xeae4d7,.28,.05);
+          block(len+.048,.022,th+.038,0,Math.max(.016,sill-.006),-.012,qSill);
+        }
+      }else if(!isKitSld){
+        block(len,.022,.124,0,.011,0,sysAlu);
+        for(const rz of [-.024,.024])block(len-.04,.008,.008,0,.025,rz,railSt);
+      }
+      const fd=win?.104:(isKitSld?.092:.118);
+      for(const yy of (isKitSld?[head]:[sill,head])){
+        block(len,.042,fd,0,yy,0,sysAlu);
+        if(!isKitSld)block(len+.002,.044,.018,0,yy,0,pa66);
+      }
+      for(const sgn of [-1,1]){
+        block(.034,H,fd,sgn*(len-.034)/2,(sill+head)/2,0,sysAlu);
+        if(!isKitSld)block(.012,H,fd+.002,sgn*(len-.034)/2,(sill+head)/2,0,pa66);
+      }
+      const addHollowGlazing=(par,gw,gh,gz,dbl=true)=>{
+        const bT=.010, gD=dbl?.018:.008;
+        for(const sy of [-1,1]){
+          blockTo(par,gw,bT,gD,0,sy*(gh-bT)/2,gz,spacer);
+          blockTo(par,gw+.008,.006,gD+.006,0,sy*(gh+.004)/2,gz,epdm);
+        }
+        for(const sx of [-1,1]){
+          blockTo(par,bT,gh-.020,gD,sx*(gw-bT)/2,0,gz,spacer);
+          blockTo(par,.006,gh+.008,gD+.006,sx*(gw+.004)/2,0,gz,epdm);
+        }
+        if(dbl){
+          blockTo(par,gw-.008,gh-.008,.004,0,0,gz-.008,glMat);
+          blockTo(par,gw-.008,gh-.008,.004,0,0,gz+.008,glMat);
+        }else{
+          blockTo(par,gw-.006,gh-.006,.005,0,0,gz,glMat);
+        }
+      };
+      for(let i=0;i<n;i++){
+        const x=-len/2+pw*(i+.5), z=win?0:(isKitSld?(i-1)*.026:(i%2-.5)*.046);
+        const isOperable=win?(n===1||i===0||i===n-1):(isKitSld?i>0:(i%2===0));
+        const fw=isKitSld?.024:.038, sd=isKitSld?.032:.058;
+        const gw=Math.max(.08,pw-fw*2-.006), gh=Math.max(.12,H-fw*2-.024);
+        if(win&&isOperable&&pw>.42){
+          block(gw,gh,.003,x,(sill+head)/2,-.026,meshMat);
+          const hSign=(i===0&&n>1)?-1:1;
+          const piv=new THREE.Group();
+          piv.position.set(x+hSign*(pw/2-.018),(sill+head)/2,z);
+          piv.userData={cabRole:'swing',openRotY:hSign*.38};
+          holder.add(piv);
+          const cx=-hSign*(pw/2-.018);
+          for(const side of [-1,1]){
+            blockTo(piv,fw,H-.022,sd,cx+side*(pw-fw)/2,0,0,sysAlu);
+            blockTo(piv,.012,H-.022,sd+.002,cx+side*(pw-fw)/2,0,0,pa66);
+          }
+          for(const sy of [-1,1])blockTo(piv,pw-.008,fw,sd,cx,sy*(H-.022-fw)/2,0,sysAlu);
+          addHollowGlazing(piv,gw,gh,0,true);
+          for(const hy of [-gh*.38,gh*.38])blockTo(piv,.012,.065,.014,cx+hSign*(pw/2-.010),hy,.028,railSt);
+          const hx=cx-hSign*(pw/2-.026), hy=-H*.10;
+          blockTo(piv,.020,.128,.014,hx,hy,.033,handleMat);
+          blockTo(piv,.016,.112,.026,hx,hy-.024,.048,handleMat);
+        }else{
+          const pGrp=new THREE.Group();
+          pGrp.position.set(x,(sill+head)/2,z);
+          if(!win&&isOperable){
+            const slideDx=isKitSld?(-pw*i*.64):(i===0?pw*.68:-pw*.68);
+            pGrp.userData={cabRole:'winSlide',closedX:x,openX:x+slideDx};
+          }
+          holder.add(pGrp);
+          for(const side of [-1,1]){
+            blockTo(pGrp,fw,H-.020,sd,side*(pw-fw)/2,0,0,sysAlu);
+            if(!isKitSld)blockTo(pGrp,.012,H-.020,sd+.002,side*(pw-fw)/2,0,0,pa66);
+          }
+          for(const sy of [-1,1])blockTo(pGrp,pw,fw,sd,0,sy*(H-.020-fw)/2,0,sysAlu);
+          addHollowGlazing(pGrp,gw,gh,0,!isKitSld);
+          if(!win&&isOperable&&pw>.42){
+            const hx=(i===0?-1:1)*(pw/2-.042);
+            for(const sz of [-1,1]){
+              blockTo(pGrp,.018,.22,.014,hx,-.06,sz*(sd/2+.008),handleMat);
+              blockTo(pGrp,.014,.18,.020,hx,-.06,sz*(sd/2+.022),handleMat);
+            }
+          }
         }
       }
     }else{const bath=kind==='bathDoor',finish=bath?alloy:trim;
-      for(let sign of [-1,1])block(.045,h,.105,sign*(len-.045)/2,h/2,0,finish);
-      block(len,.047,.105,0,h-.0235,0,finish);let W=len-.096,H=h-.063;
-      if(bath){for(let sign of [-1,1])block(.046,H,.041,sign*(W-.046)/2,H/2+.01,0,alloy);
-      for(let yy of [.035,H-.015])block(W,.05,.041,0,yy,0,alloy);block(W-.092,H-.09,.019,0,H/2+.01,0,frost);}
-      else{block(W,H,.043,0,H/2+.01,0,oak);for(let z of [-.023,.023])block(.009,H-.09,.004,-W*.28,H/2+.01,z,trim);}
-      for(let z of [-1,1]){block(.046,.105,.018,W*.37,1.01,z*.03,alloy);block(.118,.019,.023,W*.37-.043,1.026,z*.053,alloy);}
+      for(let sign of [-1,1])block(.046,h,.108,sign*(len-.046)/2,h/2,0,finish);
+      block(len,.048,.108,0,h-.024,0,finish);
+      const W=len-.096, H=h-.062;
+      const leaf=new THREE.Group();
+      leaf.position.set(-W/2,H/2+.008,0);
+      leaf.userData={cabRole:'swing',openRotY:.72};
+      holder.add(leaf);
+      const lx=W/2;
+      if(bath){
+        for(let sign of [-1,1])blockTo(leaf,.044,H,.042,lx+sign*(W-.044)/2,0,0,alloy);
+        for(let sy of [-1,1])blockTo(leaf,W,.048,.042,lx,sy*(H-.048)/2,0,alloy);
+        blockTo(leaf,W-.088,H-.096,.016,lx,0,0,frost);
+      }else{
+        blockTo(leaf,W,H,.045,lx,0,0,oak);
+        for(let z of [-.024,.024])blockTo(leaf,.008,H-.08,.004,lx-W*.26,0,z,trim);
+      }
+      for(const hy of [-H*.36,0,H*.36])blockTo(leaf,.012,.075,.018,.006,hy,.024,alloy);
+      for(let z of [-1,1]){
+        blockTo(leaf,.044,.112,.014,lx+W*.36,-.03,z*.028,alloy);
+        blockTo(leaf,.118,.018,.022,lx+W*.36-.042,-.014,z*.048,alloy);
+      }
     }
   } else if (kind === 'parapet') {
     // 950mm solid terrace parapet (+950) + stainless top safety rail (≥1100mm)
@@ -944,6 +1063,7 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
   } else {
     holder.userData = { isWall: true, fixedScale: fixed };
   }
+  if (state.doorsOpen && fixed) applyDoorState(holder, true);
   wallHolders.push(holder);
   parent.add(holder);
   return holder;
@@ -1216,6 +1336,7 @@ function applyDoorState(root, open) {
     else if (r === 'drawerX') o.position.x = open ? o.userData.openX : o.userData.closedX;
     else if (r === 'awnCloth') o.scale.set(1, open ? 0.22 : 1, open ? 0.10 : 1);
     else if (r === 'awnFront') { const p = open ? o.userData.retPos : o.userData.extPos; o.position.set(p[0], p[1], p[2]); }
+    else if (r === 'winSlide') o.position.x = open ? o.userData.openX : o.userData.closedX;
     else if (r === 'slide') {
       o.position.x = open ? o.userData.openX : o.userData.closedX;
       o.traverse(m => {
@@ -1235,7 +1356,7 @@ function applyDoorState(root, open) {
 
 function syncDoorBtns() {
   const on = !!state.doorsOpen;
-  for (const [id, openTxt, shutTxt] of [['qDoors', '🚪 关柜门', '🚪 开柜门'], ['btnDoors', '🚪 关柜门', '🚪 开柜门'], ['selDoorBtn', '🚪关柜门', '🚪开柜门'], ['pbDoorBtn', '🚪 场景柜门：已开启(点击关闭)', '🚪 开启柜门透视内部']]) {
+  for (const [id, openTxt, shutTxt] of [['qDoors', '🚪 关柜门/窗', '🚪 开柜门/窗'], ['btnDoors', '🚪 关柜门/窗', '🚪 开柜门/窗'], ['selDoorBtn', '🚪关门/窗', '🚪开门/窗'], ['pbDoorBtn', '🚪 场景门窗柜门：已开启(点此关闭)', '🚪 开启门窗/柜门看内部']]) {
     const el = document.getElementById(id);
     if (el) { el.textContent = on ? openTxt : shutTxt; el.classList.toggle('active', on); }
   }
@@ -3321,6 +3442,7 @@ function rebuildAll() {
 
   applyFloorTransforms();
   applyLightState(!!state.lightsOn);
+  if (typeof applyRealScene === 'function' && state.realScene) applyRealScene(true);
   updateHudText();
   requestRender();
 }
@@ -3594,7 +3716,7 @@ function buildFloor2F(rawS) {
     addWallSeg(g2F, -2370, 9750, -450, 9750, 120, 2450, 'window', { id: 'f2_arch_800_win', fl: 2, kind: 'arch_win', h: 2450, title: '800库北向窗·新豪轩致轩100pro断桥隔热系统窗' });
     addWallSeg(g2F,-450,7850,-450,8750,100,2100,'bathDoor', { id: 'f2_arch_800_door', fl: 2, kind: 'arch_bdoor', title: '800库通露台门·新豪轩埃森100断桥系统平开门' });
     addWallSeg(g2F, -450, 8750, -450, 9750, 120, 2450, 'solid');
-    const r800 = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.05, 1.98), matStd(PAL.glass, 0.15, 0.2, 0.30));
+    const r800 = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.05, 1.98), windowGlassMat(0xdff1ff, 0.28));
     r800.position.set(-1.41, 2.46, -8.78);
     g2F.add(r800);
   }
@@ -3609,7 +3731,7 @@ function buildFloor2F(rawS) {
   if (s === 'U') {
     const sRoofGrp = new THREE.Group();
     sRoofGrp.position.set(-1.835, 2.56, 0.45);
-    const aluMat = matStd(0x3f4643, 0.34, 0.58), lowEMat = matStd(PAL.glass, 0.12, 0.22, 0.26), shadeMat = matStd(0xf2efe6, 0.78, 0.02, 0.75);
+    const aluMat = matStd(0x3f4643, 0.34, 0.58), lowEMat = windowGlassMat(0xdff1ff, 0.26), shadeMat = matStd(0xf2efe6, 0.78, 0.02, 0.75);
     sRoofGrp.add(new THREE.Mesh(new THREE.BoxGeometry(3.67, 0.024, 2.405), lowEMat));
     for (const sx of [-1.80, -0.90, 0, 0.90, 1.80]) {
       const raf = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.085, 2.42), aluMat);
@@ -3975,8 +4097,14 @@ function selectObj(obj) {
   const bar = document.getElementById('selBar');
   if (state.selected) {
     bar.hidden = false;
-    const u = state.selected.userData, k = pieceKey(state.selected);
-    const pb = document.querySelector('#selPhoto'); pb.hidden = false; pb.textContent = '📋 安装交底/商品SKU'; pb.onclick = () => openPiece(k);
+    const u = state.selected.userData, k = pieceKey(state.selected), p = (typeof PIECES !== 'undefined') ? PIECES[k] : null;
+    const rImg = document.getElementById('selRealImg');
+    if (rImg) {
+      const ref0 = p && p.refs && p.refs[0];
+      if (ref0) { rImg.src = 'product/' + ref0 + '.webp'; rImg.hidden = false; rImg.onclick = () => openPiece(k); }
+      else rImg.hidden = true;
+    }
+    const pb = document.querySelector('#selPhoto'); pb.hidden = false; pb.textContent = '🖼️ 实物大图/安装交底'; pb.onclick = () => openPiece(k);
     const b3 = document.querySelector('#sel360Btn'); if (b3) { b3.hidden = false; b3.onclick = () => inspectSolid(k); }
     const xm = Math.round(state.selected.position.x * 1000);
     const ym = Math.round(-state.selected.position.z * 1000);
@@ -3989,7 +4117,11 @@ function selectObj(obj) {
       sub.textContent = `${badge} ${sp.sku} ｜ ⚡水电：${sp.mep} ｜ 🔧安装：${sp.install}`;
     }
     const btns = document.querySelector('#selBar .sel-btns');
-    if (btns) btns.style.display = u.fixedArch ? 'none' : '';
+    if (btns) {
+      const canOpen = ['arch_win', 'arch_bay', 'arch_sld', 'arch_door', 'arch_bdoor'].includes(u.kind);
+      btns.style.display = (u.fixedArch && !canOpen) ? 'none' : '';
+      btns.querySelectorAll('button:not(#selDoorBtn)').forEach(b => { b.style.display = u.fixedArch ? 'none' : ''; });
+    }
     syncDoorBtns();
   } else {
     bar.hidden = true;
@@ -4499,7 +4631,75 @@ function getPieceSpec(u, key){
 }
 
 function pieceKey(o){const u=o.userData;return u.fl+'-'+(u.fl===1?state.s1:state.s2)+'-'+u.id}
-function flipPhotos(){showPins=!showPins;const btn=document.querySelector('#photoLayer');if(btn)btn.textContent=showPins?'隐藏商品图标':'显示商品图标';requestRender()}
+const CUTOUT_RATIOS={"F01":1,"F03":1,"F07":1.3408,"F14":2.1239,"F15":1.5287,"F17":0.7917,"F18":0.5583,"ac":0.2074,"ac_wall":2.414,"arch_shoe":0.77,"awning":1,"bath_door":0.774,"bedsofa":2.0513,"coffee":1.526,"custom_ward":0.77,"dining":2.0601,"door":0.518,"dressing":1.1594,"fish_pond":0.7729,"freezer":0.3194,"fridge":1.1211,"hob":0.76,"kit_sld":1,"kitchen":0.5979,"lamp":0.4242,"lshape":3,"nordkisa":1,"oppein_kitchen":1.3514,"outcab":0.9021,"oven":1.3917,"plant":0.5167,"pumpkin_box":0.798,"robovac":0.68,"round":1.1215,"screen":0.5917,"shelf":0.3979,"shoe":0.9521,"shower":0.776,"shrine":1,"side":1,"single":1,"sink":1.3239,"stair_wood":0.8072,"storage":0.5396,"sunroof":0.768,"sunroom_canopy":0.778,"tata_door":0.776,"toilet":0.58,"turtle_box":1.3333,"tv":1.5873,"tv_wall":0.686,"tvstand":1,"utility_sink":0.776,"vanity":0.922,"ward":0.7958,"washer":0.7143,"washer_tower":0.598,"wic_ward":0.816,"win_bay":0.76,"win_sld":0.776,"win_sys":0.76,"wood_fence":1.0101};
+const realCutTexCache=new Map();
+function getRealCutTex(ref){
+ if(realCutTexCache.has(ref))return realCutTexCache.get(ref);
+ const tex=new THREE.TextureLoader().load('cutouts/'+ref+'.webp',()=>requestRender());
+ tex.encoding=THREE.sRGBEncoding;realCutTexCache.set(ref,tex);return tex;
+}
+function applyRealScene(on){
+ for(const obj of draggableItems){
+  if(!obj||!obj.parent)continue;
+  const u=obj.userData||{},pk=pieceKey(obj),r=(typeof PIECES!=='undefined')?PIECES[pk]:null;
+  const ref=r&&r.refs&&r.refs[0];if(!ref)continue;
+  const keepArchMesh=!!(u.fixedArch||u.kind==='retract_awning');
+  if(!obj.userData._realMeta){
+   obj.updateMatrixWorld(true);
+   const inv=obj.matrixWorld.clone().invert(),lb=new THREE.Box3().makeEmpty();
+   obj.traverse(n=>{
+    if(n.isMesh&&n.geometry&&!(n.userData&&n.userData.sceneOnlyWallAnchor)){
+     n.geometry.computeBoundingBox();
+     lb.union(n.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld)));
+    }
+   });
+   const sz=lb.isEmpty()?new THREE.Vector3((u.w||800)/1000,(u.h||800)/1000,(u.d||600)/1000):lb.getSize(new THREE.Vector3());
+   const ct=lb.isEmpty()?new THREE.Vector3(0,(u.h||800)/2000,0):lb.getCenter(new THREE.Vector3());
+   obj.userData._realMeta={sz,ct};
+  }
+  let sp=obj.children.find(c=>c.name==='real-cutout-sprite');
+  if(on&&!sp){
+   const mat=new THREE.SpriteMaterial({map:getRealCutTex(ref),transparent:true,alphaTest:.06,depthWrite:true});
+   sp=new THREE.Sprite(mat);sp.name='real-cutout-sprite';
+   const {sz,ct}=obj.userData._realMeta,aspect=CUTOUT_RATIOS[ref]||1;
+   if(keepArchMesh){
+    let bw=.84,bh=bw/aspect;if(bh>.90){bh=.90;bw=bh*aspect;}
+    sp.scale.set(bw,bh,1);
+    const ay=u.kind==='arch_canopy'?ct.y-.10:(u.kind==='retract_awning'?ct.y:Math.min(2.05,Math.max(1.18,ct.y)));
+    sp.position.set(ct.x,ay,ct.z);sp.renderOrder=14;
+   }else{
+    const footSpan=Math.max(.42,Math.max(sz.x,sz.z)),hSpan=Math.max(.40,sz.y);
+    let sw=footSpan*.95,sh=sw/aspect;
+    const maxH=hSpan>1.4?hSpan*1.02:Math.max(hSpan*1.35,.64);
+    if(sh>maxH){sh=maxH;sw=sh*aspect;}
+    if(sh<.40){sh=.40;sw=sh*aspect;}
+    sp.scale.set(sw,sh,1);
+    const py=(u.mountY>0||(ct.y>.65&&hSpan<.95))?ct.y:Math.max(ct.y,sh*.46);
+    sp.position.set(ct.x,py,ct.z);sp.renderOrder=8;
+   }
+   obj.add(sp);
+  }
+  if(sp)sp.visible=!!on;
+  if(!keepArchMesh){
+   for(const ch of obj.children){
+    if(ch.name==='real-cutout-sprite')continue;
+    if(on){if(ch.userData._savedRealVis===undefined)ch.userData._savedRealVis=ch.visible;ch.visible=false;}
+    else if(ch.userData._savedRealVis!==undefined)ch.visible=ch.userData._savedRealVis;
+   }
+  }
+ }
+}
+function syncRealSceneBtns(){
+ const on=!!state.realScene;
+ for(const [id,onT,offT] of [['qReal','🧊 切回3D建模','🖼️ 3D看实物'],['btnReal','🧊 切回3D建模','🖼️ 3D看实物'],['mBtnReal','🧊3D','🖼️实物'],['mRealBtn2','🧊 切回3D立体建模','🖼️ 切换3D全屋实物陈列']]){
+  const el=document.getElementById(id);if(el){el.textContent=on?onT:offT;el.classList.toggle('active',on);el.classList.toggle('active-real',on);}
+ }
+}
+function toggleRealScene(forceVal){
+ state.realScene=typeof forceVal==='boolean'?forceVal:!state.realScene;
+ applyRealScene(state.realScene);syncRealSceneBtns();requestRender();
+}
+function flipPhotos(){showPins=!showPins;for(const [id,onT,offT] of [['qPins','📷 关实物图钉','📷 实物图钉'],['photoLayer','📷 关实物图钉','📷 实物图钉']]){const btn=document.getElementById(id);if(btn){btn.textContent=showPins?onT:offT;btn.classList.toggle('active',showPins);}}requestRender()}
 function drawPiecePins(){const layer=document.querySelector('#piecePins');if(!layer)return;const W=mount.clientWidth,H=mount.clientHeight,placed=[];
  let tags='';if(showPins&&state.mode==='orbit')for(const o of draggableItems){if(!o.parent||!isObjVisible(o))continue;const k=pieceKey(o),r=PIECES[k];if(!r||!r.refs||!r.refs.length)continue;let pt=o.localToWorld(new THREE.Vector3(0,o.userData.h/1000+.08,0)).project(camera);let x=Math.round((pt.x+1)*W/2),y=Math.round((1-pt.y)*H/2);if(pt.z< -1||pt.z>1||x<35||x>W-55||y<86||y>H-50||placed.some(a=>Math.abs(a[0]-x)<62&&Math.abs(a[1]-y)<54))continue;placed.push([x,y]);tags+='<button class="piecePin" style="left:'+x+'px;top:'+y+'px" onclick="openPiece(\''+k+'\')" aria-label="'+escP(r.title)+'商品参考图"><img alt="" src="product/'+r.refs[0]+'.webp"></button>';}
  if(tags!==pinSig){pinSig=tags;layer.innerHTML=tags}}
@@ -4516,14 +4716,17 @@ function openPiece(key){
    :'<span class="buyBadge custom">🟠 量尺定制 · 品牌门店复尺下单</span>';
   document.querySelector('#pieceTitle').textContent=r.title;
   document.querySelector('#pieceNote').innerHTML=badgeHtml+' <span style="margin-left:6px;color:#475b50">以下参数可直接发给水电工、木瓦工、门窗与全屋定制师傅按图定位施工。</span>';
-  const refsHtml=(r.refs||[]).filter(k=>PICREF[k]).map(k=>{const p=PICREF[k];return '<figure><img src="product/'+k+'.webp"><figcaption><b>对应可购品牌与系列</b><br>'+escP(p.model)+'<br><a href="'+escP(p.url)+'" target="_blank" rel="noreferrer">'+escP(p.brand)+' · 查看国内官网/购买渠道 ↗</a></figcaption></figure>'}).join('');
+  const refsHtml=(r.refs||[]).filter(k=>PICREF[k]).map(k=>{const p=PICREF[k];return '<figure style="border-color:#98c4ab;background:#fff"><img style="height:195px" src="product/'+k+'.webp"><figcaption><b>📷 真实商品 / 实装实物图 · '+escP(p.brand)+'</b><br>'+escP(p.model)+'<br><a href="'+escP(p.url)+'" target="_blank" rel="noreferrer">查看品牌官网 / 国内购买渠道 ↗</a></figcaption></figure>'}).join('');
   b.innerHTML=`
    <div class="pActionRow">
-    <button style="background:#275840;color:#fff;border-color:#1e4632" onclick="inspectSolid('${key}')">🔍 360° 旋转拆解近看（可开门看内部）</button>
-    <button id="pbDoorBtn" onclick="toggleDoors()">${state.doorsOpen?'🚪 场景柜门：已开启(点击关闭)':'🚪 开启柜门透视内部'}</button>
-    <button onclick="pieceBook.close();toggleMep(true)" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46">👷 在3D墙面查看本房水电点位</button>
+    <button style="background:#275840;color:#fff;border-color:#1e4632" onclick="inspectSolid('${key}')">🔍 360° 旋转拆解近看（可开扇/开柜门）</button>
+    <button id="pbDoorBtn" onclick="toggleDoors()">${state.doorsOpen?'🚪 场景门窗柜门：已开启(点此关闭)':'🚪 开启门窗/柜门看内部'}</button>
+    <button onclick="pieceBook.close();toggleRealScene(true)" style="background:#fff7ed;border-color:#fdba74;color:#9a3412">🖼️ 在3D场景中直接看全屋实物</button>
+    <button onclick="pieceBook.close();toggleMep(true)" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46">👷 查看本房水电点位</button>
     <a href="catalog.html" style="background:#fffbeb;border:1px solid #fcd34d;color:#92400e">🛒 全屋96项采购预算表 ↗</a>
    </div>
+   ${refsHtml}
+   <figure><img style="height:195px" src="${r.image}"><figcaption><b>🧊 1:1 施工深化 3D 模型对照</b><br>${escP(r.title)}<br><small style="color:#5c7065">点上方「360° 旋转拆解近看」可旋转并开启门扇/窗扇/抽屉查看内部构造</small></figcaption></figure>
    <div class="pSpecCard">
     <div class="pSpecItem" style="grid-column:1/-1;background:#fff;padding:9px 11px;border-radius:8px;border:1px solid #dce4d8"><b>🏷️ 选定可购产品型号 / 定制品牌（${sp.buyType==='direct'?'直接按货号网购/提货':'泥木完活激光复尺下单'}）</b>${escP(sp.sku)}<br><span style="color:#475b50">1:1 施工包络尺寸：<b>${u.fl}F · 宽 ${u.w} × 深 ${u.d} × 高 ${u.h} mm</b>${u.mountY?`（底距完成地面标高 H=${u.mountY}mm）`:''}</span></div>
     <div class="pSpecItem"><b>⚡ 水电预埋点位交底（给水电工）</b>${escP(sp.mep)}</div>
@@ -4532,23 +4735,21 @@ function openPiece(key){
     <div class="pSpecItem"><b>🪵 主材规格与五金标准</b>${escP(sp.mat)}</div>
     <div class="pSpecItem"><b>💰 国内渠道价格与预算口径</b>${escP(sp.budget)}</div>
     <div class="pSpecItem"><b>🧭 动线净空与复尺红线</b>${escP(layoutAdvice(u))} ${escP(sp.check)}</div>
-   </div>
-   <figure><img src="${r.image}"><figcaption><b>1:1 施工深化模型渲染</b><br>${escP(r.title)}<br><small style="color:#5c7065">点上方「360° 旋转拆解近看」可打开柜门/抽屉查看层板五金</small></figcaption></figure>
-   ${refsHtml}`;
+   </div>`;
   syncDoorBtns();
  }else{
   const items=draggableItems.filter(o=>o.parent);
   const directCnt=items.filter(o=>getPieceSpec(o.userData,pieceKey(o)).buyType==='direct').length;
   const customCnt=items.length-directCnt;
-  document.querySelector('#pieceTitle').textContent=`全屋选品、门窗硬装与工人安装交底总册（共 ${items.length} 项：成品直购 ${directCnt} / 量尺定制 ${customCnt}）`;
-  document.querySelector('#pieceNote').textContent='100% 对应国内在售真实型号或品牌量尺定制，零虚构摆件。点击任意卡片查看【成品货号/定制净腔】、【水电预埋标高】与【师傅安装工序】。';
+  document.querySelector('#pieceTitle').textContent=`全屋实物图册 · 家具家电与系统门窗施工交底（共 ${items.length} 项：成品直购 ${directCnt} / 量尺定制 ${customCnt}）`;
+  document.querySelector('#pieceNote').textContent='每件家具、家电、定制柜、断桥系统窗、飘窗、推拉门、木门、楼梯、伸缩雨棚、木头栅栏及养龟养鱼种南瓜设备均展示真实商品/实装照片（右下角附 1:1 施工模型对照）。';
   const filters=[
-   ['all',`全部 (${items.length})`],
+   ['all',`全部实物 (${items.length})`],
    ['direct',`🟢 成品直购SKU (${directCnt})`],
    ['custom',`🟠 品牌量尺定制 (${customCnt})`],
-   ['arch',`🪟 门窗楼梯硬装 (${items.filter(o=>getPieceSpec(o.userData,pieceKey(o)).cat==='arch').length})`],
+   ['arch',`🪟 门窗楼梯雨棚栅栏 (${items.filter(o=>getPieceSpec(o.userData,pieceKey(o)).cat==='arch').length})`],
    ['cab','🗄️ 定制柜体'],
-   ['furn','🛋️ 成品家具'],
+   ['furn','🛋️ 成品家具/露台生态'],
    ['app','🔌 家电厨卫'],
    ['1f','一层 1F'],
    ['2f','二层 2F']
@@ -4564,8 +4765,11 @@ function openPiece(key){
   }).map(o=>{
    const k=pieceKey(o),p=PIECES[k],u=o.userData,sp=getPieceSpec(u,k);
    if(!p)return '';
+   const ref0=p.refs&&p.refs[0];
+   const heroSrc=ref0?`product/${ref0}.webp`:p.image;
+   const mini3d=ref0?`<img class="mini3d" loading="lazy" src="${p.image}" alt="3D模型" title="1:1 3D施工模型">`:'';
    const tag=sp.buyType==='direct'?'<span class="buyBadge direct" style="align-self:flex-start">🟢成品直购</span>':'<span class="buyBadge custom" style="align-self:flex-start">🟠量尺定制</span>';
-   return `<button class="pCard" onclick="openPiece('${k}')"><img loading="lazy" src="${p.image}">${tag}<b>${escP(p.title)}</b><small>${u.w}×${u.d}×${u.h}mm · ${escP(sp.sku.slice(0,28))}${sp.sku.length>28?'…':''}</small></button>`;
+   return `<button class="pCard" onclick="openPiece('${k}')"><div class="pImgBox"><span class="realTag">📷 实物</span><img class="mainPic" loading="lazy" src="${heroSrc}" alt="${escP(p.title)}">${mini3d}</div>${tag}<b>${escP(p.title)}</b><small>${u.w}×${u.d}×${u.h}mm · ${escP(sp.sku.slice(0,28))}${sp.sku.length>28?'…':''}</small></button>`;
   }).join('');
   b.innerHTML=fBar+cards;
  }
@@ -4583,6 +4787,6 @@ if(!detailR){detailR=createRenderer();detailR.setPixelRatio(Math.min(2,devicePix
  stage.onpointerdown=e=>{pt=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)};
  stage.onpointermove=e=>{if(!pt)return;dtYaw-=(e.clientX-pt[0])*.014;dtPitch=Math.max(-.9,Math.min(1.45,dtPitch+(e.clientY-pt[1])*.012));pt=[e.clientX,e.clientY];dtDraw()};stage.onpointerup=stage.onpointercancel=()=>pt=null;
  stage.onwheel=e=>{e.preventDefault();dtZoom=Math.max(.52,Math.min(1.85,dtZoom*(e.deltaY>0?1.08:.92)));dtDraw()};}
-detailR.setSize(stage.clientWidth,stage.clientHeight);dtScene=new THREE.Scene();dtScene.background=new THREE.Color(0xf3f0e9);dtScene.add(new THREE.HemisphereLight(0xfff9ee,0xb6afa2,.96));const light=new THREE.DirectionalLight(0xfff5e4,.90);light.position.set(3,5,4);dtScene.add(light);const rim=new THREE.DirectionalLight(0xeaf2ff,.44);rim.position.set(-3.5,2.5,-4);dtScene.add(rim);dtObj=obj.clone(true);dtObj.traverse(n=>{if(n.userData&&n.userData.sceneOnlyWallAnchor)n.visible=false;});dtObj.position.set(0,0,0);dtObj.rotation.set(0,0,0);dtDoorsOpen=!!state.doorsOpen;dtHasDoors=applyDoorState(dtObj,false);const box=new THREE.Box3().setFromObject(dtObj),ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());dtObj.position.sub(ctr);if(dtDoorsOpen)applyDoorState(dtObj,true);dtScene.add(dtObj);dtSize=Math.max(size.x,size.y,size.z);dtZoom=1;dtCam=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.01,100);dtYaw=.53;dtPitch=.30;const u=obj.userData,sp=getPieceSpec(u,k);document.querySelector('#dtTitle').textContent=`${u.title}（${u.w}×${u.d}×${u.h}mm）`;const btn=document.querySelector('#dtDoorBtn');if(btn){btn.hidden=dtHasDoors===0;btn.textContent=dtDoorsOpen?'🚪 关上柜门/抽屉':'🚪 开柜门看内部';btn.classList.toggle('active',dtDoorsOpen);}document.querySelector('#dtSpecNote').textContent=`内部构造：${sp.zone} ｜ 材质：${sp.mat}（拖动旋转 / 滚轮缩放）`;dtDraw();}
+detailR.setSize(stage.clientWidth,stage.clientHeight);dtScene=new THREE.Scene();dtScene.background=new THREE.Color(0xf3f0e9);dtScene.add(new THREE.HemisphereLight(0xfff9ee,0xb6afa2,.96));const light=new THREE.DirectionalLight(0xfff5e4,.90);light.position.set(3,5,4);dtScene.add(light);const rim=new THREE.DirectionalLight(0xeaf2ff,.44);rim.position.set(-3.5,2.5,-4);dtScene.add(rim);dtObj=obj.clone(true);dtObj.traverse(n=>{if(n.name==='real-cutout-sprite')n.visible=false;else if(n.userData&&n.userData._savedRealVis!==undefined)n.visible=n.userData._savedRealVis;if(n.userData&&n.userData.sceneOnlyWallAnchor)n.visible=false;});dtObj.position.set(0,0,0);dtObj.rotation.set(0,0,0);dtDoorsOpen=!!state.doorsOpen;dtHasDoors=applyDoorState(dtObj,false);const box=new THREE.Box3().setFromObject(dtObj),ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());dtObj.position.sub(ctr);if(dtDoorsOpen)applyDoorState(dtObj,true);dtScene.add(dtObj);dtSize=Math.max(size.x,size.y,size.z);dtZoom=1;dtCam=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.01,100);dtYaw=.53;dtPitch=.30;const u=obj.userData,sp=getPieceSpec(u,k);document.querySelector('#dtTitle').textContent=`${u.title}（${u.w}×${u.d}×${u.h}mm）`;const btn=document.querySelector('#dtDoorBtn');if(btn){btn.hidden=dtHasDoors===0;btn.textContent=dtDoorsOpen?'🚪 关上柜门/抽屉':'🚪 开柜门看内部';btn.classList.toggle('active',dtDoorsOpen);}document.querySelector('#dtSpecNote').textContent=`内部构造：${sp.zone} ｜ 材质：${sp.mat}（拖动旋转 / 滚轮缩放）`;dtDraw();}
 </script><script>(()=>{const sel=document.querySelector('#qRoom');for(const b of document.querySelectorAll('#roomListPanel [data-rk]'))sel.add(new Option(b.dataset.rk==='bird'?'全屋总览':b.querySelector('strong').textContent,b.dataset.rk));for(const [v,t] of [['stairs1','一楼楼梯'],['stairs2','二楼梯口'],['entry','大门入口']])sel.add(new Option(t,v));sel.onchange=()=>sel.value==='entry'?visitEntry():focusRoom(sel.value);const btn=document.querySelector('#qToggle');btn.onclick=()=>{const simple=document.body.classList.toggle('quietView');btn.textContent=simple?'更多工具':'返回简洁视图';btn.setAttribute('aria-expanded',String(!simple));if(simple){document.body.classList.remove('drawer-open');const k=document.querySelector('#roomListPanel .active')?.dataset.rk;if(k)sel.value=k;}requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));};})();</script></body>
 </html>
