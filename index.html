@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>住宅 · 设计师激光实测尺寸与三套CAD原方案 3D 交互对比工作台（语音+逐帧复核版）</title>
-<script src="meshes.js"></script><script src="pieces.js?v=20261130a"></script><script src="three.min.js"></script>
+<script src="meshes.js"></script><script src="pieces.js?v=20261130b"></script><script src="three.min.js"></script>
 <style>
   :root {
     --paper: #f7f8f4;
@@ -225,13 +225,13 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
   .compact-schemes select{display:block;padding:2px;font-size:12px;min-height:36px;height:36px}
 }
 </style>
-<style>.catalog-link{color:#265742;text-decoration:underline;text-underline-offset:3px;font-weight:650;padding:9px;white-space:nowrap}.top-actions .catalog-link{display:inline-flex;align-items:center}</style><style>#products{width:min(760px,94vw);max-height:85dvh;overflow:auto;color:#233c30}#products>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}#products section{padding:12px;border:1px solid #d9ded7;border-radius:12px}#products img{width:100%;height:155px;object-fit:contain}#products h3{margin:.4em 0}#products a{color:#286444}#goEntry,#showPhotos{white-space:nowrap}</style><style>#piecePins{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}.piecePin{position:absolute;pointer-events:auto;border:1px solid #9fae9b;padding:2px!important;border-radius:7px;background:white;box-shadow:0 2px 8px #13271f30;transform:translate(-50%,-100%);width:48px;height:40px}.piecePin:after{content:'';position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#718773}.piecePin img{width:100%;height:100%;object-fit:contain}#pieceBook{width:min(940px,96vw);max-height:88dvh;overflow:auto;color:#263d32}#pieceBook header{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;padding:8px 10px;border-bottom:1px solid #dce4d8;z-index:3}#pieceBody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;padding:10px}#pieceBody img{width:100%;height:150px;object-fit:contain}#pieceBody button.pCard{text-align:left;background:#fafaf6;padding:9px 10px;line-height:1.45;border-radius:10px;display:flex;flex-direction:column;gap:3px}#pieceBody button.pCard small{color:#5c7065;font-size:11px}#pieceBody figure{margin:0;padding:10px;background:#fafaf7;border:1px solid #e3e8df;border-radius:10px}#pieceBody figcaption{line-height:1.6}#pieceBody a{color:#285b41}#pieceBook p{margin:8px 12px}.pFilterBar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}.pFilterBar button{padding:5px 11px;border-radius:999px;font-size:12px;background:#f3f6f2}.pFilterBar button.active{background:#2c5844;color:#fff;border-color:#2c5844;font-weight:700}.pActionRow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.pActionRow button,.pActionRow a{padding:10px 14px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:12.5px}.pSpecCard{grid-column:1/-1;background:#f5f8f5;border:1px solid #cfe0d5;border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px 16px;font-size:12.5px;line-height:1.58}.pSpecItem>b:first-child{display:block;color:#1d4733;margin-bottom:2px;font-size:12px}#detail3{width:min(780px,95vw)}.dtBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px}.dtBar button.active,#qDoors.active,#btnDoors.active{background:#d97706;color:#fff;border-color:#b45309;font-weight:700}</style><style>
+<style>.catalog-link{color:#265742;text-decoration:underline;text-underline-offset:3px;font-weight:650;padding:9px;white-space:nowrap}.top-actions .catalog-link{display:inline-flex;align-items:center}</style><style>#products{width:min(760px,94vw);max-height:85dvh;overflow:auto;color:#233c30}#products>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}#products section{padding:12px;border:1px solid #d9ded7;border-radius:12px}#products img{width:100%;height:155px;object-fit:contain}#products h3{margin:.4em 0}#products a{color:#286444}#goEntry,#showPhotos{white-space:nowrap}</style><style>#piecePins{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}.piecePin{position:absolute;pointer-events:auto;border:1px solid #9fae9b;padding:2px!important;border-radius:7px;background:white;box-shadow:0 2px 8px #13271f30;transform:translate(-50%,-100%);width:48px;height:40px}.piecePin:after{content:'';position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#718773}.piecePin img{width:100%;height:100%;object-fit:contain}#pieceBook{width:min(940px,96vw);max-height:88dvh;overflow:auto;color:#263d32}#pieceBook header{position:sticky;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;padding:8px 10px;border-bottom:1px solid #dce4d8;z-index:3}#pieceBody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;padding:10px}#pieceBody img{width:100%;height:150px;object-fit:contain}#pieceBody button.pCard{text-align:left;background:#fafaf6;padding:9px 10px;line-height:1.45;border-radius:10px;display:flex;flex-direction:column;gap:3px}#pieceBody button.pCard small{color:#5c7065;font-size:11px}#pieceBody figure{margin:0;padding:10px;background:#fafaf7;border:1px solid #e3e8df;border-radius:10px}#pieceBody figcaption{line-height:1.6}#pieceBody a{color:#285b41}#pieceBook p{margin:8px 12px}.pFilterBar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}.pFilterBar button{padding:5px 11px;border-radius:999px;font-size:12px;background:#f3f6f2}.pFilterBar button.active{background:#2c5844;color:#fff;border-color:#2c5844;font-weight:700}.pActionRow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.pActionRow button,.pActionRow a{padding:10px 14px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:12.5px}.pSpecCard{grid-column:1/-1;background:#f5f8f5;border:1px solid #cfe0d5;border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px 16px;font-size:12.5px;line-height:1.58}.pSpecItem>b:first-child{display:block;color:#1d4733;margin-bottom:2px;font-size:12px}#detail3{width:min(780px,95vw)}.dtBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px}.dtBar button.active,#qDoors.active,#btnDoors.active{background:#d97706;color:#fff;border-color:#b45309;font-weight:700}#qLights.active,#btnLights.active{background:#f59e0b;color:#1c1917;border-color:#d97706;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.45)}</style><style>
 #quickNav{display:flex;align-items:center;gap:8px;padding:5px 12px;background:#faf8f2;border-bottom:1px solid #d7d9cc;flex:none}#quickNav b{margin-right:auto;color:#325640}#quickNav button,#quickNav select{font:inherit;font-size:14px;min-height:44px;padding:4px 12px;border:1px solid #bdc8bc;border-radius:9px;background:white;color:#254936}#quickNav select{max-width:35vw}
 .quietView>header,.quietView>.scheme-ribbon,.quietView #roomListPanel,.quietView #rightDrawer,.quietView #mobRoomStrip,.quietView .stage-toolbar,.quietView #mobDock,.quietView .hud-badge{display:none!important}
-.quietView main{display:flex!important;flex:1;min-height:0}.quietView .center-stage{flex:1;min-width:0;width:100%}.quietView .hud-top{width:auto}.quietView .floor-pills button{min-height:40px}body:not(.quietView) #quickNav>:not(#qToggle){display:none}body:not(.quietView) #quickNav{justify-content:flex-end;padding-block:0} @media(max-width:480px){#quickNav{gap:4px;padding:3px 5px}#quickNav b{display:none}#quickNav select{flex:1}}
+.quietView main{display:flex!important;flex:1;min-height:0}.quietView .center-stage{flex:1;min-width:0;width:100%}.quietView .hud-top{width:auto}.quietView .floor-pills button{min-height:40px}body:not(.quietView) #quickNav>:not(#qToggle){display:none}body:not(.quietView) #quickNav{justify-content:flex-end;padding-block:0} @media(max-width:480px){#quickNav{gap:4px;padding:3px 5px}#quickNav b{display:none}#quickNav select{flex:1}#quickNav button{padding:4px 8px;font-size:12.5px}}
 </style></head>
 <body class="quietView">
-<nav id="quickNav" aria-label="看房导航"><b>暖木复式</b><select id="qRoom" aria-label="跳到房间"></select><button id="qDoors" onclick="toggleDoors()">🚪 开柜门</button><button onclick="openPiece()">家具图册</button><button id="qToggle" aria-expanded="false">更多工具</button></nav>
+<nav id="quickNav" aria-label="看房导航"><b>暖木复式</b><select id="qRoom" aria-label="跳到房间"></select><button id="qDoors" onclick="toggleDoors()">🚪 开柜门</button><button id="qLights" onclick="toggleLights()">💡 开灯</button><button onclick="openPiece()">家具图册</button><button id="qToggle" aria-expanded="false">更多工具</button></nav>
 
 <header>
   <div class="brand">
@@ -292,7 +292,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
   <section class="center-stage">
     <div id="mobRoomStrip"></div>
     <div class="stage-toolbar">
-      <button onclick=" focusRoom('stairs1') ">1F 楼梯上行</button><button onclick="focusRoom('stairs2')">2F 梯口下望</button><button id="goEntry" onclick="visitEntry()">大门入口</button><a href="model-credits.txt" target="_blank" style="font-size:11px">模型来源</a><button id="photoLayer" onclick="flipPhotos()" style="white-space:nowrap">显示商品图标</button><button id="showPhotos" onclick="openPiece()">逐件图册</button><button onclick="toggleDoors()" id="btnDoors" style="white-space:nowrap">🚪 开柜门</button><div class="mode-pill">
+      <button onclick=" focusRoom('stairs1') ">1F 楼梯上行</button><button onclick="focusRoom('stairs2')">2F 梯口下望</button><button id="goEntry" onclick="visitEntry()">大门入口</button><a href="model-credits.txt" target="_blank" style="font-size:11px">模型来源</a><button id="photoLayer" onclick="flipPhotos()" style="white-space:nowrap">显示商品图标</button><button id="showPhotos" onclick="openPiece()">逐件图册</button><button onclick="toggleDoors()" id="btnDoors" style="white-space:nowrap">🚪 开柜门</button><button onclick="toggleLights()" id="btnLights" style="white-space:nowrap">💡 开灯</button><div class="mode-pill">
         <button id="mOrbit" class="active" onclick="setMode('orbit')">🔄 转视角(选中即拖)</button>
         <button id="mDrag" onclick="setMode('drag')">✋ 单指拖家具</button>
         <button id="mPan" onclick="setMode('pan')">✥ 平移视角</button>
@@ -512,7 +512,7 @@ function createRenderer() {
 }
 
 // ============================================================================
-// 2. VERIFIED MEIZI DWG SCHEMES METADATA (MATCHING 3 FULL CAD SHEETS + AUDIO)
+// 2. VERIFIED DWG SCHEMES METADATA (MATCHING 3 FULL CAD SHEETS + AUDIO)
 // ============================================================================
 const PAL = {
   slabWood: 0xc8a97e,
@@ -623,12 +623,15 @@ const state = {
   dist: 23.5,
   target: new THREE.Vector3(0.1, 0.3, -4.6),
   selected: null,
+  doorsOpen: false,
+  lightsOn: false,
   snapMm: 50
 };
 
 let scene, camera, renderer, raycaster, mouse, dragPlane, hitPt, dragOffset;
+let hemiLight, dirLight, fillLight, warmLights1F, warmLights2F;
 let g1F, g2F, gDims1F, gDims2F, selBox;
-let wallHolders = [], wallMats = [], draggableItems = [], dimAnchors = [], undoStack = [];
+let wallHolders = [], wallMats = [], ceilingFixtures = [], draggableItems = [], dimAnchors = [], undoStack = [];
 let framePending = false;
 
 const mount = document.getElementById('canvasMount');
@@ -647,21 +650,21 @@ function initEngine() {
   mount.innerHTML = '';
   mount.appendChild(renderer.domElement);
 
-  const hemi = new THREE.HemisphereLight(0xfffaf1, 0xb6aba0, 0.73);
-  scene.add(hemi);
-  const dir = new THREE.DirectionalLight(0xfff6e9, 0.69);
-  dir.position.set(-9, 18, 11);
+  hemiLight = new THREE.HemisphereLight(0xfffaf1, 0xb6aba0, 0.73);
+  scene.add(hemiLight);
+  dirLight = new THREE.DirectionalLight(0xfff6e9, 0.69);
+  dirLight.position.set(-9, 18, 11);
   if (!renderer.isSoftware) {
-    dir.castShadow = true;
-    const shadowSize=matchMedia('(pointer:coarse)').matches?1024:2048;dir.shadow.mapSize.set(shadowSize,shadowSize);
+    dirLight.castShadow = true;
+    const shadowSize=matchMedia('(pointer:coarse)').matches?1024:2048;dirLight.shadow.mapSize.set(shadowSize,shadowSize);
     const d = 15;
-    dir.shadow.camera.left = -d; dir.shadow.camera.right = d; dir.shadow.camera.top = d; dir.shadow.camera.bottom = -d;
+    dirLight.shadow.camera.left = -d; dirLight.shadow.camera.right = d; dirLight.shadow.camera.top = d; dirLight.shadow.camera.bottom = -d;
   }
-  dir.shadow.bias=-0.00035;dir.shadow.normalBias=.019;
-  scene.add(dir);dir.target.position.set(0,0,-4.5);scene.add(dir.target);
+  dirLight.shadow.bias=-0.00035;dirLight.shadow.normalBias=.019;
+  scene.add(dirLight);dirLight.target.position.set(0,0,-4.5);scene.add(dirLight.target);
   const base=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.16,depthWrite:false}));
   base.name='studioBackdrop';base.rotation.x=-Math.PI/2;base.position.y=-.10;base.receiveShadow=true;scene.add(base);
-  const fill=new THREE.DirectionalLight(0xe4efff,.16);fill.position.set(6,5,-8);scene.add(fill);
+  fillLight=new THREE.DirectionalLight(0xe4efff,.16);fillLight.position.set(6,5,-8);scene.add(fillLight);
 
   raycaster = new THREE.Raycaster();
   mouse = new THREE.Vector2();
@@ -737,6 +740,9 @@ function updateCamera() {
     state.target.z - state.dist * Math.cos(pr) * Math.cos(yr)
   );
   camera.lookAt(state.target);
+  for (const cf of ceilingFixtures) {
+    cf.visible = cf.userData.isPendant ? (state.pitch < 66) : ((!!state.lightsOn && state.pitch < 72) || state.pitch < 34);
+  }
   requestRender();
 }
 
@@ -909,11 +915,119 @@ function solid(name,w,h,d){
  }let bounds=new THREE.Box3().setFromObject(group),sz=bounds.getSize(new THREE.Vector3()),c=bounds.getCenter(new THREE.Vector3());for(const m of group.children)m.position.set(-c.x,-bounds.min.y,-c.z);group.scale.set(w/sz.x,h/sz.y,d/sz.z);return group;
 }
 let weaveTex,woodTex,caneTex,reedTex,tvTex;
+const appScreenTex = new Map();
 function linenMap(){if(weaveTex)return weaveTex;const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#8a8a8a';g.fillRect(0,0,96,96);for(let i=0;i<96;i+=3){g.fillStyle=i%6?'#9c9c9c':'#a8a8a8';g.fillRect(i,0,1,96);g.fillStyle=i%6?'#737373':'#686868';g.fillRect(0,i,96,1)}weaveTex=new THREE.CanvasTexture(c);weaveTex.wrapS=weaveTex.wrapT=THREE.RepeatWrapping;weaveTex.repeat.set(6,5);return weaveTex;}
 function woodGrainMap(){if(woodTex)return woodTex;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#f4f0ea';g.fillRect(0,0,256,256);let sd=41;const rn=()=>((sd=(Math.imul(1664525,sd)+1013904223)>>>0)/4294967296);for(let i=0;i<150;i++){const y=rn()*256;g.strokeStyle=i%3?'rgba(105,76,46,.11)':'rgba(255,252,246,.18)';g.lineWidth=.7+rn()*1.5;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(85,y+(rn()-.5)*10,170,y+(rn()-.5)*10,256,y+(rn()-.5)*4);g.stroke();}woodTex=new THREE.CanvasTexture(c);woodTex.encoding=THREE.sRGBEncoding;woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;woodTex.repeat.set(2,2);return woodTex;}
 function caneMap(){if(caneTex)return caneTex;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.clearRect(0,0,128,128);const draw=(col,w,fn)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();fn();g.stroke();};for(let k=-128;k<256;k+=16){draw('#c49c66',2.3,()=>{g.moveTo(k,0);g.lineTo(k+128,128);g.moveTo(k+128,0);g.lineTo(k,128);});}for(let i=8;i<128;i+=16){draw('#d9b886',2.6,()=>{g.moveTo(i,0);g.lineTo(i,128);g.moveTo(0,i);g.lineTo(128,i);});}caneTex=new THREE.CanvasTexture(c);caneTex.encoding=THREE.sRGBEncoding;caneTex.wrapS=caneTex.wrapT=THREE.RepeatWrapping;caneTex.repeat.set(4,10);return caneTex;}
 function reedMap(){if(reedTex)return reedTex;const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');for(let x=0;x<128;x+=8){const gr=g.createLinearGradient(x,0,x+8,0);gr.addColorStop(0,'#7c858a');gr.addColorStop(.45,'#f5f8fa');gr.addColorStop(1,'#8b9499');g.fillStyle=gr;g.fillRect(x,0,8,64);}reedTex=new THREE.CanvasTexture(c);reedTex.wrapS=reedTex.wrapT=THREE.RepeatWrapping;reedTex.repeat.set(6,1);return reedTex;}
 function tvScreenMap(){if(tvTex)return tvTex;const c=document.createElement('canvas');c.width=320;c.height=180;const g=c.getContext('2d');const sky=g.createLinearGradient(0,0,0,180);sky.addColorStop(0,'#26343f');sky.addColorStop(.52,'#6b7a78');sky.addColorStop(.78,'#c8a882');sky.addColorStop(1,'#3a352f');g.fillStyle=sky;g.fillRect(0,0,320,180);const sun=g.createRadialGradient(215,92,4,215,92,68);sun.addColorStop(0,'rgba(255,236,196,.85)');sun.addColorStop(.45,'rgba(238,186,128,.32)');sun.addColorStop(1,'rgba(238,186,128,0)');g.fillStyle=sun;g.fillRect(0,0,320,180);g.fillStyle='#3d4949';g.beginPath();g.moveTo(0,132);g.quadraticCurveTo(75,92,158,122);g.quadraticCurveTo(240,86,320,118);g.lineTo(320,180);g.lineTo(0,180);g.fill();g.fillStyle='#242c2d';g.beginPath();g.moveTo(0,148);g.quadraticCurveTo(96,118,195,142);g.quadraticCurveTo(265,126,320,140);g.lineTo(320,180);g.lineTo(0,180);g.fill();g.strokeStyle='rgba(255,250,240,.22)';g.lineWidth=4;g.strokeRect(8,8,304,164);g.fillStyle='rgba(255,255,255,.06)';g.beginPath();g.moveTo(28,0);g.lineTo(116,0);g.lineTo(48,180);g.lineTo(0,180);g.closePath();g.fill();tvTex=new THREE.CanvasTexture(c);tvTex.encoding=THREE.sRGBEncoding;return tvTex;}
+function applianceScreenMap(type) {
+  if (appScreenTex.has(type)) return appScreenTex.get(type);
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  if (type === 'ac_wall') {
+    c.width = 200; c.height = 64;
+    g.fillStyle = '#14181f'; g.fillRect(0, 0, 200, 64);
+    g.strokeStyle = 'rgba(212,176,135,.55)'; g.lineWidth = 3; g.strokeRect(2, 2, 196, 60);
+    g.fillStyle = '#f8fafc'; g.font = '700 34px system-ui,sans-serif'; g.fillText('26.0°', 16, 44);
+    g.fillStyle = '#38bdf8'; g.font = '600 18px system-ui,sans-serif'; g.fillText('❄ 柔风', 122, 40);
+  } else if (type === 'ac_round') {
+    c.width = 128; c.height = 128;
+    g.fillStyle = '#10141a'; g.fillRect(0, 0, 128, 128);
+    g.strokeStyle = '#38bdf8'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 54, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#f8fafc'; g.textAlign = 'center'; g.font = '700 38px system-ui,sans-serif'; g.fillText('26°', 64, 68);
+    g.fillStyle = '#7dd3fc'; g.font = '600 16px system-ui,sans-serif'; g.fillText('一级变频', 64, 94);
+  } else {
+    c.width = 96; c.height = 256;
+    g.fillStyle = '#0c1016'; g.fillRect(0, 0, 96, 256);
+    g.strokeStyle = 'rgba(148,163,184,.35)'; g.lineWidth = 3; g.strokeRect(3, 3, 90, 250);
+    g.textAlign = 'center';
+    g.fillStyle = '#93c5fd'; g.font = '600 18px system-ui,sans-serif'; g.fillText('冷藏', 48, 44);
+    g.fillStyle = '#f8fafc'; g.font = '700 30px system-ui,sans-serif'; g.fillText('04℃', 48, 78);
+    g.fillStyle = '#67e8f9'; g.font = '600 18px system-ui,sans-serif'; g.fillText('制冰/变温', 48, 128);
+    g.fillStyle = '#f8fafc'; g.font = '700 28px system-ui,sans-serif'; g.fillText('-01℃', 48, 160);
+    g.fillStyle = '#38bdf8'; g.font = '600 18px system-ui,sans-serif'; g.fillText('冷冻', 48, 204);
+    g.fillStyle = '#f8fafc'; g.font = '700 28px system-ui,sans-serif'; g.fillText('-18℃', 48, 236);
+  }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  appScreenTex.set(type, t); return t;
+}
+
+function applyLightState(on) {
+  if (!scene) return;
+  scene.background.setHex(on ? 0x2b3038 : 0xe9e6df);
+  if (hemiLight) { hemiLight.color.setHex(on ? 0xffe4bd : 0xfffaf1); hemiLight.groundColor.setHex(on ? 0x463f38 : 0xb6aba0); hemiLight.intensity = on ? 0.34 : 0.73; }
+  if (dirLight) { dirLight.color.setHex(on ? 0xffd7a3 : 0xfff6e9); dirLight.intensity = on ? 0.24 : 0.69; }
+  if (fillLight) fillLight.intensity = on ? 0.08 : 0.16;
+  if (warmLights1F) warmLights1F.visible = on;
+  if (warmLights2F) warmLights2F.visible = on;
+  scene.traverse(o => {
+    if (o.isMesh && o.userData && o.userData.isLightGlow && o.material) {
+      const base = o.userData.baseEmissive ?? 0.45;
+      o.material.emissiveIntensity = on ? Math.min(2.2, base * 2.25 + 0.35) : base;
+    }
+  });
+}
+
+function syncLightBtns() {
+  const on = !!state.lightsOn;
+  for (const [id, openTxt, shutTxt] of [['qLights', '💡 关灯', '💡 开灯'], ['btnLights', '💡 关灯', '💡 开灯']]) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = on ? openTxt : shutTxt; el.classList.toggle('active', on); }
+  }
+}
+
+function toggleLights(forceVal) {
+  state.lightsOn = typeof forceVal === 'boolean' ? forceVal : !state.lightsOn;
+  applyLightState(state.lightsOn);
+  for (const cf of ceilingFixtures) {
+    cf.visible = cf.userData.isPendant ? (state.pitch < 66) : ((!!state.lightsOn && state.pitch < 72) || state.pitch < 34);
+  }
+  syncLightBtns();
+  requestRender();
+}
+
+function addCeilingLight(parent, xMm, yMm, diamMm = 480, rimHex = 0xb59168) {
+  // Opple Tianjing (欧普天境) ultra-slim halo ceiling fixture — auto-hidden in top-down CAD view (pitch >= 68°)
+  const g = new THREE.Group(), r = diamMm / 2000;
+  g.position.set(xMm / 1000, 2.58, -yMm / 1000);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.036, 32, 1, true), matStd(rimHex, 0.38, 0.25));
+  rim.material.side = THREE.DoubleSide;
+  const diffMat = matStd(0xfffaf0, 0.22, 0.02);
+  diffMat.emissive = new THREE.Color(0xfbbf24).convertSRGBToLinear(); diffMat.emissiveIntensity = 0.38;
+  const diff = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r * 0.94, 0.026, 32), diffMat);
+  diff.position.y = -0.004; diff.userData = { isLightGlow: true, baseEmissive: 0.38 };
+  const haloMat = matStd(0xfef3c7, 0.20, 0.02);
+  haloMat.emissive = new THREE.Color(0xf59e0b).convertSRGBToLinear(); haloMat.emissiveIntensity = 0.50;
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(r * 1.03, 0.008, 10, 36), haloMat);
+  halo.rotation.x = Math.PI / 2; halo.position.y = 0.014; halo.userData = { isLightGlow: true, baseEmissive: 0.50 };
+  g.add(rim, diff, halo);
+  g.visible = (!!state.lightsOn && state.pitch < 72) || state.pitch < 34;
+  ceilingFixtures.push(g);
+  parent.add(g);
+}
+
+function addDiningPendant(parent, xMm, yMm) {
+  // Nordic layered cream & brass dining pendant suspended above round dining table
+  const g = new THREE.Group();
+  g.userData = { isPendant: true };
+  g.position.set(xMm / 1000, 0, -yMm / 1000);
+  const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.022, 20), matStd(0xc49f60, 0.28, 0.78));
+  canopy.position.y = 2.58;
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.64, 10), matStd(0xc49f60, 0.32, 0.72));
+  cord.position.y = 2.26;
+  const s1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.23, 0.085, 32), matStd(0xf3ede1, 0.42, 0.06));
+  s1.position.y = 1.93; s1.castShadow = true;
+  const s2 = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.17, 0.045, 28), matStd(0xe8decb, 0.44, 0.08));
+  s2.position.y = 1.885;
+  const bulbMat = matStd(0xfffbeb, 0.16, 0.02);
+  bulbMat.emissive = new THREE.Color(0xf59e0b).convertSRGBToLinear(); bulbMat.emissiveIntensity = 0.68;
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.052, 18, 14), bulbMat);
+  bulb.position.y = 1.86; bulb.userData = { isLightGlow: true, baseEmissive: 0.68 };
+  g.add(canopy, cord, s1, s2, bulb);
+  g.visible = state.pitch < 68;
+  ceilingFixtures.push(g);
+  parent.add(g);
+}
 
 function applyDoorState(root, open) {
   if (!root) return 0;
@@ -923,7 +1037,7 @@ function applyDoorState(root, open) {
     if (!r) return;
     count++;
     if (r === 'swing') o.rotation.y = open ? o.userData.openRotY : 0;
-    else if (r === 'tilt') o.rotation.x = open ? o.userData.openRotX : 0;
+    else if (r === 'tilt') o.rotation.x = open ? o.userData.openRotX : (o.userData.closedRotX || 0);
     else if (r === 'drawer') o.position.z = open ? o.userData.openZ : o.userData.closedZ;
     else if (r === 'drawerX') o.position.x = open ? o.userData.openX : o.userData.closedX;
     else if (r === 'slide') {
@@ -999,7 +1113,9 @@ function addFurn(parent, fl, spec) {
   }
   const ledStrip = (bw, bh, bd, px, py, pz, hex = 0xfef0b8, emHex = 0xf59e0b, inten = 0.55) => {
     const m = addBox(bw, bh, bd, px, py, pz, hex, 1, 0.16, 0.05);
-    m.material.emissive = new THREE.Color(emHex).convertSRGBToLinear(); m.material.emissiveIntensity = inten;
+    m.material.emissive = new THREE.Color(emHex).convertSRGBToLinear();
+    m.material.emissiveIntensity = state.lightsOn ? Math.min(2.2, inten * 2.25 + 0.35) : inten;
+    m.userData = { isLightGlow: true, baseEmissive: inten };
     return m;
   };
   const hollowShell = (cx, y0, y1, sw, sd, cz, outHex, backHex, woodOuter = false, ledTop = false) => {
@@ -1007,7 +1123,12 @@ function addFurn(parent, fl, spec) {
     for (const sx of [-1, 1]) boxFn(t, ch, sd, cx + sx * (sw - t) / 2, cy, cz, outHex);
     boxFn(sw - 2 * t, t, sd, cx, y0 + t / 2, cz, outHex);
     boxFn(sw - 2 * t, t, sd, cx, y1 - t / 2, cz, outHex);
-    addBox(sw - 2 * t, ch - 2 * t, 0.014, cx, cy, cz - sd / 2 + 0.008, backHex, 1, 0.60);
+    addBox(sw - 2 * t, ch - 2 * t, 0.012, cx, cy, cz - sd / 2 + 0.010, backHex, 1, 0.60);
+    if (woodOuter) {
+      woodBox(sw, ch, 0.008, cx, cy, cz - sd / 2 + 0.001, outHex, 0, 0.52);
+      const nSeam = Math.max(1, Math.round(sw / 0.55));
+      for (let k = 1; k < nSeam; k++) addBox(0.004, ch - 0.02, 0.004, cx - sw / 2 + (k / nSeam) * sw, cy, cz - sd / 2 - 0.003, 0x8c6d4d, 1, 0.65);
+    }
     if (ledTop && ch > 0.26) ledStrip(sw - 0.08, 0.010, 0.018, cx, y1 - t - 0.007, cz + sd * 0.22);
   };
   const makeSwingDoor = (hingeSide, cx, cy, zFront, dw, fn, angle = 1.16) => {
@@ -1606,114 +1727,149 @@ function addFurn(parent, fl, spec) {
         });
       }
     } else {
-      // IKEA PAX / GRIMO & Sofia Custom Wardrobes: full hollow interior (bedding loft, hanging coats, folded clothes, 3 drawers, mesh basket, warm LED) + sliding/swinging doors + bookcase/coat sub-zone!
-      const wh = 0xf2efe8, isBookCombo = /书柜/.test(title), isCoatCombo = /次净衣/.test(title) && wm >= 1.55;
-      const nw = (isBookCombo || isCoatCombo) ? Math.min(0.52, wm * 0.30) : 0, mw = wm - nw, mx0 = -nw / 2;
-      const isShallow = dm <= 0.43, isSliding = /移门/.test(title) || (!isShallow && mw >= 1.95 && !isBookCombo && !isCoatCombo);
-      addBox(mw - 0.02, 0.055, dm - 0.05, mx0, 0.028, -0.015, 0xcfd4d9, 1, 0.45, 0.35);
-      hollowShell(mx0, 0.055, hm, mw, dm - 0.026, -0.013, wh, 0xdfd5c5, false, true);
-      const qY = hm - 0.42;
-      woodBox(mw - 0.04, 0.020, dm - 0.05, mx0, qY, -0.013, oak, 0, 0.50);
-      // Top bedding quilt boxes
-      const nBins = Math.max(2, Math.round(mw / 0.68));
+      // Sofia ENF Warm-Wood & Matte-Cream Custom Wardrobes + Boutique Tea-Glass Walk-in Closet:
+      // Warm oak outer carcass (clean paneled wood back even over cut walls), top scribing fascia, recessed toe-kick, wooden coat hangers, velvet jewelry drawer & 3000K sensor LED strips!
+      const doorCream = 0xefeae0, doorPanel = 0xe5ded0, brass = 0xc59f5d;
+      const isWic = id.includes('wic'), isBookCombo = /书柜/.test(title), isCoatCombo = /次净衣/.test(title) && wm >= 1.55;
+      // Place 次净衣区 right next to the bedroom doorway (local -X when on North wall rot=0; local +X when on West wall rot=90)
+      const subSide = isBookCombo ? 1 : (rot === 0 ? -1 : 1);
+      const nw = (isBookCombo || isCoatCombo) ? Math.min(0.52, wm * 0.29) : 0, mw = wm - nw, mx0 = -subSide * (nw / 2);
+      const isShallow = dm <= 0.43, isSliding = /移门/.test(title);
+      const topFascia = 0.044, toeH = 0.058, bodyTop = hm - topFascia;
+      // Full-width recessed champagne-oak toe-kick & top ceiling scribing fascia (顶封板 + 踢脚板)
+      woodBox(wm - 0.012, toeH, dm - 0.048, 0, toeH / 2, -0.014, 0x9c7b57, 0, 0.52);
+      woodBox(wm, topFascia, dm - 0.006, 0, hm - topFascia / 2, -0.003, oak, 0.002, 0.48);
+      hollowShell(mx0, toeH, bodyTop, mw, dm - 0.026, -0.013, oak, 0xe4dacb, true, true);
+      const qY = bodyTop - 0.40;
+      woodBox(mw - 0.036, 0.020, dm - 0.05, mx0, qY, -0.013, oak, 0, 0.50);
+      // Top bedding loft with quilted linen zipper bags & leather pull-tab handles
+      const nBins = Math.max(2, Math.round(mw / 0.65));
       for (let b = 0; b < nBins; b++) {
-        const bx = mx0 + ((b + 0.5) / nBins - 0.5) * (mw - 0.08);
-        pad((mw - 0.12) / nBins - 0.03, 0.24, dm * 0.68, bx, qY + 0.135, -0.01, b % 2 ? 0xd6cec0 : 0xbeb5a6, 0.020);
+        const bx = mx0 + ((b + 0.5) / nBins - 0.5) * (mw - 0.08), bw0 = (mw - 0.12) / nBins - 0.03;
+        pad(bw0, 0.23, dm * 0.68, bx, qY + 0.13, -0.01, b % 2 ? 0xd8d0c2 : 0xc4bba9, 0.022);
+        addBox(bw0 * 0.86, 0.006, 0.008, bx, qY + 0.14, dm * 0.33, 0x8f7355, 1, 0.5);
+        rbox(0.055, 0.024, 0.012, bx, qY + 0.11, dm * 0.34, walnut, 0.004, 0.55);
       }
+      const addHangerGarment = (gx, railY, gh, colHex) => {
+        rod(gx, railY, -0.01, gx, railY - 0.042, -0.01, 0.003, 0.003, brass, 0.26, 0.82);
+        rod(gx, railY - 0.040, -0.01, gx - 0.012, railY - 0.068, -0.11, 0.005, 0.006, 0xb88c5c, 0.48, 0.05);
+        rod(gx, railY - 0.040, -0.01, gx + 0.012, railY - 0.068, 0.09, 0.005, 0.006, 0xb88c5c, 0.48, 0.05);
+        pad(0.072, gh, dm * 0.62, gx, railY - 0.068 - gh / 2, -0.01, colHex, 0.026, 0.88);
+      };
       if (isShallow) {
-        // 400mm shallow storage (f1_long2110): folded linen shelves + tall Dyson/mop utility bay on right
+        // 400mm shallow storage (f1_long2110): folded linen shelves + tall cordless vacuum utility bay on right
         const divX = mx0 + mw * 0.24;
-        woodBox(0.018, qY - 0.06, dm - 0.05, divX, (qY + 0.06) / 2, -0.013, oak, 0, 0.50);
+        woodBox(0.018, qY - toeH, dm - 0.05, divX, (qY + toeH) / 2, -0.013, oak, 0, 0.50);
         const leftW = (divX - (mx0 - mw / 2)) - 0.03, lxC = (mx0 - mw / 2 + divX) / 2;
         for (let lv = 1; lv <= 4; lv++) {
-          const sy = 0.06 + (qY - 0.06) * (lv / 5);
+          const sy = toeH + (qY - toeH) * (lv / 5);
           woodBox(leftW, 0.018, dm - 0.05, lxC, sy, -0.013, oak, 0, 0.50);
           for (const fx of [-leftW * 0.26, leftW * 0.22]) {
             pad(leftW * 0.36, 0.09, dm * 0.62, lxC + fx, sy + 0.06, -0.01, (lv + (fx > 0 ? 1 : 0)) % 2 ? 0xe8e2d6 : 0x9aa69b, 0.016);
           }
         }
-        // Cordless stick vacuum inside tall utility bay
         const vx = (divX + mx0 + mw / 2) / 2;
         rod(vx, 0.12, 0, vx, 1.18, 0, 0.011, 0.011, 0x94a3b8, 0.25, 0.75);
         rbox(0.18, 0.045, 0.12, vx, 0.095, 0.03, 0x334155, 0.008, 0.4, 0.4);
         rbox(0.09, 0.18, 0.12, vx, 1.24, 0, 0x475569, 0.018, 0.35, 0.5);
       } else {
-        // Full-depth 550-580mm wardrobe: vertical divider, long + short hanging zones, 3 drawers + mesh basket
-        const divX = mx0 + mw * 0.08, leftW = (divX - (mx0 - mw / 2)) - 0.025, rightW = ((mx0 + mw / 2) - divX) - 0.025;
+        // Full-depth 550-580mm wardrobe: illuminated hanging rails, wooden coat hangers, velvet jewelry tray, 2 oak drawers & pull-out basket
+        const divX = mx0 + mw * 0.06, leftW = (divX - (mx0 - mw / 2)) - 0.025, rightW = ((mx0 + mw / 2) - divX) - 0.025;
         const lxC = (mx0 - mw / 2 + divX) / 2, rxC = (divX + mx0 + mw / 2) / 2;
-        woodBox(0.018, qY - 0.06, dm - 0.05, divX, (qY + 0.06) / 2, -0.013, oak, 0, 0.50);
-        // Vertical 3000K warm LED sensor strips inside hanging bays
-        ledStrip(0.008, qY - 0.14, 0.014, mx0 - mw / 2 + 0.024, (qY + 0.08) / 2, dm * 0.18);
-        ledStrip(0.008, qY - 0.14, 0.014, mx0 + mw / 2 - 0.024, (qY + 0.08) / 2, dm * 0.18);
-        // Hanging rail & coats in left bay (long coats) + upper right bay (short jackets)
-        rod(lxC - leftW * 0.46, qY - 0.07, -0.01, lxC + leftW * 0.46, qY - 0.07, -0.01, 0.011, 0.011, 0xc4cbd2, 0.25, 0.80);
-        rod(rxC - rightW * 0.46, qY - 0.07, -0.01, rxC + rightW * 0.46, qY - 0.07, -0.01, 0.011, 0.011, 0xc4cbd2, 0.25, 0.80);
-        const cCols = [0xebe5dc, 0xb89f82, 0x829184, 0x565d66, 0xd6cab8, 0x9c7b5c];
-        const nL = Math.max(3, Math.round(leftW / 0.16));
+        woodBox(0.018, qY - toeH, dm - 0.05, divX, (qY + toeH) / 2, -0.013, oak, 0, 0.50);
+        ledStrip(0.008, qY - 0.16, 0.014, mx0 - mw / 2 + 0.024, (qY + 0.08) / 2, dm * 0.18);
+        ledStrip(0.008, qY - 0.16, 0.014, mx0 + mw / 2 - 0.024, (qY + 0.08) / 2, dm * 0.18);
+        // Illuminated brushed-champagne hanging rails
+        rod(lxC - leftW * 0.46, qY - 0.065, -0.01, lxC + leftW * 0.46, qY - 0.065, -0.01, 0.011, 0.011, 0xc8b496, 0.26, 0.78);
+        rod(rxC - rightW * 0.46, qY - 0.065, -0.01, rxC + rightW * 0.46, qY - 0.065, -0.01, 0.011, 0.011, 0xc8b496, 0.26, 0.78);
+        ledStrip(leftW * 0.84, 0.005, 0.009, lxC, qY - 0.076, -0.01);
+        ledStrip(rightW * 0.84, 0.005, 0.009, rxC, qY - 0.076, -0.01);
+        const cCols = [0xebe5dc, 0xc2a88a, 0x8a998c, 0x646e78, 0xd8ccba, 0xa38262];
+        const nL = Math.max(3, Math.round(leftW / 0.15));
         for (let c = 0; c < nL; c++) {
-          const gx = lxC + ((c + 0.5) / nL - 0.5) * (leftW - 0.08), gh = 0.92 + (c % 2) * 0.14;
-          rod(gx, qY - 0.07, -0.01, gx, qY - 0.12, -0.01, 0.0035, 0.0035, 0xb8c0c8, 0.3, 0.75);
-          pad(0.068, gh, dm * 0.62, gx, qY - 0.12 - gh / 2, -0.01, cCols[c % cCols.length], 0.024, 0.88);
+          const gx = lxC + ((c + 0.5) / nL - 0.5) * (leftW - 0.08), gh = 0.90 + (c % 2) * 0.15;
+          addHangerGarment(gx, qY - 0.065, gh, cCols[c % cCols.length]);
         }
-        const nR = Math.max(2, Math.round(rightW / 0.17));
+        const nR = Math.max(3, Math.round(rightW / 0.16));
         for (let c = 0; c < nR; c++) {
-          const gx = rxC + ((c + 0.5) / nR - 0.5) * (rightW - 0.08), gh = 0.64 + (c % 2) * 0.08;
-          rod(gx, qY - 0.07, -0.01, gx, qY - 0.12, -0.01, 0.0035, 0.0035, 0xb8c0c8, 0.3, 0.75);
-          pad(0.068, gh, dm * 0.60, gx, qY - 0.12 - gh / 2, -0.01, cCols[(c + 2) % cCols.length], 0.024, 0.88);
+          const gx = rxC + ((c + 0.5) / nR - 0.5) * (rightW - 0.08), gh = 0.62 + (c % 2) * 0.08;
+          addHangerGarment(gx, qY - 0.065, gh, cCols[(c + 2) % cCols.length]);
         }
-        // Lower-left pull-out wire mesh basket (matching PAX/GRIMO ward.webp) & lower-right 3 oak drawers
+        // Lower-left shelf + pull-out wire mesh basket & shoe boxes
         woodBox(leftW, 0.018, dm - 0.05, lxC, 0.46, -0.013, oak, 0, 0.50);
-        makeDrawer(0.16, () => {
-          rbox(leftW - 0.03, 0.16, dm * 0.72, lxC, 0.24, 0, 0xb8c0c8, 0.008, 0.35, 0.55, 0.55);
-          pad(leftW - 0.08, 0.10, dm * 0.58, lxC, 0.25, 0, 0xe2dcd0, 0.020);
+        makeDrawer(0.18, () => {
+          rbox(leftW - 0.03, 0.15, dm * 0.72, lxC, 0.24, 0, 0xb8c0c8, 0.008, 0.35, 0.55, 0.58);
+          pad(leftW - 0.08, 0.10, dm * 0.58, lxC, 0.25, 0, 0xe6e0d4, 0.020);
         });
+        // Right folded sweater shelf + 1 velvet jewelry organizer tray + 2 deep oak drawers
         woodBox(rightW, 0.018, dm - 0.05, rxC, 0.86, -0.013, oak, 0, 0.50);
-        pad(rightW * 0.65, 0.11, dm * 0.58, rxC, 0.93, -0.01, 0xd8cfc0, 0.020);
-        for (let di = 0; di < 3; di++) {
-          const dy = 0.16 + di * 0.23;
-          makeDrawer(0.18, () => {
-            woodBox(rightW - 0.016, 0.205, 0.020, rxC, dy, z - 0.048, oak, 0.004, 0.48);
-            addBox(rightW - 0.05, 0.15, dm * 0.68, rxC, dy - 0.01, -0.03, 0xe8e2d4, 1, 0.60);
-            addBox(0.12, 0.012, 0.016, rxC, dy + 0.06, z - 0.034, walnut, 1, 0.45);
+        pad(rightW * 0.42, 0.085, dm * 0.58, rxC - rightW * 0.22, 0.915, -0.01, 0xe5dfd3, 0.018);
+        pad(rightW * 0.42, 0.085, dm * 0.58, rxC + rightW * 0.22, 0.915, -0.01, 0x9aa69b, 0.018);
+        makeDrawer(0.22, () => {
+          woodBox(rightW - 0.016, 0.105, 0.020, rxC, 0.74, z - 0.048, oak, 0.004, 0.46);
+          addBox(rightW - 0.04, 0.055, dm * 0.68, rxC, 0.725, -0.03, 0xd8d0c4, 1, 0.82);
+          for (let g0 = -2; g0 <= 2; g0++) addBox(0.006, 0.035, dm * 0.64, rxC + g0 * (rightW * 0.16), 0.745, -0.03, 0xbfb5a6, 1, 0.8);
+          disc(0.022, 0.022, 0.014, rxC - 0.08, 0.752, 0.04, brass, 0.25, 0.85, 14);
+          addBox(0.11, 0.010, 0.016, rxC, 0.755, z - 0.034, brass, 1, 0.28, 0.80);
+        });
+        for (let di = 0; di < 2; di++) {
+          const dy = 0.19 + di * 0.255;
+          makeDrawer(0.20, () => {
+            woodBox(rightW - 0.016, 0.23, 0.020, rxC, dy, z - 0.048, oak, 0.004, 0.48);
+            addBox(rightW - 0.05, 0.17, dm * 0.68, rxC, dy - 0.01, -0.03, 0xe8e2d4, 1, 0.60);
+            addBox(0.13, 0.012, 0.016, rxC, dy + 0.065, z - 0.034, walnut, 1, 0.45);
           });
         }
       }
-      // Wardrobe Doors: Sliding GRIMO clear-tinted glass doors OR Swinging Shaker doors
-      const nb = isSliding ? Math.max(2, Math.round(mw / 0.85)) : Math.max(2, Math.round(mw / 0.52));
-      const dw = (mw - 0.016) / nb, dh = hm - 0.082, dy = 0.056 + dh / 2;
-      const clearGlass = matStd(0xdbe6ec, 0.14, 0.14, 0.28);
+      // Wardrobe Doors:
+      // - Walk-in Closet (wic): Boutique slim dark-bronze aluminum frame + warm tea-amber glass
+      // - Sliding Wardrobe (移门): Dual-track matte-cream doors with warm-oak vertical finger-pull stiles
+      // - Bedroom Custom Wardrobe: Sofia ENF floor-to-ceiling matte-cream micro-bevel Shaker doors + slim walnut/brass long pulls (NO bedroom mirror/glass glare!)
+      const nb = isSliding ? Math.max(2, Math.round(mw / 0.82)) : Math.max(2, Math.round(mw / 0.48));
+      const dw = (mw - 0.012) / nb, dh = bodyTop - toeH - 0.008, dy = toeH + 0.004 + dh / 2;
       if (isSliding) {
-        addBox(mw, 0.024, 0.038, mx0, hm - 0.012, z - 0.016, 0xb8c0c8, 1, 0.28, 0.75);
-        addBox(mw, 0.026, 0.038, mx0, 0.044, z - 0.016, 0xb8c0c8, 1, 0.28, 0.75);
+        addBox(mw, 0.022, 0.038, mx0, bodyTop - 0.011, z - 0.016, 0xb8b2a6, 1, 0.32, 0.55);
+        addBox(mw, 0.022, 0.038, mx0, toeH + 0.011, z - 0.016, 0xb8b2a6, 1, 0.32, 0.55);
         for (let i = 0; i < nb; i++) {
-          const dx = mx0 - mw / 2 + 0.008 + (i + 0.5) * dw, zz = z - 0.022 + (i % 2) * 0.014;
-          const slideTarget = dx + (i % 2 === 0 ? Math.min(dw * 0.76, (mx0 + mw / 2 - dw / 2) - dx) : -Math.min(dw * 0.76, dx - (mx0 - mw / 2 + dw / 2)));
+          const dx = mx0 - mw / 2 + 0.006 + (i + 0.5) * dw, zz = z - 0.022 + (i % 2) * 0.014;
+          const slideTarget = dx + (i % 2 === 0 ? Math.min(dw * 0.78, (mx0 + mw / 2 - dw / 2) - dx) : -Math.min(dw * 0.78, dx - (mx0 - mw / 2 + dw / 2)));
           makeSlideDoor(dx, slideTarget, lx => {
-            for (const sx of [-1, 1]) rbox(0.054, dh, 0.018, lx + sx * (dw / 2 - 0.027), dy, zz, wh, 0.003, 0.44);
-            for (const sy of [-dh / 2 + 0.028, -0.10, dh / 2 - 0.028]) rbox(dw - 0.104, 0.054, 0.018, lx, dy + sy, zz, wh, 0.003, 0.44);
-            rbox(dw - 0.108, dh * 0.36, 0.012, lx, 0.09 + dh * 0.18, zz - 0.002, 0xeae4d8, 0.002, 0.48);
-            const upG = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.108, dh * 0.50, 0.008), clearGlass);
-            upG.position.set(lx, dy + dh * 0.20, zz); curGrp.add(upG);
-            woodBox(0.012, dh * 0.32, 0.018, lx + (i % 2 ? -1 : 1) * (dw * 0.42), hm * 0.48, zz + 0.010, oak, 0.002, 0.45);
+            rbox(dw - 0.006, dh, 0.018, lx, dy, zz, doorCream, 0.003, 0.46);
+            rbox(dw - 0.088, dh - 0.14, 0.006, lx, dy, zz + 0.008, doorPanel, 0.002, 0.50);
+            woodBox(0.026, dh, 0.022, lx + (i % 2 ? -1 : 1) * (dw / 2 - 0.016), dy, zz + 0.002, oak, 0.002, 0.46);
+            woodBox(dw - 0.092, 0.028, 0.010, lx, toeH + dh * 0.42, zz + 0.009, oak, 0.002, 0.46);
           });
+        }
+      } else if (isWic) {
+        const teaGlass = matStd(0xd8c8b4, 0.14, 0.16, 0.40), frameHex = 0x3b3733;
+        for (let i = 0; i < nb; i++) {
+          const dx = mx0 - mw / 2 + 0.006 + (i + 0.5) * dw, hs = i % 2 === 0 ? -1 : 1;
+          makeSwingDoor(hs, dx, dy, z - 0.010, dw, lx => {
+            for (const sx of [-1, 1]) addBox(0.026, dh, 0.020, lx + sx * (dw / 2 - 0.013), 0, 0, frameHex, 1, 0.34, 0.65);
+            for (const sy of [-dh / 2 + 0.014, dh / 2 - 0.014]) addBox(dw - 0.052, 0.026, 0.020, lx, sy, 0, frameHex, 1, 0.34, 0.65);
+            const gp = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.050, dh - 0.050, 0.008), teaGlass);
+            gp.position.set(lx, 0, 0); curGrp.add(gp);
+            rod(lx - hs * dw * 0.39, -0.36, 0.016, lx - hs * dw * 0.39, 0.36, 0.016, 0.006, 0.006, brass, 0.25, 0.85);
+          }, 1.05);
         }
       } else {
         for (let i = 0; i < nb; i++) {
-          const dx = mx0 - mw / 2 + 0.008 + (i + 0.5) * dw, hs = i % 2 === 0 ? -1 : 1;
+          const dx = mx0 - mw / 2 + 0.006 + (i + 0.5) * dw, hs = i % 2 === 0 ? -1 : 1;
           makeSwingDoor(hs, dx, dy, z - 0.010, dw, lx => {
-            for (const sx of [-1, 1]) rbox(0.050, dh, 0.020, lx + sx * (dw / 2 - 0.025), 0, 0, wh, 0.003, 0.45);
-            for (const sy of [-dh / 2 + 0.026, -0.08, dh / 2 - 0.026]) rbox(dw - 0.096, 0.050, 0.020, lx, sy, 0, wh, 0.003, 0.45);
-            rbox(dw - 0.100, dh * 0.38, 0.012, lx, -dh * 0.28, -0.002, 0xeae4d8, 0.002, 0.48);
-            const upG = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.100, dh * 0.48, 0.008), clearGlass);
-            upG.position.set(lx, dh * 0.21, 0); curGrp.add(upG);
-            addBox(0.012, dh * 0.34, 0.020, lx - hs * dw * 0.40, -0.04, 0.014, walnut, 1, 0.45);
+            // Crisp dark shadow reveal behind micro-gap + matte-cream Shaker panel + sculpted walnut/brass pull
+            rbox(dw - 0.008, dh, 0.020, lx, 0, 0, doorCream, 0.004, 0.46);
+            rbox(dw - 0.084, dh * 0.56, 0.005, lx, dh * 0.15, 0.009, doorPanel, 0.002, 0.50);
+            rbox(dw - 0.084, dh * 0.26, 0.005, lx, -dh * 0.31, 0.009, doorPanel, 0.002, 0.50);
+            const hx = lx - hs * dw * 0.38;
+            woodBox(0.014, Math.min(0.84, dh * 0.38), 0.018, hx, -0.06, 0.016, walnut, 0.003, 0.42);
+            addBox(0.008, 0.09, 0.020, hx, -0.06, 0.018, brass, 1, 0.25, 0.85);
           });
         }
       }
-      // Combo Right Column: either 5-Tier Open Bookcase (书柜, #66) OR Open Coat & Bag Alcove (次净衣区, #32/#73/#83)
+      // Combo Sub-Zone: either 5-Tier Open Bookcase (书柜) OR Door-Adjacent Open Coat & Valet Alcove (门后次净衣区)
+      const nx = subSide * (wm / 2 - nw / 2);
       if (isBookCombo) {
-        const nx = wm / 2 - nw / 2;
-        hollowShell(nx, 0.055, hm, nw, dm - 0.02, -0.01, oak, 0x9b7b56, true, true);
+        hollowShell(nx, toeH, bodyTop, nw, dm - 0.02, -0.01, oak, 0x9b7b56, true, true);
         const sYs = [0.64, 1.04, 1.44, 1.86];
         sYs.forEach((sy, idx) => {
           woodBox(nw - 0.036, 0.020, dm - 0.04, nx, sy, -0.01, oak, 0, 0.48);
@@ -1724,28 +1880,26 @@ function addFurn(parent, fl, spec) {
           if (idx % 2 === 0) disc(0.042, 0.042, 0.09, nx + nw * 0.24, sy + 0.055, 0.02, 0xede8dd, 0.35, 0.06, 14, 0.72);
         });
         for (let r = 0; r < 2; r++) {
-          const ddy = 0.19 + r * 0.26;
+          const ddy = toeH + 0.13 + r * 0.26;
           makeDrawer(0.18, () => {
-            rbox(nw - 0.02, 0.24, 0.020, nx, ddy, z - 0.008, ivory, 0.004, 0.48);
-            addBox(0.11, 0.012, 0.018, nx, ddy + 0.06, z + 0.006, walnut, 1, 0.45);
+            rbox(nw - 0.016, 0.24, 0.020, nx, ddy, z - 0.008, doorCream, 0.004, 0.46);
+            woodBox(0.11, 0.012, 0.018, nx, ddy + 0.06, z + 0.006, walnut, 0.002, 0.45);
           });
         }
       } else if (isCoatCombo) {
-        const nx = wm / 2 - nw / 2;
-        hollowShell(nx, 0.055, hm, nw, dm - 0.02, -0.01, oak, 0x8f704e, true, true);
-        woodBox(nw - 0.036, 0.020, dm - 0.04, nx, hm * 0.30, -0.01, oak, 0, 0.48);
-        woodBox(nw - 0.036, 0.020, dm - 0.04, nx, hm * 0.82, -0.01, oak, 0, 0.48);
-        rod(nx - nw * 0.40, hm * 0.78, 0.02, nx + nw * 0.40, hm * 0.78, 0.02, 0.010, 0.010, 0xc29d61, 0.28, 0.80);
-        for (const cx of [-0.08, 0.08]) {
-          rod(nx + cx, hm * 0.78, 0.02, nx + cx, hm * 0.73, 0.02, 0.004, 0.004, 0xc29d61, 0.3, 0.8);
-          pad(0.075, 0.72, dm * 0.62, nx + cx, hm * 0.73 - 0.36, 0.02, cx < 0 ? 0xd8d0c3 : 0x8c968a, 0.025);
-        }
-        // Shoulder tote bag + top hat box + bottom laundry drawer
-        rbox(0.18, 0.15, 0.11, nx, hm * 0.30 + 0.085, 0.04, 0x9c6f48, 0.022, 0.62);
-        pad(nw * 0.68, 0.18, dm * 0.60, nx, hm * 0.82 + 0.10, 0, 0xd6cec0, 0.020);
+        hollowShell(nx, toeH, bodyTop, nw, dm - 0.02, -0.01, oak, 0x937451, true, true);
+        woodBox(nw - 0.036, 0.022, dm - 0.04, nx, hm * 0.31, -0.01, oak, 0, 0.46);
+        woodBox(nw - 0.036, 0.020, dm - 0.04, nx, hm * 0.81, -0.01, oak, 0, 0.48);
+        rod(nx - nw * 0.40, hm * 0.77, 0.02, nx + nw * 0.40, hm * 0.77, 0.02, 0.010, 0.010, brass, 0.26, 0.82);
+        addHangerGarment(nx - 0.08, hm * 0.77, 0.72, 0xd8d0c3);
+        addHangerGarment(nx + 0.08, hm * 0.77, 0.64, 0x889486);
+        // Leather shoulder bag + valet tray + top hat box + bottom laundry drawer
+        rbox(0.18, 0.14, 0.11, nx - 0.04, hm * 0.31 + 0.082, 0.04, 0x9c6f48, 0.022, 0.62);
+        disc(0.055, 0.055, 0.016, nx + 0.10, hm * 0.31 + 0.018, 0.06, 0xede6da, 0.32, 0.06, 16, 1.15);
+        pad(nw * 0.68, 0.17, dm * 0.60, nx, hm * 0.81 + 0.095, 0, 0xd6cec0, 0.020);
         makeDrawer(0.18, () => {
-          rbox(nw - 0.02, hm * 0.23, 0.022, nx, hm * 0.17, z - 0.008, ivory, 0.004, 0.48);
-          addBox(0.12, 0.012, 0.018, nx, hm * 0.22, z + 0.008, walnut, 1, 0.45);
+          rbox(nw - 0.016, hm * 0.23, 0.022, nx, toeH + hm * 0.12, z - 0.008, doorCream, 0.004, 0.46);
+          woodBox(0.12, 0.012, 0.018, nx, toeH + hm * 0.16, z + 0.008, walnut, 0.002, 0.45);
         });
       }
     }
@@ -2063,73 +2217,133 @@ function addFurn(parent, fl, spec) {
       }
     }
   } else if (kind === 'fridge') {
-    const z = dm / 2;
+    const z = dm / 2, oak = 0xc1a077;
     if (id === 'f1_freezer') {
-      // Tall built-in cabinet housing concealing upright freezer/mini-fridge with hollow cooled interior & swinging doors
+      // Tall built-in cabinet housing concealing upright freezer/snack chiller with ventilation louvers, warm oak carcass & swinging doors
       const cream = 0xebe5d8, wal = 0x6d4e36;
-      addBox(wm - 0.04, 0.08, dm - 0.06, 0, 0.04, -0.02, 0x2b2927, 1, 0.75);
-      hollowShell(0, 0.08, hm, wm, dm - 0.024, -0.012, cream, 0xf2f6fa, false, true);
+      addBox(wm - 0.03, 0.08, dm - 0.06, 0, 0.04, -0.02, 0x2b2927, 1, 0.75);
+      for (let v = -2; v <= 2; v++) addBox(wm * 0.62, 0.006, 0.012, 0, 0.035 + v * 0.010, z - 0.048, 0x8d959e, 1, 0.35, 0.65);
+      hollowShell(0, 0.08, hm - 0.045, wm, dm - 0.024, -0.012, oak, 0xf2f6fa, true, true);
+      woodBox(wm, 0.045, dm - 0.008, 0, hm - 0.0225, -0.004, oak, 0.002, 0.48);
       for (const sy of [0.46, 0.86, 1.32, 1.79]) {
-        addBox(wm - 0.05, 0.016, dm - 0.07, 0, sy, -0.015, 0xdbeafe, 0.55, 0.14, 0.2);
-        rbox(wm * 0.34, 0.14, dm * 0.55, -wm * 0.20, sy + 0.085, -0.01, 0xe2e8f0, 0.012, 0.35);
+        addBox(wm - 0.05, 0.016, dm - 0.07, 0, sy, -0.015, 0xbae6fd, 0.50, 0.14, 0.2);
+        rbox(wm * 0.72, 0.16, dm * 0.58, 0, sy + 0.095, -0.01, 0xe2e8f0, 0.012, 0.32, 0.12);
       }
-      for (const [y0, y1] of [[0.085, 0.86], [0.875, 1.78], [1.795, hm - 0.015]]) {
+      for (const [y0, y1] of [[0.085, 0.86], [0.875, 1.78], [1.795, hm - 0.052]]) {
         for (const s of [-1, 1]) {
           const dw = wm / 2 - 0.010, cy = (y0 + y1) / 2;
           makeSwingDoor(s, s * dw / 2, cy, z - 0.008, dw, lx => {
-            rbox(dw - 0.006, y1 - y0, 0.020, lx, 0, 0, cream, 0.004, 0.48);
-            woodBox(0.013, Math.min(0.22, (y1 - y0) * 0.35), 0.020, lx - s * dw * 0.38, 0, 0.014, wal, 0.002, 0.45);
+            rbox(dw - 0.006, y1 - y0, 0.020, lx, 0, 0, cream, 0.004, 0.46);
+            rbox(dw - 0.08, (y1 - y0) - 0.08, 0.005, lx, 0, 0.009, 0xe2dbc9, 0.002, 0.50);
+            woodBox(0.014, Math.min(0.28, (y1 - y0) * 0.42), 0.020, lx - s * dw * 0.38, 0, 0.015, wal, 0.002, 0.45);
           });
         }
       }
     } else if (spec.doubleDoor) {
-      // Mijia 636L Side-by-Side Refrigerator with hollow white illuminated interior, glass shelves, crisper bins & swinging doors (fridge.webp)
-      const doorHex = spec.mirror ? 0x1b2027 : 0x5b6067, dRough = spec.mirror ? 0.09 : 0.32, dMetal = spec.mirror ? 0.82 : 0.56;
-      for (const sx of [-wm * 0.42, wm * 0.42]) for (const sz of [-z + 0.06, z - 0.05]) disc(0.024, 0.024, 0.022, sx, 0.011, sz, 0x1a1c1f, 0.5, 0.3, 12);
-      hollowShell(0, 0.028, hm, wm - 0.006, dm - 0.054, -0.027, 0x2c3036, 0xf4f8fc, false, false);
-      ledStrip(wm * 0.72, 0.010, 0.024, 0, hm - 0.055, 0.02, 0xf0f9ff, 0xbae6fd, 0.65);
-      const lw = wm * 0.435, gapW = 0.028, rw = wm - lw - gapW, divX = -wm / 2 + lw + gapW / 2;
-      addBox(0.024, hm - 0.06, dm - 0.08, divX, hm / 2, -0.03, 0xe2e8f0, 1, 0.35);
-      for (const sy of [0.42, 0.82, 1.22, 1.56]) {
-        addBox(wm - 0.06, 0.012, dm - 0.12, 0, sy, -0.03, 0xbae6fd, 0.45, 0.12, 0.15);
-        disc(0.042, 0.042, 0.18, wm * 0.22, sy + 0.098, -0.02, sy > 1 ? 0xfef3c7 : 0x86efac, 0.25, 0.05, 14, 0.72);
-        rbox(lw * 0.65, 0.13, dm * 0.55, -wm / 2 + lw / 2, sy + 0.075, -0.03, 0xe0f2fe, 0.012, 0.3);
-      }
-      const dh = hm - 0.036, dy = 0.028 + dh / 2;
-      makeSwingDoor(-1, -wm / 2 + lw / 2, dy, z - 0.025, lw, lx => {
-        rbox(lw, dh, 0.048, lx, 0, 0, doorHex, 0.007, dRough, dMetal);
-      });
-      makeSwingDoor(1, wm / 2 - rw / 2, dy, z - 0.025, rw, lx => {
-        rbox(rw, dh, 0.048, lx, 0, 0, doorHex, 0.007, dRough, dMetal);
-        rbox(0.046, 0.19, 0.008, lx - rw * 0.04, hm * 0.22, 0.025, 0x0d1014, 0.003, 0.10, 0.5);
-        addBox(0.022, 0.006, 0.004, lx - rw * 0.04, hm * 0.22 + 0.04, 0.030, 0x93c5fd, 1, 0.1);
-      });
-    } else {
-      // Mijia 303L / LAGAN freestanding multi-door fridge with hollow interior + side pull-out bowl-basket cabinet in Plan 2 (freezer.webp)
-      const hasBasket = wm > 0.95, fw = hasBasket ? 0.72 : wm, fx = hasBasket ? (-wm / 2 + fw / 2) : 0;
-      const bodyCol = 0xdbe0e6, doorCol = 0xeff2f6;
-      for (const sx of [-fw * 0.40, fw * 0.40]) disc(0.020, 0.020, 0.020, fx + sx, 0.010, z - 0.04, 0x222529, 0.5, 0.3, 12);
-      hollowShell(fx, 0.022, hm, fw - 0.006, dm - 0.048, -0.024, bodyCol, 0xf8fafc, false, false);
-      ledStrip(fw * 0.68, 0.010, 0.020, fx, hm - 0.05, 0.02, 0xf0f9ff, 0xbae6fd, 0.6);
-      const lowH = (hm - 0.075) * 0.39, upH = (hm - 0.075) * 0.61;
-      addBox(fw - 0.04, 0.024, dm - 0.08, fx, 0.024 + lowH + 0.012, -0.024, bodyCol, 1, 0.35);
-      for (const sy of [0.32, 0.96, 1.30, 1.60]) {
-        if (sy < hm - 0.12) {
-          addBox(fw - 0.05, 0.012, dm - 0.12, fx, sy, -0.02, 0xbae6fd, 0.45, 0.12, 0.15);
-          disc(0.038, 0.038, 0.15, fx - 0.10, sy + 0.082, -0.02, 0xfde68a, 0.25, 0.05, 14, 0.75);
+      // Mijia Cross 4-Door Ultra-Thin Flat-Inset Refrigerator (十字四门平嵌冰箱: Satin Slate-Titanium / Star-Silver, Cross 3000K Handle LED, OLED Screen & 4 Independent Doors!)
+      const doorHex = spec.mirror ? 0x4f5661 : 0xc6ced7, bodyHex = spec.mirror ? 0x353a42 : 0xaeb7c2;
+      const dRough = spec.mirror ? 0.26 : 0.28, dMetal = spec.mirror ? 0.62 : 0.52;
+      for (const sx of [-wm * 0.42, wm * 0.42]) for (const sz of [-z + 0.06, z - 0.05]) disc(0.022, 0.022, 0.022, sx, 0.011, sz, 0x1a1c1f, 0.5, 0.3, 12);
+      hollowShell(0, 0.024, hm, wm - 0.004, dm - 0.052, -0.026, bodyHex, 0xf1f6fb, false, false);
+      // Multi-airflow brushed silver cooling tower + cold-white panoramic LED inside
+      addBox(wm * 0.48, hm - 0.14, 0.014, 0, hm * 0.52, -z + 0.048, 0xcbd5e1, 1, 0.26, 0.68);
+      ledStrip(wm * 0.76, 0.010, 0.028, 0, hm - 0.048, 0.02, 0xf0f9ff, 0x7dd3fc, 0.72);
+      const waistY = 0.84, waistGap = 0.048, vGap = 0.018, halfW = (wm - vGap) / 2;
+      const lowH = waistY - 0.030, upH = hm - (waistY + waistGap) - 0.012;
+      // Horizontal insulated mullion + cross recessed dark handle channel + warm 3000K sensor handle glow!
+      addBox(wm - 0.036, 0.032, dm - 0.06, 0, waistY + waistGap / 2, -0.024, 0xe2e8f0, 1, 0.35);
+      addBox(wm - 0.012, waistGap, 0.038, 0, waistY + waistGap / 2, z - 0.034, 0x1f242b, 1, 0.30, 0.50);
+      ledStrip(wm - 0.06, 0.007, 0.012, 0, waistY + waistGap - 0.006, z - 0.020, 0xfef3c7, 0xf59e0b, 0.62);
+      addBox(vGap + 0.012, hm - 0.04, 0.032, 0, hm / 2, z - 0.036, 0x1f242b, 1, 0.32, 0.50);
+      addBox(0.020, lowH, dm - 0.08, 0, 0.028 + lowH / 2, -0.03, 0xe2e8f0, 1, 0.35);
+      // Upper French-door fresh-food shelves, crisper bins, bottles & egg tray
+      for (const sy of [1.14, 1.40, 1.64]) {
+        if (sy < hm - 0.14) {
+          addBox(wm - 0.05, 0.012, dm - 0.12, 0, sy, -0.025, 0xbae6fd, 0.48, 0.12, 0.18);
+          addBox(wm - 0.05, 0.008, 0.012, 0, sy + 0.004, dm * 0.28, 0xe2e8f0, 1, 0.25, 0.6);
         }
       }
-      makeSwingDoor(1, fx, 0.024 + lowH / 2, z - 0.022, fw, lx => {
-        rbox(fw, lowH, 0.044, lx, 0, 0, doorCol, 0.007, 0.26, 0.20);
+      for (const sx of [-1, 1]) {
+        rbox(wm * 0.42, 0.15, dm * 0.56, sx * wm * 0.23, 0.99, -0.02, 0xdbeafe, 0.010, 0.22, 0.1, 0.65);
+        pad(wm * 0.34, 0.08, dm * 0.42, sx * wm * 0.23, 0.98, -0.02, sx < 0 ? 0x86efac : 0xfca5a5, 0.022);
+      }
+      disc(0.042, 0.042, 0.20, -wm * 0.22, 1.25, -0.02, 0xfef9c3, 0.22, 0.05, 14, 0.68);
+      disc(0.038, 0.038, 0.18, -wm * 0.10, 1.24, 0.02, 0xfdba74, 0.22, 0.05, 14, 0.72);
+      rbox(0.18, 0.05, 0.12, wm * 0.20, 1.175, 0.01, 0xfef3c7, 0.008, 0.4);
+      disc(0.065, 0.065, 0.09, wm * 0.18, 1.455, -0.02, 0xe0f2fe, 0.20, 0.1, 16, 1.15);
+      // Lower freezer 4 translucent drawers
+      for (const sx of [-1, 1]) {
+        for (const fy of [0.22, 0.56]) {
+          makeDrawer(0.16, () => {
+            rbox(halfW - 0.05, 0.24, dm * 0.62, sx * (halfW / 2 + 0.005), fy, -0.02, 0xe0f2fe, 0.010, 0.24, 0.12, 0.68);
+            rbox(halfW - 0.10, 0.12, dm * 0.46, sx * (halfW / 2 + 0.005), fy - 0.02, -0.02, sx < 0 ? 0xfde68a : 0xfecdd3, 0.014, 0.55);
+          });
+        }
+      }
+      // 4 Independent Swinging Doors (with bottle balconies inside upper doors & crisp OLED control strip on upper-right door!)
+      const upCy = waistY + waistGap + upH / 2, lowCy = 0.028 + lowH / 2;
+      for (const s of [-1, 1]) {
+        const dcx = s * (halfW / 2 + vGap / 2), swingAng = s < 0 ? 0.86 : 1.02;
+        makeSwingDoor(s, dcx, upCy, z - 0.022, halfW, lx => {
+          rbox(halfW, upH, 0.044, lx, 0, 0, doorHex, 0.006, dRough, dMetal);
+          addBox(halfW - 0.016, upH - 0.016, 0.004, lx, 0, 0.021, spec.mirror ? 0x5c6470 : 0xd5dde6, 1, 0.20, 0.66);
+          // Inner door bottle balconies moving WITH the door!
+          for (const by of [-upH * 0.28, upH * 0.08]) {
+            addBox(halfW * 0.78, 0.055, 0.095, lx, by, -0.065, 0xdbeafe, 0.55, 0.16, 0.15);
+            disc(0.026, 0.026, 0.14, lx - 0.05, by + 0.07, -0.065, s < 0 ? 0xfef08a : 0x93c5fd, 0.22, 0.05, 12, 0.65);
+          }
+          if (s > 0) {
+            const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.056, 0.20), new THREE.MeshStandardMaterial({ map: applianceScreenMap('fridge'), roughness: 0.12, metalness: 0.35, emissive: new THREE.Color(0x38bdf8).convertSRGBToLinear(), emissiveIntensity: 0.22 }));
+            disp.position.set(lx - halfW * 0.26, -upH * 0.06, 0.024); curGrp.add(disp);
+          }
+        }, swingAng);
+        makeSwingDoor(s, dcx, lowCy, z - 0.022, halfW, lx => {
+          rbox(halfW, lowH, 0.044, lx, 0, 0, doorHex, 0.006, dRough, dMetal);
+          addBox(halfW - 0.016, lowH - 0.016, 0.004, lx, 0, 0.021, spec.mirror ? 0x5c6470 : 0xd5dde6, 1, 0.20, 0.66);
+        }, swingAng);
+      }
+    } else {
+      // Mijia 303L Pro 3-Door Ice-Making Refrigerator (BCD-303WMSA 星缎银: Upper Swing Fridge + Middle Pull-Out Ice/Zero-Zone Drawer + Lower Pull-Out Freezer Drawer!)
+      const hasBasket = wm > 0.95, fw = hasBasket ? 0.70 : wm, fx = hasBasket ? (-wm / 2 + fw / 2) : 0;
+      const bodyCol = 0xb8c1cc, doorCol = 0xd6dde5, recessCol = 0x2b313a;
+      for (const sx of [-fw * 0.40, fw * 0.40]) disc(0.020, 0.020, 0.020, fx + sx, 0.010, z - 0.04, 0x222529, 0.5, 0.3, 12);
+      hollowShell(fx, 0.022, hm, fw - 0.006, dm - 0.048, -0.024, bodyCol, 0xf4f8fc, false, false);
+      ledStrip(fw * 0.68, 0.010, 0.022, fx, hm - 0.048, 0.02, 0xf0f9ff, 0x7dd3fc, 0.65);
+      const d1H = (hm - 0.09) * 0.29, d2H = (hm - 0.09) * 0.23, d3H = (hm - 0.09) * 0.48;
+      const y1 = 0.024 + d1H / 2, y2 = 0.024 + d1H + 0.024 + d2H / 2, y3 = 0.024 + d1H + 0.024 + d2H + 0.024 + d3H / 2;
+      // Dark recessed horizontal pocket-handle channels between the 3 doors!
+      addBox(fw - 0.016, 0.024, 0.042, fx, 0.024 + d1H + 0.012, z - 0.028, recessCol, 1, 0.32, 0.55);
+      addBox(fw - 0.016, 0.024, 0.042, fx, 0.024 + d1H + 0.024 + d2H + 0.012, z - 0.028, recessCol, 1, 0.32, 0.55);
+      addBox(fw - 0.036, 0.018, dm - 0.07, fx, 0.024 + d1H + 0.024 + d2H + 0.012, -0.024, 0xdbe2ea, 1, 0.35);
+      // Upper冷藏室 shelves & bottles
+      for (const sy of [y3 - d3H * 0.26, y3 + d3H * 0.08]) {
+        addBox(fw - 0.05, 0.012, dm - 0.12, fx, sy, -0.02, 0xbae6fd, 0.48, 0.12, 0.18);
+        disc(0.038, 0.038, 0.16, fx - 0.10, sy + 0.086, -0.02, 0xfef08a, 0.24, 0.05, 14, 0.72);
+        rbox(0.16, 0.10, 0.14, fx + 0.11, sy + 0.058, -0.01, 0x86efac, 0.012, 0.45);
+      }
+      // Tier 1 (Bottom): Pull-out Deep Freezer Drawer
+      makeDrawer(0.24, () => {
+        rbox(fw, d1H, 0.042, fx, y1, z - 0.021, doorCol, 0.006, 0.25, 0.48);
+        rbox(fw - 0.06, d1H * 0.68, dm * 0.68, fx, y1 - 0.02, -0.03, 0xe0f2fe, 0.010, 0.28, 0.12, 0.72);
+        rbox(fw * 0.55, 0.10, dm * 0.48, fx, y1 - 0.01, -0.02, 0xfecdd3, 0.014, 0.55);
       });
-      makeSwingDoor(1, fx, 0.058 + lowH + upH / 2, z - 0.022, fw, lx => {
-        rbox(fw, upH, 0.044, lx, 0, 0, doorCol, 0.007, 0.26, 0.20);
+      // Tier 2 (Middle): Pull-out Automatic Ice-Making & Soft-Freeze Drawer
+      makeDrawer(0.22, () => {
+        rbox(fw, d2H, 0.042, fx, y2, z - 0.021, doorCol, 0.006, 0.25, 0.48);
+        rbox(fw - 0.06, d2H * 0.64, dm * 0.66, fx, y2 - 0.02, -0.03, 0xdbeafe, 0.010, 0.26, 0.12, 0.72);
+        rbox(0.18, 0.045, 0.22, fx - 0.10, y2, 0.02, 0xf8fafc, 0.006, 0.22);
       });
+      // Tier 3 (Top): Swinging冷藏门 with OLED vertical display & door bottle rack
+      makeSwingDoor(1, fx, y3, z - 0.021, fw, lx => {
+        rbox(fw, d3H, 0.042, lx, 0, 0, doorCol, 0.006, 0.25, 0.48);
+        const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.048, 0.17), new THREE.MeshStandardMaterial({ map: applianceScreenMap('fridge'), roughness: 0.12, metalness: 0.35, emissive: new THREE.Color(0x38bdf8).convertSRGBToLinear(), emissiveIntensity: 0.20 }));
+        disp.position.set(lx, -d3H * 0.08, 0.022); curGrp.add(disp);
+        addBox(fw * 0.76, 0.05, 0.085, lx, -d3H * 0.24, -0.06, 0xdbeafe, 0.55, 0.16, 0.15);
+      }, 0.96);
       if (hasBasket) {
         const bw = wm - fw - 0.015, bx = wm / 2 - bw / 2;
-        hollowShell(bx, 0.06, 0.88, bw, dm - 0.02, -0.01, 0xf1eee6, 0xe5dfd3, false, false);
+        hollowShell(bx, 0.06, 0.88, bw, dm - 0.02, -0.01, oak, 0xe5dfd3, true, false);
         rbox(bw + 0.008, 0.032, dm + 0.012, bx, 0.896, 0.004, 0xe8e4dc, 0.004, 0.28);
-        // Smart rice cooker on bowl-cabinet counter
         rbox(0.22, 0.18, 0.26, bx, 1.00, 0, 0xf7f5f0, 0.032, 0.25, 0.08);
         for (let r = 0; r < 2; r++) {
           const dy = 0.11 + (r + 0.5) * 0.37;
@@ -2143,30 +2357,54 @@ function addFurn(parent, fl, spec) {
       }
     }
   } else if (kind === 'washer') {
-    // Haier 376 / Mijia Front-Load Washer in space-grey titanium with stainless inner drum, swinging glass porthole & laundry basket/detergents on top (washer.webp)
-    const body = 0x5c6168, panel = 0x15181c, z = dm / 2, pr = Math.min(wm, 0.85) * 0.355, machH = Math.min(hm, 0.86);
-    for (const sx of [-wm * 0.42, wm * 0.42]) for (const sz of [-z + 0.05, z - 0.05]) disc(0.020, 0.020, 0.018, sx, 0.009, sz, 0x181a1d, 0.5, 0.2, 12);
-    rbox(wm, machH - 0.018, dm - 0.022, 0, 0.018 + (machH - 0.018) / 2, -0.011, body, 0.012, 0.34, 0.48);
-    rbox(wm - 0.006, 0.092, 0.026, 0, machH - 0.048, z - 0.006, panel, 0.005, 0.14, 0.42);
-    addBox(wm * 0.31, 0.022, 0.014, -wm * 0.29, machH - 0.064, z + 0.004, 0x0b0d10, 1, 0.35);
-    addBox(0.058, 0.018, 0.004, -0.01, machH - 0.046, z + 0.009, 0xdbeafe, 1, 0.1);
-    for (let i = 0; i < 6; i++) addBox(0.014, 0.006, 0.004, 0.055 + i * 0.028, machH - 0.040, z + 0.009, i % 2 ? 0x38bdf8 : 0x34d399, 1, 0.1);
-    const cav = new THREE.Mesh(new THREE.CylinderGeometry(pr * 0.84, pr * 0.84, 0.08, 32), matStd(0x9aa2ab, 0.26, 0.78));
-    cav.rotation.x = Math.PI / 2; cav.position.set(0, machH * 0.465, z - 0.024); curGrp.add(cav);
-    makeSwingDoor(-1, 0, machH * 0.465, z + 0.006, pr * 2, lx => {
-      const bezel = new THREE.Mesh(new THREE.TorusGeometry(pr, 0.022, 14, 44), matStd(0x202328, 0.22, 0.65));
-      bezel.position.set(lx, 0, 0.002); curGrp.add(bezel);
-      const glassDoor = new THREE.Mesh(new THREE.CylinderGeometry(pr * 0.96, pr * 0.99, 0.020, 40), matStd(0x182028, 0.10, 0.45, 0.68));
-      glassDoor.rotation.x = Math.PI / 2; glassDoor.position.set(lx, 0, 0.006); curGrp.add(glassDoor);
-    }, 1.05);
-    const hatch = new THREE.Mesh(new THREE.TorusGeometry(0.050, 0.0035, 8, 24), matStd(0x3a3e44, 0.4, 0.5));
-    hatch.position.set(wm * 0.29, 0.105, z + 0.002); curGrp.add(hatch);
-    // Woven rattan laundry basket with folded towels + detergent bottles on top
-    woodBox(0.28, 0.11, 0.24, -wm * 0.16, machH + 0.055, -0.02, 0xc4a274, 0.018, 0.72);
-    pad(0.22, 0.055, 0.18, -wm * 0.16, machH + 0.125, -0.02, 0xf6f4ee, 0.018);
-    rbox(0.085, 0.19, 0.11, wm * 0.24, machH + 0.095, -0.05, 0xf2efe8, 0.020, 0.32);
-    disc(0.018, 0.018, 0.028, wm * 0.24, machH + 0.202, -0.05, 0x38bdf8, 0.3, 0.1, 12);
-    rbox(0.068, 0.15, 0.085, wm * 0.34, machH + 0.075, 0.06, 0xdbeafe, 0.016, 0.32);
+    // Haier Yunxi 376 Laundry System: Stacked Washer + Heat-Pump Dryer Tower inside Moisture-Proof Balcony Housing (washerTower) OR Single Outdoor Washer!
+    const body = 0x565c64, panel = 0x14181f, oak = 0xc1a077, z = dm / 2;
+    const drawDrumUnit = (baseY, unitH, unitW, zFront, isDryer = false) => {
+      const pr = Math.min(unitW, 0.62) * 0.36;
+      rbox(unitW, unitH - 0.012, dm - 0.045, 0, baseY + (unitH - 0.012) / 2, -0.012, body, 0.010, 0.32, 0.50);
+      rbox(unitW - 0.006, 0.086, 0.024, 0, baseY + unitH - 0.046, zFront - 0.008, panel, 0.005, 0.14, 0.42);
+      if (!isDryer) addBox(unitW * 0.30, 0.022, 0.012, -unitW * 0.29, baseY + unitH - 0.058, zFront + 0.003, 0x0b0d10, 1, 0.35);
+      ledStrip(0.062, 0.018, 0.004, -0.01, baseY + unitH - 0.046, zFront + 0.006, 0xe0f2fe, 0x38bdf8, 0.55);
+      for (let i = 0; i < 5; i++) addBox(0.014, 0.006, 0.004, 0.055 + i * 0.028, baseY + unitH - 0.044, zFront + 0.006, i % 2 ? 0x38bdf8 : 0x34d399, 1, 0.1);
+      const dcy = baseY + unitH * 0.455;
+      const cav = new THREE.Mesh(new THREE.CylinderGeometry(pr * 0.84, pr * 0.84, 0.08, 32), matStd(0xa8b0ba, 0.24, 0.82));
+      cav.rotation.x = Math.PI / 2; cav.position.set(0, dcy, zFront - 0.026); curGrp.add(cav);
+      makeSwingDoor(-1, 0, dcy, zFront + 0.004, pr * 2, lx => {
+        const bezel = new THREE.Mesh(new THREE.TorusGeometry(pr, 0.022, 14, 42), matStd(0x1e2228, 0.20, 0.68));
+        bezel.position.set(lx, 0, 0.002); curGrp.add(bezel);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(pr * 0.90, 0.006, 10, 38), matStd(0xc8a478, 0.26, 0.78));
+        rim.position.set(lx, 0, 0.010); curGrp.add(rim);
+        const glassDoor = new THREE.Mesh(new THREE.CylinderGeometry(pr * 0.95, pr * 0.98, 0.020, 38), matStd(0x161e26, 0.10, 0.45, 0.68));
+        glassDoor.rotation.x = Math.PI / 2; glassDoor.position.set(lx, 0, 0.006); curGrp.add(glassDoor);
+      }, 1.02);
+    };
+    if (spec.washerTower || hm > 1.45) {
+      // Sofia Moisture-Proof Balcony Laundry Tower Housing + Haier 376 10kg Washer + Pull-out Folding Shelf (A08) + Haier 376 Heat-Pump Dryer!
+      hollowShell(0, 0.02, hm, wm, dm - 0.01, -0.005, oak, 0xe4ddd0, true, true);
+      const machW = wm - 0.052, zF = z - 0.018;
+      for (const sx of [-machW * 0.40, machW * 0.40]) disc(0.018, 0.018, 0.020, sx, 0.030, zF - 0.05, 0x181a1d, 0.5, 0.2, 12);
+      drawDrumUnit(0.038, 0.835, machW, zF, false);
+      // Stacking kit + Pull-out laundry folding board (抽拉叠衣板) at y = 0.885m!
+      addBox(machW + 0.008, 0.044, dm - 0.04, 0, 0.895, -0.01, 0x3b4149, 1, 0.35, 0.55);
+      makeDrawer(0.28, () => {
+        woodBox(machW - 0.02, 0.024, dm * 0.72, 0, 0.895, 0.04, oak, 0.004, 0.44);
+        addBox(0.14, 0.008, 0.016, 0, 0.895, zF + 0.008, 0xc8cfd6, 1, 0.25, 0.8);
+      });
+      drawDrumUnit(0.920, 0.835, machW, zF, true);
+      if (hm > 1.80) {
+        woodBox(wm - 0.036, 0.018, dm - 0.04, 0, 1.77, -0.01, oak, 0, 0.48);
+        rbox(wm * 0.42, 0.14, dm * 0.55, -wm * 0.18, 1.855, 0, 0xe8e2d5, 0.014, 0.65);
+        rbox(0.09, 0.16, 0.12, wm * 0.22, 1.86, 0.02, 0xdbeafe, 0.018, 0.32);
+      }
+    } else {
+      const machH = Math.min(hm, 0.86);
+      for (const sx of [-wm * 0.42, wm * 0.42]) for (const sz of [-z + 0.05, z - 0.05]) disc(0.020, 0.020, 0.018, sx, 0.009, sz, 0x181a1d, 0.5, 0.2, 12);
+      drawDrumUnit(0.018, machH - 0.018, wm, z, false);
+      woodBox(0.28, 0.11, 0.24, -wm * 0.16, machH + 0.055, -0.02, 0xc4a274, 0.018, 0.72);
+      pad(0.22, 0.055, 0.18, -wm * 0.16, machH + 0.125, -0.02, 0xf6f4ee, 0.018);
+      rbox(0.085, 0.19, 0.11, wm * 0.24, machH + 0.095, -0.05, 0xf2efe8, 0.020, 0.32);
+      disc(0.018, 0.018, 0.028, wm * 0.24, machH + 0.202, -0.05, 0x38bdf8, 0.3, 0.1, 12);
+    }
   } else if (kind === 'kitchen_counter') {
     // Oppein / IKEA ÖNNERUP L-Kitchen: hollow Shaker base cabinets + pull-out wire baskets + Haier C1908 Side-Draft Hood & Wall Cabinets (hob) / Mijia 1200G RO Purifier & Haier 16L Gas Water Heater (sink)
     const ivory = 0xf1eee6, stone = 0xe8e4dc, steel = 0xc0c7ce, oak = 0xc1a077, z = dm / 2;
@@ -2484,33 +2722,102 @@ function addFurn(parent, fl, spec) {
       const m = new THREE.Mesh(geom, lm); m.castShadow = m.receiveShadow = true; curGrp.add(m);
     }
   } else if (kind === 'ac_wall') {
-    // Haier 1.5HP Wall-Mounted Inverter Split AC (A12: KFR-35GW/E1-1Plus, 910×210×316mm) with curved pearl-white shell, champagne accent, 26° LED & motorized breeze vane!
-    const z = dm / 2;
-    rbox(wm, hm, dm * 0.88, 0, hm / 2, -dm * 0.06, 0xf7f8fa, 0.036, 0.24, 0.06);
-    rbox(wm - 0.012, hm * 0.68, 0.032, 0, hm * 0.58, z - 0.018, 0xfafbfc, 0.020, 0.18, 0.08);
-    // Top dust-filter intake slats + champagne-gold hairline trim + 26.0° hidden LED display
-    for (let k = -2; k <= 2; k++) addBox(wm * 0.86, 0.004, 0.012, 0, hm - 0.002, -0.03 + k * 0.022, 0xd8dee6, 1, 0.4);
-    addBox(wm - 0.03, 0.006, 0.008, 0, hm * 0.28, z - 0.002, 0xd4b087, 1, 0.25, 0.72);
-    ledStrip(0.056, 0.020, 0.005, wm * 0.31, hm * 0.56, z + 0.001, 0xe0f2fe, 0x38bdf8, 0.55);
-    addBox(wm - 0.06, 0.046, 0.035, 0, 0.038, z - 0.028, 0x22272e, 1, 0.4);
-    // Motorized breeze deflector louver (tilts open on toggleDoors!)
-    makeTiltDoor(0, 0.016, z - 0.012, 0.062, cyOff => {
-      rbox(wm - 0.024, 0.056, 0.012, 0, cyOff, 0, 0xf1f4f8, 0.006, 0.22, 0.10);
-    }, 0.58);
+    // Haier Xiaohonghua 1.5HP Wall Split AC (A12: KFR-35GW/E1-1Plus, 910×210×316mm):
+    // Sculpted warm pearl-ivory shell, champagne-bronze waist, rose-gold floral badge, crisp OLED 26.0° display, cross-flow rotor, dual breeze vanes & copper-pipe raceway!
+    const z = dm / 2, shell = 0xf2efe9, front = 0xf8f6f1, champ = 0xc59a6b;
+    // Back mounting plate + subtle architectural wall-plane anchor strip (auto-hidden in single-piece 360/thumbnail view)
+    addBox(wm * 0.94, hm * 0.88, 0.014, 0, hm * 0.50, -z + 0.008, 0xd6d0c4, 1, 0.55);
+    if (spec.mountY) {
+      const stripH = 1.18, anchor = new THREE.Mesh(new THREE.BoxGeometry(wm * 0.92, stripH, 0.012), matStd(0xdcd6ca, 0.65, 0.02, 0.22));
+      anchor.position.set(0, -stripH / 2 + 0.02, -z + 0.006); anchor.castShadow = anchor.receiveShadow = false;
+      anchor.userData = { sceneOnlyWallAnchor: true };
+      curGrp.add(anchor);
+    }
+    rbox(wm, hm * 0.94, dm * 0.86, 0, hm * 0.52, -dm * 0.06, shell, 0.038, 0.26, 0.08);
+    rbox(wm - 0.010, hm * 0.66, 0.036, 0, hm * 0.58, z - 0.020, front, 0.022, 0.18, 0.10);
+    // Side contour end-caps + insulated copper refrigerant pipe sleeve & wall collar
+    for (const sx of [-1, 1]) rbox(0.016, hm * 0.84, dm * 0.78, sx * (wm / 2 - 0.006), hm * 0.52, -dm * 0.05, 0xe4dfd5, 0.010, 0.30, 0.12);
+    const pSide = spec.pipeSide || 1;
+    rod(pSide * (wm / 2 - 0.01), 0.065, -z + 0.055, pSide * (wm / 2 + 0.13), 0.058, -z + 0.045, 0.024, 0.024, 0xe8e2d6, 0.45, 0.06);
+    disc(0.036, 0.036, 0.018, pSide * (wm / 2 + 0.13), 0.058, -z + 0.018, 0xd6cfc2, 0.40, 0.10, 18);
+    // Top high-density dust filter intake grille
+    for (let k = -3; k <= 3; k++) addBox(wm * 0.88, 0.005, 0.010, 0, hm - 0.004, -0.02 + k * 0.018, 0xbec5ce, 1, 0.40, 0.25);
+    // Champagne-bronze trim bar + Haier "小红花" rose-gold flower emblem on left + crisp OLED 26.0° display on right!
+    addBox(wm - 0.024, 0.009, 0.010, 0, hm * 0.31, z - 0.001, champ, 1, 0.24, 0.78);
+    disc(0.015, 0.015, 0.006, -wm * 0.38, hm * 0.54, z + 0.001, 0xd97757, 0.25, 0.75, 16);
+    const acDisp = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.036), new THREE.MeshStandardMaterial({ map: applianceScreenMap('ac_wall'), roughness: 0.12, metalness: 0.30, emissive: new THREE.Color(0x38bdf8).convertSRGBToLinear(), emissiveIntensity: 0.28 }));
+    acDisp.position.set(wm * 0.30, hm * 0.54, z + 0.001); curGrp.add(acDisp);
+    // Dark recessed air-outlet throat + cross-flow fan rotor + vertical swing fins
+    addBox(wm - 0.048, 0.068, 0.056, 0, 0.052, z - 0.036, 0x1c2128, 1, 0.42);
+    const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, wm - 0.10, 16), matStd(0x38414e, 0.35, 0.45));
+    rotor.rotation.z = Math.PI / 2; rotor.position.set(0, 0.058, z - 0.038); curGrp.add(rotor);
+    for (let vf = -4; vf <= 4; vf++) addBox(0.004, 0.042, 0.028, vf * (wm * 0.09), 0.048, z - 0.026, 0x475569, 1, 0.4);
+    // Dual motorized micro-perforated breeze deflector vanes (slightly open 0.22 rad by default; tilt wide on toggleDoors!)
+    const vane = makeTiltDoor(0, 0.018, z - 0.010, 0.064, cyOff => {
+      rbox(wm - 0.020, 0.056, 0.012, 0, cyOff, 0, 0xeae6dc, 0.006, 0.24, 0.12);
+      addBox(wm - 0.040, 0.005, 0.014, 0, cyOff - 0.022, 0.002, champ, 1, 0.25, 0.78);
+    }, 0.68);
+    vane.userData.closedRotX = 0.22; vane.rotation.x = 0.22;
   } else if (kind === 'ac_round') {
-    // Haier / Mijia Pro 3HP Vertical Cylinder AC with tall dark air-outlet louver, silver display & cyan LED ring (ac.webp)
-    disc(0.202, 0.202, 0.042, 0, 0.021, 0, 0xd8dde3, 0.35, 0.25, 28);
-    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.192, 0.198, hm - 0.068, 32), matStd(0xf5f6f8, 0.34, 0.06));
-    cyl.position.y = 0.042 + (hm - 0.068) / 2; cyl.castShadow = cyl.receiveShadow = true; curGrp.add(cyl);
-    disc(0.188, 0.188, 0.026, 0, hm - 0.013, 0, 0xe6eaef, 0.32, 0.18, 28, 0.96);
-    const slotH = hm - 0.66, slotY = 0.57 + slotH / 2;
-    addBox(0.088, slotH, 0.028, 0, slotY, 0.180, 0x15181d, 1, 0.35, 0.25);
-    for (const sx of [-0.046, 0.046]) addBox(0.007, slotH + 0.02, 0.024, sx, slotY, 0.184, 0xc8cfd6, 1, 0.25, 0.78);
-    for (const vx of [-0.022, 0, 0.022]) addBox(0.004, slotH - 0.12, 0.018, vx, slotY - 0.04, 0.188, 0x2c323b, 1, 0.4, 0.3);
-    addBox(0.086, 0.095, 0.020, 0, hm - 0.138, 0.185, 0xb8c0c8, 1, 0.22, 0.72);
-    addBox(0.036, 0.014, 0.006, 0, hm - 0.136, 0.196, 0xf8fafc, 1, 0.1);
-    const led = addBox(0.088, 0.024, 0.018, 0, 0.575, 0.186, 0x22d3ee, 1, 0.12, 0.1);
-    led.material.emissive = new THREE.Color(0x06b6d4).convertSRGBToLinear(); led.material.emissiveIntensity = 0.55;
+    // Haier Xiaohonghua / Mijia Pro 3HP Floor-Standing Cylinder AC (A13: KFR-72LW/E1-1Plus):
+    // Two-tone pearl-ivory & satin champagne-silver column, circular OLED 26° screen, vertical micro-louver air outlet & ambient glow ring!
+    const champ = 0xc6a276, bodyCol = 0xf2efe8, bezelCol = 0x3b424c;
+    disc(0.208, 0.208, 0.036, 0, 0.018, 0, 0xbec5ce, 0.28, 0.58, 32);
+    disc(0.200, 0.200, 0.024, 0, 0.046, 0, champ, 0.26, 0.75, 32);
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.192, 0.198, hm - 0.096, 36), matStd(bodyCol, 0.30, 0.08));
+    cyl.position.y = 0.058 + (hm - 0.096) / 2; cyl.castShadow = cyl.receiveShadow = true; curGrp.add(cyl);
+    disc(0.193, 0.193, 0.018, 0, hm - 0.030, 0, champ, 0.26, 0.76, 32);
+    disc(0.188, 0.188, 0.022, 0, hm - 0.011, 0, 0xe6e2d8, 0.30, 0.18, 32, 0.95);
+    const slotH = hm - 0.64, slotY = 0.54 + slotH / 2;
+    rbox(0.104, slotH + 0.04, 0.028, 0, slotY, 0.182, bezelCol, 0.008, 0.26, 0.55);
+    addBox(0.084, slotH, 0.026, 0, slotY, 0.186, 0x12161c, 1, 0.35, 0.25);
+    for (const sx of [-0.048, 0.048]) addBox(0.007, slotH + 0.03, 0.024, sx, slotY, 0.190, champ, 1, 0.24, 0.78);
+    for (const vx of [-0.024, 0, 0.024]) addBox(0.004, slotH - 0.16, 0.018, vx, slotY - 0.05, 0.194, 0x334155, 1, 0.38, 0.35);
+    // Circular OLED 26° screen + glowing breeze ring
+    disc(0.046, 0.046, 0.016, 0, hm - 0.19, 0.190, champ, 0.24, 0.78, 24);
+    const rScr = new THREE.Mesh(new THREE.CircleGeometry(0.041, 24), new THREE.MeshStandardMaterial({ map: applianceScreenMap('ac_round'), roughness: 0.12, metalness: 0.3, emissive: new THREE.Color(0x38bdf8).convertSRGBToLinear(), emissiveIntensity: 0.28 }));
+    rScr.position.set(0, hm - 0.19, 0.199); curGrp.add(rScr);
+    ledStrip(0.092, 0.020, 0.016, 0, 0.545, 0.192, 0xbae6fd, 0x06b6d4, 0.62);
+  } else if (kind === 'floor_lamp') {
+    // Warm-Ash & Brass Pleated Linen Floor Reading Lamp (IKEA LAUTERS / 暖木百褶落地阅读灯) with mid-height coffee tray & warm 3000K glow!
+    const ash = 0xc6a276, brass = 0xc59f5d;
+    disc(0.165, 0.165, 0.022, 0, 0.011, 0, ash, 0.45, 0.05, 28, 0.94);
+    disc(0.048, 0.048, 0.028, 0, 0.032, 0, brass, 0.26, 0.82, 20);
+    rod(0, 0.04, 0, 0, hm - 0.26, 0, 0.014, 0.012, ash, 0.46, 0.04);
+    // Mid-pole round ash-wood book/teacup rest tray + teacup
+    disc(0.115, 0.115, 0.016, 0.02, 0.62, 0, ash, 0.44, 0.04, 24);
+    disc(0.024, 0.020, 0.042, 0.05, 0.649, 0.02, 0xf6f3ec, 0.26, 0.05, 14);
+    // Brass socket + pull-chain switch + glowing pleated warm-linen shade
+    rod(0, hm - 0.28, 0, 0, hm - 0.16, 0, 0.011, 0.011, brass, 0.26, 0.82);
+    rod(0.035, hm - 0.26, 0.02, 0.035, hm - 0.36, 0.02, 0.0025, 0.0025, brass, 0.28, 0.82);
+    disc(0.007, 0.007, 0.016, 0.035, hm - 0.365, 0.02, brass, 0.26, 0.85, 10);
+    const shadeMat = matStd(0xfaf3e2, 0.55, 0.02);
+    shadeMat.emissive = new THREE.Color(0xf59e0b).convertSRGBToLinear();
+    shadeMat.emissiveIntensity = state.lightsOn ? 1.45 : 0.42;
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.215, 0.25, 32, 1, true), shadeMat);
+    shade.material.side = THREE.DoubleSide; shade.position.y = hm - 0.135; shade.castShadow = true;
+    shade.userData = { isLightGlow: true, baseEmissive: 0.42 }; curGrp.add(shade);
+    const bulb = disc(0.038, 0.038, 0.065, 0, hm - 0.15, 0, 0xfffbeb, 0.15, 0.02, 16, 0.8);
+    bulb.material.emissive = new THREE.Color(0xfbbf24).convertSRGBToLinear();
+    bulb.material.emissiveIntensity = state.lightsOn ? 1.85 : 0.65;
+    bulb.userData = { isLightGlow: true, baseEmissive: 0.65 };
+  } else if (kind === 'robovac') {
+    // Mijia M40S Robot Vacuum & Mop Water-Tank Base Station (A33: 米家扫拖机器人水箱版基站)
+    const wh = 0xf5f4f0, silver = 0xcbd2da, z = dm / 2;
+    // Sleek tower dock + clean/dirty water tank top lid + ramp + docked LiDAR robot disc!
+    rbox(wm * 0.88, hm - 0.03, dm * 0.62, 0, (hm - 0.03) / 2 + 0.015, -dm * 0.16, wh, 0.032, 0.24, 0.08);
+    rbox(wm * 0.82, 0.022, dm * 0.56, 0, hm - 0.008, -dm * 0.16, silver, 0.012, 0.26, 0.42);
+    addBox(wm * 0.56, 0.006, 0.008, 0, hm * 0.68, -dm * 0.16 + dm * 0.312, 0x94a3b8, 1, 0.3, 0.6);
+    ledStrip(0.065, 0.008, 0.006, 0, hm * 0.76, -dm * 0.16 + dm * 0.313, 0xe0f2fe, 0x38bdf8, 0.55);
+    rbox(wm * 0.86, 0.026, dm * 0.54, 0, 0.013, dm * 0.16, 0xeae8e1, 0.008, 0.36);
+    addBox(wm * 0.72, 0.12, 0.04, 0, 0.08, -dm * 0.16 + dm * 0.29, 0x1e2228, 1, 0.4);
+    // Circular M40S robot vacuum parked half-inside dock (pulls out on toggleDoors!)
+    makeDrawer(0.18, () => {
+      disc(0.168, 0.168, 0.078, 0, 0.056, dm * 0.14, 0xfafaf8, 0.20, 0.10, 32);
+      disc(0.170, 0.170, 0.016, 0, 0.042, dm * 0.14, 0x333942, 0.35, 0.35, 32);
+      disc(0.046, 0.046, 0.022, 0, 0.102, dm * 0.11, silver, 0.24, 0.62, 22);
+      addBox(0.038, 0.004, 0.012, 0, 0.097, dm * 0.23, 0x38bdf8, 1, 0.2);
+    });
   } else {
     addBox(wm, hm, dm, 0, hm / 2, 0, PAL.wood);
   }
@@ -2531,10 +2838,15 @@ function addStaircase(parent){
  if(upper)grp.position.y=-displayRise;
  const box=(x,y,z,w,h,d,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),matStd(mat));m.position.set(x,y,z);m.receiveShadow=m.castShadow=true;grp.add(m)};
  const rod=(a,b,r)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),10),matStd(PAL.woodDark));m.position.copy(A).lerp(B,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());grp.add(m)};
+ const stepLight=(x,y,z)=>{
+  const f=new THREE.Mesh(new THREE.BoxGeometry(.086,.086,.014),matStd(0xd6d1c6,.32,.35));f.position.set(x,y,z);grp.add(f);
+  const lm=matStd(0xfef3c7,.18,.04);lm.emissive=new THREE.Color(0xf59e0b).convertSRGBToLinear();lm.emissiveIntensity=state.lightsOn?1.65:.48;
+  const g=new THREE.Mesh(new THREE.BoxGeometry(.056,.028,.016),lm);g.position.set(x,y-.012,z);g.userData={isLightGlow:true,baseEmissive:.48};grp.add(g);
+ };
  const step=(x,z,n)=>{const y=n*displayRise/16;box(x,y-.125,z,.24,.19,.76,0xbfb7a9);box(x,y-.015,z,.24,.03,.76,PAL.wood);};
- for(let i=0;i<8;i++)step(1.128+i*.24,-4.42,i+1);
+ for(let i=0;i<8;i++){step(1.128+i*.24,-4.42,i+1);if(i===1||i===4||i===7)stepLight(1.128+i*.24,(i+1)*displayRise/16+.14,-4.05);}
  box(3.2575,displayRise/2-.10,-4.81,.659,.2,1.54,PAL.wood);
- for(let i=0;i<8;i++)step(2.808-i*.24,-5.20,i+9);
+ for(let i=0;i<8;i++){step(2.808-i*.24,-5.20,i+9);if(i===1||i===4||i===7)stepLight(2.808-i*.24,(i+9)*displayRise/16+.14,-5.57);}
  for(const [x0,dx,z,n0] of [[1.128,.24,-4.77,1],[2.808,-.24,-4.85,9]]){
   for(const i of [0,3,7]){const y=(n0+i)*displayRise/16;rod([x0+i*dx,y,z],[x0+i*dx,y+.84,z],.019)}
   rod([x0,n0*displayRise/16+.84,z],[x0+7*dx,(n0+7)*displayRise/16+.84,z],.025)
@@ -2560,7 +2872,7 @@ function rebuildAll() {
     selBox.visible = false;
     scene.add(selBox);
   }
-  wallHolders = []; wallMats = []; draggableItems = []; dimAnchors = []; undoStack = [];
+  wallHolders = []; wallMats = []; ceilingFixtures = []; draggableItems = []; dimAnchors = []; undoStack = [];
   state.selected = null;
   document.getElementById('btnUndo').disabled = true;
   document.getElementById('selBar').hidden = true;
@@ -2569,14 +2881,23 @@ function rebuildAll() {
   g2F = new THREE.Group();
   gDims1F = new THREE.Group();
   gDims2F = new THREE.Group();
-  g1F.add(gDims1F);
-  g2F.add(gDims2F);
+  warmLights1F = new THREE.Group(); warmLights1F.visible = !!state.lightsOn;
+  warmLights2F = new THREE.Group(); warmLights2F.visible = !!state.lightsOn;
+  for (const [lx, ly, lz, inten, dist] of [[-1.7, 2.35, -2.2, 0.86, 9.5], [-1.0, 2.25, -6.5, 0.72, 8.5], [1.9, 2.35, -3.5, 0.78, 9.5]]) {
+    const pl = new THREE.PointLight(0xffca80, inten, dist, 1.5); pl.position.set(lx, ly, lz); warmLights1F.add(pl);
+  }
+  for (const [lx, ly, lz, inten, dist] of [[-2.0, 2.35, -1.2, 0.80, 9.5], [2.0, 2.35, -1.8, 0.78, 9.0], [0.1, 2.35, -5.8, 0.74, 9.0]]) {
+    const pl = new THREE.PointLight(0xffca80, inten, dist, 1.5); pl.position.set(lx, ly, lz); warmLights2F.add(pl);
+  }
+  g1F.add(gDims1F, warmLights1F);
+  g2F.add(gDims2F, warmLights2F);
   scene.add(g1F, g2F);
 
   buildFloor1F(state.s1);
   buildFloor2F(state.s2);
 
   applyFloorTransforms();
+  applyLightState(!!state.lightsOn);
   updateHudText();
   requestRender();
 }
@@ -2689,13 +3010,16 @@ function buildFloor1F(s) {
   addDimTag(gDims1F, -1185, 11750, 0.25, isPlan3 ? '方案3扩厨房 6.94㎡ (900双开冰箱+电器柜)' : '北总宽 4970 = 厨房2370 + 150 + 北卧2450', '#9ef0c4');
   gDims1F.visible = state.showDims;
 
-  // 4. Common 1F Balcony & Parents Master Bedroom
-  addFurn(g1F, 1, { id: 'f1_laun', kind: 'washer', title: '1F南阳台·前开门滚筒洗衣机', x: -3295, y: -1250, w: 600, d: 620, h: 850, rot: 90 });
-  addFurn(g1F, 1, { id: 'f1_balc_cab', kind: 'utility_basin', title: '1F南阳台·深台盆洗手池', x: -3295, y: -595, w: 650, d: 620, h: 850, rot: 90 });
+  // 4. Common 1F Balcony, Parents Master Bedroom & Ceiling Fixtures
+  addCeilingLight(g1F, -1850, 2000, 560);
+  addCeilingLight(g1F, 1950, 1850, 480);
+  addCeilingLight(g1F, 1380, 9350, 420);
+  addFurn(g1F, 1, { id: 'f1_laun', kind: 'washer', washerTower: true, title: '1F南阳台·海尔376洗烘叠放家政高柜', x: -3295, y: -1240, w: 660, d: 640, h: 1880, rot: 90 });
+  addFurn(g1F, 1, { id: 'f1_balc_cab', kind: 'utility_basin', title: '1F南阳台·深台盆洗手池', x: -3295, y: -560, w: 620, d: 620, h: 850, rot: 90 });
   addFurn(g1F, 1, { id: 'f1_mbed', kind: 'bed', title: '1F父母房·1800双人床', x: 2560, y: 1850, w: 1850, d: 2060, h: 1000, rot: -90 });
   addFurn(g1F, 1, { id: 'f1_mdesk', kind: 'desk', title: '1F父母房·900床头梳妆台', x: 3120, y: 460, w: 900, d: 500, h: 750, rot: -90 });
-  addFurn(g1F, 1, { id: 'f1_mward', kind: 'wardrobe', title: '1F父母房·北墙整排衣柜', x: 2450, y: 3580, w: 2200, d: 580, h: 2400, rot: 180 });
-  addFurn(g1F, 1, { id: 'f1_mac', kind: 'ac_wall', title: '1F父母房·1.5匹变频壁挂空调', x: 710, y: 110, w: 910, d: 210, h: 316, mountY: 2040, rot: 180 });
+  addFurn(g1F, 1, { id: 'f1_mward', kind: 'wardrobe', title: '1F父母房·北墙整排定制衣柜', x: 2450, y: 3580, w: 2200, d: 580, h: 2400, rot: 0 });
+  addFurn(g1F, 1, { id: 'f1_mac', kind: 'ac_wall', pipeSide: -1, title: '1F父母房·小红花1.5匹变频壁挂空调', x: 720, y: 120, w: 910, d: 210, h: 316, mountY: 2040, rot: 180 });
   if (s === '2' || s === 'U') {
     addFurn(g1F, 1, { id: 'f1_mtv', kind: 'tv', wallOnly: true, title: s === '2' ? '1F父母房·壁挂电视+悬浮隔板(方案2)' : '1F父母房·43寸壁挂电视+暖木隔板(融合版)', x: 350, y: 1850, w: 980, d: 180, h: 1450, rot: 90 });
   }
@@ -2703,17 +3027,20 @@ function buildFloor1F(s) {
   // 5. Scheme-Specific 1F Furniture
   if (s === '1') {
     addRug(g1F, -1950, 2150, 1800, 2500);
+    addDiningPendant(g1F, -1200, 5350);
     addFurn(g1F, 1, { id: 'f1_lsofa', kind: 'lsofa', title: '1F方案1·3200×1700贵妃L型沙发', x: -2820, y: 2150, w: 3200, d: 1700, h: 860, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·暖木百褶落地阅读灯', x: -3280, y: 3920, w: 420, d: 420, h: 1560 });
     addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·白蜡木茶几(ÖRTRÄSK款)', x: -1620, y: 2050, w: 800, d: 520, h: 360, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: '1F客厅·1880电视柜', x: -240, y: 2050, w: 1880, d: 420, h: 1450, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·圆柱空调(-kt)', x: -260, y: 420, w: 420, d: 420, h: 1780, rot: -118 });
+    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·小红花3匹立式圆柱柜机', x: -260, y: 420, w: 420, d: 420, h: 1780, rot: -62 });
     addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 4, title: '1F方案1·Ø900四人圆餐桌', x: -1200, y: 5350, w: 900, d: 900, h: 750 });
-    addFurn(g1F, 1, { id: 'f1_shoe_perp', kind: 'cabinet', title: '1F方案1·入户南侧垂直薄鞋柜', x: -1920, y: 6520, w: 920, d: 350, h: 1100, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_shoe_perp', kind: 'cabinet', title: '1F方案1·入户南侧垂直薄鞋柜', x: -1920, y: 6520, w: 920, d: 350, h: 1100, rot: 180 });
     addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·1220凹位鞋柜', x: -2140, y: 8320, w: 1100, d: 420, h: 2200, rot: 90 });
-    // Original Kitchen (East wall single fridge!)
+    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家扫拖机器人水箱基站', x: -220, y: 7350, w: 420, d: 440, h: 500, rot: -90 });
+    // Original Kitchen (East wall 3-door ice-making fridge!)
     addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·西墙灶台+侧吸油烟机吊柜', x: -2060, y: 10020, w: 1850, d: 600, h: 2240, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·北窗水槽台+厨下净水+16L燃热', x: -920, y: 10655, w: 1650, d: 600, h: 1750 });
-    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F方案1·厨房东墙单门冰箱', x: -330, y: 9520, w: 720, d: 650, h: 1850, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F方案1·厨房东墙三门制冰冰箱(303L)', x: -330, y: 9520, w: 720, d: 650, h: 1850, rot: -90 });
     // Original Enclosed Bath1 (North wall vanity, East wall toilet 730 + NE shower 800)
     addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·北墙台盆+智能三门镜柜', x: 760, y: 7320, w: 950, d: 500, h: 1800, rot: 0 });
     addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·东墙马桶(730位)', x: 2240, y: 6200, w: 420, d: 680, h: 760, rot: -90 });
@@ -2721,43 +3048,49 @@ function buildFloor1F(s) {
     // Original North Room (West 1500x600 desk + NE 1200x2000 bed + 1.5HP Split AC)
     addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北房·西墙1500×600书桌', x: 480, y: 10050, w: 1500, d: 600, h: 750, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_nbed', kind: 'bed', title: '1F北房·东北1200×2000单人床', x: 1980, y: 9920, w: 1200, d: 2000, h: 900, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', title: '1F北房·1.5匹变频壁挂空调', x: 2490, y: 8450, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北房·小红花1.5匹变频壁挂空调', x: 2490, y: 8450, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
   } else if (s === '2') {
     addRug(g1F, -2250, 1880, 1750, 2350);
+    addDiningPendant(g1F, -1650, 5050);
     addFurn(g1F, 1, { id: 'f1_sofa', kind: 'sofa', title: '1F方案2·2400×1000直排沙发', x: -3150, y: 1880, w: 2400, d: 1000, h: 860, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·暖木百褶落地阅读灯', x: -3320, y: 420, w: 420, d: 420, h: 1560 });
     addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·白蜡木茶几(ÖRTRÄSK款)', x: -1950, y: 1880, w: 800, d: 520, h: 360, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_freezer', kind: 'fridge', mirror: true, title: '1F方案2·西北隐形高柜藏冰柜/小冰箱', x: -3050, y: 3760, w: 1100, d: 680, h: 2350, rot: 180 });
-    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·立式空调融背景墙', x: -240, y: 420, w: 420, d: 420, h: 1780, rot: -118 });
+    addFurn(g1F, 1, { id: 'f1_freezer', kind: 'fridge', mirror: true, title: '1F方案2·西北隐形高柜藏冰柜/小冰箱', x: -3050, y: 3760, w: 1100, d: 680, h: 2350, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·小红花3匹立式空调融背景墙', x: -240, y: 420, w: 420, d: 420, h: 1780, rot: -62 });
     addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: '1F方案2·80寸(1700)电视+薄柜', x: -210, y: 1950, w: 1750, d: 350, h: 1550, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_side', kind: 'cabinet', title: '1F方案2·微挑深餐边柜(水壶/咖啡机)', x: -230, y: 3380, w: 1050, d: 450, h: 920, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐边侧·米家扫拖机器人水箱基站', x: -240, y: 4160, w: 420, d: 440, h: 500, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_ledge200', kind: 'cabinet', title: '1F方案2·西墙200mm导台+90高半鞋柜', x: -2220, y: 5520, w: 2300, d: 280, h: 900, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 5, title: '1F方案2·Ø1000圆餐桌(可塞入200导台下)', x: -1650, y: 5050, w: 1000, d: 1000, h: 750 });
     addFurn(g1F, 1, { id: 'f1_long2110', kind: 'wardrobe', title: '1F方案2·卫生间外2110mm超长储物柜', x: -200, y: 6750, w: 2110, d: 400, h: 2350, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·1220凹位高柜', x: -2140, y: 8320, w: 1100, d: 420, h: 2200, rot: 90 });
-    // Kitchen East wall main fridge + bowl basket (1170 aisle!)
+    // Kitchen East wall main 3-door fridge + bowl basket (1170 aisle!)
     addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·西墙灶台+侧吸油烟机吊柜', x: -2060, y: 10020, w: 1850, d: 600, h: 2240, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·北窗水槽台+厨下净水+16L燃热', x: -920, y: 10655, w: 1650, d: 600, h: 1750 });
-    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F厨房·东墙主冰箱+碗篮(净过道1170)', x: -320, y: 9700, w: 1200, d: 600, h: 1950, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F厨房·东墙三门主冰箱+碗篮柜(净过道1170)', x: -320, y: 9700, w: 1200, d: 600, h: 1950, rot: -90 });
     // Unmodified Bath1
     addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·北墙台盆+智能三门镜柜', x: 760, y: 7320, w: 950, d: 500, h: 1800, rot: 0 });
     addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·马桶(730)', x: 2240, y: 6200, w: 420, d: 680, h: 760, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', title: '1F卫浴·淋浴(800)+风暖浴霸', x: 2150, y: 7120, w: 880, d: 860, h: 2100 });
-    // North Room Scheme 2 (South wardrobe + East 600 desk + North bay window E-W bed + 1.5HP Split AC)
-    addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北房·南墙衣柜(建议移门)', x: 1450, y: 8120, w: 1650, d: 550, h: 2350, rot: 180 });
+    // North Room Scheme 2 (South wardrobe + East 600 desk + North bay window E-W bed + East-wall 1.5HP Split AC)
+    addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北房·南墙定制衣柜(建议移门)', x: 1450, y: 8120, w: 1650, d: 550, h: 2350, rot: 180 });
     addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北房·东墙600深书桌', x: 2280, y: 9050, w: 1100, d: 600, h: 750, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_nbed', kind: 'bed', title: '1F北房·靠北飘窗东西向床', x: 1420, y: 10280, w: 1200, d: 2050, h: 850, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', title: '1F北工作间·1.5匹变频壁挂空调', x: 260, y: 9850, w: 910, d: 210, h: 316, mountY: 2040, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北工作间·小红花1.5匹变频壁挂空调', x: 2490, y: 10320, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
   } else {
     // Scheme 3 & Fusion U
     addRug(g1F, -2280, 1500, 1800, 2450);
+    addDiningPendant(g1F, -950, 6150);
     addFurn(g1F, 1, { id: 'f1_sofa', kind: 'sofa', title: '1F方案3·2600×1000直排大沙发', x: -3150, y: 1450, w: 2600, d: 1000, h: 860, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·暖木百褶落地阅读灯', x: -3320, y: 2980, w: 420, d: 420, h: 1560 });
     addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·白蜡木茶几(ÖRTRÄSK款)', x: -2020, y: 1500, w: 800, d: 520, h: 360, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_living_shrine', kind: 'shrine', title: '1F客厅北角·佛龛（龛口朝南）', x: -3050, y: 3820, w: 1180, d: 520, h: 2400, rot: 0 });
     addFurn(g1F, 1, { id: 'f1_side_long', kind: 'cabinet', title: '1F方案3·西墙拉通餐边柜+鞋柜', x: -2150, y: s==='U'?6250:5450, w: s==='U'?1040:2150, d: 400, h: 2200, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·立式空调(-kt)', x: -240, y: 420, w: 420, d: 420, h: 1780, rot: -118 });
+    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·小红花3匹立式圆柱柜机', x: -240, y: 420, w: 420, d: 420, h: 1780, rot: -62 });
     addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: s === 'U' ? '1F参考案例风·圆弧悬浮柜+80寸电视' : '1F方案3·80寸(1700)大电视+薄柜', x: -210, y: 1950, w: 1850, d: 380, h: 1550, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 5, title: '1F方案3·Ø1000五人圆餐桌', x: -950, y: 6150, w: 1000, d: 1000, h: 750 });
     addFurn(g1F, 1, { id: 'f1_shoe', kind: s === 'U' ? 'arch_shoe' : 'cabinet', title: s === 'U' ? '参考案例同款·圆拱壁龛胡桃木腰线玄关柜' : '1F玄关·入户大鞋柜', x: -2140, y: 7350, w: 920, d: 400, h: 2350, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家扫拖机器人水箱基站', x: -220, y: 7480, w: 420, d: 440, h: 500, rot: -90 });
     if (s === 'U') {
       addFurn(g1F, 1, { id: 'f1_screen', kind: 'screen', title: '设计师风格参考同款·暖木藤编四折屏风(可拖动)', x: -1660, y: 3600, w: 1400, d: 240, h: 1780 });
     }
@@ -2766,16 +3099,16 @@ function buildFloor1F(s) {
     // COMPACT EAST WET ROOM (Toilet 730 + 1200x800 Shower)
     addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F湿区·马桶(730位)', x: 2240, y: 6180, w: 420, d: 680, h: 760, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', title: '1F湿区·1200×800淋浴房+风暖浴霸', x: 2150, y: 7100, w: 880, d: 960, h: 2100 });
-    // EXPANDED KITCHEN (6.94㎡!): 900 Double-Door Fridge + Oven Tall Cabinet along East Wall (1170mm aisle!)
-    addFurn(g1F, 1, { id: 'f1_k_fr', kind: 'fridge', doubleDoor: true, mirror: s === 'U', title: s === 'U' ? '1F扩厨房·900黑晶镜面双开大冰箱' : '1F方案3扩厨房·900双开大冰箱', x: -340, y: 8720, w: 900, d: 650, h: 1920, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_k_oven', kind: 'cabinet', title: '1F方案3扩厨房·蒸烤电器高柜', x: -340, y: 9520, w: 620, d: 620, h: 2150, rot: -90 });
+    // EXPANDED KITCHEN (6.94㎡!): 900 Cross 4-Door Fridge + Oven Tall Cabinet along East Wall (1170mm aisle, clear of glass door!)
+    addFurn(g1F, 1, { id: 'f1_k_fr', kind: 'fridge', doubleDoor: true, mirror: s === 'U', title: s === 'U' ? '1F扩厨房·900十字四门平嵌大冰箱' : '1F方案3扩厨房·900十字四门大冰箱', x: -340, y: 8820, w: 900, d: 650, h: 1920, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_k_oven', kind: 'cabinet', title: '1F方案3扩厨房·蒸烤电器高柜', x: -340, y: 9610, w: 620, d: 620, h: 2150, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·西侧加长灶台+侧吸油烟机吊柜', x: -2060, y: 9750, w: 2350, d: 600, h: 2240, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·北窗水槽台+厨下净水+16L燃热', x: -920, y: 10655, w: 1650, d: 600, h: 1750 });
-    // 1F North Room (New South door! 2100 E-W bed by North bay window + Center Desk + East Wardrobe+Bookcase + 1.5HP Split AC)
+    // 1F North Room (New South door! 2100 E-W bed by North bay window + Center Desk + East Wardrobe+Bookcase + East-pier 1.5HP Split AC)
     addFurn(g1F, 1, { id: 'f1_ntatami', kind: 'bed', title: '1F北工作间·2100东西向床/榻榻米(无电视)', x: 1450, y: 10320, w: 1200, d: 2100, h: 750, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北工作间·独立书桌(可留辅导座)', x: 1250, y: 9020, w: 1150, d: 580, h: 750, rot: 0 });
     addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北工作间·东墙整排衣柜+书柜', x: 2290, y: 8780, w: 1650, d: 560, h: 2350, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', title: '1F北工作间·1.5匹变频壁挂空调', x: 260, y: 9850, w: 910, d: 210, h: 316, mountY: 2040, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北工作间·小红花1.5匹变频壁挂空调', x: 2490, y: 10320, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
   }
 }
 
@@ -2868,18 +3201,21 @@ function buildFloor2F(s) {
   addDimTag(gDims2F, 115, 11550, 0.25, has800ku ? '2F北露台 15.71㎡ (含西北800库二楼独立门厅 · 墙高+950)' : (firstStage?'北露台首期 · 雨棚＋栅栏（无封闭门厅）':'2F全敞开北露台 4970×3160 (15.71㎡ · 墙高+950)'), '#fef08a');
   gDims2F.visible = state.showDims;
 
-  // 4. Common 2F Bathroom + Outdoor Laundry + Lounge Sofa/TV + 910 Storage
+  // 4. Common 2F Bathroom + Outdoor Laundry + Lounge Sofa/TV + 910 Storage + Ceiling Fixtures
+  addCeilingLight(g2F, -1950, swMerged ? 500 : 2500, 520);
+  addCeilingLight(g2F, 1950, 1850, 480);
+  addCeilingLight(g2F, -750, 5950, 440);
   addFurn(g2F, 2, { id: 'f2_bvan', kind: 'vanity', title: '2F卫浴·西墙1100×450大台盆+三门镜柜', x: 1170, y: 6950, w: 1100, d: 450, h: 1800, rot: 90 });
   addFurn(g2F, 2, { id: 'f2_btoi', kind: 'toilet', title: '2F卫浴·北墙马桶', x: 1850, y: 7220, w: 400, d: 680, h: 760, rot: 0 });
   addFurn(g2F, 2, { id: 'f2_bshw', kind: 'shower', title: '2F卫浴·东南角大淋浴区+风暖浴霸', x: 2120, y: 6260, w: 920, d: 860, h: 2100 });
   // Outdoor Washer + Utility Sink on 2F North Terrace backing onto 2F Bathroom North plumbing wall!
   addFurn(g2F, 2, { id: 'f2_washer', kind: 'washer', title: '2F北露台·室外洗衣机(贴卫浴北墙上下水)', x: 1180, y: 8160, w: 620, d: 620, h: 860, rot: 180 });
   addFurn(g2F, 2, { id: 'f2_mopsink', kind: 'utility_basin', title: '2F北露台·室外洗手/拖把池', x: 2020, y: 8160, w: 920, d: 580, h: 850, rot: 180 });
-  // 2F Lounge Sofa + Opposite East-Wall TV + 910 Storage Alcove + SE Bedroom 1.5HP AC
+  // 2F Lounge Sofa + Opposite East-Wall TV + 910 Storage Alcove + SE Bedroom 1.5HP AC (away from bedhead!)
   addFurn(g2F, 2, { id: 'f2_lsofa', kind: 'sofa', title: '2F起居厅·2000双人沙发', x: -1950, y: 5620, w: 2000, d: 820, h: 840, rot: 90 });
   addFurn(g2F, 2, { id: 'f2_ltv', kind: 'tv', wallOnly: true, title: '2F起居厅·东墙电视+暖木隔板(正对2000沙发)', x: 700, y: 5950, w: 1200, d: 180, h: 1450, rot: -90 });
   addFurn(g2F, 2, { id: 'f2_stor', kind: 'cabinet', title: firstStage?'2F凹位嵌入柜 · 柜面朝室内':'2F西北910独立储藏室(贴外墙开门)', x: -2780, y: 7175, w: 780, d: 720, h: 2250, rot: 90 });
-  addFurn(g2F, 2, { id: 'f2_se_ac', kind: 'ac_wall', title: '2F东南房·1.5匹变频壁挂空调', x: 3140, y: 110, w: 880, d: 210, h: 316, mountY: 2040, rot: 180 });
+  addFurn(g2F, 2, { id: 'f2_se_ac', kind: 'ac_wall', pipeSide: -1, title: '2F东南房·小红花1.5匹变频壁挂空调', x: 680, y: 120, w: 880, d: 210, h: 316, mountY: 2040, rot: 180 });
 
   if (has800ku) {
     addFurn(g2F, 2, { id: 'f2_800_n', kind: 'wardrobe', title: '800库·北侧玄关鞋帽快递高柜(过道770)', x: -1400, y: 9400, w: 1750, d: 520, h: 2250, rot: 0 });
@@ -2896,16 +3232,16 @@ function buildFloor2F(s) {
     addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案1·床对面西墙3690整排大衣柜+门后次净衣区', x: 540, y: 1920, w: 3250, d: 580, h: 2400, rot: 90 });
     addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F方案1·西南房1495(1.5m)标准床', x: -2620, y: 2820, w: 1500, d: 2040, h: 950, rot: 90 });
     addFurn(g2F, 2, { id: 'f2_sw_ddesk', kind: 'desk', doubleChair: true, title: '2F方案1·东墙双人连体电竞/学习大书桌', x: -340, y: 2680, w: 2150, d: 620, h: 750, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ward', kind: 'wardrobe', title: '2F方案1·西南房南墙整排衣柜', x: -1850, y: 1280, w: 2600, d: 580, h: 2400, rot: 180 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', title: '2F西南房·1.5匹变频壁挂空调', x: -110, y: 1380, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ward', kind: 'wardrobe', title: '2F方案1·西南房南墙整排定制衣柜', x: -1850, y: 1280, w: 2600, d: 580, h: 2400, rot: 180 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F西南房·小红花1.5匹变频壁挂空调', x: -110, y: 1380, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
     addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F起居厅·北墙350浅展示柜', x: -1950, y: 4000, w: 2200, d: 350, h: 2200, rot: 0 });
   } else if (s === '2') {
     addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南主卧·1800大床', x: 2560, y: 1750, w: 1850, d: 2060, h: 980, rot: -90 });
     addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南主卧·900床头桌', x: 3120, y: 460, w: 900, d: 500, h: 750, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南主卧·北墙衣柜', x: 2420, y: 3580, w: 2200, d: 580, h: 2400, rot: 180 });
-    addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F方案2·西南北墙350浅展示柜(面向起居厅)', x: -1850, y: 4000, w: 2600, d: 350, h: 2200, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南主卧·北墙定制衣柜', x: 2420, y: 3580, w: 2200, d: 580, h: 2400, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F方案2·西南北墙350浅展示柜(面向西南厅)', x: -1850, y: 4000, w: 2600, d: 350, h: 2200, rot: 0 });
     addFurn(g2F, 2, { id: 'f2_sw_lounge', kind: 'sofa', title: '2F方案2·西南区(+2390保留空间)灵活休闲位', x: -2400, y: 2250, w: 1800, d: 850, h: 820, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', title: '2F西南房·1.5匹变频壁挂空调', x: -110, y: 1400, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F西南房·小红花1.5匹变频壁挂空调', x: -110, y: 1400, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
   } else {
     // 2F Plan 3 & Fusion U: Merged 21㎡ SW Master Suite (3705 Bed + 2030x2090 Walk-in Closet!) + Inset Lounge Plant Display!
     addRug(g2F, -2250, 175, 2100, 2400);
@@ -2916,10 +3252,10 @@ function buildFloor2F(s) {
     addWallSeg(g2F, -1450, 2150, -1450, 4180, 120);                            // East wall of Walk-in Closet (870 entrance south)
     addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F方案3·西南打通主卧1800×2100大床(床头靠西墙)', x: -2600, y: 175, w: 1850, d: 2100, h: 980, rot: 90 });
     addFurn(g2F, 2, { id: 'f2_sw_van', kind: 'desk', title: '2F主卧·500床头梳妆台', x: -3320, y: 1620, w: 900, d: 500, h: 750, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', title: '2F夫妻主卧·1.5匹变频壁挂空调', x: -3560, y: -980, w: 910, d: 210, h: 316, mountY: 2040, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F夫妻主卧·小红花1.5匹变频壁挂空调', x: -110, y: -960, w: 910, d: 210, h: 316, mountY: 2040, rot: -90 });
     addFurn(g2F, 2, { id: 'f2_sw_wic_w', kind: 'wardrobe', title: '2F方案3·4.2㎡步入式衣帽间(西柜组)', x: -3350, y: 3160, w: firstStage?1850:1950, d: 560, h: 2400, rot: 90 });
     addFurn(g2F, 2, { id: 'f2_sw_wic_e', kind: 'wardrobe', title: '2F方案3·4.2㎡步入式衣帽间(东柜组)', x: firstStage?-1800:-1780, y: 3160, w: firstStage?1850:1950, d: 560, h: 2400, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_lg_disp', kind: 'cabinet', title: '2F起居厅·内推门转角320展示柜', x: -1670, y: 4440, w: 1200, d: 320, h: 2200, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_lg_disp', kind: 'cabinet', title: '2F起居厅·内推门转角320展示柜', x: -1820, y: 4620, w: 1150, d: 320, h: 2200, rot: 180 });
     if(firstStage){
       // Proposed master entrance, not a measured existing jamb.
       addWallSeg(g2F,-1390,3955,-1120,3955,110);
@@ -2928,16 +3264,16 @@ function buildFloor2F(s) {
     }else addFurn(g2F, 2, { id: 'f2_lg_plant', kind: 'plant', title: '2F起居厅·上楼梯正对绿植盆栽区', x: -620, y: 3960, w: 500, d: 500, h: 1200 });
     if (s === 'U') {
       addFurn(g2F, 2, { id: 'f2_sw_tv', kind: 'tv', wallOnly: true, title: '2F夫妻主卧·50寸壁挂电视+暖木隔板(融合版)', x: -140, y: 320, w: 1120, d: 180, h: 1500, rot: -90 });
-      // SE Room in Fusion U: Real bedroom with traditional 1500 bed (per user live request!) + 1400 desk + 43" TV
+      // SE Room in Fusion U: Real bedroom with traditional 1500 bed (per user live request!) + 1400 desk + 43" TV + North Wardrobe facing South!
       addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南房·1500传统大床(响应现场要求)', x: 2560, y: 1650, w: 1550, d: 2060, h: 950, rot: -90 });
       addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南房·1400学习/电竞书桌', x: 620, y: 1200, w: 1400, d: 600, h: 750, rot: 90 });
-      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南房·北墙衣柜+次净衣区', x: 2250, y: 3580, w: 2100, d: 580, h: 2400, rot: 180 });
+      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南房·北墙衣柜+门后次净衣区', x: 2250, y: 3580, w: 2100, d: 580, h: 2400, rot: 0 });
       addFurn(g2F, 2, { id: 'f2_se_tv', kind: 'tv', wallOnly: true, title: '2F东南房·43寸旋转壁挂电视+暖木隔板', x: 480, y: 2680, w: 960, d: 180, h: 1450, rot: 90 });
     } else {
       // 2F Plan 3 exact SE Room: Grand Gaming Study + Guest Room
       addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F方案3·东南大书房1800电竞大书桌', x: 660, y: 1550, w: 1800, d: 700, h: 750, rot: 90 });
       addFurn(g2F, 2, { id: 'f2_se_sofabed', kind: 'sofa', title: '2F方案3·东墙2000电动沙发床(兼客房)', x: 3120, y: 1650, w: 2000, d: 900, h: 820, rot: -90 });
-      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案3·北墙衣柜+门后次净衣区', x: 2350, y: 3580, w: 2200, d: 580, h: 2400, rot: 180 });
+      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案3·北墙衣柜+门后次净衣区', x: 2350, y: 3580, w: 2200, d: 580, h: 2400, rot: 0 });
       addFurn(g2F, 2, { id: 'f2_se_shelf', kind: 'cabinet', title: '2F方案3·南飘窗两侧模型/书架', x: 700, y: 300, w: 800, d: 380, h: 2200, rot: 180 });
     }
   }
@@ -3468,7 +3804,7 @@ function layoutAdvice(u){
  washer:'洗衣设备靠给排水，正面留≥600mm开门检修空间，不占阳台出入口。',utility_basin:'水盆随排水位置布置，柜体须用防潮铝材/多层板，避免水溅向通道。',
  vanity:'镜柜尽量不正对卧床，盆前留出≥650mm站立空间，镜柜内预留吹风机/电动牙刷插座。',toilet:'重视排污坑距（完墙305/400现场实测）与侧向纸巾/喷枪顺手度，不为朝向强移排污口。',
  shower:'干湿分开，长条地漏靠花洒墙找坡，开门不碰马桶与毛巾架。',ac_round:'送风避开久坐直吹，机身两侧留滤网拆洗空间，冷凝排水就近外排。',
- ac_wall:'壁挂室内机贴近外墙窗侧缩短铜管，导风板避开向床头或书桌正上方直吹。',plant:'绿植用于柔化转角，不遮采光、梯口和走道。'};
+ ac_wall:'壁挂室内机贴近外墙窗侧缩短铜管，导风板避开向床头或书桌正上方直吹。',floor_lamp:'落地阅读灯置于沙发扶手角，柔化客厅暗角且不占往返阳台主通道。',robovac:'扫拖基站靠墙角预留10A插座及前方≥800mm回充净空，水箱版上方留提桶换水高度。',plant:'绿植用于柔化转角，不遮采光、梯口和走道。'};
  if(u.id==='f1_mbed')return '父母房以床头有靠、夜间去卫生间少绕行为先，床底配3000K防眩光起夜感应灯带。';
  return common[u.kind]||'优先留出门口和通道，固定物件按现场水电与复尺条件核定。';
 }
@@ -3479,10 +3815,10 @@ function getPieceSpec(u, key){
  if(id==='f1_shoe'||id==='f1_shoe_n'||kd==='arch_shoe')return {cat:'cab',zone:'底部150mm悬空藏灯常穿鞋位 + 下柜3层活动斜插鞋格(约15–18双) + 中部胡桃木圆拱/开放随手台 + 上柜换季鞋盒与雨具区',mat:'ENF级康纯板(门板暖白肤感/内衬胡桃木纹) + 阻尼铰链 + 3000K人体感应灯带',budget:'索菲亚玄关定制预留 ¥3,000–5,000（成品参考：宜家 STÄLL 四门鞋柜 ¥999）',check:'400mm总深建议活动层板微倾安装以兼容43码男鞋；中间壁龛预留五孔插座供烘鞋器/香薰使用。'};
  if(id==='f1_shoe_perp'||id==='f2_800_s')return {cat:'cab',zone:id==='f2_800_s'?'左侧690mm软包换鞋凳(下藏常穿拖鞋架) + 右侧双层四斗翻斗薄鞋柜 + 台面随手托盘':'超薄双层翻斗鞋柜(V型双排鞋斗，可纳12–16双) + 顶部钥匙托盘台面',mat:'白橡木贴面/环保板材 + ABS双排翻斗五金 + 亚麻软包坐垫',budget:'宜家 STÄLL 205.302.30 (¥999) / 门厅定制换鞋柜预留 ¥1,800–3,200',check:'薄柜必须使用防倾倒件固定实墙；复核翻斗打开时过道净宽。'};
  if(id==='f1_long2110')return {cat:'cab',zone:'顶部通长被褥收纳区 + 左侧4层400深家政囤货/叠衣层板 + 右侧独立高挑吸尘器/拖把工具仓',mat:'ENF康纯板 + 一门到顶拉直器 + 165°大角度阻尼铰链 + 竖向感应灯带',budget:'索菲亚走廊超长储物柜定制预留 ¥4,800–7,800',check:'400mm净深按叠放与清洁电器仓深化（不做550正挂衣架），柜内高仓预留吸尘器充电插座。'};
- if(id.includes('wic'))return {cat:'cab',zone:'顶层行李箱/被褥仓 + 中区通长铝合金挂衣杆(长衣+短衣分区) + 底部4组实木抽屉/饰品格 + 层板暗藏灯带',mat:'ENF康纯板橡木纹柜体 + 加厚铝合金挂衣杆 + 托底阻尼导轨',budget:'步入式衣帽间双排柜组 · 单侧定制预留 ¥4,500–7,500（参考：宜家 PAX 组合）',check:'东西双排柜之间须保≥850mm转身换衣通道；南口设暗藏推拉门或门洞收口。'};
+ if(id.includes('wic'))return {cat:'cab',zone:'顶层拉链百纳箱被褥仓 + 中区发光铝合金挂衣杆(实木衣架长衣+短衣分区) + 绒布首饰百宝抽 + 实木抽屉与推拉网篮',mat:'ENF康纯板暖橡木外框背板 + 极窄古铜铝框茶色玻璃柜门 + 黄铜拉手 + 3000K感应灯带',budget:'步入式衣帽间双排柜组 · 单侧定制预留 ¥4,500–7,500（参考：宜家 PAX 组合）',check:'东西双排柜之间须保≥850mm转身换衣通道；南口设暗藏推拉门或门洞收口。'};
  if(kd==='wardrobe'){
-  const hasBook=/书柜/.test(t),hasCoat=/次净衣/.test(t),isSlide=/移门/.test(t)||u.w>=2000&&!hasBook&&!hasCoat;
-  return {cat:'cab',zone:`顶部420mm换季被褥仓 + 左长衣挂区(H1350) + 右短衣挂区(H950) + 3组内抽与金属网篮${hasBook?' + 5层开放暖木书架列(含A4文件位+底抽)':hasCoat?' + 门后开放次净衣挂钩/包包格/底抽':''}`,mat:`ENF级康纯板 + ${isSlide?'双轨静音铝框钢化清玻移门(PAX/GRIMO风)':'肤感拼框平开门+阻尼铰链'} + 3000K竖向感应灯带`,budget:u.w>=2000?'索菲亚定制衣柜预留 ¥5,000–8,500（成品参考：宜家 PAX/GRIMO）':'索菲亚定制衣柜预留 ¥2,800–5,200',check:isSlide?'550–580mm含双轨总深，移门扣减轨道后净深约470mm，下单前核实标准衣架肩宽。':'平开门前须留≥600mm扇形开启净空，避开床头柜与学习椅后退位。'};
+  const hasBook=/书柜/.test(t),hasCoat=/次净衣/.test(t),isSlide=/移门/.test(t);
+  return {cat:'cab',zone:`顶部换季被褥百纳仓 + 发光挂衣杆(实木衣架长短挂衣区) + 绒布分格首饰百宝抽 + 双实木抽屉与网篮${hasBook?' + 5层开放暖木书架列(含A4文件位+底抽)':hasCoat?' + 紧邻房门的开放次净衣挂钩/随手托盘/底抽':''}`,mat:`索菲亚 ENF康纯板暖橡木柜体(含顶封板/踢脚板/企口木背板) + ${isSlide?'双轨肤感暖白拼橡木竖框静音移门':'一门到顶肤感暖白门板+胡桃木拼黄铜长拉手'} + 3000K感应灯带`,budget:u.w>=2000?'索菲亚定制衣柜预留 ¥5,000–8,500（成品参考：宜家 PAX/GRIMO）':'索菲亚定制衣柜预留 ¥2,800–5,200',check:isSlide?'550–580mm含双轨总深，移门扣减轨道后净深约470mm，下单前核实标准衣架肩宽。':'卧室内采用哑光肤感门板避免玻门正照卧床；平开门前预留≥600mm开启净空。'};
  }
  if(id==='f1_side'||id==='f1_side_long'||id==='f2_sw_cab350')return {cat:'cab',zone:u.h<1250?'左双扇长虹玻璃酒水碗碟柜(内置层板+灯带) + 右上开放格 + 右下双抽屉 + 岩板咖啡水吧台面':'下柜封闭储物/鞋物层板 + 中部420高岩板水吧台(管线机/咖啡机/轨道插座) + 上柜长虹玻璃杯具展示区',mat:'白橡木贴面柜体 + 12mm陶瓷岩板台面 + 钢化长虹玻璃门 + 3000K灯带',budget:u.h<1250?'宜家 PRAKTSPORRE 606.633.98 / 水吧边柜参考 ¥1,999–2,999':'定制通高餐边水吧柜 · 预算预留 ¥4,200–7,200',check:'水吧台中部须在泥木阶段预埋专线插座（≥16A/2500W供即热饮水机与咖啡机）及可选4分PE净水管。'};
  if(id==='f1_k_oven')return {cat:'cab',zone:'下柜锅具收纳层板 + 中下600标高嵌入式蒸烤箱(60L级) + 中上紧凑型微蒸烤一体机 + 顶柜烘焙干货仓',mat:'厨房防潮多层板/康纯板 + 耐高温散热背腔 + 304不锈钢拉手',budget:'欧派高柜定制 + 嵌入式蒸烤电器参考 ¥4,500–8,200（参考：宜家 FRILLESBO）',check:'电器高柜背部须留≥50mm散热风道直通顶封板透气孔，每台蒸烤电器独立预留16A三孔插座于相邻柜格。'};
@@ -3511,8 +3847,10 @@ function getPieceSpec(u, key){
   const isSink=t.includes('水槽');
   return {cat:'app',zone:isSink?'540×440mm台下/台中不锈钢大单槽 + 沥水盘碗架 + 厨下米家1200G反渗透净水器(配双出水龙头) + 右侧实墙海尔云溪16L恒温燃气热水器':'双眼5.2kW钢化黑玻燃气灶 + 灶下双层304不锈钢碗碟锅具拉篮 + 墙面挂杆 + 海尔侧吸式油烟机(CXW-219-C1908) + 两侧防潮吊柜',mat:'欧派防潮柜体 + 15mm石英石抗污台面(含前后挡水) + 304不锈钢水槽五金',budget:isSink?'欧派地柜分摊 + 宜家 VRESJÖN水槽 (¥1,189) + ÄLMAREN龙头 (¥499) + 海尔16L燃热 (¥3,299) + 可选1200G净水':'欧派地柜吊柜定制(全厨预留 ¥10,000–18,000) + 海尔侧吸油烟机 (¥2,499) + 5.2kW燃气灶 (¥999)',check:isSink?'16L强排燃气热水器须装于非北窗实墙垛，同轴不锈钢排烟管穿外墙直排室外，水槽下预留净水器与小厨宝防溅插座。':'真实燃气灶面板多为720–760×420mm，开孔尺寸须拿实物说明书交台面厂家加工；核对公共烟道止逆阀密封。'};
  }
- if(kd==='fridge')return {cat:'app',zone:id==='f1_freezer'?'全高定制柜体隐形内嵌立式冷柜/零食冰箱 + 顶部干货仓 + 背部通风散热槽':u.w>=880?'左冷冻右冷藏大容量对开门分区 + 钢化玻璃层架 + 果蔬保湿抽屉 + 变频风冷无霜系统':u.w>=1000?'左侧独立三门制冰冰箱(303L) + 右侧450宽双层抽拉碗篮电饭煲餐厨辅助柜':'三门风冷无霜冰箱(冷藏+变温制冰+冷冻抽屉)',mat:u.w>=880?'黑晶镜面/星缎灰金属面板 + 环保抗菌内胆':'星锻银/极地白面板 + 钢化玻璃搁架',budget:u.w>=880?'小米米家对开门636L / 十字双开冰箱 · 参考 ¥2,699–4,299':'米家精巧装Pro三门303L制冰版 BCD-303WMSA · 预算预留 ¥2,400–3,200',check:'非零嵌独立式冰箱左右及背部须按厂家要求预留50–100mm散热缝，柜门开启>90°须避开门洞墙垛。'};
- if(kd==='washer')return {cat:'app',zone:'10kg直驱变频滚筒内筒 + 智能洗涤剂自动投放仓 + 大视窗防烫玻门 + 顶部藤编脏衣篓/洗护用品位(1F阳台可升级洗烘叠放塔)',mat:'钛空灰防锈箱体 + 不锈钢激光焊接内筒 + 钢化视窗门',budget:'海尔云溪376直驱10kg洗衣机 XQG100-BD14376LU1 (预留 ¥3,000–3,800；加配376热泵干衣机预留 ¥4,000–4,800)',check:'全机含门总深约585–621mm，背后进水角阀与地漏存水弯不得顶住机身背部，建议做嵌入式洗衣机专用地漏。'};
+ if(kd==='fridge')return {cat:'app',zone:id==='f1_freezer'?'全高定制木饰面隐形高柜内嵌立式冷柜 + 上下散热百叶槽 + 4层抽屉式冷冻分格':u.w>=880&&u.w<1050?'上对开双门冷藏室(3层蓝边玻璃架+果蔬双抽+双门侧饮料瓶架) + 下对开四抽变温冷冻室 + 十字3000K感应拉手灯与触控数显屏':u.w>=1050?'左侧独立三门制冰冰箱(冷藏平开门+中层抽拉制冰变温室+下层深冷抽屉) + 右侧450宽双抽碗篮电饭煲餐厨柜':'三门风冷无霜制冰冰箱(上冷藏门+中抽拉变温制冰室+下深冷抽屉)',mat:u.w>=880&&u.w<1050?'拉丝星缎钛灰/冰羽银金属面板 + 银离子多风道抗菌内胆':'星缎银拉丝面板 + 钢化玻璃搁架 + 环保抗菌内胆',budget:u.w>=880&&u.w<1050?'小米米家十字四门平嵌606L / 对开门636L冰箱 · 参考 ¥2,699–4,299':'米家精巧装Pro三门303L制冰版 BCD-303WMSA · 预算预留 ¥2,400–3,200',check:'平嵌款注意底部前置散热与90°直角开门不碰厨房移门框；非零嵌款左右及背部预留50–100mm散热缝。'};
+ if(kd==='washer')return {cat:'app',zone:u.h>1400?'索菲亚阳台防潮家政高柜壳 + 下层10kg直驱滚筒洗衣机 + 中部抽拉实木叠衣板 + 上层10kg双擎热泵干衣机 + 顶层洗护收纳格':'10kg直驱变频滚筒内筒 + 智能洗涤剂自动投放仓 + 大视窗防烫玻门 + 顶部藤编脏衣篓',mat:'钛空灰防锈箱体 + 不锈钢激光焊接内筒 + 阳台防潮柜体板材',budget:u.h>1400?'海尔云溪376洗衣机(¥3,000–3,800) + 376双擎热泵干衣机(¥4,000–4,800) + 叠放连接架(¥300–600) + 阳台柜壳':'海尔云溪376直驱10kg滚筒洗衣机 XQG100-BD14376LU1 · 预算预留 ¥3,000–3,800',check:'全机含门总深约585–621mm，背后角阀与地漏不得顶住机身背部，叠放塔须用原厂专用连接架锁固。'};
+ if(kd==='floor_lamp')return {cat:'furn',zone:'暖木实心白蜡木灯杆 + 中段随手茶杯圆托盘 + 黄铜拉绳开关 + 3000K百褶亚麻柔光灯罩（可联动顶部“💡 开灯”暖光夜景模式）',mat:'实心白蜡木清漆灯柱 + 拉丝黄铜灯头五金 + 高透光棉麻百褶灯罩（配全屋欧普天境吸顶灯与罗格朗地脚灯）',budget:'客厅暖木落地灯参考 ¥249–499（全屋客卧欧普天境主灯预留 ¥400–1,000/盏 + 罗格朗逸景感应地脚灯 ¥120–260/只）',check:'全屋照明建议采用2700K–3500K低眩光高显色(Ra≥95)光源，父母房与楼梯间保留双控及夜间感应柔光。'};
+ if(kd==='robovac')return {cat:'app',zone:'自动集尘洗烘拖布全能水箱版基站 + 清水箱/污水箱提手仓 + 激光导航圆形扫拖主机（可随“开柜门”滑出）',mat:'抗污珠光白ABS机身 + 银灰顶盖饰板 + LDS激光雷达模组',budget:'米家扫拖机器人 M40S 水箱版（OV31CN）· 预算预留 ¥2,400–3,200 / 台',check:'水箱版无需改上下水管，但基站上方须留≥420mm开盖提水桶净空，前方留800mm回充扇区。'};
  if(kd==='utility_basin')return {cat:'app',zone:'一体加厚陶瓷搓衣板深水盆 + 冷热单把龙头 + 底部防潮铝合金双门清洁柜(收纳洗衣液/水桶) + 侧挂毛巾杆',mat:'高温玻化抗菌陶瓷盆 + 全铝合金防水防晒柜体 + 304不锈钢下水',budget:'阳台/露台防潮搓衣盆家政柜组合 · 参考 ¥899–1,580（或宜家 VRESJÖN窄槽+定制柜）',check:'2F北露台室外点位冬季须做给水管防冻保温伴热包裹，排水接入雨水/废水合规立管（严禁混排错接）。'};
  if(kd==='vanity')return {cat:'app',zone:'上部智能除雾三门美妆镜柜(双层玻璃搁板+隐藏牙刷/吹风机充电位+底藏灯带) + 一体防溅陶瓷盆 + 下部U型避让虹吸管双抽屉',mat:'太空铝/多层防潮实木柜体 + 高温陶瓷一体盆 + 高清无铜防雾银镜 + 阻尼导轨',budget:'九牧 A2750 铝合金浴室柜+镜柜套装 (预留 ¥1,400–2,500) + 九牧32680单孔龙头 (¥250–400)',check:'建议改墙排下水释放底部抽屉储物空间；镜柜背板上方预留灯线及盒内五孔插座。'};
  if(kd==='toilet')return {cat:'app',zone:'双旋虹吸超漩冲水座便器 + 缓降抗菌盖板 + 侧墙枪灰手机置物纸巾架 + 伴侣高压妇洗喷枪',mat:'高温微晶抗污釉面全管道施釉陶瓷 + 304不锈钢角阀软管 + 枪灰铜质喷枪',budget:'九牧 T3 双旋虹吸连体马桶 11396KD · 预算预留 ¥800–1,200 / 台',check:'贴砖完成后实测排污管中心至完墙坑距(精确选择305mm或400mm型号)，马桶侧后方预留防水带盖五孔插座供日后升级智能盖。'};
@@ -3589,6 +3927,6 @@ if(!detailR){detailR=createRenderer();detailR.setPixelRatio(Math.min(2,devicePix
  stage.onpointerdown=e=>{pt=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)};
  stage.onpointermove=e=>{if(!pt)return;dtYaw-=(e.clientX-pt[0])*.014;dtPitch=Math.max(-.9,Math.min(1.45,dtPitch+(e.clientY-pt[1])*.012));pt=[e.clientX,e.clientY];dtDraw()};stage.onpointerup=stage.onpointercancel=()=>pt=null;
  stage.onwheel=e=>{e.preventDefault();dtZoom=Math.max(.52,Math.min(1.85,dtZoom*(e.deltaY>0?1.08:.92)));dtDraw()};}
-detailR.setSize(stage.clientWidth,stage.clientHeight);dtScene=new THREE.Scene();dtScene.background=new THREE.Color(0xf3f0e9);dtScene.add(new THREE.HemisphereLight(0xfff9ee,0xb6afa2,.96));const light=new THREE.DirectionalLight(0xfff5e4,.90);light.position.set(3,5,4);dtScene.add(light);const rim=new THREE.DirectionalLight(0xeaf2ff,.44);rim.position.set(-3.5,2.5,-4);dtScene.add(rim);dtObj=obj.clone(true);dtObj.position.set(0,0,0);dtObj.rotation.set(0,0,0);dtDoorsOpen=!!state.doorsOpen;dtHasDoors=applyDoorState(dtObj,false);const box=new THREE.Box3().setFromObject(dtObj),ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());dtObj.position.sub(ctr);if(dtDoorsOpen)applyDoorState(dtObj,true);dtScene.add(dtObj);dtSize=Math.max(size.x,size.y,size.z);dtZoom=1;dtCam=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.01,100);dtYaw=.53;dtPitch=.30;const u=obj.userData,sp=getPieceSpec(u,k);document.querySelector('#dtTitle').textContent=`${u.title}（${u.w}×${u.d}×${u.h}mm）`;const btn=document.querySelector('#dtDoorBtn');if(btn){btn.hidden=dtHasDoors===0;btn.textContent=dtDoorsOpen?'🚪 关上柜门/抽屉':'🚪 开柜门看内部';btn.classList.toggle('active',dtDoorsOpen);}document.querySelector('#dtSpecNote').textContent=`内部构造：${sp.zone} ｜ 材质：${sp.mat}（拖动旋转 / 滚轮缩放）`;dtDraw();}
+detailR.setSize(stage.clientWidth,stage.clientHeight);dtScene=new THREE.Scene();dtScene.background=new THREE.Color(0xf3f0e9);dtScene.add(new THREE.HemisphereLight(0xfff9ee,0xb6afa2,.96));const light=new THREE.DirectionalLight(0xfff5e4,.90);light.position.set(3,5,4);dtScene.add(light);const rim=new THREE.DirectionalLight(0xeaf2ff,.44);rim.position.set(-3.5,2.5,-4);dtScene.add(rim);dtObj=obj.clone(true);dtObj.traverse(n=>{if(n.userData&&n.userData.sceneOnlyWallAnchor)n.visible=false;});dtObj.position.set(0,0,0);dtObj.rotation.set(0,0,0);dtDoorsOpen=!!state.doorsOpen;dtHasDoors=applyDoorState(dtObj,false);const box=new THREE.Box3().setFromObject(dtObj),ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());dtObj.position.sub(ctr);if(dtDoorsOpen)applyDoorState(dtObj,true);dtScene.add(dtObj);dtSize=Math.max(size.x,size.y,size.z);dtZoom=1;dtCam=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.01,100);dtYaw=.53;dtPitch=.30;const u=obj.userData,sp=getPieceSpec(u,k);document.querySelector('#dtTitle').textContent=`${u.title}（${u.w}×${u.d}×${u.h}mm）`;const btn=document.querySelector('#dtDoorBtn');if(btn){btn.hidden=dtHasDoors===0;btn.textContent=dtDoorsOpen?'🚪 关上柜门/抽屉':'🚪 开柜门看内部';btn.classList.toggle('active',dtDoorsOpen);}document.querySelector('#dtSpecNote').textContent=`内部构造：${sp.zone} ｜ 材质：${sp.mat}（拖动旋转 / 滚轮缩放）`;dtDraw();}
 </script><script>(()=>{const sel=document.querySelector('#qRoom');for(const b of document.querySelectorAll('#roomListPanel [data-rk]'))sel.add(new Option(b.dataset.rk==='bird'?'全屋总览':b.querySelector('strong').textContent,b.dataset.rk));for(const [v,t] of [['stairs1','一楼楼梯'],['stairs2','二楼梯口'],['entry','大门入口']])sel.add(new Option(t,v));sel.onchange=()=>sel.value==='entry'?visitEntry():focusRoom(sel.value);const btn=document.querySelector('#qToggle');btn.onclick=()=>{const simple=document.body.classList.toggle('quietView');btn.textContent=simple?'更多工具':'返回简洁视图';btn.setAttribute('aria-expanded',String(!simple));if(simple){document.body.classList.remove('drawer-open');const k=document.querySelector('#roomListPanel .active')?.dataset.rk;if(k)sel.value=k;}requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));};})();</script></body>
 </html>
