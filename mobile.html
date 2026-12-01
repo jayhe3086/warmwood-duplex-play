@@ -11,7 +11,7 @@
 <link rel="icon" href="data:,">
 <title>暖木复式 · 手机3D看房与全屋深化台</title>
 <script src="meshes.js"></script>
-<script src="pieces.js?v=20261130e"></script>
+<script src="pieces.js?v=20261201a"></script>
 <script src="three.min.js"></script>
 <style>
   :root {
@@ -850,7 +850,7 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
     const cap = new THREE.Mesh(new THREE.BoxGeometry(len + 0.004, 0.025, th + 0.006), matStd(PAL.wallCut, 0.5));
     cap.position.y = h + 0.012;
     holder.add(body, cap);
-  } else if (['window','sliding','door','bathDoor'].includes(kind)) {
+  } else if (['window','sliding','door','bathDoor','bathSlide'].includes(kind)) {
     holder.name='opening-'+kind;
     const alloy=matStd(0x4e534f,.34,.52), oak=matStd(0xb58d67,.54,.03), trim=matStd(0x886849,.52,.04), frost=matStd(0xd6e1dc,.46,.10,.76);
     if(!renderer||!renderer.isSoftware){
@@ -892,46 +892,45 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
         block(.034,H,fd,sgn*(len-.034)/2,(sill+head)/2,0,sysAlu);
         if(!isKitSld)block(.012,H,fd+.002,sgn*(len-.034)/2,(sill+head)/2,0,pa66);
       }
-      const addHollowGlazing=(par,gw,gh,gz,dbl=true)=>{
+      const addHollowGlazing=(par,gw,gh,gy,gz,dbl=true)=>{
         const bT=.010, gD=dbl?.018:.008;
         for(const sy of [-1,1]){
-          blockTo(par,gw,bT,gD,0,sy*(gh-bT)/2,gz,spacer);
-          blockTo(par,gw+.008,.006,gD+.006,0,sy*(gh+.004)/2,gz,epdm);
+          blockTo(par,gw,bT,gD,0,gy+sy*(gh-bT)/2,gz,spacer);
+          blockTo(par,gw+.008,.006,gD+.006,0,gy+sy*(gh+.004)/2,gz,epdm);
         }
         for(const sx of [-1,1]){
-          blockTo(par,bT,gh-.020,gD,sx*(gw-bT)/2,0,gz,spacer);
-          blockTo(par,.006,gh+.008,gD+.006,sx*(gw+.004)/2,0,gz,epdm);
+          blockTo(par,bT,gh-.020,gD,sx*(gw-bT)/2,gy,gz,spacer);
+          blockTo(par,.006,gh+.008,gD+.006,sx*(gw+.004)/2,gy,gz,epdm);
         }
         if(dbl){
-          blockTo(par,gw-.008,gh-.008,.004,0,0,gz-.008,glMat);
-          blockTo(par,gw-.008,gh-.008,.004,0,0,gz+.008,glMat);
+          blockTo(par,gw-.008,gh-.008,.004,0,gy,gz-.008,glMat);
+          blockTo(par,gw-.008,gh-.008,.004,0,gy,gz+.008,glMat);
         }else{
-          blockTo(par,gw-.006,gh-.006,.005,0,0,gz,glMat);
+          blockTo(par,gw-.006,gh-.006,.005,0,gy,gz,glMat);
         }
       };
       for(let i=0;i<n;i++){
         const x=-len/2+pw*(i+.5), z=win?0:(isKitSld?(i-1)*.026:(i%2-.5)*.046);
-        const isOperable=win?(n===1||i===0||i===n-1):(isKitSld?i>0:(i%2===0));
+        const isOperable=win?(n===1||(!bal&&i===0)||i===n-1):(isKitSld?i>0:(i%2===0));
         const fw=isKitSld?.024:.038, sd=isKitSld?.032:.058;
         const gw=Math.max(.08,pw-fw*2-.006), gh=Math.max(.12,H-fw*2-.024);
         if(win&&isOperable&&pw>.42){
-          block(gw,gh,.003,x,(sill+head)/2,-.026,meshMat);
-          const hSign=(i===0&&n>1)?-1:1;
+          const tiltSign=(y1<0&&y2<0)?-1:1, shH=H-.022, cyS=shH/2;
+          block(gw,gh,.003,x,(sill+head)/2,-tiltSign*.026,meshMat);
           const piv=new THREE.Group();
-          piv.position.set(x+hSign*(pw/2-.018),(sill+head)/2,z);
-          piv.userData={cabRole:'swing',openRotY:hSign*.38};
+          piv.position.set(x,sill+.011,z);
+          piv.userData={cabRole:'tilt',openRotX:tiltSign*.055};
           holder.add(piv);
-          const cx=-hSign*(pw/2-.018);
           for(const side of [-1,1]){
-            blockTo(piv,fw,H-.022,sd,cx+side*(pw-fw)/2,0,0,sysAlu);
-            blockTo(piv,.012,H-.022,sd+.002,cx+side*(pw-fw)/2,0,0,pa66);
+            blockTo(piv,fw,shH,sd,side*(pw-fw)/2,cyS,0,sysAlu);
+            blockTo(piv,.012,shH,sd+.002,side*(pw-fw)/2,cyS,0,pa66);
           }
-          for(const sy of [-1,1])blockTo(piv,pw-.008,fw,sd,cx,sy*(H-.022-fw)/2,0,sysAlu);
-          addHollowGlazing(piv,gw,gh,0,true);
-          for(const hy of [-gh*.38,gh*.38])blockTo(piv,.012,.065,.014,cx+hSign*(pw/2-.010),hy,.028,railSt);
-          const hx=cx-hSign*(pw/2-.026), hy=-H*.10;
-          blockTo(piv,.020,.128,.014,hx,hy,.033,handleMat);
-          blockTo(piv,.016,.112,.026,hx,hy-.024,.048,handleMat);
+          for(const sy of [-1,1])blockTo(piv,pw-.008,fw,sd,0,cyS+sy*(shH-fw)/2,0,sysAlu);
+          addHollowGlazing(piv,gw,gh,cyS,0,true);
+          for(const hx0 of [-gw*.36,gw*.36])blockTo(piv,.048,.012,.014,hx0,.010,tiltSign*.028,railSt);
+          const hSide=(i===0&&n>1)?1:-1, hx=hSide*(pw/2-.026), hy=cyS-H*.08;
+          blockTo(piv,.020,.128,.014,hx,hy,tiltSign*.033,handleMat);
+          blockTo(piv,.016,.112,.024,hx,hy+.024,tiltSign*.046,handleMat);
         }else{
           const pGrp=new THREE.Group();
           pGrp.position.set(x,(sill+head)/2,z);
@@ -945,7 +944,7 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
             if(!isKitSld)blockTo(pGrp,.012,H-.020,sd+.002,side*(pw-fw)/2,0,0,pa66);
           }
           for(const sy of [-1,1])blockTo(pGrp,pw,fw,sd,0,sy*(H-.020-fw)/2,0,sysAlu);
-          addHollowGlazing(pGrp,gw,gh,0,!isKitSld);
+          addHollowGlazing(pGrp,gw,gh,0,0,!isKitSld);
           if(!win&&isOperable&&pw>.42){
             const hx=(i===0?-1:1)*(pw/2-.042);
             for(const sz of [-1,1]){
@@ -955,27 +954,41 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
           }
         }
       }
+    }else if(kind==='bathSlide'){
+      const slideDir=(archMeta&&archMeta.slideDir)||1, trackSide=(archMeta&&archMeta.trackSide)||-1;
+      for(const sign of [-1,1])block(.036,h,.098,sign*(len-.036)/2,h/2,0,alloy);
+      block(len*1.86,.050,.048,slideDir*len*.43,h-.025,trackSide*.054,alloy);
+      const W=len-.020, H=h-.054, sl=new THREE.Group();
+      sl.position.set(0,H/2+.006,trackSide*.052);
+      sl.userData={cabRole:'winSlide',closedX:0,openX:slideDir*(W*.84)};
+      holder.add(sl);
+      for(const sign of [-1,1])blockTo(sl,.042,H,.034,sign*(W-.042)/2,0,0,alloy);
+      for(const sy of [-1,1])blockTo(sl,W,.046,.034,0,sy*(H-.046)/2,0,alloy);
+      blockTo(sl,W-.084,H-.092,.014,0,0,0,frost);
+      for(const z of [-1,1])blockTo(sl,.018,.22,.014,-slideDir*(W*.36),-.04,z*.022,alloy);
     }else{const bath=kind==='bathDoor',finish=bath?alloy:trim;
       for(let sign of [-1,1])block(.046,h,.108,sign*(len-.046)/2,h/2,0,finish);
       block(len,.048,.108,0,h-.024,0,finish);
       const W=len-.096, H=h-.062;
+      const hs=(archMeta&&archMeta.hingeSide)||-1, swSign=(archMeta&&archMeta.swingSign)||1;
       const leaf=new THREE.Group();
-      leaf.position.set(-W/2,H/2+.008,0);
-      leaf.userData={cabRole:'swing',openRotY:.72};
+      leaf.position.set(hs*W/2,H/2+.008,0);
+      leaf.userData={cabRole:'swing',openRotY:swSign*.76};
       holder.add(leaf);
-      const lx=W/2;
+      const lx=-hs*W/2;
       if(bath){
         for(let sign of [-1,1])blockTo(leaf,.044,H,.042,lx+sign*(W-.044)/2,0,0,alloy);
         for(let sy of [-1,1])blockTo(leaf,W,.048,.042,lx,sy*(H-.048)/2,0,alloy);
         blockTo(leaf,W-.088,H-.096,.016,lx,0,0,frost);
       }else{
         blockTo(leaf,W,H,.045,lx,0,0,oak);
-        for(let z of [-.024,.024])blockTo(leaf,.008,H-.08,.004,lx-W*.26,0,z,trim);
+        for(let z of [-.024,.024])blockTo(leaf,.008,H-.08,.004,lx+hs*W*.26,0,z,trim);
       }
-      for(const hy of [-H*.36,0,H*.36])blockTo(leaf,.012,.075,.018,.006,hy,.024,alloy);
+      for(const hy of [-H*.36,0,H*.36])blockTo(leaf,.012,.075,.018,-hs*.006,hy,.024,alloy);
+      const handleX=lx-hs*W*.36;
       for(let z of [-1,1]){
-        blockTo(leaf,.044,.112,.014,lx+W*.36,-.03,z*.028,alloy);
-        blockTo(leaf,.118,.018,.022,lx+W*.36-.042,-.014,z*.048,alloy);
+        blockTo(leaf,.044,.112,.014,handleX,-.03,z*.028,alloy);
+        blockTo(leaf,.118,.018,.022,handleX+hs*.042,-.014,z*.048,alloy);
       }
     }
   } else if (kind === 'parapet') {
@@ -1317,6 +1330,7 @@ function applyDoorState(root, open) {
     else if (r === 'awnCloth') o.scale.set(1, open ? 0.22 : 1, open ? 0.10 : 1);
     else if (r === 'awnFront') { const p = open ? o.userData.retPos : o.userData.extPos; o.position.set(p[0], p[1], p[2]); }
     else if (r === 'winSlide') o.position.x = open ? o.userData.openX : o.userData.closedX;
+    else if (r === 'winSlideZ') o.position.z = open ? o.userData.openZ : o.userData.closedZ;
     else if (r === 'slide') {
       o.position.x = open ? o.userData.openX : o.userData.closedX;
       o.traverse(m => {
@@ -1658,7 +1672,7 @@ function addFurn(parent, fl, spec) {
         }
         const bp = new THREE.Mesh(softBox(0.38, 0.138, 0.015, 0.006), matStd(steel, 0.38, 0.24));
         bp.position.set(0, 0.735, -0.155); bp.rotation.x = -0.12; bp.castShadow = true; cg.add(bp);
-        cg.position.set(Math.cos(a) * (r + 0.24), 0, Math.sin(a) * (r + 0.24));
+        cg.position.set(Math.cos(a) * (r + 0.14), 0, Math.sin(a) * (r + 0.14));
         cg.rotation.y = -Math.PI / 2 - a;
         curGrp.add(cg);
       }
@@ -1684,7 +1698,7 @@ function addFurn(parent, fl, spec) {
         disc(0.095, 0.095, 0.012, px, hm + 0.010, pz, 0xfaf8f4, 0.22, 0.06, 20, 1.12);
         disc(0.020, 0.020, 0.034, px - Math.sin(a) * 0.09, hm + 0.020, pz + Math.cos(a) * 0.09, 0xf2eee6, 0.26, 0.05, 12);
         const ch = solid('SheenChair', 0.42, 0.81, 0.42);
-        ch.position.set(Math.cos(a) * (r + 0.22), 0, Math.sin(a) * (r + 0.22));
+        ch.position.set(Math.cos(a) * (r + 0.11), 0, Math.sin(a) * (r + 0.11));
         ch.rotation.y = -Math.PI / 2 - a;
         curGrp.add(ch);
       }
@@ -1784,7 +1798,7 @@ function addFurn(parent, fl, spec) {
           });
         }
       }
-    } else if (id === 'f1_shoe_perp' || id === 'f2_800_s') {
+    } else if (id === 'f1_shoe_perp' || id === 'f2_800_s' || id === 'f2_800_n') {
       // IKEA STÄLL oak tilt-out shoe cabinet with hollow V-hoppers & shoes inside (+ cushioned bench for f2_800_s) (shoe.webp)
       const hasBench = (id === 'f2_800_s'), bw = hasBench ? wm * 0.42 : 0, cw = wm - bw, cx0 = hasBench ? bw / 2 : 0;
       if (hasBench) {
@@ -1877,13 +1891,13 @@ function addFurn(parent, fl, spec) {
           disc(0.026, 0.026, 0.085, g * (wm * 0.16), 1.32 + 0.045, -0.01, 0xe0f2fe, 0.12, 0.20, 12, 1.15);
           rbox(0.06, 0.16, dm * 0.52, g * (wm * 0.15), 1.30 + topH * 0.50 + 0.09, -0.01, g % 2 ? 0xd8d0c2 : 0x8b988c, 0.006, 0.65);
         }
-        const nb = Math.max(2, Math.round(wm / 0.48)), dw = (wm - 0.03) / nb;
+        const nb = Math.max(2, Math.round(wm / 0.36)), dw = (wm - 0.03) / nb;
         for (let i = 0; i < nb; i++) {
           const dx = -wm / 2 + 0.015 + (i + 0.5) * dw, hs = i % 2 === 0 ? -1 : 1;
           makeSwingDoor(hs, dx, 0.465, z - 0.008, dw, lx => {
             woodBox(dw - 0.010, 0.76, 0.020, lx, 0, 0, oak, 0.004, 0.48);
             rod(lx - hs * dw * 0.34, 0.24, 0.008, lx - hs * dw * 0.34, 0.24, 0.024, 0.009, 0.009, walnut, 0.45);
-          });
+          }, 0.82);
           const udy = 1.30 + topH / 2, udh = topH - 0.032;
           makeSwingDoor(hs, dx, udy, z - 0.008, dw, lx => {
             for (const sx of [-1, 1]) woodBox(0.034, udh, 0.020, lx + sx * (dw / 2 - 0.019), 0, 0, oak, 0.003, 0.48);
@@ -1891,7 +1905,7 @@ function addFurn(parent, fl, spec) {
             const gl = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.068, udh - 0.064, 0.008), reedMat);
             gl.position.set(lx, 0, 0); curGrp.add(gl);
             rod(lx - hs * dw * 0.34, -udh * 0.28, 0.008, lx - hs * dw * 0.34, -udh * 0.12, 0.008, 0.007, 0.007, walnut, 0.45);
-          });
+          }, 0.82);
         }
       }
     } else if (id.includes('wic')) {
@@ -1941,7 +1955,7 @@ function addFurn(parent, fl, spec) {
           disc(0.048, 0.048, 0.11, (idx % 2 ? -1 : 1) * wm * 0.24, base + 0.055, 0.01, idx % 2 ? 0xd9d2c5 : 0xb59876, 0.4, 0.05, 14, 0.65);
         }
       });
-    } else if (id === 'f1_shoe_n' || id === 'f1_shoe' || id === 'f2_800_n') {
+    } else if (id === 'f1_shoe_n' || id === 'f1_shoe') {
       // Tall entryway shoe & parcel cabinet with hollow shoe shelves, bottom LED slipper recess, oak mid-niche & swinging doors
       addBox(wm - 0.04, 0.14, dm - 0.08, 0, 0.07, -0.03, 0x2d2b28, 1, 0.75);
       ledStrip(wm - 0.06, 0.012, 0.024, 0, 0.142, z - 0.045, 0xfef0b8, 0xf59e0b, 0.6);
@@ -2102,7 +2116,7 @@ function addFurn(parent, fl, spec) {
       // - Walk-in Closet (wic): Boutique slim dark-bronze aluminum frame + warm tea-amber glass
       // - Sliding Wardrobe (移门): Dual-track matte-cream doors with warm-oak vertical finger-pull stiles
       // - Bedroom Custom Wardrobe: Sofia ENF floor-to-ceiling matte-cream micro-bevel Shaker doors + slim walnut/brass long pulls (NO bedroom mirror/glass glare!)
-      const nb = isSliding ? Math.max(2, Math.round(mw / 0.82)) : Math.max(2, Math.round(mw / 0.48));
+      const nb = isSliding ? Math.max(2, Math.round(mw / 0.82)) : (isWic ? Math.max(4, Math.ceil(mw / 0.40)) : Math.max(2, Math.round(mw / 0.48)));
       const dw = (mw - 0.012) / nb, dh = bodyTop - toeH - 0.008, dy = toeH + 0.004 + dh / 2;
       if (isSliding) {
         addBox(mw, 0.022, 0.038, mx0, bodyTop - 0.011, z - 0.016, 0xb8b2a6, 1, 0.32, 0.55);
@@ -2127,7 +2141,7 @@ function addFurn(parent, fl, spec) {
             const gp = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.050, dh - 0.050, 0.008), teaGlass);
             gp.position.set(lx, 0, 0); curGrp.add(gp);
             rod(lx - hs * dw * 0.39, -0.36, 0.016, lx - hs * dw * 0.39, 0.36, 0.016, 0.006, 0.006, brass, 0.25, 0.85);
-          }, 1.05);
+          }, 0.94);
         }
       } else {
         for (let i = 0; i < nb; i++) {
@@ -2290,8 +2304,8 @@ function addFurn(parent, fl, spec) {
     spShape.absarc(0, archCy, archR, 0, Math.PI, false); spShape.closePath();
     const spMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(spShape, { depth: 0.042, bevelEnabled: false, curveSegments: 28 }), matStd(cream, 0.48));
     spMesh.position.z = z - 0.042; spMesh.castShadow = spMesh.receiveShadow = true; curGrp.add(spMesh);
-    const soffit = new THREE.Mesh(new THREE.CylinderGeometry(archR, archR, dm - 0.04, 24, 1, true, 0, Math.PI), matStd(wal, 0.48));
-    soffit.material.side = THREE.DoubleSide; soffit.rotation.set(Math.PI / 2, 0, -Math.PI / 2); soffit.position.set(0, archCy, -0.01); curGrp.add(soffit);
+    const soffit = new THREE.Mesh(new THREE.CylinderGeometry(archR, archR, dm - 0.064, 28, 1, true, -Math.PI / 2, Math.PI), matStd(wal, 0.48));
+    soffit.material.side = THREE.DoubleSide; soffit.rotation.set(-Math.PI / 2, 0, 0); soffit.position.set(0, archCy, -0.01); curGrp.add(soffit);
     ledStrip(archW * 0.62, 0.008, 0.016, 0, archCy + archR - 0.015, 0.01);
     disc(0.065, 0.065, 0.028, -0.10, 1.002, 0.02, 0xf2ede3, 0.35, 0.05, 18, 1.15);
     disc(0.028, 0.028, 0.09, 0.14, 1.032, -0.02, 0xd8cfc0, 0.3, 0.1, 14, 0.7);
@@ -2688,7 +2702,7 @@ function addFurn(parent, fl, spec) {
     addBox(wm - 0.03, 0.08, dm - 0.065, 0, 0.04, -0.022, 0x2b2d30, 1, 0.75);
     hollowShell(0, 0.08, 0.86, wm, dm - 0.024, -0.012, ivory, 0xe2ddd2, false, false);
     rbox(wm, 0.046, 0.020, 0, 0.918, -z + 0.010, stone, 0.003, 0.28);
-    const nb = Math.max(3, Math.round(wm / 0.55)), bw = (wm - 0.024) / nb;
+    const nb = spec.sink ? 4 : Math.max(3, Math.round(wm / 0.55)), bw = (wm - 0.024) / nb;
     for (let i = 0; i < nb; i++) {
       const bx = -wm / 2 + 0.012 + (i + 0.5) * bw, isCenterHob = spec.hob && i === Math.floor(nb / 2), hs = i % 2 === 0 ? -1 : 1;
       if (i > 0) addBox(0.016, 0.75, dm - 0.06, -wm / 2 + 0.012 + i * bw, 0.47, -0.015, ivory, 1, 0.52);
@@ -2702,10 +2716,10 @@ function addFurn(parent, fl, spec) {
             rod(bx - bw * 0.32, dy + 0.12, z + 0.014, bx + bw * 0.32, dy + 0.12, z + 0.014, 0.007, 0.007, steel, 0.24, 0.82);
           });
         }
-      } else if (i === nb - 1) {
+      } else if (i === nb - 1 || (spec.hob && i === 0)) {
         for (let r = 0; r < 3; r++) {
           const dy = 0.10 + (r + 0.5) * 0.248;
-          makeDrawer(0.22, () => {
+          makeDrawer(0.20, () => {
             rbox(bw - 0.010, 0.236, 0.020, bx, dy, z - 0.008, ivory, 0.004, 0.48);
             rbox(bw - 0.08, 0.16, 0.008, bx, dy, z + 0.002, 0xe8e4da, 0.002, 0.52);
             addBox(bw - 0.05, 0.12, dm * 0.68, bx, dy - 0.02, -0.02, 0xded9ce, 1, 0.58);
@@ -2719,7 +2733,7 @@ function addFurn(parent, fl, spec) {
           rbox(bw - 0.09, 0.64, 0.008, lx, 0, 0.009, 0xe8e4da, 0.002, 0.52);
           const hx = lx - hs * bw * 0.34;
           rod(hx, 0.19, 0.018, hx, 0.31, 0.018, 0.006, 0.006, 0x7d838a, 0.3, 0.78);
-        });
+        }, 0.90);
       }
     }
     if (spec.sink) {
@@ -2812,7 +2826,7 @@ function addFurn(parent, fl, spec) {
             rbox(sideW - 0.012, 0.68, 0.020, lx, 0, 0, ivory, 0.004, 0.48);
             rbox(sideW - 0.08, 0.58, 0.008, lx, 0, 0.009, 0xe8e4da, 0.002, 0.52);
             rod(lx - s * sideW * 0.34, -0.24, 0.016, lx - s * sideW * 0.34, -0.12, 0.016, 0.006, 0.006, 0x7d838a, 0.3, 0.78);
-          });
+          }, 0.82);
         }
       }
     }
@@ -2896,31 +2910,76 @@ function addFurn(parent, fl, spec) {
     rod(wm * 0.58, 0.52, -dm * 0.38, wm * 0.58, 0.62, -dm * 0.36, 0.011, 0.014, gun, 0.25, 0.75);
     rod(wm * 0.56, 0.22, -dm * 0.35, wm * 0.58, 0.52, -dm * 0.38, 0.005, 0.005, 0x94a3b8, 0.3, 0.7);
   } else if (kind === 'shower') {
-    // JOMOO E17 / Kohler Tempered Glass Shower + Piano-Key Shelf Mixer (36718) + 2-Tier Caddy + Hinged Glass Door + Panasonic Ceiling Heater (shower.webp)
-    const fz = fl === 1 ? 1 : -1, chr = 0xcfd6dc, gun = 0x3b424c, glMat = matStd(0xdbeaf2, 0.08, 0.14, 0.25);
-    addBox(wm - 0.04, 0.018, dm - 0.04, 0.015, 0.009, -fz * 0.015, 0xd8d4cb, 1, 0.65);
-    rbox(wm, 0.052, 0.048, 0, 0.026, fz * (dm / 2 - 0.024), 0xedeae2, 0.006, 0.30);
-    rbox(0.048, 0.052, dm - 0.048, -wm / 2 + 0.024, 0.026, -fz * 0.024, 0xedeae2, 0.006, 0.30);
+    // JOMOO E17 8mm Tempered-Glass Sliding Shower Enclosure (cornerSlide: Corner Dual-Sliding; inline: Wall-to-Wall Sliding) + 36718 Piano-Key Mixer + Panasonic Bath Heater (shower.webp)
+    const chr = 0xcfd6dc, gun = 0x3b424c, glMat = windowGlassMat(0xdcf0fa, 0.24);
+    addBox(wm - 0.04, 0.018, dm - 0.04, 0.012, 0.009, -0.012, 0xd8d4cb, 1, 0.65);
+    rbox(wm, 0.052, 0.048, 0, 0.026, dm / 2 - 0.024, 0xedeae2, 0.006, 0.30);
     addBox(0.068, 0.006, dm * 0.72, wm / 2 - 0.085, 0.020, 0, chr, 1, 0.24, 0.86);
     for (let k = -4; k <= 4; k++) addBox(0.044, 0.008, 0.008, wm / 2 - 0.085, 0.021, k * (dm * 0.072), 0x32363b, 1, 0.5);
-    const gh = hm - 0.06, gy = 0.052 + gh / 2, gx = -wm / 2 + 0.024, gz = fz * (dm / 2 - 0.024);
-    const gSide = new THREE.Mesh(new THREE.BoxGeometry(0.014, gh, dm - 0.036), glMat);
-    gSide.position.set(gx, gy, -fz * 0.012); curGrp.add(gSide);
-    // Fixed pane + Hinged tempered-glass shower door with towel bar & waffle towel
-    const fixW = (wm - 0.04) * 0.34, doorW = (wm - 0.04) * 0.66;
-    const gFix = new THREE.Mesh(new THREE.BoxGeometry(fixW, gh, 0.014), glMat);
-    gFix.position.set(wm / 2 - 0.02 - fixW / 2, gy, gz); curGrp.add(gFix);
-    makeSwingDoor(-1, -wm / 2 + 0.024 + doorW / 2, gy, gz, doorW, lx => {
-      const gDoor = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.008, gh - 0.01, 0.014), glMat);
-      gDoor.position.set(lx, 0, 0); curGrp.add(gDoor);
-      for (const s of [-1, 1]) rod(lx + doorW * 0.32, -0.18, s * 0.024, lx + doorW * 0.32, 0.22, s * 0.024, 0.009, 0.009, chr, 0.18, 0.90);
-      rod(lx - doorW * 0.28, 0.02, fz * 0.032, lx + doorW * 0.18, 0.02, fz * 0.032, 0.008, 0.008, chr, 0.18, 0.90);
-      pad(0.24, 0.36, 0.022, lx - doorW * 0.05, -0.16, fz * 0.038, 0xf5f2eb, 0.012);
-    }, fz > 0 ? 1.05 : -1.05);
-    addBox(wm, 0.024, 0.028, 0, hm - 0.018, gz, chr, 1, 0.22, 0.86);
-    addBox(0.028, 0.024, dm, gx, hm - 0.018, 0, chr, 1, 0.22, 0.86);
-    addBox(0.024, gh, 0.024, gx, gy, gz, chr, 1, 0.22, 0.86);
-    addBox(0.022, gh, 0.024, wm / 2 - 0.012, gy, gz, chr, 1, 0.22, 0.86);
+    const gh = hm - 0.072, gy = 0.052 + gh / 2, gx = -wm / 2 + 0.024, gz = dm / 2 - 0.024;
+    if (spec.cornerSlide) {
+      // Corner Dual-Sliding Shower (转角双移门淋浴房: NE wall-backed, NW+SE fixed panes, W+S sliding doors meeting at SW corner — ZERO outward swing!)
+      rbox(0.048, 0.052, dm - 0.048, gx, 0.026, -0.024, 0xedeae2, 0.006, 0.30);
+      addBox(wm, 0.032, 0.034, 0, hm - 0.022, gz, chr, 1, 0.20, 0.88);
+      addBox(0.034, 0.032, dm, gx, hm - 0.022, 0, chr, 1, 0.20, 0.88);
+      addBox(0.024, gh + 0.02, 0.024, wm / 2 - 0.014, gy, gz, chr, 1, 0.22, 0.86);
+      addBox(0.024, gh + 0.02, 0.024, gx, gy, -dm / 2 + 0.014, chr, 1, 0.22, 0.86);
+      // SE Fixed Glass Pane + South Sliding Door (slides East behind SE pane)
+      const sFixW = (wm - 0.048) * 0.48, sDoorW = (wm - 0.048) * 0.54;
+      const gFixS = new THREE.Mesh(new THREE.BoxGeometry(sFixW, gh, 0.010), glMat);
+      gFixS.position.set(wm / 2 - 0.024 - sFixW / 2, gy, gz + 0.006); curGrp.add(gFixS);
+      const sDoor = new THREE.Group();
+      const sClosedX = gx + sDoorW / 2, sOpenX = wm / 2 - 0.032 - sDoorW / 2;
+      sDoor.position.set(sClosedX, gy, gz - 0.008);
+      sDoor.userData = { cabRole: 'winSlide', closedX: sClosedX, openX: sOpenX };
+      curGrp.add(sDoor);
+      inGrp(sDoor, () => {
+        const gd = new THREE.Mesh(new THREE.BoxGeometry(sDoorW, gh - 0.016, 0.010), glMat);
+        curGrp.add(gd);
+        addBox(0.016, gh - 0.016, 0.018, -sDoorW / 2 + 0.008, 0, 0, chr, 1, 0.22, 0.86);
+        for (const rx of [-sDoorW * 0.34, sDoorW * 0.34]) disc(0.018, 0.018, 0.014, rx, gh / 2 - 0.012, 0.012, chr, 0.18, 0.90, 16);
+        for (const sz of [-1, 1]) rod(-sDoorW * 0.36, -0.18, sz * 0.020, -sDoorW * 0.36, 0.22, sz * 0.020, 0.008, 0.008, chr, 0.18, 0.90);
+      });
+      // NW Fixed Glass Pane + West Sliding Door (slides North behind NW pane)
+      const wFixD = (dm - 0.048) * 0.48, wDoorD = (dm - 0.048) * 0.54;
+      const gFixW = new THREE.Mesh(new THREE.BoxGeometry(0.010, gh, wFixD), glMat);
+      gFixW.position.set(gx - 0.006, gy, -dm / 2 + 0.024 + wFixD / 2); curGrp.add(gFixW);
+      const wDoor = new THREE.Group();
+      const wClosedZ = gz - wDoorD / 2, wOpenZ = -dm / 2 + 0.032 + wDoorD / 2;
+      wDoor.position.set(gx + 0.008, gy, wClosedZ);
+      wDoor.userData = { cabRole: 'winSlideZ', closedZ: wClosedZ, openZ: wOpenZ };
+      curGrp.add(wDoor);
+      inGrp(wDoor, () => {
+        const gd = new THREE.Mesh(new THREE.BoxGeometry(0.010, gh - 0.016, wDoorD), glMat);
+        curGrp.add(gd);
+        addBox(0.018, gh - 0.016, 0.016, 0, 0, wDoorD / 2 - 0.008, chr, 1, 0.22, 0.86);
+        for (const rz of [-wDoorD * 0.34, wDoorD * 0.34]) {
+          const rl = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.014, 16), matStd(chr, 0.18, 0.90));
+          rl.rotation.z = Math.PI / 2; rl.position.set(-0.012, gh / 2 - 0.012, rz); curGrp.add(rl);
+        }
+        for (const sx of [-1, 1]) rod(sx * 0.020, -0.18, wDoorD * 0.36, sx * 0.020, 0.22, wDoorD * 0.36, 0.008, 0.008, chr, 0.18, 0.90);
+      });
+    } else {
+      // Wall-to-Wall Inline Sliding Glass Shower Screen (一字型双滑轮移门淋浴屏: East fixed pane + West sliding door + towel bar)
+      addBox(wm, 0.032, 0.034, 0, hm - 0.022, gz, chr, 1, 0.20, 0.88);
+      for (const sx of [-1, 1]) addBox(0.024, gh + 0.02, 0.028, sx * (wm / 2 - 0.012), gy, gz, chr, 1, 0.22, 0.86);
+      const fixW = (wm - 0.04) * 0.48, doorW = (wm - 0.04) * 0.55;
+      const gFix = new THREE.Mesh(new THREE.BoxGeometry(fixW, gh, 0.010), glMat);
+      gFix.position.set(wm / 2 - 0.02 - fixW / 2, gy, gz + 0.006); curGrp.add(gFix);
+      const sDoor = new THREE.Group();
+      const closedX = -wm / 2 + 0.02 + doorW / 2, openX = wm / 2 - 0.028 - doorW / 2;
+      sDoor.position.set(closedX, gy, gz - 0.008);
+      sDoor.userData = { cabRole: 'winSlide', closedX, openX };
+      curGrp.add(sDoor);
+      inGrp(sDoor, () => {
+        const gd = new THREE.Mesh(new THREE.BoxGeometry(doorW, gh - 0.016, 0.010), glMat);
+        curGrp.add(gd);
+        for (const rx of [-doorW * 0.35, doorW * 0.35]) disc(0.019, 0.019, 0.014, rx, gh / 2 - 0.012, 0.012, chr, 0.18, 0.90, 16);
+        rod(-doorW * 0.36, -0.18, -0.022, -doorW * 0.36, 0.22, -0.022, 0.008, 0.008, chr, 0.18, 0.90);
+        rod(-doorW * 0.30, 0.02, 0.028, doorW * 0.28, 0.02, 0.028, 0.008, 0.008, chr, 0.18, 0.90);
+        pad(0.22, 0.34, 0.020, 0.04, -0.16, 0.034, 0xf5f2eb, 0.012);
+      });
+    }
     // JOMOO 36718 Piano-Key Shelf Thermostatic Rain Shower + Handheld Wand & Hose + 2-Tier Shampoo Caddy on +X Wall
     const wx = wm / 2 - 0.035;
     rbox(0.095, 0.042, 0.30, wx - 0.02, 1.05, 0, gun, 0.006, 0.22, 0.72);
@@ -2932,9 +2991,9 @@ function addFurn(parent, fl, spec) {
     rod(wx - 0.02, 1.32, 0.14, wx - 0.05, 1.50, 0.16, 0.009, 0.016, chr, 0.18, 0.90);
     rod(wx - 0.02, 1.03, 0.10, wx - 0.02, 1.32, 0.14, 0.005, 0.005, 0x94a3b8, 0.3, 0.75);
     for (const cy of [1.18, 1.44]) {
-      rbox(0.095, 0.024, 0.24, wx - 0.02, cy, -fz * 0.24, gun, 0.005, 0.28, 0.68);
-      disc(0.022, 0.022, 0.10, wx - 0.02, cy + 0.06, -fz * 0.20, cy > 1.3 ? 0xd97706 : 0x3b82f6, 0.28, 0.1, 12, 0.8);
-      disc(0.020, 0.020, 0.09, wx - 0.02, cy + 0.055, -fz * 0.28, 0xf4f1ea, 0.28, 0.1, 12, 0.8);
+      rbox(0.095, 0.024, 0.24, wx - 0.02, cy, -0.22, gun, 0.005, 0.28, 0.68);
+      disc(0.022, 0.022, 0.10, wx - 0.02, cy + 0.06, -0.18, cy > 1.3 ? 0xd97706 : 0x3b82f6, 0.28, 0.1, 12, 0.8);
+      disc(0.020, 0.020, 0.09, wx - 0.02, cy + 0.055, -0.26, 0xf4f1ea, 0.28, 0.1, 12, 0.8);
     }
     // Panasonic FV-RB20Y1-W Slim Ceiling Warm-Air Bath Heater & Exhaust Panel at top
     rbox(0.30, 0.028, 0.46, -0.04, hm - 0.014, 0, 0xf8fafc, 0.006, 0.28, 0.08);
@@ -3451,33 +3510,47 @@ function buildFloor1F(s) {
     arc.position.set(0.12, 1.4 * (state.wallPct/100), -3.955);
     g1F.add(arc);
   }
-  addWallSeg(g1F,340,3955,1240,3955,100,2100,'door', { id: 'f1_arch_mdoor', fl: 1, kind: 'arch_door', title: '1F父母房木门·TATA木门PB001降噪磁吸平开门(洞口900×2100)' });
+  addWallSeg(g1F,340,3955,1240,3955,100,2100,'door', { id: 'f1_arch_mdoor', fl: 1, kind: 'arch_door', hingeSide: -1, swingSign: -1, title: '1F父母房木门·TATA木门PB001降噪磁吸平开门(洞口900×2100内开靠西墙)' });
   addWallSeg(g1F, 1240, 3955, 3610, 3955, 130);                  // Master Bed N wall (door at X=340..1240)
 
   if (isPlan3) {
     // Scheme 3 / U: Kitchen expanded South to Y=8000, old North Room W door sealed solid!
     addWallSeg(g1F, -2370, 8000, 0, 8000, 140, 2650, 'sliding', { id: 'f1_arch_kit_sld', fl: 1, kind: 'arch_sld', h: 2650, title: '1F扩厨房隔油烟门·新豪轩/TATA极窄三联动吊轨推拉门' });
     addWallSeg(g1F, 75, 7700, 75, 10980, 150);                   // Solid 150mm wall (old North Room W door SEALED!)
-    // NEW North Room doorway cut at X=720..1520 in Y=7700 wall!
-    addWallSeg(g1F, 150, 7700, 720, 7700, 220);
-    addWallSeg(g1F,720,7700,1520,7700,100,2100,'door', { id: 'f1_arch_ndoor', fl: 1, kind: 'arch_door', title: '1F北工作间新开门·TATA木门PB001静音平开门(新开洞800×2100加过梁)' });
-    addWallSeg(g1F, 1520, 7700, 2600, 7700, 240);
+    // NEW North Room doorway cut at X=480..1280 in Y=7700 wall (aligned directly with Dry Zone corridor, inward North swing!)
+    addWallSeg(g1F, 150, 7700, 480, 7700, 220);
+    addWallSeg(g1F,480,7700,1280,7700,100,2100,'door', { id: 'f1_arch_ndoor', fl: 1, kind: 'arch_door', hingeSide: -1, swingSign: 1, title: '1F北工作间新开门·TATA木门PB001静音平开门(新开洞800×2100内开加过梁)' });
+    addWallSeg(g1F, 1280, 7700, 2600, 7700, 240);
     addWallSeg(g1F, 75, 5840, 75, 7700, 150);
-    addWallSeg(g1F, 1520, 5715, 2600, 5715, 220);
-    addWallSeg(g1F,1520,5850,1520,6650,100,2100,'bathDoor', { id: 'f1_arch_bdoor', fl: 1, kind: 'arch_bdoor', title: '1F湿区卫浴门·TATA木门LB303P耐潮铝合金磨砂玻璃门(洞口800×2100)' });
-    addWallSeg(g1F, 1520, 6650, 1520, 7700, 120);
+    // Wet-Dry Partition at X=1360 (gives 680mm dry corridor + 520mm clear knee space in front of wet-zone toilet + zero-swing Changhong sliding door!)
+    addWallSeg(g1F, 1360, 5715, 2600, 5715, 220);
+    addWallSeg(g1F,1360,5850,1360,6650,100,2100,'bathSlide', { id: 'f1_arch_bdoor', fl: 1, kind: 'arch_bdoor', slideDir: 1, trackSide: -1, title: '1F湿区卫浴门·TATA木门LB303P极窄铝合金磨砂长虹玻璃吊轨移门(洞口800×2100)' });
+    addWallSeg(g1F, 1360, 6650, 1360, 7700, 120);
   } else {
     // Scheme 1 & 2: Original walls untouched!
     addWallSeg(g1F, -2370, 8940, 0, 8940, 160, 2650, 'sliding', { id: 'f1_arch_kit_sld', fl: 1, kind: 'arch_sld', h: 2650, title: '1F原厨房推拉门·新豪轩极窄联动系统玻璃移门' });
-    addWallSeg(g1F,75,7850,75,8820,100,2100,'door', { id: 'f1_arch_ndoor', fl: 1, kind: 'arch_door', title: '1F北工作间木门·TATA木门PB001降噪磁吸平开门' });
-    addWallSeg(g1F, 75, 8820, 75, 10980, 150);
+    addWallSeg(g1F,75,7850,75,8750,100,2100,'door', { id: 'f1_arch_ndoor', fl: 1, kind: 'arch_door', hingeSide: -1, swingSign: -1, title: '1F北工作间木门·TATA木门PB001降噪磁吸平开门(内开靠南墙)' });
+    addWallSeg(g1F, 75, 8750, 75, 10980, 150);
     addWallSeg(g1F, 150, 7700, 2600, 7700, 240);
     addWallSeg(g1F, 75, 5840, 75, 7700, 150);
-    addWallSeg(g1F,180,5715,1050,5715,100,2100,'bathDoor', { id: 'f1_arch_bdoor', fl: 1, kind: 'arch_bdoor', title: '1F卫生间门·TATA木门LB303P耐潮铝合金磨砂玻璃门' });
-    addWallSeg(g1F, 1050, 5715, 2600, 5715, 220);
+    addWallSeg(g1F,200,5715,950,5715,100,2100,'bathDoor', { id: 'f1_arch_bdoor', fl: 1, kind: 'arch_bdoor', hingeSide: -1, swingSign: 1, title: '1F卫生间门·TATA木门LB303P耐潮铝合金磨砂玻璃门(内开靠西墙)' });
+    addWallSeg(g1F, 950, 5715, 2600, 5715, 220);
   }
 
   addStaircase(g1F);
+
+  // Seamless Oppein L-Kitchen NW Blind-Corner Cabinet & Quartz Countertop Bridge (-2360..-1360, 10310..10965)
+  {
+    const kCorner = new THREE.Group();
+    kCorner.position.set(-1.86, 0, -10.638);
+    const kcToe = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.08, 0.60), matStd(0x2b2d30, 0.75)); kcToe.position.y = 0.04;
+    const kcBody = new THREE.Mesh(new THREE.BoxGeometry(1.00, 0.78, 0.64), matStd(0xf1eee6, 0.50)); kcBody.position.y = 0.47; kcBody.castShadow = kcBody.receiveShadow = true;
+    const kcTop = new THREE.Mesh(softBox(1.01, 0.036, 0.66, 0.004), matStd(0xe8e4dc, 0.26)); kcTop.position.y = 0.878; kcTop.castShadow = kcTop.receiveShadow = true;
+    const kcBackN = new THREE.Mesh(new THREE.BoxGeometry(1.00, 0.046, 0.020), matStd(0xe8e4dc, 0.28)); kcBackN.position.set(0, 0.918, -0.315);
+    const kcBackW = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.046, 0.65), matStd(0xe8e4dc, 0.28)); kcBackW.position.set(-0.49, 0.918, 0);
+    kCorner.add(kcToe, kcBody, kcTop, kcBackN, kcBackW);
+    g1F.add(kCorner);
+  }
 
   // 3. CAD Dimension Labels on 1F
   addDimTag(gDims1F, -1835, -2050, 0.25, '客厅实测净宽 3670 mm', '#9ef0c4');
@@ -3488,97 +3561,97 @@ function buildFloor1F(s) {
 
   // 4. Common 1F Balcony, Parents Master Bedroom & Ceiling Fixtures (Calibrated to Real Domestic SKU Envelopes!)
   addCeilingLight(g1F, -1850, 2000, 560);
-  addCeilingLight(g1F, 1950, 1850, 480);
+  addCeilingLight(g1F, 1950, 1920, 480);
   addCeilingLight(g1F, 1380, 9350, 420);
-  addFurn(g1F, 1, { id: 'f1_laun', kind: 'washer', washerTower: true, title: '1F南阳台·海尔云溪376洗烘叠放家政高柜', x: -3295, y: -1240, w: 670, d: 660, h: 1880, rot: 90 });
-  addFurn(g1F, 1, { id: 'f1_balc_cab', kind: 'utility_basin', title: '1F南阳台·深台盆防潮洗手柜', x: -3295, y: -550, w: 620, d: 600, h: 850, rot: 90 });
-  addFurn(g1F, 1, { id: 'f1_mbed', kind: 'bed', title: '1F父母房·1800窄框软包双人床(实物1840×2060)', x: 2560, y: 1850, w: 1840, d: 2060, h: 850, rot: -90 });
-  addFurn(g1F, 1, { id: 'f1_mdesk', kind: 'desk', title: '1F父母房·800实木床头梳妆台(留足窗帘位)', x: 3140, y: 465, w: 800, d: 450, h: 760, rot: -90 });
-  addFurn(g1F, 1, { id: 'f1_mward', kind: 'wardrobe', title: '1F父母房·北墙索菲亚一门到顶定制衣柜', x: 2450, y: 3580, w: 2200, d: 580, h: 2400, rot: 0 });
-  addFurn(g1F, 1, { id: 'f1_mac', kind: 'ac_wall', pipeSide: -1, title: '1F父母房·海尔小红花1.5匹壁挂空调', x: 720, y: 120, w: 885, d: 210, h: 305, mountY: 2040, rot: 180 });
+  addFurn(g1F, 1, { id: 'f1_laun', kind: 'washer', washerTower: true, title: '1F南阳台·海尔云溪376洗烘叠放家政高柜', x: -3295, y: -1170, w: 670, d: 660, h: 1880, rot: 90 });
+  addFurn(g1F, 1, { id: 'f1_balc_cab', kind: 'utility_basin', title: '1F南阳台·深台盆防潮洗手柜', x: -3295, y: -520, w: 560, d: 580, h: 850, rot: 90 });
+  addFurn(g1F, 1, { id: 'f1_mbed', kind: 'bed', title: '1F父母房·1800窄框软包双人床(实物1840×2060)', x: 2560, y: 1920, w: 1840, d: 2060, h: 850, rot: -90 });
+  addFurn(g1F, 1, { id: 'f1_mdesk', kind: 'desk', title: '1F父母房·西墙南段800白橡木梳妆台(侧向采光不挡飘窗)', x: 475, y: 560, w: 800, d: 450, h: 760, rot: 90 });
+  addFurn(g1F, 1, { id: 'f1_mward', kind: 'wardrobe', title: '1F父母房·北墙索菲亚静音移门到顶大衣柜', x: 2490, y: 3600, w: 2180, d: 560, h: 2400, rot: 0 });
+  addFurn(g1F, 1, { id: 'f1_mac', kind: 'ac_wall', pipeSide: 1, title: '1F父母房·海尔小红花1.5匹壁挂空调(床尾送风避枕头)', x: 355, y: 560, w: 885, d: 210, h: 305, mountY: 2060, rot: 90 });
   if (s === '2' || s === 'U') {
-    addFurn(g1F, 1, { id: 'f1_mtv', kind: 'tv', wallOnly: true, title: '1F父母房·小米REDMI 43寸壁挂电视+暖木隔板', x: 350, y: 1850, w: 968, d: 180, h: 1420, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_mtv', kind: 'tv', wallOnly: true, title: '1F父母房·小米REDMI 43寸壁挂电视+暖木隔板', x: 350, y: 1920, w: 968, d: 180, h: 1420, rot: 90 });
   }
 
   // 5. Scheme-Specific 1F Furniture
   if (s === '1') {
-    addRug(g1F, -1950, 2150, 1800, 2500);
-    addDiningPendant(g1F, -1200, 5350);
-    addFurn(g1F, 1, { id: 'f1_lsofa', kind: 'lsofa', title: '1F方案1·宜家VIMLE转角贵妃沙发', x: -2820, y: 2150, w: 3200, d: 1700, h: 830, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·宜家LAUTERS白蜡木落地阅读灯', x: -3280, y: 3920, w: 380, d: 380, h: 1510 });
+    addRug(g1F, -1950, 2120, 1800, 2500);
+    addDiningPendant(g1F, -1150, 5350);
+    addFurn(g1F, 1, { id: 'f1_lsofa', kind: 'lsofa', title: '1F方案1·宜家VIMLE转角贵妃沙发', x: -2820, y: 2120, w: 3200, d: 1700, h: 830, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·宜家LAUTERS白蜡木落地阅读灯', x: -3350, y: 3980, w: 380, d: 380, h: 1510 });
     addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·宜家ÖRTRÄSK白蜡木茶几(750×480)', x: -1620, y: 2050, w: 750, d: 480, h: 300, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: '1F客厅·小米65寸电视+宜家HEMNES电视柜', x: -240, y: 2050, w: 1830, d: 470, h: 1420, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·海尔小红花3匹立式圆柱柜机', x: -260, y: 420, w: 386, d: 396, h: 1810, rot: -62 });
-    addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 4, title: '1F方案1·Ø900白橡木四人圆餐桌', x: -1200, y: 5350, w: 900, d: 900, h: 750 });
-    addFurn(g1F, 1, { id: 'f1_shoe_perp', kind: 'cabinet', title: '1F方案1·宜家STÄLL四门翻斗薄鞋柜', x: -1920, y: 6520, w: 960, d: 170, h: 900, rot: 180 });
-    addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·索菲亚1100凹位定制鞋柜', x: -2140, y: 8320, w: 1100, d: 400, h: 2200, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家M40S扫拖机器人水箱基站', x: -220, y: 7350, w: 420, d: 457, h: 588, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙灶台+海尔烟灶套装', x: -2060, y: 10020, w: 1850, d: 600, h: 2240, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+净水+海尔16L燃热', x: -920, y: 10655, w: 1650, d: 600, h: 1750 });
-    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F方案1·米家303L三门制冰冰箱(600×650)', x: -330, y: 9520, w: 600, d: 650, h: 1900, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·九牧A2750铝合金镜柜浴柜(1000mm)', x: 760, y: 7320, w: 1000, d: 480, h: 1800, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·九牧T3虹吸连体马桶(11396KD)', x: 2240, y: 6200, w: 380, d: 680, h: 760, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', title: '1F卫浴·九牧E17淋浴房+36718花洒+松下浴霸', x: 2150, y: 7120, w: 880, d: 860, h: 2100 });
-    addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北房·宜家MITTZON办公书桌', x: 480, y: 10050, w: 1400, d: 600, h: 750, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_nbed', kind: 'bed', title: '1F北房·宜家VIHALS带储物坐卧床', x: 1980, y: 9920, w: 1040, d: 2060, h: 860, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北房·海尔小红花1.5匹壁挂空调', x: 2490, y: 8450, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: '1F客厅·小米65寸电视+宜家HEMNES电视柜', x: -245, y: 2050, w: 1830, d: 470, h: 1420, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·海尔小红花3匹立式圆柱柜机', x: -320, y: 440, w: 386, d: 396, h: 1810, rot: -62 });
+    addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 4, title: '1F方案1·Ø900白橡木四人圆餐桌', x: -1150, y: 5350, w: 900, d: 900, h: 750 });
+    addFurn(g1F, 1, { id: 'f1_shoe_perp', kind: 'cabinet', title: '1F方案1·宜家STÄLL四门翻斗薄鞋柜', x: -1850, y: 6520, w: 960, d: 170, h: 900, rot: 180 });
+    addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·索菲亚1100凹位定制鞋柜', x: -2155, y: 8320, w: 1000, d: 400, h: 2200, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家M40S扫拖机器人水箱基站', x: -240, y: 7350, w: 420, d: 457, h: 588, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙灶台+海尔烟灶套装', x: -2060, y: 9700, w: 1220, d: 600, h: 2240, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+净水+海尔16L燃热', x: -760, y: 10635, w: 1280, d: 580, h: 1750 });
+    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F方案1·米家303L三门制冰冰箱(600×650)', x: -335, y: 9420, w: 600, d: 650, h: 1900, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·九牧A2750铝合金镜柜浴柜(1000mm)', x: 1120, y: 7340, w: 1000, d: 460, h: 1800, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·九牧T3虹吸连体马桶(11396KD)', x: 2265, y: 6220, w: 380, d: 650, h: 760, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', cornerSlide: true, title: '1F卫浴·九牧E17转角双移门淋浴房+36718花洒+松下浴霸', x: 2150, y: 7130, w: 890, d: 890, h: 2100 });
+    addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北房·宜家MITTZON办公书桌', x: 440, y: 9850, w: 1400, d: 560, h: 750, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_nbed', kind: 'bed', title: '1F北房·宜家VIHALS带储物坐卧床', x: 2050, y: 9900, w: 1040, d: 2060, h: 860, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北房·海尔小红花1.5匹壁挂空调', x: 2490, y: 8360, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
   } else if (s === '2') {
-    addRug(g1F, -2250, 1880, 1750, 2350);
-    addDiningPendant(g1F, -1650, 5050);
-    addFurn(g1F, 1, { id: 'f1_sofa', kind: 'sofa', title: '1F方案2·宜家EKTORP/KIVIK三人直排沙发', x: -3150, y: 1880, w: 2280, d: 950, h: 830, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·宜家LAUTERS白蜡木落地阅读灯', x: -3320, y: 420, w: 380, d: 380, h: 1510 });
-    addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·宜家ÖRTRÄSK白蜡木茶几(750×480)', x: -1950, y: 1880, w: 750, d: 480, h: 300, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_freezer', kind: 'fridge', mirror: true, title: '1F方案2·西北定制隐形高柜嵌海尔立式冷柜', x: -3050, y: 3760, w: 1100, d: 650, h: 2350, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·海尔小红花3匹立式圆柱柜机', x: -240, y: 420, w: 386, d: 396, h: 1810, rot: -62 });
-    addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: '1F方案2·小米S Pro 75寸电视+定制薄柜', x: -210, y: 1950, w: 1750, d: 360, h: 1450, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_side', kind: 'cabinet', title: '1F方案2·宜家PRAKTSPORRE陶瓷岩板餐边柜', x: -230, y: 3380, w: 1190, d: 420, h: 890, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐边侧·米家M40S扫拖机器人水箱基站', x: -240, y: 4180, w: 420, d: 457, h: 588, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_ledge200', kind: 'cabinet', title: '1F方案2·西墙定制200岩板导台+翻斗鞋柜', x: -2220, y: 5520, w: 2300, d: 280, h: 900, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 5, title: '1F方案2·宜家LISABO白蜡木圆餐桌(Ø1050)', x: -1650, y: 5050, w: 1050, d: 1050, h: 750 });
-    addFurn(g1F, 1, { id: 'f1_long2110', kind: 'wardrobe', title: '1F方案2·索菲亚2110mm超长走廊家政储物柜', x: -200, y: 6750, w: 2110, d: 400, h: 2350, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·索菲亚1100凹位高柜', x: -2140, y: 8320, w: 1100, d: 400, h: 2200, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙灶台+海尔烟灶套装', x: -2060, y: 10020, w: 1850, d: 600, h: 2240, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+净水+海尔16L燃热', x: -920, y: 10655, w: 1650, d: 600, h: 1750 });
-    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F厨房·米家303L制冰冰箱+欧派碗篮柜', x: -320, y: 9700, w: 1150, d: 620, h: 1920, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·九牧A2750铝合金镜柜浴柜(1000mm)', x: 760, y: 7320, w: 1000, d: 480, h: 1800, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·九牧T3虹吸连体马桶(11396KD)', x: 2240, y: 6200, w: 380, d: 680, h: 760, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', title: '1F卫浴·九牧E17淋浴房+36718花洒+松下浴霸', x: 2150, y: 7120, w: 880, d: 860, h: 2100 });
-    addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北房·索菲亚南墙定制移门衣柜', x: 1450, y: 8120, w: 1650, d: 550, h: 2350, rot: 180 });
-    addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北房·宜家MITTZON 1200×600办公桌', x: 2280, y: 9050, w: 1200, d: 600, h: 750, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_nbed', kind: 'bed', title: '1F北房·索菲亚量尺定制1040×2060透气床', x: 1420, y: 10280, w: 1040, d: 2060, h: 850, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北工作间·海尔小红花1.5匹壁挂空调', x: 2490, y: 10320, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
+    addRug(g1F, -2250, 1720, 1750, 2350);
+    addDiningPendant(g1F, -1120, 5020);
+    addFurn(g1F, 1, { id: 'f1_sofa', kind: 'sofa', title: '1F方案2·宜家EKTORP/KIVIK三人直排沙发', x: -3150, y: 1720, w: 2280, d: 950, h: 830, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·宜家LAUTERS白蜡木落地阅读灯', x: -3320, y: 340, w: 380, d: 380, h: 1510 });
+    addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·宜家ÖRTRÄSK白蜡木茶几(750×480)', x: -1950, y: 1720, w: 750, d: 480, h: 300, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_freezer', kind: 'fridge', mirror: true, title: '1F方案2·西北定制隐形高柜嵌海尔立式冷柜', x: -3050, y: 3840, w: 1100, d: 650, h: 2350, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·海尔小红花3匹立式圆柱柜机', x: -320, y: 440, w: 386, d: 396, h: 1810, rot: -62 });
+    addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: '1F方案2·小米S Pro 75寸电视+定制薄柜', x: -210, y: 1780, w: 1750, d: 360, h: 1450, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_side', kind: 'cabinet', title: '1F方案2·宜家PRAKTSPORRE陶瓷岩板餐边柜', x: -230, y: 3340, w: 1190, d: 420, h: 890, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家M40S扫拖机器人水箱基站', x: -240, y: 8360, w: 420, d: 457, h: 588, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_ledge200', kind: 'cabinet', title: '1F方案2·西墙定制200岩板导台+翻斗鞋柜', x: -2215, y: 5520, w: 2200, d: 280, h: 900, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 4, title: '1F方案2·宜家LISABO白蜡木圆餐桌(Ø920)', x: -1120, y: 5020, w: 920, d: 920, h: 750 });
+    addFurn(g1F, 1, { id: 'f1_long2110', kind: 'wardrobe', title: '1F方案2·索菲亚1960mm静音移门走廊家政储物柜', x: -205, y: 6820, w: 1960, d: 380, h: 2350, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·索菲亚1000凹位高柜', x: -2155, y: 8320, w: 1000, d: 400, h: 2200, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙灶台+海尔烟灶套装', x: -2060, y: 9700, w: 1220, d: 600, h: 2240, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+净水+海尔16L燃热', x: -760, y: 10635, w: 1280, d: 580, h: 1750 });
+    addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F厨房·米家303L制冰冰箱+欧派碗篮柜', x: -325, y: 9510, w: 960, d: 620, h: 1920, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·九牧A2750铝合金镜柜浴柜(1000mm)', x: 1120, y: 7340, w: 1000, d: 460, h: 1800, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·九牧T3虹吸连体马桶(11396KD)', x: 2265, y: 6220, w: 380, d: 650, h: 760, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', cornerSlide: true, title: '1F卫浴·九牧E17转角双移门淋浴房+36718花洒+松下浴霸', x: 2150, y: 7130, w: 890, d: 890, h: 2100 });
+    addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北房·索菲亚南墙定制移门衣柜', x: 1720, y: 8095, w: 1600, d: 530, h: 2350, rot: 180 });
+    addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北房·宜家MITTZON 1050×530办公桌', x: 2310, y: 9080, w: 1050, d: 530, h: 750, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_nbed', kind: 'bed', title: '1F北房·索菲亚量尺定制1040×2060透气床', x: 1380, y: 10410, w: 1040, d: 2060, h: 850, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北工作间·海尔小红花1.5匹壁挂空调', x: 2490, y: 10380, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
   } else {
     // Scheme 3 & Fusion U
-    addRug(g1F, -2280, 1500, 1800, 2450);
-    addDiningPendant(g1F, -950, 6150);
-    addFurn(g1F, 1, { id: 'f1_sofa', kind: 'sofa', title: '1F客厅·宜家KIVIK/EKTORP直排大沙发', x: -3150, y: 1450, w: 2480, d: 950, h: 830, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·宜家LAUTERS白蜡木落地阅读灯', x: -3320, y: 2980, w: 380, d: 380, h: 1510 });
-    addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·宜家ÖRTRÄSK白蜡木茶几(750×480)', x: -2020, y: 1500, w: 750, d: 480, h: 300, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_living_shrine', kind: 'shrine', title: '1F客厅北角·木作定制胡桃木佛龛(坐北朝南)', x: -3050, y: 3820, w: 1180, d: 520, h: 2400, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_side_long', kind: 'cabinet', title: '1F餐厅·索菲亚西墙岩板水吧餐边高柜', x: -2150, y: s==='U'?6250:5450, w: s==='U'?1040:2150, d: 400, h: 2200, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·海尔小红花3匹立式圆柱柜机', x: -240, y: 420, w: 386, d: 396, h: 1810, rot: -62 });
-    addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: s === 'U' ? '1F客厅·定制圆弧电视地柜+小米75/65寸电视' : '1F方案3·小米75寸电视+定制低柜', x: -210, y: 1950, w: 1800, d: 400, h: 1420, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 5, title: '1F餐厅·宜家LISABO白蜡木圆餐桌(Ø1050)', x: -950, y: 6150, w: 1050, d: 1050, h: 750 });
-    addFurn(g1F, 1, { id: 'f1_shoe', kind: s === 'U' ? 'arch_shoe' : 'cabinet', title: s === 'U' ? '1F玄关·索菲亚圆拱壁龛胡桃木定制鞋柜' : '1F玄关·索菲亚入户大鞋柜', x: -2140, y: 7350, w: 920, d: 400, h: 2350, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家M40S扫拖机器人水箱基站', x: -220, y: 7480, w: 420, d: 457, h: 588, rot: -90 });
+    addRug(g1F, -2280, 1360, 1800, 2450);
+    addDiningPendant(g1F, -900, 4980);
+    addFurn(g1F, 1, { id: 'f1_sofa', kind: 'sofa', title: '1F客厅·宜家KIVIK/EKTORP直排大沙发', x: -3150, y: 1300, w: 2480, d: 950, h: 830, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_lamp', kind: 'floor_lamp', title: '1F客厅·宜家LAUTERS白蜡木落地阅读灯', x: -3320, y: 2850, w: 380, d: 380, h: 1510 });
+    addFurn(g1F, 1, { id: 'f1_coffee', kind: 'coffee', title: '1F客厅·宜家ÖRTRÄSK白蜡木茶几(750×480)', x: -2020, y: 1400, w: 750, d: 480, h: 300, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_living_shrine', kind: 'shrine', title: '1F客厅北角·木作定制胡桃木佛龛(坐北朝南)', x: -3050, y: 3860, w: 1180, d: 520, h: 2400, rot: 0 });
+    addFurn(g1F, 1, { id: 'f1_side_long', kind: 'cabinet', title: '1F餐厅·索菲亚西墙岩板水吧餐边高柜', x: -2165, y: s==='U'?6260:5450, w: s==='U'?960:2100, d: 380, h: 2200, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_ac', kind: 'ac_round', title: '1F客厅·海尔小红花3匹立式圆柱柜机', x: -320, y: 440, w: 386, d: 396, h: 1810, rot: -62 });
+    addFurn(g1F, 1, { id: 'f1_tv', kind: 'tv', title: s === 'U' ? '1F客厅·定制圆弧电视地柜+小米75/65寸电视' : '1F方案3·小米75寸电视+定制低柜', x: -215, y: 1950, w: 1800, d: 400, h: 1420, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_din', kind: 'roundtable', chairs: 4, title: '1F餐厅·宜家LISABO白蜡木圆餐桌(Ø920)', x: -900, y: 4980, w: 920, d: 920, h: 750 });
+    addFurn(g1F, 1, { id: 'f1_shoe', kind: s === 'U' ? 'arch_shoe' : 'cabinet', title: s === 'U' ? '1F玄关·索菲亚圆拱壁龛胡桃木定制鞋柜' : '1F玄关·索菲亚东侧入户大鞋柜', x: s === 'U' ? -2155 : -220, y: s === 'U' ? 7360 : 6650, w: 920, d: 400, h: 2350, rot: s === 'U' ? 90 : -90 });
+    addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家M40S扫拖机器人水箱基站', x: -240, y: 7540, w: 420, d: 457, h: 588, rot: -90 });
     if (s === 'U') {
-      addFurn(g1F, 1, { id: 'f1_screen', kind: 'screen', title: '1F客厅·宜家TOLKNING手工藤编四折屏风', x: -1660, y: 3600, w: 1400, d: 240, h: 1700 });
+      addFurn(g1F, 1, { id: 'f1_screen', kind: 'screen', title: '1F客厅·宜家TOLKNING手工藤编四折屏风', x: -1620, y: 3580, w: 1400, d: 240, h: 1700 });
     }
-    // DRY VANITY (JOMOO A2750 1000mm or custom 1200mm stone vanity)
-    addFurn(g1F, 1, { id: 'f1_dry_van', kind: 'vanity', title: '1F干区·九牧A2750铝合金三门镜柜洗手台(1000mm)', x: 430, y: 6550, w: 1000, d: 480, h: 1850, rot: 90 });
-    // COMPACT EAST WET ROOM
-    addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F湿区·九牧T3双旋虹吸马桶(11396KD)', x: 2240, y: 6180, w: 380, d: 680, h: 760, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', title: '1F湿区·九牧E17一字8mm淋浴屏+36718花洒+松下浴霸', x: 2150, y: 7100, w: 880, d: 960, h: 2100 });
-    // EXPANDED KITCHEN (6.94㎡!): Haier 505L Zero-Embed Cross 4-Door Fridge (830×594×1900, 838×600 cavity 100% FLUSH with 600mm counter!)
-    addFurn(g1F, 1, { id: 'f1_k_fr', kind: 'fridge', doubleDoor: true, mirror: s === 'U', title: '1F扩厨房·海尔505L超薄零嵌十字四门冰箱(齐平600橱柜)', x: -300, y: 8820, w: 838, d: 600, h: 1908, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_k_oven', kind: 'cabinet', title: '1F扩厨房·欧派电器高柜(嵌米家微蒸烤一体机)', x: -300, y: 9580, w: 600, d: 600, h: 2150, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙加长灶台+海尔5.2kW烟灶套装', x: -2060, y: 9750, w: 2350, d: 600, h: 2240, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+米家1200G净水+海尔16L燃热', x: -920, y: 10655, w: 1650, d: 600, h: 1750 });
-    // 1F North Room (New South door! Custom 1040×2060 breathable slatted bed + IKEA MITTZON 1200×600 desk + Suofeiya wardrobe+bookcase + Haier 1.5HP AC)
-    addFurn(g1F, 1, { id: 'f1_ntatami', kind: 'bed', title: '1F北工作间·索菲亚量尺定制1040×2060透气储物床', x: 1450, y: 10320, w: 1040, d: 2060, h: 780, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北工作间·宜家MITTZON 1200×600调高办公桌', x: 1250, y: 9020, w: 1200, d: 600, h: 750, rot: 0 });
-    addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北工作间·索菲亚东墙定制衣柜+开放书架', x: 2290, y: 8780, w: 1650, d: 560, h: 2350, rot: -90 });
-    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北工作间·海尔小红花1.5匹壁挂空调', x: 2490, y: 10320, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
+    // DRY VANITY (JOMOO A2750 1000mm with 680mm wide dry corridor)
+    addFurn(g1F, 1, { id: 'f1_dry_van', kind: 'vanity', title: '1F干区·九牧A2750铝合金三门镜柜洗手台(1000mm)', x: 390, y: 6420, w: 1000, d: 460, h: 1850, rot: 90 });
+    // EAST WET ROOM (1180×1740mm: North Wall-to-Wall Sliding Shower + SE Toilet with 520mm front clearance!)
+    addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F湿区·九牧T3双旋虹吸马桶(11396KD)', x: 2265, y: 6220, w: 380, d: 650, h: 760, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_bshw', kind: 'shower', title: '1F湿区·九牧E17一字双滑轮移门淋浴屏+36718花洒+松下浴霸', x: 2010, y: 7140, w: 1160, d: 840, h: 2100 });
+    // EXPANDED KITCHEN (6.94㎡!): Haier 505L Zero-Embed Cross 4-Door Fridge + Oven Tower + Seamless L-Kitchen
+    addFurn(g1F, 1, { id: 'f1_k_fr', kind: 'fridge', doubleDoor: true, mirror: s === 'U', title: '1F扩厨房·海尔505L超薄零嵌十字四门冰箱(齐平600橱柜)', x: -305, y: 8620, w: 838, d: 600, h: 1908, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_k_oven', kind: 'cabinet', title: '1F扩厨房·欧派电器高柜(嵌米家微蒸烤一体机)', x: -305, y: 9380, w: 600, d: 600, h: 2150, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙加长灶台+海尔5.2kW烟灶套装', x: -2060, y: 9220, w: 2180, d: 600, h: 2240, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+米家1200G净水+海尔16L燃热', x: -735, y: 10635, w: 1230, d: 580, h: 1750 });
+    // 1F North Room (West Desk facing East + 1315mm Wide Central Walkway + East Sliding Wardrobe+Bookcase + North Bed!)
+    addFurn(g1F, 1, { id: 'f1_ntatami', kind: 'bed', title: '1F北工作间·索菲亚量尺定制1040×2060透气储物床', x: 1375, y: 10380, w: 1040, d: 2060, h: 780, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北工作间·宜家MITTZON 1200×560西墙办公桌', x: 440, y: 9020, w: 1200, d: 560, h: 750, rot: 90 });
+    addFurn(g1F, 1, { id: 'f1_nward', kind: 'wardrobe', title: '1F北工作间·索菲亚东墙静音移门衣柜+开放书架', x: 2310, y: 8780, w: 1650, d: 550, h: 2350, rot: -90 });
+    addFurn(g1F, 1, { id: 'f1_nac', kind: 'ac_wall', pipeSide: 1, title: '1F北工作间·海尔小红花1.5匹壁挂空调', x: 2490, y: 10380, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
   }
 }
 
@@ -3626,11 +3699,11 @@ function buildFloor2F(rawS) {
   addWallSeg(g2F, 2680, -120, 3730, -120, 240);
   addWallSeg(g2F, 3730, -120, 3730, 5700, 240);
   addWallSeg(g2F, 2720, 5700, 3730, 5700, 240);
-  addWallSeg(g2F,340,3955,1240,3955,100,2100,'door', { id: 'f2_arch_se_door', fl: 2, kind: 'arch_door', title: '2F东南女儿房木门·TATA木门PB001降噪磁吸平开门(洞口900×2100)' });
+  addWallSeg(g2F,340,3955,1240,3955,100,2100,'door', { id: 'f2_arch_se_door', fl: 2, kind: 'arch_door', hingeSide: -1, swingSign: -1, title: '2F东南女儿房木门·TATA木门PB001降噪磁吸平开门(内开靠西墙避梯口)' });
   addWallSeg(g2F, 1240, 3955, 3610, 3955, 130);
-  // 2F Bathroom
-  addWallSeg(g2F,925,5710,1620,5710,100,2100,'bathDoor', { id: 'f2_arch_bdoor', fl: 2, kind: 'arch_bdoor', title: '2F卫生间门·TATA木门LB303P耐潮铝合金磨砂玻璃门(洞口700×2100)' });
-  addWallSeg(g2F, 1620, 5710, 2600, 5710, 220);
+  // 2F Bathroom (Inward-swinging door flush against West wall — NEVER swings onto 2F stairs!)
+  addWallSeg(g2F,945,5710,1655,5710,100,2100,'bathDoor', { id: 'f2_arch_bdoor', fl: 2, kind: 'arch_bdoor', hingeSide: -1, swingSign: 1, title: '2F卫生间门·TATA木门LB303P耐潮铝合金磨砂玻璃门(洞口710×2100内开避楼梯口)' });
+  addWallSeg(g2F, 1655, 5710, 2600, 5710, 220);
   addWallSeg(g2F, 2720, 5700, 2720, 7700, 240);
   addWallSeg(g2F, 850, 7700, 2720, 7700, 240);
   addWallSeg(g2F, 850, swMerged ? 5400 : 5710, 850, 7700, 150);
@@ -3644,9 +3717,9 @@ function buildFloor2F(rawS) {
 
   // 800库 2F Independent Entry Vestibule Enclosure (Plan 2 & Full Fusion U — upgraded to System Windows!)
   if (has800ku) {
-    addWallSeg(g2F, -2370, 9750, -450, 9750, 120, 2450, 'window', { id: 'f2_arch_800_win', fl: 2, kind: 'arch_win', h: 2450, title: '800库北向窗·新豪轩致轩100pro断桥隔热系统窗' });
-    addWallSeg(g2F,-450,7850,-450,8750,100,2100,'bathDoor', { id: 'f2_arch_800_door', fl: 2, kind: 'arch_bdoor', title: '800库通露台门·新豪轩埃森100断桥系统平开门' });
-    addWallSeg(g2F, -450, 8750, -450, 9750, 120, 2450, 'solid');
+    addWallSeg(g2F, -2370, 9750, -450, 9750, 120, 2450, 'window', { id: 'f2_arch_800_win', fl: 2, kind: 'arch_win', sillMm: 1120, h: 2450, title: '800库北向窗·新豪轩致轩100pro断桥隔热系统窗(台高1120保采光)' });
+    addWallSeg(g2F,-450,7920,-450,8780,100,2100,'bathDoor', { id: 'f2_arch_800_door', fl: 2, kind: 'arch_bdoor', hingeSide: -1, swingSign: -1, title: '800库通露台门·新豪轩埃森100断桥系统平开门(外开向露台)' });
+    addWallSeg(g2F, -450, 8780, -450, 9750, 120, 2450, 'solid');
     const r800 = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.05, 1.98), windowGlassMat(0xdff1ff, 0.28));
     r800.position.set(-1.41, 2.46, -8.78);
     g2F.add(r800);
@@ -3678,23 +3751,24 @@ function buildFloor2F(rawS) {
     draggableItems.push(sRoofGrp);
     g2F.add(sRoofGrp);
 
+    const canW = has800ku ? 2.24 : 2.86, canCx = has800ku ? 0.74 : 0.42;
     const canGrp = new THREE.Group();
-    canGrp.position.set(0.42, 2.48, -9.40);
+    canGrp.position.set(canCx, 2.48, -9.40);
     const stMat = matStd(0x434846, 0.36, 0.56), pcMat = matStd(0xa7f3d0, 0.18, 0.12, 0.28);
-    const pcSheet = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.018, 3.16), pcMat);
+    const pcSheet = new THREE.Mesh(new THREE.BoxGeometry(canW, 0.018, 3.16), pcMat);
     pcSheet.rotation.x = -0.05; // 5% outward rain drainage slope toward North parapet gutter!
     canGrp.add(pcSheet);
-    for (const sx of [-1.38, -0.46, 0.46, 1.38]) {
+    for (const frac of [-0.48, -0.16, 0.16, 0.48]) {
       const beam = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.075, 3.18), stMat);
-      beam.rotation.x = -0.05; beam.position.set(sx, -0.032, 0); canGrp.add(beam);
+      beam.rotation.x = -0.05; beam.position.set(frac * canW, -0.032, 0); canGrp.add(beam);
     }
-    const gutter = new THREE.Mesh(new THREE.BoxGeometry(2.90, 0.068, 0.075), stMat);
+    const gutter = new THREE.Mesh(new THREE.BoxGeometry(canW + 0.04, 0.068, 0.075), stMat);
     gutter.position.set(0, -0.11, -1.56); canGrp.add(gutter);
-    for (const [px, pz, ph] of [[-1.38, -1.52, 1.48], [1.38, -1.52, 1.48]]) {
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.055, ph, 0.055), stMat);
+    for (const [px, pz, ph] of [[-canW * 0.48, -1.58, 0.94], [canW * 0.48, -1.58, 0.94]]) {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.052, ph, 0.052), stMat);
       col.position.set(px, -ph / 2 - 0.08, pz); canGrp.add(col);
     }
-    canGrp.userData = { id: 'f2_arch_canopy', fl: 2, kind: 'arch_canopy', draggable: true, fixedArch: true, title: '2F北露台局部防雨棚·科特龙PC耐力板+镀锌钢架(东侧留空晒南瓜)', w: 2860, d: 3160, h: 1560, mountY: 960 };
+    canGrp.userData = { id: 'f2_arch_canopy', fl: 2, kind: 'arch_canopy', draggable: true, fixedArch: true, title: '2F北露台局部防雨棚·科特龙PC耐力板+镀锌钢架(东侧留空晒南瓜)', w: Math.round(canW * 1000), d: 3160, h: 1020, mountY: 1460 };
     draggableItems.push(canGrp);
     g2F.add(canGrp);
   }
@@ -3707,99 +3781,102 @@ function buildFloor2F(rawS) {
   addDimTag(gDims2F, 115, 11550, 0.25, openPlan ? '2F北阳台不封 · 伸缩雨棚＋木头栅栏＋养龟(1只)/养鱼/种南瓜' : (firstStage ? '2F北阳台 · PC局部雨棚＋木头栅栏＋养龟(1只)/养鱼/种南瓜' : (has800ku ? '2F北露台 15.71㎡ (含800库门厅 · 木头栅栏)' : '2F全敞开北露台 4970×3160 (15.71㎡)')), '#fef08a');
   gDims2F.visible = state.showDims;
 
-  // 4. Common 2F Bathroom + Outdoor Laundry + Lounge Sofa/TV + 910 Storage (Calibrated to Real Domestic SKUs!)
+  // 4. Common 2F Bathroom (Re-engineered: NW 750mm Vanity + NE 900×900 Dual-Sliding Shower + SE Toilet over 1F Soil Stack!) + Outdoor Laundry + Lounge
   addCeilingLight(g2F, -1950, swMerged ? 500 : 2500, 520);
   addCeilingLight(g2F, 1950, 1850, 480);
   addCeilingLight(g2F, -750, 5950, 440);
-  addFurn(g2F, 2, { id: 'f2_bvan', kind: 'vanity', title: '2F卫浴·九牧A2750铝合金三门镜柜浴柜(900mm)', x: 1170, y: 6950, w: 900, d: 480, h: 1800, rot: 90 });
-  addFurn(g2F, 2, { id: 'f2_btoi', kind: 'toilet', title: '2F卫浴·九牧T3双旋虹吸马桶(11396KD)', x: 1850, y: 7220, w: 380, d: 680, h: 760, rot: 0 });
-  addFurn(g2F, 2, { id: 'f2_bshw', kind: 'shower', title: '2F卫浴·九牧E17淋浴隔断+36718花洒+松下风暖浴霸', x: 2120, y: 6260, w: 920, d: 860, h: 2100 });
-  addFurn(g2F, 2, { id: 'f2_washer', kind: 'washer', title: '2F北露台·海尔云溪376滚筒洗衣机(595×585)', x: 1180, y: 8140, w: 595, d: 585, h: 850, rot: 180 });
-  addFurn(g2F, 2, { id: 'f2_mopsink', kind: 'utility_basin', title: '2F北露台·全铝合金防晒搓衣拖把池柜', x: 1980, y: 8140, w: 900, d: 560, h: 850, rot: 180 });
-  addFurn(g2F, 2, { id: 'f2_lsofa', kind: 'sofa', title: '2F起居厅·宜家LINANÄS三人紧凑沙发(1970×805)', x: -1950, y: 5580, w: 1970, d: 805, h: 770, rot: 90 });
-  addFurn(g2F, 2, { id: 'f2_ltv', kind: 'tv', wallOnly: true, title: '2F起居厅·小米REDMI 50寸壁挂电视+暖木隔板', x: 700, y: 5950, w: 1120, d: 180, h: 1450, rot: -90 });
-  addFurn(g2F, 2, { id: 'f2_stor', kind: 'cabinet', title: (firstStage || openPlan) ? '2F西凹位·索菲亚内嵌叠衣储物柜(900×500)' : '2F西北910独立储藏柜', x: -2780, y: 7175, w: 860, d: 550, h: 2200, rot: 90 });
-  addFurn(g2F, 2, { id: 'f2_se_ac', kind: 'ac_wall', pipeSide: -1, title: '2F东南房·海尔小红花1.5匹壁挂空调', x: 680, y: 120, w: 885, d: 210, h: 305, mountY: 2040, rot: 180 });
+  addFurn(g2F, 2, { id: 'f2_bvan', kind: 'vanity', title: '2F卫浴·九牧A2750铝合金镜柜浴柜(750mm北墙落位·开门见镜不见马桶)', x: 1315, y: 7340, w: 750, d: 460, h: 1800, rot: 0 });
+  addFurn(g2F, 2, { id: 'f2_bshw', kind: 'shower', cornerSlide: true, title: '2F卫浴·九牧E17转角双移门淋浴房(900×900)+36718花洒+松下浴霸', x: 2150, y: 7130, w: 890, d: 890, h: 2100 });
+  addFurn(g2F, 2, { id: 'f2_btoi', kind: 'toilet', title: '2F卫浴·九牧T3双旋虹吸马桶(11396KD·直对1F主排污立管)', x: 2265, y: 6220, w: 380, d: 650, h: 760, rot: -90 });
+  addFurn(g2F, 2, { id: 'f2_washer', kind: 'washer', title: '2F北露台·海尔云溪376滚筒洗衣机(595×585)', x: 1180, y: 8130, w: 595, d: 585, h: 850, rot: 180 });
+  addFurn(g2F, 2, { id: 'f2_mopsink', kind: 'utility_basin', title: '2F北露台·全铝合金防晒搓衣拖把池柜', x: 1980, y: 8120, w: 900, d: 560, h: 850, rot: 180 });
+  addFurn(g2F, 2, { id: 'f2_lsofa', kind: 'sofa', title: '2F起居厅·宜家LINANÄS三人紧凑沙发(1970×805)', x: -1955, y: 5560, w: 1970, d: 805, h: 770, rot: 90 });
+  addFurn(g2F, 2, { id: 'f2_ltv', kind: 'tv', wallOnly: true, title: '2F起居厅·小米REDMI 50寸壁挂电视+暖木隔板', x: 680, y: 6320, w: 1120, d: 180, h: 1450, rot: -90 });
+  addFurn(g2F, 2, { id: 'f2_stor', kind: 'cabinet', title: (firstStage || openPlan) ? '2F西凹位·索菲亚内嵌叠衣储物柜(760×480)' : '2F西北独立凹位储藏柜(760×480)', x: -2920, y: 7175, w: 760, d: 480, h: 2200, rot: 90 });
+  addFurn(g2F, 2, { id: 'f2_se_ac', kind: 'ac_wall', pipeSide: -1, title: '2F东南房·海尔小红花1.5匹壁挂空调(东墙南垛送风避飘窗与枕头)', x: 3495, y: 460, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
 
   if (has800ku) {
-    addFurn(g2F, 2, { id: 'f2_800_n', kind: 'wardrobe', title: '800库·索菲亚北侧玄关鞋帽快递高柜', x: -1400, y: 9400, w: 1750, d: 520, h: 2250, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_800_s', kind: 'cabinet', title: '800库·南侧定制换鞋凳+宜家STÄLL薄鞋柜', x: -1400, y: 8140, w: 1650, d: 420, h: 1100, rot: 180 });
+    addFurn(g2F, 2, { id: 'f2_800_n', kind: 'cabinet', title: '800库·索菲亚北窗下鞋帽快递半高柜(不挡采光窗)', x: -1450, y: 9410, w: 1650, d: 460, h: 1040, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_800_s', kind: 'cabinet', title: '800库·南侧定制换鞋凳+宜家STÄLL薄鞋柜', x: -1450, y: 8060, w: 1550, d: 360, h: 1040, rot: 180 });
   } else {
-    addFurn(g2F, 2, { id: 'f2_nt_cab', kind: 'cabinet', title: '2F北阳台·宜家KOLBJÖRN防锈户外储物柜×2组(收纳龟粮鱼食园艺)', x: -2080, y: 10050, w: 1600, d: 370, h: 1610, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_nt_cab', kind: 'cabinet', title: '2F北阳台·宜家KOLBJÖRN防锈户外储物柜×2组(收纳龟粮鱼食园艺)', x: -2175, y: 10050, w: 1600, d: 370, h: 1610, rot: 90 });
   }
-  addFurn(g2F, 2, { id: 'f2_out_tbl', kind: 'roundtable', chairs: 4, title: '2F北阳台·宜家SUNDSÖ户外折叠圆桌椅套装', x: hasEcoNorth ? (has800ku ? 520 : -920) : 1150, y: hasEcoNorth ? (has800ku ? 9150 : 9550) : 9750, w: 650, d: 650, h: 710 });
+  addFurn(g2F, 2, { id: 'f2_out_tbl', kind: 'roundtable', chairs: (hasEcoNorth && has800ku) ? 2 : 4, title: '2F北阳台·宜家SUNDSÖ户外折叠圆桌椅套装', x: hasEcoNorth ? (has800ku ? 420 : -680) : 1150, y: hasEcoNorth ? (has800ku ? 9480 : 9280) : 9750, w: 650, d: 650, h: 710 });
 
   // North Terrace Ecological Oasis (1只乌龟 + 锦鲤鱼池 + 爬藤种南瓜 — Synced in BOTH Versions O & F + U!)
   if (hasEcoNorth) {
-    addFurn(g2F, 2, { id: 'f2_turtle_pond', kind: 'turtle_habitat', title: '2F北阳台养龟区·卡诺水陆生态晒台龟箱(1只乌龟)+防腐木高脚架+创星过滤', x: 180, y: 10520, w: 820, d: 580, h: 720, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_fish_pond', kind: 'fish_pond', title: '2F北阳台养鱼区·森森碳化防腐木HDPE防水内胆景观鱼池+沼泽循环过滤', x: 1280, y: 10480, w: 1050, d: 680, h: 620, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_pumpkin_bed', kind: 'pumpkin_planter', title: '2F北阳台种南瓜区·爱丽思加深果蔬种植箱+拱顶爬藤网架+贝贝南瓜', x: 2260, y: 9580, w: 1400, d: 550, h: 1680, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_turtle_pond', kind: 'turtle_habitat', title: '2F北阳台养龟区·卡诺水陆生态晒台龟箱(1只乌龟)+防腐木高脚架+创星过滤', x: 80, y: 10600, w: 820, d: 580, h: 720, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_fish_pond', kind: 'fish_pond', title: '2F北阳台养鱼区·森森碳化防腐木HDPE防水内胆景观鱼池+沼泽循环过滤', x: 1180, y: 10550, w: 1050, d: 680, h: 620, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_pumpkin_bed', kind: 'pumpkin_planter', title: '2F北阳台种南瓜区·爱丽思加深果蔬种植箱+拱顶爬藤网架+贝贝南瓜', x: 2310, y: 9560, w: 1400, d: 550, h: 1680, rot: -90 });
   }
 
   // 5. Scheme-Specific 2F Rooms
   if (openPlan) {
     // 2F Scheme O: Unenclosed South & North Terraces + SW Couple Master Bedroom WITHOUT Walk-in Closet (取消衣帽间!)
     addWallSeg(g2F, -2490, 4240, -1120, 4240, 120);
-    addWallSeg(g2F, -1120, 4240, -220, 4240, 120, 2100, 'door', { id: 'f2_arch_sw_door', fl: 2, kind: 'arch_door', title: '2F夫妻主卧木门·TATA木门PB001降噪磁吸平开门(洞口900×2100)' });
+    addWallSeg(g2F, -1120, 4240, -220, 4240, 120, 2100, 'door', { id: 'f2_arch_sw_door', fl: 2, kind: 'arch_door', hingeSide: 1, swingSign: 1, title: '2F夫妻主卧木门·TATA木门PB001降噪磁吸平开门(内开靠东墙)' });
     addWallSeg(g2F, -220, 4240, 0, 4240, 120);
-    addRug(g2F, -2350, 2040, 1900, 2300);
-    addFurn(g2F, 2, { id: 'f2_sw_ward', kind: 'wardrobe', title: '2F夫妻主卧(无衣帽间)·索菲亚北墙一门到顶定制大衣柜', x: -2440, y: 3890, w: 2400, d: 580, h: 2400, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F夫妻主卧·1800窄框软包双人床(实物1840×2060)', x: -2640, y: 2040, w: 1840, d: 2060, h: 850, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_van', kind: 'desk', title: '2F夫妻主卧·宜家/源氏木语800实木梳妆台(800×450)', x: -225, y: 1390, w: 800, d: 450, h: 760, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_sw_tv', kind: 'tv', wallOnly: true, title: '2F夫妻主卧·小米REDMI 50寸壁挂电视+暖木隔板', x: -90, y: 2420, w: 1120, d: 180, h: 1450, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F夫妻主卧·海尔小红花1.5匹壁挂空调', x: -110, y: 1390, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_lg_disp', kind: 'cabinet', title: '2F起居厅·宜家BILLY/OXBERG玻璃门书柜(1200×300)', x: -1820, y: 4460, w: 1200, d: 300, h: 2020, rot: 180 });
+    addRug(g2F, -2350, 2260, 1900, 2300);
+    addFurn(g2F, 2, { id: 'f2_sw_ward', kind: 'wardrobe', title: '2F夫妻主卧(无衣帽间)·索菲亚北墙静音移门大衣柜', x: -2460, y: 3890, w: 2350, d: 560, h: 2400, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F夫妻主卧·1800窄框软包双人床(实物1840×2060)', x: -2630, y: 2260, w: 1840, d: 2060, h: 850, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_van', kind: 'desk', title: '2F夫妻主卧·宜家/源氏木语800实木梳妆台(800×450)', x: -235, y: 1420, w: 800, d: 450, h: 760, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_tv', kind: 'tv', wallOnly: true, title: '2F夫妻主卧·小米REDMI 50寸壁挂电视+暖木隔板', x: -95, y: 2560, w: 1120, d: 180, h: 1450, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F夫妻主卧·海尔小红花1.5匹壁挂空调', x: -115, y: 1420, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_lg_disp', kind: 'cabinet', title: '2F起居厅·宜家BILLY/OXBERG北墙书柜(1100×300)', x: -1630, y: 7420, w: 1100, d: 300, h: 2020, rot: 0 });
     // 2F SE Daughter Bedroom
-    addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南女儿房·宜家SLATTUM 1500床架(1540×2060)', x: 2560, y: 1650, w: 1540, d: 2060, h: 850, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南女儿房·索菲亚1400×580定制学习桌+宜家椅', x: 620, y: 1200, w: 1400, d: 580, h: 750, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南女儿房·索菲亚北墙衣柜+门后次净衣区', x: 2250, y: 3580, w: 2100, d: 580, h: 2400, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_se_tv', kind: 'tv', wallOnly: true, title: '2F东南女儿房·小米REDMI 43寸壁挂电视+暖木隔板', x: 480, y: 2680, w: 968, d: 180, h: 1420, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南女儿房·宜家SLATTUM 1500床架(1540×2060)', x: 2560, y: 1850, w: 1540, d: 2060, h: 850, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南女儿房·索菲亚1360×560定制学习桌+宜家椅', x: 530, y: 1050, w: 1360, d: 560, h: 750, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南女儿房·索菲亚北墙静音移门衣柜+门后次净衣区', x: 2520, y: 3600, w: 2080, d: 560, h: 2400, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_se_tv', kind: 'tv', wallOnly: true, title: '2F东南女儿房·小米REDMI 43寸壁挂电视+暖木隔板', x: 345, y: 2450, w: 968, d: 180, h: 1420, rot: 90 });
   } else if (s === '1') {
-    addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南主卧·1800窄框双人床(1840×2060)', x: 2560, y: 1750, w: 1840, d: 2060, h: 850, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_se_van', kind: 'desk', title: '2F东南主卧·宜家SYVDE玻璃面梳妆台', x: 3120, y: 3320, w: 1003, d: 482, h: 780, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案1·索菲亚西墙整排大衣柜+门后次净衣区', x: 540, y: 1920, w: 3250, d: 580, h: 2400, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F方案1·宜家SLATTUM 1500双人床(1540×2060)', x: -2620, y: 2820, w: 1540, d: 2060, h: 850, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ddesk', kind: 'desk', doubleChair: true, title: '2F方案1·东墙定制双人连体学习大书桌', x: -340, y: 2680, w: 2150, d: 600, h: 750, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ward', kind: 'wardrobe', title: '2F方案1·索菲亚西南房南墙整排定制衣柜', x: -1850, y: 1280, w: 2600, d: 580, h: 2400, rot: 180 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F西南房·海尔小红花1.5匹壁挂空调', x: -110, y: 1380, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F起居厅·宜家BILLY/OXBERG玻璃门展示书柜', x: -1950, y: 4000, w: 2000, d: 300, h: 2020, rot: 0 });
+    addWallSeg(g2F, -2490, 4240, -1120, 4240, 120);
+    addWallSeg(g2F, -1120, 4240, -220, 4240, 120, 2100, 'door', { id: 'f2_arch_sw_door', fl: 2, kind: 'arch_door', hingeSide: 1, swingSign: 1, title: '2F西南房木门·TATA木门PB001降噪磁吸平开门(内开靠东墙)' });
+    addWallSeg(g2F, -220, 4240, 0, 4240, 120);
+    addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南主卧·1800窄框双人床(1840×2060)', x: 2560, y: 1620, w: 1840, d: 2060, h: 850, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_se_van', kind: 'desk', title: '2F东南主卧·宜家SYVDE玻璃面梳妆台', x: 3345, y: 3260, w: 1003, d: 482, h: 780, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案1·索菲亚西墙静音移门大衣柜+门后次净衣区', x: 530, y: 1720, w: 3100, d: 560, h: 2400, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F方案1·宜家SLATTUM 1500双人床(1540×2060)', x: -2620, y: 2220, w: 1540, d: 2060, h: 850, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ddesk', kind: 'desk', doubleChair: true, title: '2F方案1·东墙定制双人连体学习大书桌(1800×580)', x: -300, y: 2220, w: 1800, d: 580, h: 750, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ward', kind: 'wardrobe', title: '2F方案1·索菲亚西南房北墙静音移门大衣柜(不挡南露台门)', x: -2460, y: 3890, w: 2350, d: 560, h: 2400, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F西南房·海尔小红花1.5匹壁挂空调', x: -115, y: 1420, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F起居厅·宜家BILLY/OXBERG北墙玻璃门展示书柜', x: -1630, y: 7420, w: 1100, d: 300, h: 2020, rot: 0 });
   } else if (s === '2') {
-    addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南主卧·1800窄框双人床(1840×2060)', x: 2560, y: 1750, w: 1840, d: 2060, h: 850, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南主卧·800实木床头梳妆桌', x: 3140, y: 465, w: 800, d: 450, h: 760, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南主卧·索菲亚北墙定制衣柜', x: 2420, y: 3580, w: 2200, d: 580, h: 2400, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F方案2·索菲亚350浅展示收纳柜', x: -1850, y: 4000, w: 2600, d: 350, h: 2200, rot: 0 });
-    addFurn(g2F, 2, { id: 'f2_sw_lounge', kind: 'sofa', title: '2F方案2·宜家GLOSTAD/LINANÄS休闲沙发', x: -2400, y: 2250, w: 1970, d: 805, h: 770, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F西南房·海尔小红花1.5匹壁挂空调', x: -110, y: 1400, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南主卧·1800窄框双人床(1840×2060)', x: 2560, y: 1920, w: 1840, d: 2060, h: 850, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南主卧·西墙800白橡木梳妆桌', x: 475, y: 560, w: 800, d: 450, h: 760, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南主卧·索菲亚北墙静音移门衣柜', x: 2490, y: 3600, w: 2180, d: 560, h: 2400, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_sw_cab350', kind: 'cabinet', title: '2F方案2·索菲亚350浅展示收纳柜', x: -2340, y: 3980, w: 2200, d: 350, h: 2200, rot: 0 });
+    addFurn(g2F, 2, { id: 'f2_sw_lounge', kind: 'sofa', title: '2F方案2·宜家GLOSTAD/LINANÄS休闲沙发', x: -2600, y: 2250, w: 1970, d: 805, h: 770, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F西南房·海尔小红花1.5匹壁挂空调', x: -115, y: 1420, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
   } else {
     // 2F Plan 3 & Fusion U / Family F
-    addRug(g2F, -2250, 175, 2100, 2400);
+    addRug(g2F, -2250, -180, 2100, 2400);
     if(firstStage){
-      addWallSeg(g2F,-3670,2150,-3000,2150,120);
-      addWallSeg(g2F,-2130,2150,-1450,2150,120);
+      addWallSeg(g2F,-3670,2150,-2830,2150,120);
+      addWallSeg(g2F,-2070,2150,-1450,2150,120);
     }else addWallSeg(g2F, -3670, 2150, -1450, 2150, 120);
     addWallSeg(g2F, -1450, 2150, -1450, 4180, 120);
-    addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F夫妻主卧·1800窄框软包双人床(实物1840×2060)', x: -2600, y: 175, w: 1840, d: 2060, h: 850, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_van', kind: 'desk', title: '2F夫妻主卧·宜家SYVDE玻璃面梳妆台(1003×482)', x: -3380, y: 1620, w: 1003, d: 482, h: 780, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F夫妻主卧·海尔小红花1.5匹壁挂空调', x: -110, y: -960, w: 885, d: 210, h: 305, mountY: 2040, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_sw_wic_w', kind: 'wardrobe', title: '2F步入式衣帽间·索菲亚茶玻定制西柜组', x: -3350, y: 3160, w: firstStage?1850:1950, d: 560, h: 2400, rot: 90 });
-    addFurn(g2F, 2, { id: 'f2_sw_wic_e', kind: 'wardrobe', title: '2F步入式衣帽间·索菲亚茶玻定制东柜组', x: firstStage?-1800:-1780, y: 3160, w: firstStage?1850:1950, d: 560, h: 2400, rot: -90 });
-    addFurn(g2F, 2, { id: 'f2_lg_disp', kind: 'cabinet', title: '2F起居厅·宜家BILLY/OXBERG玻璃门书柜(1200×300)', x: -1820, y: 4620, w: 1200, d: 300, h: 2020, rot: 180 });
+    addFurn(g2F, 2, { id: 'f2_sw_bed', kind: 'bed', title: '2F夫妻主卧·1800窄框软包双人床(实物1840×2060)', x: -2630, y: -180, w: 1840, d: 2060, h: 850, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_van', kind: 'desk', title: '2F夫妻主卧·宜家SYVDE玻璃面梳妆台(1003×482)', x: -3380, y: 1520, w: 1003, d: 482, h: 780, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_ac', kind: 'ac_wall', pipeSide: -1, title: '2F夫妻主卧·海尔小红花1.5匹壁挂空调', x: -115, y: -880, w: 885, d: 210, h: 305, mountY: 2060, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_sw_wic_w', kind: 'wardrobe', title: '2F步入式衣帽间·索菲亚茶玻定制西柜组', x: -3380, y: 3180, w: 1840, d: 550, h: 2400, rot: 90 });
+    addFurn(g2F, 2, { id: 'f2_sw_wic_e', kind: 'wardrobe', title: '2F步入式衣帽间·索菲亚茶玻定制东柜组', x: -1795, y: 3180, w: 1840, d: 550, h: 2400, rot: -90 });
+    addFurn(g2F, 2, { id: 'f2_lg_disp', kind: 'cabinet', title: '2F起居厅·宜家BILLY/OXBERG北墙书柜(1100×300)', x: -1630, y: 7420, w: 1100, d: 300, h: 2020, rot: 0 });
     if(firstStage){
       addWallSeg(g2F,-1390,3955,-1120,3955,110);
-      addWallSeg(g2F,-1120,3955,-220,3955,110,2100,'door', { id: 'f2_arch_sw_door', fl: 2, kind: 'arch_door', title: '2F夫妻套房木门·TATA木门PB001降噪磁吸平开门(洞口900×2100)' });
+      addWallSeg(g2F,-1120,3955,-220,3955,110,2100,'door', { id: 'f2_arch_sw_door', fl: 2, kind: 'arch_door', hingeSide: 1, swingSign: 1, title: '2F夫妻套房木门·TATA木门PB001降噪磁吸平开门(内开靠东墙)' });
       addWallSeg(g2F,-220,3955,0,3955,110);
     }else addFurn(g2F, 2, { id: 'f2_lg_plant', kind: 'plant', title: '2F起居厅·宜家FEJKA散尾葵绿植盆栽', x: -620, y: 3960, w: 500, d: 500, h: 1200 });
     if (s === 'U') {
-      addFurn(g2F, 2, { id: 'f2_sw_tv', kind: 'tv', wallOnly: true, title: '2F夫妻主卧·小米REDMI 50寸壁挂电视+暖木隔板', x: -140, y: 320, w: 1120, d: 180, h: 1450, rot: -90 });
-      addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南女儿房·宜家SLATTUM 1500床架(1540×2060)', x: 2560, y: 1650, w: 1540, d: 2060, h: 850, rot: -90 });
-      addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南女儿房·索菲亚1400×580定制学习桌+宜家椅', x: 620, y: 1200, w: 1400, d: 580, h: 750, rot: 90 });
-      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南女儿房·索菲亚北墙衣柜+门后次净衣区', x: 2250, y: 3580, w: 2100, d: 580, h: 2400, rot: 0 });
-      addFurn(g2F, 2, { id: 'f2_se_tv', kind: 'tv', wallOnly: true, title: '2F东南女儿房·小米REDMI 43寸壁挂电视+暖木隔板', x: 480, y: 2680, w: 968, d: 180, h: 1420, rot: 90 });
+      addFurn(g2F, 2, { id: 'f2_sw_tv', kind: 'tv', wallOnly: true, title: '2F夫妻主卧·小米REDMI 50寸壁挂电视+暖木隔板', x: -120, y: 120, w: 1120, d: 180, h: 1450, rot: -90 });
+      addFurn(g2F, 2, { id: 'f2_se_bed', kind: 'bed', title: '2F东南女儿房·宜家SLATTUM 1500床架(1540×2060)', x: 2560, y: 1850, w: 1540, d: 2060, h: 850, rot: -90 });
+      addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F东南女儿房·索菲亚1360×560定制学习桌+宜家椅', x: 530, y: 1050, w: 1360, d: 560, h: 750, rot: 90 });
+      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F东南女儿房·索菲亚北墙静音移门衣柜+门后次净衣区', x: 2520, y: 3600, w: 2080, d: 560, h: 2400, rot: 0 });
+      addFurn(g2F, 2, { id: 'f2_se_tv', kind: 'tv', wallOnly: true, title: '2F东南女儿房·小米REDMI 43寸壁挂电视+暖木隔板', x: 345, y: 2450, w: 968, d: 180, h: 1420, rot: 90 });
     } else {
-      addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F方案3·宜家MITTZON 1600×800电竞大书桌', x: 660, y: 1550, w: 1600, d: 800, h: 750, rot: 90 });
+      addFurn(g2F, 2, { id: 'f2_se_desk', kind: 'desk', title: '2F方案3·宜家MITTZON 1500×750电竞大书桌', x: 625, y: 1680, w: 1500, d: 750, h: 750, rot: 90 });
       addFurn(g2F, 2, { id: 'f2_se_sofabed', kind: 'sofa', title: '2F方案3·宜家FRIHETEN三人抽拉沙发床(2250×1050)', x: 3060, y: 1650, w: 2250, d: 1050, h: 830, rot: -90 });
-      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案3·索菲亚北墙定制衣柜+次净衣区', x: 2350, y: 3580, w: 2200, d: 580, h: 2400, rot: 0 });
-      addFurn(g2F, 2, { id: 'f2_se_shelf', kind: 'cabinet', title: '2F方案3·宜家BILLY毕利800×280书架', x: 700, y: 300, w: 800, d: 280, h: 2020, rot: 180 });
+      addFurn(g2F, 2, { id: 'f2_se_ward', kind: 'wardrobe', title: '2F方案3·索菲亚北墙静音移门衣柜+次净衣区', x: 2520, y: 3600, w: 2080, d: 560, h: 2400, rot: 0 });
+      addFurn(g2F, 2, { id: 'f2_se_shelf', kind: 'cabinet', title: '2F方案3·宜家BILLY毕利740×280书架', x: 680, y: 150, w: 740, d: 280, h: 2020, rot: 180 });
     }
   }
 }
@@ -3823,32 +3900,32 @@ function buildMep1F(s) {
   // Kitchen MEP
   addMepPoint(gMep1F, -2356, 9400, 1150, 90, 'socket', '⚡厨房台面带开关防溅五孔×3 H1150');
   addMepPoint(gMep1F, -2356, 9950, 2150, 90, 'socket16', '🔌油烟机插座H2150 + Ø160烟道止逆阀');
-  addMepPoint(gMep1F, -1020, 10966, 500, 0, 'water', '💧厨房水槽冷热角阀+净水器防溅插座 H500');
-  addMepPoint(gMep1F, -220, 10966, 1350, 0, 'water', '💧海尔16L燃热冷热气阀H1350 + Ø60不锈钢排烟孔');
+  addMepPoint(gMep1F, -960, 10966, 500, 0, 'water', '💧厨房水槽冷热角阀+净水器防溅插座 H500');
+  addMepPoint(gMep1F, -330, 10966, 1350, 0, 'water', '💧海尔16L燃热冷热气阀H1350 + Ø60不锈钢排烟孔');
   if (isPlan3) {
-    addMepPoint(gMep1F, -14, 9220, 500, -90, 'socket16', '🔌零嵌冰箱独立回路插座 H500(设于邻柜防顶背)');
-    addMepPoint(gMep1F, -14, 9580, 950, -90, 'socket16', '🔌蒸烤高柜双16A专线 H950(背留50散热道)');
+    addMepPoint(gMep1F, -14, 9020, 500, -90, 'socket16', '🔌零嵌冰箱独立回路插座 H500(设于邻柜防顶背)');
+    addMepPoint(gMep1F, -14, 9380, 950, -90, 'socket16', '🔌蒸烤高柜双16A专线 H950(背留50散热道)');
   } else {
-    addMepPoint(gMep1F, -14, 9520, 550, -90, 'socket', '🔌303L冰箱独立回路10A插座 H550');
+    addMepPoint(gMep1F, -14, 9450, 550, -90, 'socket', '🔌303L冰箱独立回路10A插座 H550');
   }
   // 1F Parents Master Bedroom MEP (Exact 2060mm spacing outside 1840mm bed!)
-  addMepPoint(gMep1F, 3596, 820, 700, -90, 'socket', '⚡父母床南侧双控+起夜灯五孔 H700(床中距1030)');
-  addMepPoint(gMep1F, 3596, 2880, 700, -90, 'socket', '⚡父母床北侧双控+USB五孔 H700');
-  addMepPoint(gMep1F, 3596, 465, 850, -90, 'socket', '⚡梳妆台吹风机双五孔插座 H850');
-  addMepPoint(gMep1F, 254, 1850, 500, 90, 'conduit50', '📺父母房43寸电视50暗管 H500→1180');
-  addMepPoint(gMep1F, 720, 14, 2100, 180, 'socket16', '🔌父母房1.5匹空调16A插座 H2100');
-  addMepPoint(gMep1F, 380, -106, 1980, 180, 'corehole', '⭕父母房空调孔 Ø65 H1980(外倾3°)');
+  addMepPoint(gMep1F, 3596, 890, 700, -90, 'socket', '⚡父母床南侧双控+起夜灯五孔 H700(床中距1030)');
+  addMepPoint(gMep1F, 3596, 2950, 700, -90, 'socket', '⚡父母床北侧双控+USB五孔 H700');
+  addMepPoint(gMep1F, 254, 560, 850, 90, 'socket', '⚡西墙梳妆台吹风机双五孔插座 H850');
+  addMepPoint(gMep1F, 254, 1920, 500, 90, 'conduit50', '📺父母房43寸电视50暗管 H500→1180');
+  addMepPoint(gMep1F, 254, 560, 2120, 90, 'socket16', '🔌父母房1.5匹空调16A插座 H2120');
+  addMepPoint(gMep1F, 320, -106, 1980, 180, 'corehole', '⭕父母房空调孔 Ø65 H1980(外倾3°)');
   // 1F Bathroom MEP
   if (isPlan3) {
-    addMepPoint(gMep1F, 164, 6550, 520, 90, 'water', '💧干区盆50墙排+冷热角阀H520 + 镜柜插座H1650');
+    addMepPoint(gMep1F, 164, 6420, 520, 90, 'water', '💧干区盆50墙排+冷热角阀H520 + 镜柜插座H1650');
   } else {
-    addMepPoint(gMep1F, 760, 7566, 520, 0, 'water', '💧卫浴盆冷热角阀H520 + 镜柜插座H1650');
+    addMepPoint(gMep1F, 1120, 7566, 520, 0, 'water', '💧卫浴盆冷热角阀H520 + 镜柜插座H1650');
   }
-  addMepPoint(gMep1F, 2586, 6180, 350, -90, 'water', '💧马桶角阀+智能盖防溅插座H350(贴砖实测305/400坑距)');
-  addMepPoint(gMep1F, 2586, 7150, 1050, -90, 'water', '💧花洒内丝弯头(左热右冷中心距150 H1050)+松下浴霸排风');
+  addMepPoint(gMep1F, 2586, 6220, 350, -90, 'water', '💧马桶角阀+智能盖防溅插座H350(贴砖实测305/400坑距)');
+  addMepPoint(gMep1F, 2586, 7135, 1050, -90, 'water', '💧花洒内丝弯头(左热右冷中心距150 H1050)+松下浴霸排风');
   // 1F North Workroom MEP
-  addMepPoint(gMep1F, 1250, 10966, 620, 0, 'socket', '⚡北房书桌六类有线网口+五孔×3 H620');
-  addMepPoint(gMep1F, 2586, 9950, 2100, -90, 'socket16', '🔌北房1.5匹空调16A插座H2100 + Ø65外墙孔');
+  addMepPoint(gMep1F, 164, 9020, 620, 90, 'socket', '⚡北房西墙书桌六类有线网口+五孔×3 H620');
+  addMepPoint(gMep1F, 2586, 9950, 2120, -90, 'socket16', '🔌北房1.5匹空调16A插座H2120 + Ø65外墙孔');
 }
 
 function buildMep2F(rawS) {
@@ -3859,36 +3936,36 @@ function buildMep2F(rawS) {
   const hasEcoNorth = (openPlan || firstStage || s === 'U');
   // 2F SW Couple Suite MEP
   if (swMerged) {
-    addMepPoint(gMep2F, -3656, -855, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700(距床中1030)');
-    addMepPoint(gMep2F, -3656, 1205, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700');
-    addMepPoint(gMep2F, -3656, 1620, 860, 90, 'socket', '⚡SYVDE梳妆台双五孔插座 H860');
-    addMepPoint(gMep2F, -14, 320, 500, -90, 'conduit50', '📺夫妻房50寸电视50暗管 H500→1180');
-    addMepPoint(gMep2F, -14, -960, 2100, -90, 'socket16', '🔌夫妻房1.5匹空调16A插座H2100 + 杜亚天棚帘电源H2450');
-    addMepPoint(gMep2F, -3656, 3160, 2200, 90, 'switch', '⚡步入式衣帽间24V感应灯带变压器检修盒 H2200');
+    addMepPoint(gMep2F, -3656, -1210, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700(距床中1030)');
+    addMepPoint(gMep2F, -3656, 850, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700');
+    addMepPoint(gMep2F, -3656, 1520, 860, 90, 'socket', '⚡SYVDE梳妆台双五孔插座 H860');
+    addMepPoint(gMep2F, -14, 120, 500, -90, 'conduit50', '📺夫妻房50寸电视50暗管 H500→1180');
+    addMepPoint(gMep2F, -14, -960, 2120, -90, 'socket16', '🔌夫妻房1.5匹空调16A插座H2120 + 杜亚天棚帘电源H2450');
+    addMepPoint(gMep2F, -3656, 3180, 2200, 90, 'switch', '⚡步入式衣帽间24V感应灯带变压器检修盒 H2200');
   } else if (openPlan) {
-    addMepPoint(gMep2F, -3656, 1020, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700(距床中1020)');
-    addMepPoint(gMep2F, -3656, 3060, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700 + 北墙衣柜24V灯线H2250');
-    addMepPoint(gMep2F, -14, 1390, 850, -90, 'socket', '⚡夫妻房800梳妆台双五孔插座 H850');
-    addMepPoint(gMep2F, -14, 2420, 500, -90, 'conduit50', '📺夫妻房50寸电视50PVC暗管 H500→1180');
-    addMepPoint(gMep2F, -14, 1390, 2100, -90, 'socket16', '🔌夫妻房1.5匹空调16A插座 H2100(铜管直出南露台)');
+    addMepPoint(gMep2F, -3656, 1240, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700(距床中1020)');
+    addMepPoint(gMep2F, -3656, 3280, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700 + 北墙衣柜24V灯线H2250');
+    addMepPoint(gMep2F, -14, 1420, 850, -90, 'socket', '⚡夫妻房800梳妆台双五孔插座 H850');
+    addMepPoint(gMep2F, -14, 2560, 500, -90, 'conduit50', '📺夫妻房50寸电视50PVC暗管 H500→1180');
+    addMepPoint(gMep2F, -14, 1420, 2120, -90, 'socket16', '🔌夫妻房1.5匹空调16A插座 H2120(铜管直出南露台)');
     addMepPoint(gMep2F, -3350, 755, 2420, 0, 'socket16', '🔌南露台杜亚电动伸缩雨棚IP55防水电源盒 H2420');
     addMepPoint(gMep2F, -1180, 7834, 2420, 180, 'socket16', '🔌北阳台杜亚电动伸缩雨棚IP55防水电源盒 H2420');
   } else {
     addMepPoint(gMep2F, -3656, 1900, 700, 90, 'socket', '⚡2F西南房床头双控五孔 H700');
-    addMepPoint(gMep2F, -14, 1400, 2100, -90, 'socket16', '🔌2F西南房1.5匹空调16A插座 H2100');
+    addMepPoint(gMep2F, -14, 1420, 2120, -90, 'socket16', '🔌2F西南房1.5匹空调16A插座 H2120');
   }
   // 2F SE Daughter Bedroom MEP
-  addMepPoint(gMep2F, 3596, 720, 700, -90, 'socket', '⚡女儿床侧双控开关+五孔USB H700');
-  addMepPoint(gMep2F, 254, 1200, 620, 90, 'socket', '⚡女儿书桌护眼灯五孔×3 + 六类网口 H620');
-  addMepPoint(gMep2F, 254, 2680, 500, 90, 'conduit50', '📺女儿房43寸电视50暗管 H500→1180');
-  addMepPoint(gMep2F, 680, 14, 2100, 180, 'socket16', '🔌女儿房1.5匹空调16A插座H2100 + Ø65穿墙孔H1980');
+  addMepPoint(gMep2F, 3596, 980, 700, -90, 'socket', '⚡女儿床侧双控开关+五孔USB H700');
+  addMepPoint(gMep2F, 254, 1050, 620, 90, 'socket', '⚡女儿书桌护眼灯五孔×3 + 六类网口 H620');
+  addMepPoint(gMep2F, 254, 2450, 500, 90, 'conduit50', '📺女儿房43寸电视50暗管 H500→1180');
+  addMepPoint(gMep2F, 3596, 460, 2120, -90, 'socket16', '🔌女儿房1.5匹空调16A插座H2120 + Ø65穿墙孔H1980');
   // 2F Lounge & Wired Mesh Router MEP
   addMepPoint(gMep2F, -2356, 6500, 350, 90, 'socket', '⚡2F起居沙发侧五孔插座 H350');
-  addMepPoint(gMep2F, 836, 5950, 500, -90, 'conduit50', '📺2F电视50暗管 + 小米BE3600六类有线Mesh回程网口');
-  // 2F Bathroom & North Terrace Outdoor Laundry + Eco Oasis MEP
-  addMepPoint(gMep2F, 864, 6950, 520, 90, 'water', '💧2F卫浴盆墙排+冷热角阀H520 + 镜柜插座H1650');
-  addMepPoint(gMep2F, 1850, 7566, 350, 0, 'water', '💧2F马桶角阀+智能盖防溅插座 H350');
-  addMepPoint(gMep2F, 2586, 6260, 1050, -90, 'water', '💧2F淋浴花洒内丝弯头H1050 + 松下浴霸排风');
+  addMepPoint(gMep2F, 760, 6320, 500, -90, 'conduit50', '📺2F电视50暗管 + 小米BE3600六类有线Mesh回程网口');
+  // 2F Bathroom (Aligned vertically over 1F Bathroom plumbing!) & North Terrace Outdoor Laundry + Eco Oasis MEP
+  addMepPoint(gMep2F, 1315, 7566, 520, 0, 'water', '💧2F北墙浴柜50墙排+冷热角阀H520 + 镜柜插座H1650');
+  addMepPoint(gMep2F, 2586, 6220, 350, -90, 'water', '💧2F东墙马桶角阀+智能盖防溅插座H350(直对1F排污主立管)');
+  addMepPoint(gMep2F, 2586, 7130, 1050, -90, 'water', '💧2F东北角淋浴花洒内丝弯头H1050 + 松下浴霸排风');
   addMepPoint(gMep2F, 1180, 7834, 1100, 180, 'water', '💧北阳台洗衣IP55防水插座H1100 + PPR防冻保温给水+废水地漏');
   if (hasEcoNorth) {
     addMepPoint(gMep2F, 820, 10945, 680, 0, 'socket16', '🔌北阳台养龟+养鱼循环过滤泵IP55户外防水双插座 H680(带漏电保护)');
@@ -4078,6 +4155,7 @@ function focusRoom(rk, viewOverride = null) {
     north1:  { fv: '1f',    yaw: -42, pitch: 56, dist: portrait ? 9.2 : 7.4,   tx: 1.4,  ty: 0.35, tz: -9.4, wall: 28 },
     sw2:     { fv: '2f',    yaw: -140,pitch: 52, dist: portrait ? 12.0 : 10.2, tx: -1.8, ty: 0.35, tz: -1.5, wall: 28 },
     se2:     { fv: '2f',    yaw: -145,pitch: 52, dist: portrait ? 10.2 : 8.4,  tx: 1.9,  ty: 0.35, tz: -1.8, wall: 28 },
+    bath2:   { fv: '2f',    yaw: 158, pitch: 60, dist: portrait ? 7.2 : 5.8,   tx: 1.76, ty: 0.35, tz: -6.68, wall: 26 },
     lounge2: { fv: '2f',    yaw: -155,pitch: 56, dist: portrait ? 13.0 : 11.2, tx: 0.0,  ty: 0.35, tz: -8.0, wall: 28 },
     entry1:  { fv: '1f',    yaw: 98,  pitch: 29, dist: portrait ? 7.6 : 6.5,   tx: -2.49,ty: 0.85, tz: -5.105, wall: 24 },
     stairs1: { fv: '1f',    yaw: 58,  pitch: 28, dist: portrait ? 8.0 : 6.7,   tx: 2.12, ty: 1.05, tz: -4.86, wall: 16 }
@@ -4365,9 +4443,9 @@ function getPieceSpec(u, key){
  if(kd==='washer')return {cat:'app',buyType:'direct',sku:u.h>1400?'海尔 Haier · 云溪376直驱10kg洗衣机(XQG100-BD14376LU1) + 376双擎热泵10kg干衣机(HGY100-F376WU1) + 海尔原厂叠放连接架 + 索菲亚阳台防潮家政柜壳':'海尔 Haier · 云溪376直驱10kg超薄滚筒洗衣机（XQG100-BD14376LU1 · 实物精确外径 595×585×850mm）',zone:u.h>1400?'下洗上烘黄金高度叠放塔(含抽拉晾衣叠衣板) + FPA斐雪派克直驱电机静音防振 + 双擎1:1正反转热泵柔烘透干免晾晒':'595×585mm超薄平嵌机身 + 精华洗直驱内筒 + 自动投放洗涤剂仓',mat:'钛空灰防锈防紫外线箱体 + 激光无缝焊接不锈钢内筒 + 阳台多层防潮定制柜壳',mep:u.h>1400?'【水电必看】两台机器合计须预留2个防溅插座(洗衣机10A + 热泵干衣机10A/16A，装在相邻洗手盆柜内或H1120mm错位区)；4分止水角阀与50PVC排水立管+防反水密封地漏必须设在相邻洗手盆柜底，绝对禁止装在洗烘机正后方顶出机身！':'2F北露台墙面装IP55户外防雨插座(H1100mm)，室外PPR进水管全程包裹加厚防冻保温棉，排水接入合规废水地漏（严禁排入雨水管）。',install:u.h>1400?'索菲亚阳台柜壳严格按【外宽670×总深660mm（内净宽634×内净深642×净高1730mm）】制作；由海尔官方售后使用原厂带抽拉板专用连接架将干衣机锁固在洗衣机顶盖上，四角防滑脚调至绝对水平！':'调整四只减震底脚至水平仪居中，户外使用时配海尔防晒防水透气机罩。',budget:u.h>1400?'海尔官方直购 · 376洗衣机(¥3,099–3,699) + 376干衣机(¥4,099–4,699) + 叠放架(¥300) + 索菲亚柜壳(¥2,800–4,500)':'海尔官方直购 · 云溪376单洗衣机约 ¥3,099–3,699 / 台',check:'热泵干衣机冷凝水管与洗衣机排水管共同接入Y型防臭防溢流专用地漏接头。'};
  if(kd==='robovac')return {cat:'app',buyType:'direct',sku:'小米米家 · 扫拖机器人 M40S 全能水箱版基站（型号 OV31CN · 免改上下水）',zone:'自动集尘+热水洗拖布+热风烘干一体水箱基站 + 4L清污水箱上提仓 + 双机械臂贴边扫拖主机',mat:'珠光白抗污ABS壳体 + LDS激光导航模组',mep:'基站后方墙面H300mm预留1个普通10A五孔插座即可（水箱版无需预埋上下水管，灵活度最高）。',install:'【成品插电即用】基站靠墙平放，上方必须留出≥420mm垂直净空以便掀起顶盖提拉清水桶/污水桶；前方留≥800mm、左右各留≥150mm红外回充通道。',budget:'京东小米官方旗舰店直购 · 约 ¥2,499–2,999 / 台',check:'全屋房间门不设高门槛石（压条≤12mm），让机器人畅通打扫全层每个房间。'};
  if(kd==='utility_basin')return {cat:'app',buyType:'direct',sku:'阳台/露台全铝合金防晒防潮陶瓷搓衣盆家政柜组合 + 304冷热龙头（或宜家VRESJÖN窄槽694.257.08定制）',zone:'一体高温烧制自带斜纹搓衣板深陶瓷水盆 + 冷热单把龙头 + 底部太空铝防水双门清洁收纳柜',mat:'1280℃高温玻化抗菌陶瓷盆 + 全铝合金蜂窝防水柜体(日晒雨淋零腐烂) + 304不锈钢防臭提篮下水',mep:'柜内H500mm预留左热右冷4分角阀(间距150mm) + 50PVC下水管口。',install:'【成品整装/现场挂脚安装】调整不锈钢落地支腿水平后，盆沿靠墙处打防霉厨卫硅酮中性玻璃胶密封。',budget:'品牌卫浴旗舰店直购 · ¥899–1,580 / 套',check:'1F南阳台盆柜底同时承担相邻洗烘塔的角阀检修与三通排水汇集功能。'};
- if(kd==='vanity')return {cat:'app',buyType:'direct',sku:`九牧 JOMOO · A2750 太空铝合金三门美妆镜柜浴柜套装（${u.w>=980?'1F选1000mm标准款':'2F选900mm标准款'}）+ 九牧32680单孔面盆龙头`,zone:'上部三门高清防雾美妆镜柜(内置双层层板+电动牙刷充电区+底藏柔光灯) + 一体防溅宽边陶瓷盆 + 下部避让排水双大抽屉',mat:'加厚太空铝合金防潮柜体 + 微晶易洁一体陶瓷盆 + 高清无铜银镜 + 缓冲阻尼导轨与32680精铜龙头',mep:'【水电必做】强烈要求水电工将原地面排水改做【墙排50PVC管(离地H500mm)】+ 左热右冷角阀(H520mm)，彻底消除地排丑管并释放下抽屉空间；镜柜上方H1650mm留镜前灯零火线+镜柜内五孔插座(H1450mm)。',install:'【品牌包送装】贴完墙砖并标出砖缝背后水电管走向后，用M10加长膨胀螺栓将主柜与镜柜水平挂装于实墙（轻质砖墙须灌浆或加穿墙背板加固），盆边满打防霉玻璃胶。',budget:'九牧官方旗舰店直购 · A2750浴柜套装(¥1,400–2,400) + 32680龙头(¥259–369)',check:'1F选1000mm标准规格、2F选900mm标准规格，直接买品牌标品不花非标定制溢价！'};
- if(kd==='toilet')return {cat:'app',buyType:'direct',sku:'九牧 JOMOO · T3 双旋虹吸超漩连体马桶（型号 11396KD · 305mm/400mm坑距贴砖后二选一）+ 伴侣高压妇洗喷枪',zone:'双旋增压大冲力超漩虹吸冲水 + 一键快拆缓降抗菌盖板 + 侧墙枪灰手机置物纸巾架 + 一进二出双控角阀喷枪',mat:'1280℃高温微晶抗污全管道施釉陶瓷 + 304不锈钢一进二出角阀',mep:'马桶左后侧H200mm留1个4分冷水角阀（严禁接热水），右后侧H350mm留1个带防溅盒10A五孔插座（随时可零改动加装智能马桶盖）。',install:'【安装铁律】必须等卫生间墙砖全部贴完、美缝干透后，拿卷尺实测110排污管中心到墙砖表面的真实净距：295–380mm买305坑距款，390mm以上买400坑距款！使用高纯度高分子防臭法兰圈对准排污口压实，底座一圈打防霉中性硅胶。',budget:'九牧官方旗舰店包送装直购 · ¥850–1,199 / 台',check:'切勿在贴砖前凭毛坯尺寸提前买错坑距！'};
- if(kd==='shower')return {cat:'app',buyType:'custom',sku:'九牧 E17(M1E171S) 8mm钢化清玻定制淋浴隔断 + 九牧36718琴键置物花洒套件 + 松下 FV-RB20Y1-W 吸顶风暖换气浴霸',zone:'8mm汽车级3C防爆钢化玻璃隔断(贴防爆膜+外挂浴巾拉手) + 四键独立控水大顶喷/增压手持/下出水/喷枪花洒 + 干湿交界顶置PTC陶瓷风暖浴霸',mat:'304不锈钢极窄型材 + 8mm均质钢化玻璃 + 九牧59精铜主体花洒 + 松下双电机风暖浴霸',mep:'花洒墙预埋伟星连体双内丝弯头：严格保证【左热右冷、中心距150±1mm、离完成地砖H1050mm、丝口与贴完墙砖面平齐不凹不凸】！淋浴区外侧吊顶预留300×600mm浴霸开孔、4平方零火地专线及Ø100mm外排风止逆软管。',install:'泥工贴砖前先湿铺预埋人造大理石止水石基（带内高外低挡水翻边），淋浴地面向花洒墙下长条防臭地漏做1.5%找坡；贴砖完成后九牧上门激光量尺定制隔断；风暖浴霸务必装在淋浴屏正外侧干区顶面，严禁装在花洒正上方对着湿身直吹！',budget:'九牧E17定制隔断(¥2,200–3,500/套) + 36718花洒(¥950–1,199/套) + 松下风暖浴霸(¥1,599–1,899/台)',check:'平开玻璃门须做开启缓冲确认，绝不碰撞马桶与浴室柜。'};
+ if(kd==='vanity')return {cat:'app',buyType:'direct',sku:`九牧 JOMOO · A2750 太空铝合金三门美妆镜柜浴柜套装（${u.w>=980?'1F选1000mm标准款':'2F选750mm标准款·北墙落位'}）+ 九牧32680单孔面盆龙头`,zone:'上部三门高清防雾美妆镜柜(内置双层层板+电动牙刷充电区+底藏柔光灯) + 一体防溅宽边陶瓷盆 + 下部避让排水双大抽屉',mat:'加厚太空铝合金防潮柜体 + 微晶易洁一体陶瓷盆 + 高清无铜银镜 + 缓冲阻尼导轨与32680精铜龙头',mep:'【水电必做】强烈要求水电工将原地面排水改做【墙排50PVC管(离地H500mm)】+ 左热右冷角阀(H520mm)，彻底消除地排丑管并释放下抽屉空间；镜柜上方H1650mm留镜前灯零火线+镜柜内五孔插座(H1450mm)。',install:'【品牌包送装】贴完墙砖并标出砖缝背后水电管走向后，用M10加长膨胀螺栓将主柜与镜柜水平挂装于实墙（轻质砖墙须灌浆或加穿墙背板加固），盆边满打防霉玻璃胶。',budget:'九牧官方旗舰店直购 · A2750浴柜套装(¥1,350–2,400) + 32680龙头(¥259–369)',check:'1F选1000mm标准款、2F选750mm标准款靠北墙正对入口(开门见镜不见马桶)，盆前留足1285mm宽敞洗漱位！'};
+ if(kd==='toilet')return {cat:'app',buyType:'direct',sku:'九牧 JOMOO · T3 双旋虹吸超漩连体马桶（型号 11396KD · 305mm/400mm坑距贴砖后二选一）+ 伴侣高压妇洗喷枪',zone:'双旋增压大冲力超漩虹吸冲水 + 一键快拆缓降抗菌盖板 + 侧墙枪灰手机置物纸巾架 + 一进二出双控角阀喷枪',mat:'1280℃高温微晶抗污全管道施釉陶瓷 + 304不锈钢一进二出角阀',mep:'马桶左后侧H200mm留1个4分冷水角阀（严禁接热水），右后侧H350mm留1个带防溅盒10A五孔插座（随时可零改动加装智能马桶盖）。',install:'【安装铁律】必须等卫生间墙砖全部贴完、美缝干透后，拿卷尺实测110排污管中心到墙砖表面的真实净距：295–380mm买305坑距款，390mm以上买400坑距款！使用高纯度高分子防臭法兰圈对准排污口压实，底座一圈打防霉中性硅胶。',budget:'九牧官方旗舰店包送装直购 · ¥850–1,199 / 台',check:'1F与2F马桶已上下同轴对齐东南角Ø110主排污立管，杜绝二楼长距离移位返臭堵管风险！'};
+ if(kd==='shower')return {cat:'app',buyType:'custom',sku:`九牧 E17(M1E171S) 8mm钢化清玻${u.w<=920?'转角双移门':'一字双滑轮移门'}定制淋浴房 + 九牧36718琴键置物花洒套件 + 松下 FV-RB20Y1-W 吸顶风暖换气浴霸`,zone:'8mm汽车级3C防爆钢化玻璃移门隔断(静音双滑轮导轨·零外摆占道) + 四键独立控水大顶喷/增压手持/下出水/喷枪花洒 + 干湿交界顶置PTC陶瓷风暖浴霸',mat:'304不锈钢双滑轮极窄型材 + 8mm均质钢化玻璃(贴防爆膜) + 九牧59精铜主体花洒 + 松下双电机风暖浴霸',mep:'花洒墙预埋伟星连体双内丝弯头：严格保证【左热右冷、中心距150±1mm、离完成地砖H1050mm、丝口与贴完墙砖面平齐不凹不凸】！淋浴区外侧吊顶预留300×600mm浴霸开孔、4平方零火地专线及Ø100mm外排风止逆软管。',install:'泥工贴砖前先湿铺预埋人造大理石止水石基（带内高外低挡水翻边），淋浴地面向花洒墙下长条防臭地漏做1.5%找坡；贴砖完成后九牧上门激光量尺定制移门淋浴房；风暖浴霸务必装在淋浴屏外侧干区顶面，严禁装在花洒正上方对着湿身直吹！',budget:'九牧E17定制移门淋浴房(¥2,200–3,500/套) + 36718花洒(¥950–1,199/套) + 松下风暖浴霸(¥1,599–1,899/台)',check:'全屋淋浴房统一采用轨道静音推拉移门设计，零外摆扫掠半径，彻底消除撞马桶与撞浴室柜隐患！'};
  if(kd==='ac_wall')return {cat:'app',buyType:'direct',sku:'海尔 Haier · 小红花净省电 1.5匹新一级变频壁挂空调（型号 KFR-35GW/E1-1Plus · 室内机实物 885×210×305mm，外机 820×325×550mm）',zone:'1.5匹超一级能效(APF 5.30)全直流变频冷暖挂机 + 隐藏温显 + 双导风翼防直吹天幕风/地毯风 + 自清洁抗菌蒸发器',mat:'抗UV哑光珠光白ABS机身 + 香槟金腰线与小红花徽标 + 全铜管双转子变频外机',mep:'室内机侧上方H2100mm独立回路2.5mm²线配16A带开关三孔插座；外墙距顶约520mm(底高H1980mm)水钻打Ø65mm穿墙孔，孔向室外倾斜3°防暴雨倒灌，装PVC护口套与防鼠防火泥密封。',install:'【海尔官方包标准送装】室内机顶距吊顶/石膏线留≥120mm回风净空；安装位置已全部避开正对枕头直吹；R32环保冷媒机安装时必须用真空泵严格抽真空≥15分钟保压检漏！',budget:'海尔官方旗舰店直购 · ¥3,499 / 套（4间卧室共4套，预留加长铜管高空费 ¥300–600/套）',check:'提前与物业确认4台室外机机位支架承重及冷凝水管统一并入阳台/露台雨水管，严禁外墙悬空滴水。'};
  if(kd==='ac_round')return {cat:'app',buyType:'direct',sku:'海尔 Haier · 小红花净省电 3匹新一级变频立式圆柱柜机（型号 KFR-72LW/E1-1Plus · 室内机实物 386×396×1810mm，外机 960×400×703mm）',zone:'3匹大风量超一级能效变频冷暖柜机 + 1300m³/h大循环风量覆盖客餐厅 + 广角柔风竖摆叶 + 圆形数显触控屏',mat:'珠光白抗黄变圆筒机身 + 香槟金金属拉丝出风框 + 全铜管大排量外机',mep:'【水电硬性规范】3匹大功率柜机必须从施耐德配电箱单独拉一路【4mm²国标铜芯专线 + 独立25A–32A漏电断路器】，客厅东南角墙面H300mm装16A大功率插座/明装接线盒；南外墙H180mm打Ø75mm外倾穿墙孔。',install:'【海尔官方包送装】置于客厅东南角斜向西北送风，避开直吹沙发久坐区同时兼顾餐厅；机身距墙留≥120mm便于后侧进风滤网拆洗，抽真空≥20分钟。',budget:'海尔官方旗舰店直购 · ¥7,199 / 套（同尺寸替代：小米巨省电Pro 3匹柜机 ¥5,499）',check:'复式楼梯口冬季易产生热空气上浮，可在楼梯口预留隐形空调帘滑轨提升冬夏控温效率。'};
 
@@ -4893,7 +4971,7 @@ function buildRoomStrip() {
     ['bird', '🏠双层叠合'], ['splitv', '🗺️双层平铺'],
     ['living1', '🛋️1F客厅'], ['dining1', '🍽️1F餐厨'], ['master1', '👵1F父母房'],
     ['bath1', '🚿1F干湿卫'], ['north1', '💻1F北房'],
-    ['sw2', '💑2F夫妻卧'], ['se2', '👧2F女儿房'], ['lounge2', '🌿2F起居露台'],
+    ['sw2', '💑2F夫妻卧'], ['se2', '👧2F女儿房'], ['bath2', '🚿2F卫浴'], ['lounge2', '🌿2F起居露台'],
     ['entry1', '🚪入户门'], ['stairs1', '🪜楼梯'], ['top1', '📐1F顶视'], ['top2', '📐2F顶视']
   ];
   document.getElementById('mRoomBar').innerHTML = chips.map(([k, lbl]) =>
