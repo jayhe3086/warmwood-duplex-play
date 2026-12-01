@@ -11,7 +11,7 @@
 <link rel="icon" href="data:,">
 <title>暖木复式 · 手机3D看房与全屋深化台</title>
 <script src="meshes.js"></script>
-<script src="pieces.js?v=20261201b"></script>
+<script src="pieces.js?v=20261201c"></script>
 <script src="three.min.js"></script>
 <style>
   :root {
@@ -58,23 +58,35 @@
   }
   .piecePin img { width: 100%; height: 100%; object-fit: contain; }
 
-  /* Top Floating Glass Bar */
+  /* Top Floating Glass Bar: Direct 1-Tap Balcony Switcher + More Schemes */
   #mTopBar {
-    position: absolute; top: calc(var(--safe-t) + 8px); left: 8px; right: 8px; z-index: 16;
-    display: flex; align-items: center; gap: 6px; pointer-events: none;
+    position: absolute; top: calc(var(--safe-t) + 6px); left: 8px; right: 8px; z-index: 16;
+    display: flex; align-items: center; gap: 5px; pointer-events: none;
   }
   #mTopBar > * { pointer-events: auto; }
-  #mSchemeBtn {
-    flex: 1; min-width: 0; justify-content: space-between; padding: 8px 11px; height: 40px;
-    background: rgba(22, 35, 30, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(158, 240, 196, 0.32); color: #eef8f2; border-radius: 12px;
-    font-weight: 700; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  #mBalcSeg {
+    flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+    padding: 3px; height: 40px; border-radius: 12px;
+    background: rgba(20, 33, 28, 0.90); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(158, 240, 196, 0.34); box-shadow: 0 4px 14px rgba(0,0,0,0.20);
   }
-  #mSchemeBtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9ef0c4; }
+  #mBalcSeg button {
+    border: 0; border-radius: 9px; padding: 0 4px; height: 100%; background: transparent;
+    color: #cfe3d8; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  #mBalcSeg button.active-open { background: #1f6f4a; color: #fff; box-shadow: 0 2px 6px rgba(31,111,74,0.45); }
+  #mBalcSeg button.active-enc { background: #d97706; color: #fff; box-shadow: 0 2px 6px rgba(217,119,6,0.45); }
+  #mBalcSeg button.active-cmp { background: #0f766e; color: #fff; box-shadow: 0 2px 6px rgba(15,118,110,0.45); }
+  #mSchemeBtn {
+    padding: 0 9px; height: 40px; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(39, 88, 64, 0.22); color: #193c2c; border-radius: 12px;
+    font-weight: 700; font-size: 11.5px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
   .top-pill {
-    height: 40px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 700;
+    height: 34px; padding: 0 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700;
     background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(39, 88, 64, 0.18); color: #1d3c2e; box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    border: 1px solid rgba(39, 88, 64, 0.18); color: #1d3c2e; box-shadow: 0 3px 10px rgba(0,0,0,0.10);
   }
   .top-pill.active-door { background: #d97706; color: #fff; border-color: #b45309; }
   .top-pill.active-light { background: #f59e0b; color: #1c1917; border-color: #d97706; box-shadow: 0 0 14px rgba(245,158,11,0.55); }
@@ -317,29 +329,31 @@
     <div id="piecePins"></div>
     <div id="dimOverlay"></div>
 
-    <!-- Top Glass Bar -->
+    <!-- Top Glass Bar: 1-Tap Switcher Between Unenclosed, Enclosed & Side-by-Side Compare -->
     <div id="mTopBar">
+      <div id="mBalcSeg" role="group" aria-label="封阳台与不封阳台一键切换">
+        <button id="mb_O" class="active-open" onclick="applyBalconyMode('O')">🌿不封阳台</button>
+        <button id="mb_F" onclick="applyBalconyMode('F')">🏠封南阳台</button>
+        <button id="mb_cmp" onclick="applyBalconyMode('compare')">⚖️同屏对比</button>
+      </div>
       <button id="mSchemeBtn" onclick="openSheet('scheme')">
-        <span id="mHudTitle">1F融合 · 2F南北不封</span>
-        <small style="color:#d6e9dd;font-size:11px">切换 ▾</small>
+        <span id="mHudTitle">更多▾</span>
       </button>
-      <button id="mBtnDoors" class="top-pill" onclick="toggleDoors()">🚪开门</button>
-      <button id="mBtnLights" class="top-pill" onclick="toggleLights()">💡开灯</button>
-      <button id="mBtnMep" class="top-pill" onclick="toggleMep()">👷水电点位</button>
     </div>
 
-    <!-- Floor & Wall Quick Bar -->
+    <!-- Floor & Quick Action Bar -->
     <div id="mSubHud">
       <div class="glass-seg">
         <button id="fl_stack" class="active" onclick="setFloorView('stack')">叠合</button>
         <button id="fl_split" onclick="setFloorView('split')">平铺</button>
-        <button id="fl_1f" onclick="setFloorView('1f')">只看1F</button>
-        <button id="fl_2f" onclick="setFloorView('2f')">只看2F</button>
+        <button id="fl_1f" onclick="setFloorView('1f')">1F</button>
+        <button id="fl_2f" onclick="setFloorView('2f')">2F</button>
       </div>
       <div style="display:flex;gap:4px;pointer-events:auto">
-        <button id="mBtnReal" class="top-pill" style="height:35px;border-radius:10px;padding:0 9px;font-size:11.5px;background:#fff7ed;color:#9a3412;border-color:#fdba74" onclick="toggleRealScene()">🖼️实物</button>
-        <button id="mBtnDims" class="top-pill" style="height:35px;border-radius:10px;padding:0 8px;font-size:11.5px;background:rgba(22,35,30,0.82);color:#e2f1ea;border-color:rgba(255,255,255,0.15)" onclick="toggleDimLabels()">📏尺寸</button>
-        <button id="mWallBtn" onclick="cycleWallMode()">🧱 28%</button>
+        <button id="mBtnReal" class="top-pill" style="background:#fff7ed;color:#9a3412;border-color:#fdba74" onclick="toggleRealScene()">🖼️实物</button>
+        <button id="mBtnDoors" class="top-pill" onclick="toggleDoors()">🚪门</button>
+        <button id="mBtnLights" class="top-pill" onclick="toggleLights()">💡灯</button>
+        <button id="mBtnMep" class="top-pill" onclick="toggleMep()">👷水电</button>
       </div>
     </div>
 
@@ -347,15 +361,17 @@
 
     <div id="entryHint" hidden>
       <span id="mEntryHintLbl">🚪 入户安全门</span>
-      <button onclick="seeDoor=!seeDoor;if(entryMesh)entryMesh.visible=seeDoor;if(entryMesh2F)entryMesh2F.visible=seeDoor;this.textContent=seeDoor?'看门洞':'看门面';requestRender()">看门洞</button>
+      <button onclick="seeDoor=!seeDoor;if(entryMesh)entryMesh.visible=seeDoor;if(entryMesh2F)entryMesh2F.visible=seeDoor;if(entryMesh2FCmp)entryMesh2FCmp.visible=seeDoor;this.textContent=seeDoor?'看门洞':'看门面';requestRender()">看门洞</button>
     </div>
 
     <!-- Right Floating Mini Controls -->
     <div id="mRightStack">
-      <button id="mPinBtn" onclick="flipPhotos()" title="商品气泡">🏷️</button>
-      <button onclick="fitCurrentView()" title="视角复位">⌖</button>
-      <button onclick="zoomBy(0.82)" title="放大">＋</button>
-      <button onclick="zoomBy(1.22)" title="缩小">－</button>
+      <button id="mWallBtn" onclick="cycleWallMode()" title="切换墙高/透视" style="font-size:10.5px;width:40px">🧱28%</button>
+      <button id="mBtnDims" onclick="toggleDimLabels()" title="尺寸标注" style="font-size:13px;width:40px">📏</button>
+      <button id="mPinBtn" onclick="flipPhotos()" title="商品气泡" style="width:40px">🏷️</button>
+      <button onclick="fitCurrentView()" title="视角复位" style="width:40px">⌖</button>
+      <button onclick="zoomBy(0.82)" title="放大" style="width:40px">＋</button>
+      <button onclick="zoomBy(1.22)" title="缩小" style="width:40px">－</button>
     </div>
 
     <!-- Thumb-Zone Swipeable Room Strip -->
@@ -407,10 +423,10 @@
   </div>
   <div class="sheet-body">
     <div class="combo-row">
-      <button class="rec" onclick="setScheme1F('U');setScheme2F('O');openSheet(null)">🌿南北不封版</button>
-      <button class="rec" onclick="setScheme1F('U');setScheme2F('F');openSheet(null)">⭐封南衣帽版</button>
-      <button onclick="syncPair('1');openSheet(null)">套图 1</button>
-      <button onclick="syncPair('3');openSheet(null)">套图 3</button>
+      <button class="rec" onclick="applyBalconyMode('O');openSheet(null)">🌿不封阳台</button>
+      <button class="rec" onclick="applyBalconyMode('F');openSheet(null)">🏠封南衣帽</button>
+      <button style="background:#e6fffa;border-color:#0f766e;color:#0f766e" onclick="applyBalconyMode('compare');openSheet(null)">⚖️同屏对比</button>
+      <button onclick="applyBalconyMode('U');openSheet(null)">🏡封+800库</button>
     </div>
     <div class="fl-sec-title"><span>一楼 1F 方案选择</span><small style="color:#64776c;font-weight:500">可与二楼任意混搭</small></div>
     <div class="sch-grid">
@@ -767,8 +783,8 @@ const state = {
 };
 
 let scene, camera, renderer, raycaster, mouse, dragPlane, hitPt, dragOffset;
-let hemiLight, dirLight, fillLight, warmLights1F, warmLights2F;
-let g1F, g2F, gDims1F, gDims2F, gMep1F, gMep2F, selBox;
+let hemiLight, dirLight, fillLight, warmLights1F, warmLights2F, warmLights2FCmp = null;
+let g1F, g2F, g2FCmp = null, gDims1F, gDims2F, gDims2FCmp = null, gMep1F, gMep2F, gMep2FCmp = null, selBox;
 let wallHolders = [], wallMats = [], ceilingFixtures = [], draggableItems = [], dimAnchors = [], undoStack = [];
 let framePending = false, showPins = false, pinSig = '', pieceFilter = 'all', activeSheet = null, currentDetailKey = null;
 
@@ -868,7 +884,7 @@ function addWallSeg(parent, x1, y1, x2, y2, thickMm = 240, heightMm = 2800, kind
       const n=isKitSld?3:Math.max(1,Math.ceil(len/1.18)), pw=len/n;
       const sysAlu=matStd(isKitSld?0x2b3135:0x363d3b,.30,.62), pa66=matStd(0x14171a,.68,.08), epdm=matStd(0x1b1f22,.78,.04);
       const dripAlu=matStd(0x4c5451,.34,.54), spacer=matStd(0xdbe2ea,.24,.78), handleMat=matStd(0xd4cec0,.22,.85), railSt=matStd(0xc4cbd2,.24,.82);
-      const glMat=windowGlassMat(isKitSld?0xecfeff:0xdff1ff,isKitSld?.21:.25);
+      const glMat=(archMeta&&archMeta.frosted)?frost:windowGlassMat(isKitSld?0xecfeff:0xdff1ff,isKitSld?.21:.25);
       const meshMat=matStd(0x232927,.58,.38,.12);
       if(win){
         const wall=matStd(PAL.wall,.8,.02,state.xray?.22:1);wallMats.push(wall);
@@ -1120,10 +1136,10 @@ function addRug(parent, cxMm, cyMm, wMm, dMm, mainHex = 0xded8cc, borderHex = 0x
   parent.add(rOuter, rInner);
 }
 
-function addDimTag(parent, xMm, yMm, yHeightM, text, color = '#fef08a', bg = 'rgba(20,34,29,0.90)') {
+function addDimTag(parent, xMm, yMm, yHeightM, text, color = '#fef08a', bg = 'rgba(20,34,29,0.90)', alwaysShow = false) {
   const anchor = new THREE.Object3D();
   anchor.position.set(xMm / 1000, yHeightM, -yMm / 1000);
-  anchor.userData = { canvasLabel: text, labelColor: color, labelBg: bg };
+  anchor.userData = { canvasLabel: text, labelColor: color, labelBg: bg, alwaysShow };
   parent.add(anchor);
   dimAnchors.push(anchor);
 }
@@ -1185,6 +1201,7 @@ function applyLightState(on) {
   if (fillLight) fillLight.intensity = on ? 0.08 : 0.16;
   if (warmLights1F) warmLights1F.visible = on;
   if (warmLights2F) warmLights2F.visible = on;
+  if (warmLights2FCmp) warmLights2FCmp.visible = on;
   scene.traverse(o => {
     if (o.isMesh && o.userData && o.userData.isLightGlow && o.material) {
       const base = o.userData.baseEmissive ?? 0.45;
@@ -1223,6 +1240,7 @@ function toggleMep(forceVal) {
   state.showMep = typeof forceVal === 'boolean' ? forceVal : !state.showMep;
   if (gMep1F) gMep1F.visible = state.showMep;
   if (gMep2F) gMep2F.visible = state.showMep;
+  if (gMep2FCmp) gMep2FCmp.visible = state.showMep;
   syncMepBtns();
   requestRender();
 }
@@ -3441,7 +3459,7 @@ function addStaircase(parent){
 // 5. BUILD 1F & 2F ARCHITECTURAL SHELLS + 100% VERIFIED SURVEY SCHEMES
 // ============================================================================
 
-let doorTex=null,entryMesh=null,entryMesh2F=null,seeDoor=true;
+let doorTex=null,entryMesh=null,entryMesh2F=null,entryMesh2FCmp=null,seeDoor=true;
 function buildSecurityDoor(parent,dimsGrp,opts){
  const {id,fl,xMm,yMm,wMm,dMm=140,title,dimText,slabX1,slabX2}=opts;
  const panel=new THREE.Group(),wM=wMm/1000,dM=dMm/1000,leafW=wM-.068;
@@ -3506,13 +3524,17 @@ function buildFloor1F(s) {
   addWallSeg(g1F, -2490, s==="U"?5630:7800, -2490, 11100, 240);
   entryMesh=buildSecurityDoor(g1F,gDims1F,{id:'f1_arch_entry',fl:1,xMm:-2490,yMm:s==="U"?5105:7275,wMm:1050,dMm:140,title:'1F入户防盗门·王力JD070安全门2.0(含A7-3智能锁·外开不占玄关)',dimText:'一楼大门 · 洞口1050×2100',slabX1:-2920,slabX2:-2370});
   addWallSeg(g1F, -2490, 11100, -1320, 11100, 240);              // Kitchen N wall W pier (1050)
-  addWallSeg(g1F, -1320, 11100, -530, 11100, 200, 2800, 'window', { id: 'f1_arch_kit_win', fl: 1, kind: 'arch_win', sillMm: 950, h: 1550, title: '1F厨房北外窗·新豪轩致轩100pro内开内倒系统窗(台高950避龙头)' });
+  addWallSeg(g1F, -1320, 11100, -530, 11100, 200, 2800, 'window', { id: 'f1_arch_kit_win', fl: 1, kind: 'arch_win', sillMm: 950, h: 1550, title: '1F(11楼)厨房唯一北外窗·新豪轩致轩100pro内开内倒系统窗(790×1550台高950避龙头)' });
   addWallSeg(g1F, -530, 11100, 660, 11100, 240);                 // Kitchen E pier + North Room W pier (510)
   addBayWindow(g1F, 660, 10980, 1760, 11630, 630, 1700, 'N', { id: 'f1_arch_nbay', fl: 1, title: '1F北工作间飘窗·新豪轩致轩100pro三面断桥窗+石英石台板' });
   addWallSeg(g1F, 1760, 11100, 2720, 11100, 240);                // North Room E pier (840)
-  addWallSeg(g1F, 2720, 5700, 2720, 11100, 240);                 // Bath1 + North Room E exterior wall
+  addWallSeg(g1F, 2720, 5700, 2720, 5940, 240);                  // Bath1 E pier S
+  addWallSeg(g1F, 2720, 6560, 2720, 5940, 200, 2800, 'window', { id: 'f1_arch_bath_win', fl: 1, kind: 'arch_win', frosted: true, sillMm: 1250, h: 1100, title: '1F(11楼)明卫东外窗·新豪轩致轩100pro磨砂断桥内开内倒窗(退台槽自然通风排湿)' });
+  addWallSeg(g1F, 2720, 6560, 2720, 11100, 240);                 // Bath1 N pier + North Room E exterior wall
   addWallSeg(g1F, 2720, 5700, 3730, 5700, 240);                  // Step out to Stairwell E wall
-  addWallSeg(g1F, 3730, -120, 3730, 5700, 240);                  // Stairwell + Master Bed E exterior wall
+  addWallSeg(g1F, 3730, -120, 3730, 4360, 240);                  // Master Bed + Stairwell S E exterior wall
+  addWallSeg(g1F, 3730, 5260, 3730, 4360, 200, 2800, 'window', { id: 'f1_arch_stair_win', fl: 1, kind: 'arch_win', sillMm: 1820, h: 860, title: '1F(11楼)复式楼梯间东窗·新豪轩致轩100pro断桥采光系统窗(平台高窗引东向晨光)' });
+  addWallSeg(g1F, 3730, 5260, 3730, 5700, 240);                  // Stairwell N E exterior pier
   // 1F South Master Bed Wall + 1500mm Bay Window (940 + 1500 + 930 = 3370)
   addWallSeg(g1F, 120, -120, 1180, -120, 240);
   addBayWindow(g1F, 1180, -720, 2680, 0, 670, 1700, 'S', { id: 'f1_arch_mbay', fl: 1, title: '1F父母房南飘窗·新豪轩致轩100pro三面断桥窗+窗台石软垫' });
@@ -3571,7 +3593,7 @@ function buildFloor1F(s) {
   addDimTag(gDims1F, -1835, -2050, 0.25, '客厅实测净宽 3670 mm', '#9ef0c4');
   addDimTag(gDims1F, 1925, -2050, 0.25, '父母房 3370×3890 (南总宽 7280)', '#9ef0c4');
   addDimTag(gDims1F, -4350, 2090, 0.25, '客厅长 4180 mm (15.34㎡)', '#fef08a');
-  addDimTag(gDims1F, -1185, 11750, 0.25, isPlan3 ? '方案3扩厨房 6.94㎡ (海尔505L零嵌冰箱838×600齐平橱柜)' : '北总宽 4970 = 厨房2370 + 150 + 北卧2450', '#9ef0c4');
+  addDimTag(gDims1F, -1185, 11750, 0.25, isPlan3 ? '11F厨房仅1扇790北窗 · 方案3扩厨6.94㎡(海尔505L零嵌冰箱)' : '11F北总宽4970 = 厨房2370(仅1扇790北窗) + 150 + 北卧2450(1100飘窗)', '#9ef0c4');
   gDims1F.visible = state.showDims;
 
   // 4. Common 1F Balcony, Parents Master Bedroom & Ceiling Fixtures (Calibrated to Real Domestic SKU Envelopes!)
@@ -3713,14 +3735,18 @@ function buildFloor2F(rawS) {
   addWallSeg(g2F, 120, -120, 1180, -120, 240);
   addBayWindow(g2F, 1180, -720, 2680, 0, 630, 1700, 'S', { id: 'f2_arch_se_bay', fl: 2, title: '2F东南房南飘窗·新豪轩致轩100pro三面断桥系统窗+窗台石' });
   addWallSeg(g2F, 2680, -120, 3730, -120, 240);
-  addWallSeg(g2F, 3730, -120, 3730, 5700, 240);
+  addWallSeg(g2F, 3730, -120, 3730, 4360, 240);
+  addWallSeg(g2F, 3730, 5260, 3730, 4360, 200, 2800, 'window', { id: 'f2_arch_stair_win', fl: 2, kind: 'arch_win', sillMm: 950, h: 1450, title: '2F(12楼)复式楼梯间东窗·新豪轩致轩100pro断桥采光系统窗(引晨光入梯间明堂)' });
+  addWallSeg(g2F, 3730, 5260, 3730, 5700, 240);
   addWallSeg(g2F, 2720, 5700, 3730, 5700, 240);
   addWallSeg(g2F,340,3955,1240,3955,100,2100,'door', { id: 'f2_arch_se_door', fl: 2, kind: 'arch_door', hingeSide: -1, swingSign: -1, title: '2F东南女儿房木门·TATA木门PB001降噪磁吸平开门(内开靠西墙避梯口)' });
   addWallSeg(g2F, 1240, 3955, 3610, 3955, 130);
   // 2F Bathroom (Inward-swinging door flush against West wall — NEVER swings onto 2F stairs!)
   addWallSeg(g2F,945,5710,1655,5710,100,2100,'bathDoor', { id: 'f2_arch_bdoor', fl: 2, kind: 'arch_bdoor', hingeSide: -1, swingSign: 1, title: '2F卫生间门·TATA木门LB303P耐潮铝合金磨砂玻璃门(洞口710×2100内开避楼梯口)' });
   addWallSeg(g2F, 1655, 5710, 2600, 5710, 220);
-  addWallSeg(g2F, 2720, 5700, 2720, 7700, 240);
+  addWallSeg(g2F, 2720, 5700, 2720, 5940, 240);
+  addWallSeg(g2F, 2720, 6560, 2720, 5940, 200, 2800, 'window', { id: 'f2_arch_bath_win', fl: 2, kind: 'arch_win', frosted: true, sillMm: 1250, h: 1100, title: '2F(12楼)明卫东外窗·新豪轩致轩100pro磨砂断桥内开内倒窗(与11楼明卫同轴通风)' });
+  addWallSeg(g2F, 2720, 6560, 2720, 7700, 240);
   addWallSeg(g2F, 850, 7700, 2720, 7700, 240);
   addWallSeg(g2F, 850, swMerged ? 5400 : 5710, 850, 7700, 150);
 
@@ -4000,7 +4026,7 @@ function buildMep2F(rawS) {
 function syncDoorBtns() {
   const on = !!state.doorsOpen;
   const b1 = document.getElementById('mBtnDoors');
-  if (b1) { b1.textContent = on ? '🚪关门' : '🚪开门'; b1.classList.toggle('active-door', on); }
+  if (b1) { b1.textContent = on ? '🚪关' : '🚪门'; b1.classList.toggle('active-door', on); }
   const b2 = document.getElementById('mSelDoor');
   if (b2) { b2.textContent = on ? '🚪关柜门' : '🚪开柜门'; b2.classList.toggle('active', on); }
 }
@@ -4008,7 +4034,7 @@ function syncDoorBtns() {
 function syncLightBtns() {
   const on = !!state.lightsOn;
   const b1 = document.getElementById('mBtnLights');
-  if (b1) { b1.textContent = on ? '💡关灯' : '💡开灯'; b1.classList.toggle('active-light', on); }
+  if (b1) { b1.textContent = on ? '💡关' : '💡灯'; b1.classList.toggle('active-light', on); }
 }
 
 function applyFloorTransforms() {
@@ -4016,21 +4042,29 @@ function applyFloorTransforms() {
   const surface = scene.getObjectByName('studioBackdrop');
   if (surface) {
     surface.position.y = fv === 'stack' ? -1.61 : -0.10;
-    surface.visible = fv !== '2f' && fv !== 'split';
+    surface.visible = fv !== '2f' && fv !== 'split' && fv !== 'compare2f';
   }
-  g1F.visible = fv !== '2f';
+  g1F.visible = fv !== '2f' && fv !== 'compare2f';
   g2F.visible = fv !== '1f';
+  if (g2FCmp) g2FCmp.visible = fv === 'compare2f';
   const down = g2F.getObjectByName('stairDownSection');
   if (down) down.visible = fv !== 'stack';
   const portrait = mount.clientWidth < mount.clientHeight * 0.85;
   if (fv === 'split') {
     if (portrait) {
-      // Portrait-optimized North/South vertical split so both floors fill a tall phone screen!
       g1F.position.set(0, 0, 6.9);
       g2F.position.set(0, 0, -6.9);
     } else {
       g1F.position.set(-4.4, 0, 0);
       g2F.position.set(4.6, 0, 0);
+    }
+  } else if (fv === 'compare2f') {
+    if (portrait) {
+      g2F.position.set(0, 0, 6.2);
+      if (g2FCmp) g2FCmp.position.set(0, 0, -6.2);
+    } else {
+      g2F.position.set(-4.6, 0, 0);
+      if (g2FCmp) g2FCmp.position.set(4.6, 0, 0);
     }
   } else if (fv === 'stack') {
     g1F.position.set(0, -1.5, 0);
@@ -4043,7 +4077,7 @@ function applyFloorTransforms() {
 
 function rebuildAll() {
   const geometries = new Set(), materials = new Set();
-  for (const root of [g1F, g2F, ...draggableItems.filter(it => !it.parent)]) {
+  for (const root of [g1F, g2F, g2FCmp, ...draggableItems.filter(it => !it.parent)]) {
     if (!root) continue;
     root.traverse(o => { if (o.geometry) geometries.add(o.geometry); for (const m of [].concat(o.material || [])) materials.add(m); });
     if (root.parent) root.parent.remove(root);
@@ -4058,6 +4092,7 @@ function rebuildAll() {
   }
   wallHolders = []; wallMats = []; ceilingFixtures = []; draggableItems = []; dimAnchors = []; undoStack = [];
   state.selected = null;
+  g2FCmp = null; gDims2FCmp = null; gMep2FCmp = null; warmLights2FCmp = null; entryMesh2FCmp = null;
   document.body.classList.remove('has-sel');
   document.getElementById('mBtnUndo').disabled = true;
   document.getElementById('mSelCard').hidden = true;
@@ -4081,10 +4116,40 @@ function rebuildAll() {
   g2F.add(gDims2F, gMep2F, warmLights2F);
   scene.add(g1F, g2F);
 
+  const isCmp = state.floorView === 'compare2f';
+  const mainS2 = isCmp ? 'O' : state.s2;
   buildFloor1F(state.s1);
-  buildFloor2F(state.s2);
+  buildFloor2F(mainS2);
   buildMep1F(state.s1);
-  buildMep2F(state.s2);
+  buildMep2F(mainS2);
+  for (const it of draggableItems) {
+    if (it.userData.fl === 2 && !it.userData.s2Scheme) it.userData.s2Scheme = mainS2;
+  }
+
+  if (isCmp) {
+    const prevIdx = draggableItems.length;
+    const savedG2 = g2F, savedDims2 = gDims2F, savedMep2 = gMep2F, savedEntry2 = entryMesh2F;
+    g2FCmp = new THREE.Group();
+    gDims2FCmp = new THREE.Group();
+    gMep2FCmp = new THREE.Group(); gMep2FCmp.visible = !!state.showMep;
+    warmLights2FCmp = new THREE.Group(); warmLights2FCmp.visible = !!state.lightsOn;
+    for (const [lx, ly, lz, inten, dist] of [[-2.0, 2.35, -1.2, 0.80, 9.5], [2.0, 2.35, -1.8, 0.78, 9.0], [0.1, 2.35, -5.8, 0.74, 9.0]]) {
+      const pl = new THREE.PointLight(0xffca80, inten, dist, 1.5); pl.position.set(lx, ly, lz); warmLights2FCmp.add(pl);
+    }
+    g2FCmp.add(gDims2FCmp, gMep2FCmp, warmLights2FCmp);
+    scene.add(g2FCmp);
+    g2F = g2FCmp; gDims2F = gDims2FCmp; gMep2F = gMep2FCmp;
+    buildFloor2F('F');
+    buildMep2F('F');
+    entryMesh2FCmp = entryMesh2F;
+    g2F = savedG2; gDims2F = savedDims2; gMep2F = savedMep2; entryMesh2F = savedEntry2;
+    for (let i = prevIdx; i < draggableItems.length; i++) {
+      draggableItems[i].userData.isCmpGrp = true;
+      draggableItems[i].userData.s2Scheme = 'F';
+    }
+    addDimTag(g2F, -900, 3500, 2.35, '🌿 不封阳台版 · 双电动伸缩棚(无衣帽间)', '#86efac', 'rgba(18,45,32,0.94)', true);
+    addDimTag(g2FCmp, -900, 3500, 2.75, '🏠 封南阳台版 · 阳光房+4.2㎡衣帽间', '#fde68a', 'rgba(69,39,12,0.94)', true);
+  }
 
   applyFloorTransforms();
   setWallCut(state.wallPct);
@@ -4098,22 +4163,24 @@ function rebuildAll() {
 function updateDimOverlay() {
   const ov = document.getElementById('dimOverlay');
   if (!ov) return;
-  if ((!state.showDims && !state.showMep) || !camera) { ov.innerHTML = ''; return; }
+  const isCmp = state.floorView === 'compare2f';
+  if ((!state.showDims && !state.showMep && !isCmp) || !camera) { ov.innerHTML = ''; return; }
   const w = mount.clientWidth, h = mount.clientHeight;
   if (!w || !h) return;
   scene.updateMatrixWorld(true); camera.updateMatrixWorld(true); camera.updateProjectionMatrix();
   const v = new THREE.Vector3(), placed = [];
   let html = '';
   for (const a of dimAnchors) {
+    const u = a.userData;
+    if (!u.alwaysShow && !state.showDims && !state.showMep) continue;
     if (!isObjVisible(a)) continue;
     v.setFromMatrixPosition(a.matrixWorld).project(camera);
     if (v.z < -1 || v.z > 1) continue;
     const sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
-    if (sx < 18 || sx > w - 18 || sy < 95 || sy > h - 55) continue;
-    if (placed.some(p => Math.abs(p[0] - sx) < 82 && Math.abs(p[1] - sy) < 22)) continue;
+    if (sx < 18 || sx > w - 18 || sy < 92 || sy > h - 52) continue;
+    if (!u.alwaysShow && placed.some(p => Math.abs(p[0] - sx) < 82 && Math.abs(p[1] - sy) < 22)) continue;
     placed.push([sx, sy]);
-    const u = a.userData;
-    html += '<div style="position:absolute;left:' + sx.toFixed(1) + 'px;top:' + sy.toFixed(1) + 'px;transform:translate(-50%,-50%);background:' + u.labelBg + ';color:' + u.labelColor + ';border:1px solid ' + u.labelColor + ';padding:2px 6px;border-radius:5px;font-size:10px;font-weight:700;white-space:nowrap">' + u.canvasLabel + '</div>';
+    html += '<div style="position:absolute;left:' + sx.toFixed(1) + 'px;top:' + sy.toFixed(1) + 'px;transform:translate(-50%,-50%);background:' + u.labelBg + ';color:' + u.labelColor + ';border:1px solid ' + u.labelColor + ';padding:' + (u.alwaysShow ? '3px 9px' : '2px 6px') + ';border-radius:6px;font-size:' + (u.alwaysShow ? '11px' : '10px') + ';font-weight:700;white-space:nowrap">' + u.canvasLabel + '</div>';
   }
   ov.innerHTML = html;
 }
@@ -4158,7 +4225,43 @@ function updateCamera() {
   requestRender();
 }
 
+function syncBalconyBtns() {
+  const isCmp = state.floorView === 'compare2f';
+  document.getElementById('mb_O')?.classList.toggle('active-open', !isCmp && state.s2 === 'O');
+  document.getElementById('mb_F')?.classList.toggle('active-enc', !isCmp && (state.s2 === 'F' || state.s2 === 'U' || state.s2 === '3'));
+  document.getElementById('mb_cmp')?.classList.toggle('active-cmp', isCmp);
+  ['stack', 'split', '1f', '2f'].forEach(k => document.getElementById('fl_' + k)?.classList.toggle('active', k === state.floorView));
+}
+
+function applyBalconyMode(mode) {
+  if (mode === 'compare') {
+    state.floorView = 'compare2f';
+    rebuildAll();
+    focusRoom('compare2f', 'compare2f');
+    syncBalconyBtns();
+    renderSchemeNotes();
+    try { const u = new URL(location.href); u.searchParams.set('balcony', 'compare'); history.replaceState(null, '', u); } catch (_) {}
+    return;
+  }
+  const wasCmp = state.floorView === 'compare2f';
+  const was1F = state.floorView === '1f';
+  if (wasCmp || was1F) state.floorView = 'stack';
+  state.s2 = mode;
+  document.querySelectorAll('[data-s2]').forEach(b => b.classList.toggle('active', b.dataset.s2 === mode));
+  rebuildAll();
+  if (wasCmp || was1F) focusRoom('bird', 'stack');
+  syncBalconyBtns();
+  renderSchemeNotes();
+  try {
+    const u = new URL(location.href);
+    if (mode === 'O') u.searchParams.delete('balcony');
+    else u.searchParams.set('balcony', mode === 'F' ? 'enclosed' : '800');
+    history.replaceState(null, '', u);
+  } catch (_) {}
+}
+
 function focusRoom(rk, viewOverride = null) {
+  const wasCmp = state.floorView === 'compare2f';
   state.roomKey = rk;
   document.querySelectorAll('[data-rk]').forEach(b => {
     const on = b.dataset.rk === rk;
@@ -4167,8 +4270,9 @@ function focusRoom(rk, viewOverride = null) {
   });
   const portrait = mount.clientWidth < mount.clientHeight * 0.85;
   const presets = {
-    bird:    { fv: 'stack', yaw: 162, pitch: 47, dist: portrait ? 22.0 : 17.5, tx: -0.05, ty: 0.15, tz: -4.85, wall: 28 },
-    splitv:  { fv: 'split', yaw: 170, pitch: 60, dist: portrait ? 32.8 : 23.5, tx: 0.0, ty: 0.2, tz: portrait ? -4.85 : -4.6, wall: 32 },
+    bird:      { fv: 'stack',     yaw: 162, pitch: 47, dist: portrait ? 22.0 : 17.5, tx: -0.05, ty: 0.15, tz: -4.85, wall: 28 },
+    splitv:    { fv: 'split',     yaw: 170, pitch: 60, dist: portrait ? 32.8 : 23.5, tx: 0.0, ty: 0.2, tz: portrait ? -4.85 : -4.6, wall: 32 },
+    compare2f: { fv: 'compare2f', yaw: portrait ? 174 : 166, pitch: portrait ? 64 : 54, dist: portrait ? 35.5 : 23.2, tx: 0.0, ty: 0.3, tz: portrait ? -4.3 : -4.4, wall: 30 },
     top1:    { fv: '1f',    yaw: 180, pitch: 86, dist: portrait ? 22.0 : 19.0, tx: -0.1, ty: 0.2, tz: -4.8, wall: 28 },
     top2:    { fv: '2f',    yaw: 180, pitch: 86, dist: portrait ? 22.0 : 19.0, tx: -0.1, ty: 0.2, tz: -4.8, wall: 28 },
     living1: { fv: '1f',    yaw: 142, pitch: 50, dist: portrait ? 10.8 : 8.8,  tx: -1.7, ty: 0.35, tz: -1.6, wall: 28 },
@@ -4186,7 +4290,8 @@ function focusRoom(rk, viewOverride = null) {
   };
   const p = presets[rk] || presets.bird;
   state.floorView = viewOverride || p.fv;
-  ['stack', 'split', '1f', '2f'].forEach(k => document.getElementById('fl_' + k)?.classList.toggle('active', k === state.floorView));
+  if (wasCmp && state.floorView !== 'compare2f') rebuildAll();
+  syncBalconyBtns();
   applyFloorTransforms();
   setWallCut(p.wall);
   state.yaw = p.yaw; state.pitch = p.pitch; state.dist = p.dist;
@@ -4197,8 +4302,11 @@ function focusRoom(rk, viewOverride = null) {
 }
 
 function setFloorView(fv) {
+  if (fv === 'compare2f') { applyBalconyMode('compare'); return; }
+  const wasCmp = state.floorView === 'compare2f';
   state.floorView = fv;
-  ['stack', 'split', '1f', '2f'].forEach(k => document.getElementById('fl_' + k)?.classList.toggle('active', k === fv));
+  if (wasCmp) rebuildAll();
+  syncBalconyBtns();
   selectObj(null);
   if (fv === 'split') focusRoom('splitv', 'split');
   else if (fv === 'stack') focusRoom('bird', 'stack');
@@ -4249,6 +4357,7 @@ function toggleDimLabels() {
   state.showDims = !state.showDims;
   if (gDims1F) gDims1F.visible = state.showDims;
   if (gDims2F) gDims2F.visible = state.showDims;
+  if (gDims2FCmp) gDims2FCmp.visible = state.showDims;
   document.getElementById('mBtnDims')?.classList.toggle('active-dim', state.showDims);
   requestRender();
 }
@@ -4256,7 +4365,9 @@ function toggleDimLabels() {
 function setScheme1F(s) {
   state.s1 = s;
   document.querySelectorAll('[data-s1]').forEach(b => b.classList.toggle('active', b.dataset.s1 === s));
+  if (state.floorView === 'compare2f') state.floorView = 'stack';
   rebuildAll();
+  syncBalconyBtns();
   renderSchemeNotes();
   if (activeSheet === 'pieces') renderPieceSheet();
 }
@@ -4264,7 +4375,9 @@ function setScheme1F(s) {
 function setScheme2F(s) {
   state.s2 = s;
   document.querySelectorAll('[data-s2]').forEach(b => b.classList.toggle('active', b.dataset.s2 === s));
+  if (state.floorView === 'compare2f') state.floorView = 'stack';
   rebuildAll();
+  syncBalconyBtns();
   renderSchemeNotes();
   if (activeSheet === 'pieces') renderPieceSheet();
 }
@@ -4273,7 +4386,9 @@ function syncPair(n) {
   state.s1 = n; state.s2 = n;
   document.querySelectorAll('[data-s1]').forEach(b => b.classList.toggle('active', b.dataset.s1 === n));
   document.querySelectorAll('[data-s2]').forEach(b => b.classList.toggle('active', b.dataset.s2 === n));
+  if (state.floorView === 'compare2f') state.floorView = 'stack';
   rebuildAll();
+  syncBalconyBtns();
   renderSchemeNotes();
 }
 
@@ -4282,9 +4397,7 @@ function updateHudText() {
   document.getElementById('entryHint').hidden = !(showE1 || showE2);
   const elL = document.getElementById('mEntryHintLbl');
   if (elL) elL.textContent = showE2 ? '🚪 2F独立进门(王力JD070)' : '🚪 1F入户大门(王力JD070)';
-  const t1 = state.s1 === 'U' ? '1F融合' : '1F方案' + state.s1;
-  const t2 = state.s2 === 'O' ? '2F南北不封' : state.s2 === 'F' ? '2F封南衣帽' : state.s2 === 'U' ? '2F融合' : '2F方案' + state.s2;
-  document.getElementById('mHudTitle').textContent = t1 + ' · ' + t2;
+  document.getElementById('mHudTitle').textContent = (state.s1 === 'U' ? '1F融' : '1F-' + state.s1) + '▾';
 }
 
 function familyFitReport(s1, s2) {
@@ -4479,7 +4592,7 @@ function getPieceSpec(u, key){
  return {cat:'furn',buyType:'direct',sku:'详见全屋96项国内在售采购对照表',zone:'按实测尺寸1:1深化布置',mat:'ENF环保板材 / 国内品牌标品',mep:'按房间点位预留五孔插座。',install:'现场复尺核对门洞与通道净宽。',budget:'详见采购清单',check:'核对电梯及楼梯搬运净空。'};
 }
 
-function pieceKey(o){const u=o.userData;return u.fl+'-'+(u.fl===1?state.s1:state.s2)+'-'+u.id}
+function pieceKey(o){const u=o.userData;return u.fl+'-'+(u.fl===1?state.s1:(u.s2Scheme||state.s2))+'-'+u.id}
 const CUTOUT_RATIOS={"F01":1,"F03":1,"F07":1.3408,"F14":2.1239,"F15":1.5287,"F17":0.7917,"F18":0.5583,"ac":0.2074,"ac_wall":2.414,"arch_shoe":0.77,"awning":1,"bath_door":0.774,"bedsofa":2.0513,"coffee":1.526,"custom_ward":0.77,"dining":2.0601,"door":0.518,"dressing":1.1594,"fish_pond":0.7729,"freezer":0.3194,"fridge":1.1211,"hob":0.76,"kit_sld":1,"kitchen":0.5979,"lamp":0.4242,"lshape":3,"nordkisa":1,"oppein_kitchen":1.3514,"outcab":0.9021,"oven":1.3917,"plant":0.5167,"pumpkin_box":0.798,"robovac":0.68,"round":1.1215,"screen":0.5917,"shelf":0.3979,"shoe":0.9521,"shower":0.776,"shrine":1,"side":1,"single":1,"sink":1.3239,"stair_wood":0.8072,"storage":0.5396,"sunroof":0.768,"sunroom_canopy":0.778,"tata_door":0.776,"toilet":0.58,"turtle_box":1.3333,"tv":1.5873,"tv_wall":0.686,"tvstand":1,"utility_sink":0.776,"vanity":0.922,"ward":0.7958,"washer":0.7143,"washer_tower":0.598,"wic_ward":0.816,"win_bay":0.76,"win_sld":0.776,"win_sys":0.76,"wood_fence":1.0101};
 const realCutTexCache=new Map();
 function getRealCutTex(ref){
@@ -4689,7 +4802,7 @@ function bindCanvasEvents() {
     if (!root || root.userData.fixedArch) return;
     dragTarget = root;
     dragStart = root.position.clone();
-    const pGrp = root.userData.fl === 2 ? g2F : g1F;
+    const pGrp = root.userData.isCmpGrp ? g2FCmp : (root.userData.fl === 2 ? g2F : g1F);
     dragPlane.constant = -(worldHitY ?? pGrp.position.y);
     if (raycaster.ray.intersectPlane(dragPlane, hitPt)) {
       dragOffset.copy(root.position).add(pGrp.position).sub(hitPt);
@@ -4756,7 +4869,7 @@ function bindCanvasEvents() {
       mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
       if (raycaster.ray.intersectPlane(dragPlane, hitPt)) {
-        const pGrp = dragTarget.userData.fl === 2 ? g2F : g1F;
+        const pGrp = dragTarget.userData.isCmpGrp ? g2FCmp : (dragTarget.userData.fl === 2 ? g2F : g1F);
         let nx = Math.round((hitPt.x - pGrp.position.x + dragOffset.x) / 0.05) * 0.05;
         let nz = Math.round((hitPt.z - pGrp.position.z + dragOffset.z) / 0.05) * 0.05;
         dragTarget.position.x = Math.max(-3.8, Math.min(3.7, nx));
@@ -4816,7 +4929,7 @@ function openSheet(name) {
 
 function setMobPieceFilter(f) { pieceFilter = f; renderPieceSheet(); }
 function renderPieceSheet() {
-  const items = draggableItems.filter(o => o.parent);
+  const items = draggableItems.filter(o => o.parent && !o.userData.isCmpGrp);
   const directCnt = items.filter(o => getPieceSpec(o.userData, pieceKey(o)).buyType === 'direct').length;
   const customCnt = items.length - directCnt;
   document.getElementById('mPieceHdr').textContent = '🖼️ 全屋实物与门窗交底（' + items.length + ' 项）';
@@ -5055,9 +5168,15 @@ function initMobileApp() {
   hitPt = new THREE.Vector3();
   dragOffset = new THREE.Vector3();
 
+  const qBalc = new URLSearchParams(location.search).get('balcony') || '';
+  if (qBalc === 'enclosed' || qBalc === 'F') state.s2 = 'F';
+  else if (qBalc === '800' || qBalc === 'U') state.s2 = 'U';
+  else if (qBalc === 'compare' || qBalc === 'cmp') state.floorView = 'compare2f';
   buildRoomStrip();
   rebuildAll();
-  focusRoom('bird');
+  if (state.floorView === 'compare2f') focusRoom('compare2f', 'compare2f');
+  else focusRoom('bird');
+  syncBalconyBtns();
   bindCanvasEvents();
   renderSchemeNotes();
 
