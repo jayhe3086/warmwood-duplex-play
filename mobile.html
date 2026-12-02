@@ -11,7 +11,7 @@
 <link rel="icon" href="data:,">
 <title>暖木复式 · 手机3D看房与全屋深化台</title>
 <script src="meshes.js"></script>
-<script src="pieces.js?v=20261201c"></script>
+<script src="pieces.js?v=20261202a"></script>
 <script src="three.min.js"></script>
 <style>
   :root {
@@ -124,6 +124,7 @@
     display: flex; flex-direction: column; gap: 5px;
     transition: bottom 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  body.has-mep #mRightStack { bottom: 96px; }
   body.has-sel #mRightStack { bottom: 122px; }
   #mRightStack button {
     width: 38px; height: 38px; padding: 0; border-radius: 11px; font-size: 15px; font-weight: 700;
@@ -150,6 +151,23 @@
   }
   #entryHint[hidden] { display: none !important; }
   #entryHint button { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+
+  /* Mobile Floating MEP & Underfloor Heating Filter Bar */
+  #mepBar {
+    position: absolute; left: 8px; right: 8px; bottom: 52px; z-index: 15;
+    display: flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 12px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    background: rgba(18, 31, 26, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(251, 146, 60, 0.48); box-shadow: 0 6px 18px rgba(0,0,0,0.34);
+  }
+  #mepBar[hidden] { display: none !important; }
+  #mepBar::-webkit-scrollbar { display: none; }
+  #mepBar button {
+    height: 30px; padding: 0 9px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); color: #e5f3ec; flex-shrink: 0;
+  }
+  #mepBar button.active { background: #ea580c; border-color: #fdba74; color: #fff; box-shadow: 0 2px 8px rgba(234,88,12,0.45); }
+  #mepBar button.ghost-btn.active { background: #0f766e; border-color: #5eead4; color: #fff; }
 
   /* Thumb-Zone Room Chip Strip */
   #mRoomBar {
@@ -353,8 +371,17 @@
         <button id="mBtnReal" class="top-pill" style="background:#fff7ed;color:#9a3412;border-color:#fdba74" onclick="toggleRealScene()">🖼️实物</button>
         <button id="mBtnDoors" class="top-pill" onclick="toggleDoors()">🚪门</button>
         <button id="mBtnLights" class="top-pill" onclick="toggleLights()">💡灯</button>
-        <button id="mBtnMep" class="top-pill" onclick="toggleMep()">👷水电</button>
+        <button id="mBtnMep" class="top-pill" onclick="toggleMep()">🔥地暖水电</button>
       </div>
+    </div>
+
+    <div id="mepBar" hidden>
+      <button id="mmf_all" class="active" onclick="setMepFilter('all')">🔥全部</button>
+      <button id="mmf_heat" onclick="setMepFilter('heat')">♨️地暖9路</button>
+      <button id="mmf_plumb" onclick="setMepFilter('plumb')">💧冷排水</button>
+      <button id="mmf_elec" onclick="setMepFilter('elec')">⚡强弱电</button>
+      <button id="mBtnMepGhost" class="ghost-btn" onclick="toggleMepGhost()">👻隐家具</button>
+      <button onclick="openSheet('dims')" style="background:#fffbeb;color:#92400e;border-color:#fcd34d">📋回路表</button>
     </div>
 
     <div id="dragLiveHud" hidden></div>
@@ -485,15 +512,15 @@
   </div>
 </section>
 
-<!-- Sheet 4: Embedded 96-Item Procurement Catalog -->
-<section id="sh_cat" class="m-sheet" aria-label="全屋96项采购预算表">
+<!-- Sheet 4: Embedded 101-Item Procurement Catalog -->
+<section id="sh_cat" class="m-sheet" aria-label="全屋101项采购预算表">
   <div class="sheet-hdr">
-    <strong>🛒 全屋采购对照（<span id="mCatCount">96</span> 项）</strong>
+    <strong>🛒 全屋采购对照（<span id="mCatCount">101</span> 项）</strong>
     <button onclick="openSheet(null)">收起 ×</button>
   </div>
   <div class="sheet-body">
     <div class="cat-search-bar">
-      <input id="mCatQ" type="search" placeholder="搜乌龟/养鱼/南瓜/伸缩雨棚/木栅栏/海尔…" oninput="filterMobCat()">
+      <input id="mCatQ" type="search" placeholder="搜地暖/壁挂炉/乌龟/养鱼/南瓜/伸缩雨棚/海尔…" oninput="filterMobCat()">
       <select id="mCatK" onchange="filterMobCat()">
         <option value="全部">全部品类</option>
         <option value="家具">家具定制</option>
@@ -501,7 +528,7 @@
         <option value="材料施工">材料施工</option>
       </select>
     </div>
-    <div id="catList"><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F01.webp" alt=""><small>家具 · 历史官网价</small><h3>父母房与夫妻房窄外框双人床架</h3><p>IKEA 宜家中国 · SLATTUM 805.712.46<br>1F父母主卧；2F西南夫妻卧室</p><b>¥799 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/slattum-si-la-tu-ruan-bao-chuang-jia-wei-suo-er-shen-hui-se-80571246/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>外尺寸1540×2060×850，配1500×2000床垫；比模型1550宽小10、床头高度不同。包含床板架/中挺，不含床垫。为保持窄外框选基础床架，预算放床垫；固定布套不能水洗。不是整床含垫价。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F01.webp" alt=""><small>家具 · 历史官网价</small><h3>父母及夫妻房1500袋装弹簧床垫</h3><p>IKEA 宜家中国 · VÅGSTRANDA 504.507.50 加硬<br>1F父母主卧；2F西南夫妻卧室</p><b>¥2499 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/vagstranda-pocket-sprung-mattress-extra-firm-light-blue-50450750/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>产品页实际现价2499，不采用旧导购页2999。两层袋簧、28cm厚。加硬仅为候选，父母与夫妻分别试躺决定，不因年龄断言越硬越好；床架+床垫实装床面高度仍需核对，不复制模型床面高。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F03.webp" alt=""><small>家具 · 历史官网价</small><h3>女儿房1200窄外框床架</h3><p>IKEA 宜家中国 · SLATTUM 705.712.42<br>2F东南女儿房</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/slattum-si-la-tu-ruan-bao-chuang-jia-wei-suo-er-shen-hui-se-70571242/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>配1200×2000床垫；外宽比模型1250小10，长度2060相同。包含板条床底，不含床垫；固定布套不水洗。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F03.webp" alt=""><small>家具 · 历史官网价</small><h3>女儿房1200袋装弹簧床垫</h3><p>IKEA 宜家中国 · VALEVÅG 004.699.07 加硬<br>2F东南女儿房</p><b>¥1499 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/valevag-wa-le-wo-ge-dai-zhuang-dan-huang-chuang-dian-jia-ying-qian-lan-se-00469907/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>仅床垫，24cm厚；不是床垫+床褥2198组合。女儿年龄、体重及睡感未提供，先试躺，非医疗建议；实装总床高须复核。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/single.webp" alt=""><small>家具 · 需询价</small><h3>工作间保留1000睡面的小床定制询价</h3><p>索菲亚 · 量尺定制床/地台方案（尚未确认普通排骨架结构）<br>1F北工作间</p><b>¥2000–3500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/23642.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标外包络1040×2060、1000×2000床垫，不把它擅自换成900。官方已核为地台/榻榻米定制服务，不代表已承诺此精确尺寸或普通透气排骨架；优先询问可拆卸透气床板，不能接受则此项保持未选定。高度按实装床垫重定。预算不含床垫。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/single.webp" alt=""><small>家具 · 需询价</small><h3>工作间1000×2000非标床垫采购缺项</h3><p>喜临门（仅询价渠道） · 官网定制床垫入口，零售非标承接未核实<br>1F北工作间</p><b>¥1200–2500 / 项</b><p><a href="https://www.sleemon.cn/web/solution_mattress.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网有定制入口，但没有查到中国零售单张1000×2000的明确承接条款、型号或报价，不能认定可下单；dimensionsMm=null。保留1000要求，须门店书面确认规格、厚度、结构、退换及交期，未确认前不下单；此预算是占位，不是网页价格。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F07.webp" alt=""><small>家具 · 历史官网价</small><h3>工作间耐用安装调高办公桌</h3><p>IKEA 宜家中国 · MITTZON 995.258.48<br>1F北工作间（不设电视）</p><b>¥999 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/mittzon-mi-te-cong-shu-zhuo-hua-mu-tie-mian-hei-se-s99525848/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>占地1200×600与模型一致；h=850记录官方最大高，官方安装高度650–850，需重新装腿才能改高，不是电动升降桌。按本人使用确定安装高度。包含该组合桌面、架及插入模块。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F07.webp" alt=""><small>家具 · 需询价</small><h3>女儿房1200×550浅学习桌</h3><p>索菲亚 · 青少年房书桌定制服务<br>2F东南女儿房</p><b>¥1500–2600 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>保留模型1200×550目标（非现成SKU尺寸），深度不能直接套1200×600办公桌；需现场量尺并按年龄身高确认桌高和净膝空间。拟ENF康纯板/耐磨台面，材料与封边书面确认。成品备选MICKE803.542.76为1050×500×750、699元，更小而非精确替代，未重复计价；官方链接 https://www.ikea.cn/cn/zh/p/micke-mi-ke-shu-zhuo-bai-se-80354276/ 。</details></article><article data-k="家具"><small>家具 · 历史官网价</small><h3>工作间可调办公椅候选</h3><p>IKEA 宜家中国 · HATTEFJÄLL 405.389.56<br>1F北工作间</p><b>¥1799 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/40538956/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>整体680×680，远大于模型460×500；h为最大1140，座高460–560。虽可调座深/扶手，但不能沿用现三态椅位碰撞通过结果。必须重新检验真实脚轮和后退区，再决定采用；不是精确可放入的推荐。避开已下架的旧黑皮305.389.66。</details></article><article data-k="家具"><small>家具 · 历史官网价</small><h3>女儿房可调儿童学习椅候选</h3><p>IKEA 宜家中国 · GUNRIK 805.278.71<br>2F东南女儿房</p><b>¥999 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/gunrik-gu-li-ke-er-tong-shu-zhuo-yi-tian-lan-se-80527871/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>580×630比模型460×500分别多120/130；座高290–470。女儿年龄/身高未知，必须先试坐确认适用再选；不能自动认定儿童椅适合。真实三态椅位需重算。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/shelf.webp" alt=""><small>家具 · 历史官网价</small><h3>工作间浅文件书架</h3><p>IKEA 宜家中国 · BILLY 305.220.41<br>1F北工作间</p><b>¥299 / 组</b><p><a href="https://www.ikea.cn/cn/zh/p/billy-bi-li-shu-jia-bai-se-30522041/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>比模型600×300×2100更窄更矮，容量减少而非精确对应；必须按说明可靠固定墙面并复核墙材，天花安装空间≥2050。选择新货号305.220.41，不用明确即将下架的403.515.43。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/round.webp" alt=""><small>家具 · 历史官网价</small><h3>四人木餐桌候选</h3><p>IKEA 宜家中国 · HAUGA 705.792.24<br>1F餐厅</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/hauga-hao-jia-zhuo-zi-bai-se-hua-mu-tie-mian-70579224/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>实物1180×740×750，模型1200×700×750；深度+40，须重新验餐椅后退、厨房过道。贴面台面/实木底架，非全实木台面。若不能接受更深，按1200×700另询定制，不裁切成品硬适配。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/round.webp" alt=""><small>家具 · 历史官网价</small><h3>四把实木无扶手餐椅</h3><p>IKEA 宜家中国 · STEFAN 803.634.26<br>1F餐厅</p><b>¥199 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/stefan-si-di-fen-yi-zi-hei-he-se-80363426/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>每把420×490×900、座高450；比模型450×450深40高80，必须与餐桌一起重验。无扶手、实木架；坐垫另选未计。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F14.webp" alt=""><small>家具 · 历史官网价</small><h3>客厅可换洗布套三人沙发</h3><p>IKEA 宜家中国 · EKTORP 793.181.90 欧斯塔淡灰<br>1F客厅</p><b>¥2799 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/ektorp-ai-ke-tuo-san-ren-sha-fa-ou-si-ta-dan-hui-se-s79318190/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>占地小于模型2300×900，高度比850多30；需替换高度和外形再校验。价格为完整沙发组合，不是1500框架价；该颜色沙发套页显示定制款，交期须问店。布套护理按所选面料说明，不能把所有颜色视为相同护理。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F15.webp" alt=""><small>家具 · 历史官网价</small><h3>二楼紧凑双人沙发候选</h3><p>IKEA 宜家中国 · GLOSTAD 104.890.09<br>2F小客厅</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/glostad--10489009/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>1210×780×680，比模型1400×750深30；仅在重新验证直通路线/门侧空间后可采用。固定外套，不可当可拆洗中高端沙发；为紧凑小客厅的尺寸候选，需试坐。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/coffee.webp" alt=""><small>家具 · 历史官网价</small><h3>小型白蜡木贴面茶几</h3><p>IKEA 宜家中国 · ÖRTRÄSK 506.358.48<br>1F客厅</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/oertraesk-ao-qi-si-cha-ji-hei-se-bai-zha-mu-tie-mian-50635848/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方长750宽480高300；需将长边沿模型900方向放，转向后占地480×750落在600×900内。高度比模型400低100。选择木贴面台面/实心木腿，不写全实木桌面。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F17.webp" alt=""><small>家具 · 历史官网价</small><h3>650圆形折叠露台桌</h3><p>IKEA 宜家中国 · SUNDSÖ 205.758.98<br>2F北露台</p><b>¥249 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/sundsoe-su-en-suo-zhuo-zi-hui-bai-hu-wai-chan-pin-20575898/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>圆桌直径650、高710（比模型720低10）；不要误用65×65方桌005.755.64。粉末涂层钢、可折叠；雨后擦干/遮盖，非永久免维护。</details></article><article data-k="家具"><small>家具 · 历史官网价</small><h3>两把户外折叠椅</h3><p>IKEA 宜家中国 · SUNDSÖ 705.758.86<br>2F北露台</p><b>¥179 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/sundsoe-su-en-suo-zhe-die-yi-hui-bai-hu-wai-chan-pin-70575886/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>占地小于模型460×500，高度840比820多20；座高460。仅户外用途；未计坐垫，天气差时折叠收纳。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>父母主卧移门衣柜</h3><p>索菲亚 · ENF康纯板定制衣柜（配置待合同）<br>1F父母主卧</p><b>¥5000–8500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>按模型2000×550×2400作为询价上限目标，非厂家实物规格。550为含门总深度，移门轨道后净深会减小，先确认衣架/挂衣方向，不把模型看作标准600深衣柜。预算含柜体、移门与基本内部层板，抽屉/五金升级另列合同；无现场尺寸时dimensionsMm=null。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>夫妻卧室移门衣柜</h3><p>索菲亚 · ENF康纯板定制衣柜（配置待合同）<br>2F西南夫妻卧室</p><b>¥5000–8500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标1950×550×2400；与父母柜不是同一成品故分开询价。确认含门总深、实际衣架空间、顶封板和安装余量；不恢复额外床头柜或侵占床边通道。预算不是官网报价。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>女儿房窄衣柜</h3><p>索菲亚 · 青少年房定制衣柜<br>2F东南女儿房</p><b>¥2500–4500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标900×550×2400。900宽双移门实际净开口较小，必须由品牌验证取物方式；如改平开门要重新校核学习椅和床侧，不在本轮自动改门型。清单只计此1柜。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>西北凹位向室内开门叠衣收纳柜</h3><p>索菲亚 · 按图内嵌柜；ENF康纯板；阻尼五金另指定<br>2F小客厅西侧凹位</p><b>¥2500–4500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>询价目标900×500×2200，框口模型960、两侧各30、前退24均非现场公差。用叠衣隔板不做正挂衣柜，不是步入间。柜前600取物区与800检验带间距136只来自模型。柜门/抽屉真实开启扫掠须重验；不得把透视按钮当真实门型。模型新增底板不证明现场承重。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/arch_shoe.webp" alt=""><small>家具 · 需询价</small><h3>玄关薄鞋柜</h3><p>索菲亚 · 玄关定制服务；耐磨饰面/康纯板候选<br>1F玄关</p><b>¥3000–5000 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标1200×400×2100，按净墙面复尺；清单含柜体/门板/基本层板，灯带、换鞋凳、石材另计若追加。层板角度与通风设计按鞋码确认；与餐桌及门扇保持原边界。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/tvstand.webp" alt=""><small>家具 · 需询价</small><h3>客厅2200电视低柜（不含电视）</h3><p>索菲亚 · 电视柜定制服务<br>1F客厅电视区</p><b>¥1800–3200 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标2200×400、柜身高约400，模型h1450包含电视而非柜高。仅低柜壳/柜门台面，不含电视、电气与挂架；应按controller选定电视脚座跨度和深度复核。工作间不新增TV或电视柜。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/washer_tower.webp" alt=""><small>家具 · 需询价</small><h3>阳台洗烘塔与窄盆家政柜壳</h3><p>索菲亚 · 阳台柜定制服务；湿区材料另核<br>1F阳台</p><b>¥3500–6500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标1100×650×2200；只含柜壳、收口、台面和常规安装，不含洗衣机/烘干机/叠放件/水槽龙头/水电。600机器净宽、背后管线、侧板厚、散热及检修须按家电手册复尺，不能简单1100-600即500可用盆。康纯板不能等同防水板；湿区材料与封边由门店明示。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/oppein_kitchen.webp" alt=""><small>家具 · 需询价</small><h3>L形地柜与台面两段（不含电器水槽）</h3><p>欧派 · 官方量尺设计与厨房定制服务<br>1F厨房</p><b>¥10000–18000 / 项</b><p><a href="https://www.oppein.com/cn/womendefuwu/gouwugonglue/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>按北段1940×600、西段1000×500目标询价，转角/收口/开孔要现场深化；计本模型两段地柜、门板、常规层板、台面及安装，非宣传延米套餐。灶/烟机、水槽龙头、燃气水电及未建模吊柜不计，防止与家电卫浴重复。灶台目标台面880、整体含灶900；水槽模型1100含龙头不是柜台面高度。板材与五金型号合同明确；官方服务流程不证明这些尺寸已可制作。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 43英寸 2026款</h3><p>小米 / REDMI · L43RC-AP<br>1F 南侧父母主卧</p><b>¥1400–1800 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 50英寸 2026款</h3><p>小米 / REDMI · L50RC-AP<br>2F 西南夫妻房</p><b>¥1600–2100 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 43英寸 2026款</h3><p>小米 / REDMI · L43RC-AP<br>2F 东南女儿房</p><b>¥1400–1800 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 65英寸 2026款</h3><p>小米 / REDMI · L65RC-AP<br>1F 客厅</p><b>¥2400–3200 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/freezer.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>精巧装Pro三门303L制冰版</h3><p>米家 · BCD-303WMSA<br>1F 厨房</p><b>¥2400–3200 / 台</b><p><a href="https://www.mi.com/fridge-303l-pro/specs" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方参数600×650×1900；原模型650×650×1750不代表安装腔。参数页文字建议左右、顶部、背部各预留10cm以上，尤其左右必须保证，现布局不能直接批准安装。2399为已结束众筹信息，不当作现价；需重新核实散热/门开启及运输路径。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/washer.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>云溪376直驱10kg滚筒洗衣机</h3><p>海尔 · XQG100-BD14376LU1<br>1F 阳台家政柜</p><b>¥3000–3800 / 台</b><p><a href="https://www.haier.com/laundry/20230222_206445.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>全机尺寸595×585×850，不以550上部机身深度替代全机。海尔2025-08-06用户说文章列参考2999，不视为2026现价。与同376干衣机分别计1台；需官方确认叠放兼容和专用连接架。600宽机位两侧总余5mm不可直接判定足够。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/washer_tower.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>376双擎热泵10kg干衣机</h3><p>海尔 · HGY100-F376WU1<br>1F 阳台家政柜</p><b>¥4000–4800 / 台</b><p><a href="https://www.haier.com/laundry/20231020_216226.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>全机595×621×850，不以593上部深度替代全机。官网2025年用户说参考4299仅为历史线索。柜深650减621仅29mm，不含背后管线/通风空间，须安装复核。洗衣机1+干衣机1已覆盖洗烘，不能再加一套洗烘套餐。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/washer_tower.webp" alt=""><small>家电卫浴 · 需询价</small><h3>洗烘专用叠放连接架及安装预留</h3><p>海尔授权服务 · 与376洗烘配套连接架，型号待服务商确认<br>1F 阳台家政柜</p><b>¥300–600 / 项</b><p><a href="https://www.haier.com/laundry/20231020_216226.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>不是第三台设备；只预留专用连接架和叠放工时。若购买渠道已含则扣除，禁止重复。柜体/台面已由家具清单计价。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/hob.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>侧吸式油烟机</h3><p>海尔 · CXW-219-C1908<br>1F 厨房北侧灶台</p><b>¥2499 / 台</b><p><a href="https://www.haier.com/kitchen_appliances/xyyj/20250624_265943.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方表述外形深×宽×高430×890×495；按宽深高重排。需核实烟道、止逆阀、安装高度及与窗开启的关系。与燃气灶分行，不另叠加烟灶套餐。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/hob.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>双眼5.2kW台嵌两用燃气灶</h3><p>海尔 · JZT-Q2BE6(12T)<br>1F 厨房北侧灶台</p><b>¥999 / 台</b><p><a href="https://www.haier.com/kitchen_appliances/rqz/20240328_236731.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>天然气12T版本；真实面板720×420，开孔650×350，完整含锅架高度未核故dimensionsMm留空。当前600宽示意灶须调整，不得当成可直接替换。北台1940×600尚需灶边安全间距与柜梁复核；无气源时改电灶，不能混买。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>云溪16L燃气热水器</h3><p>海尔 · JSQ31-16KL7SMAXFU1<br>1F 厨房或合规通风安装点，供应两卫</p><b>¥3299 / 台</b><p><a href="https://www.haier.com/water_heaters/rqrsq/20260511_290414.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>天然气强排机；不是装进浴室的电热水器。16L并不保证冬季两卫同时大流量淋浴；应结合进水温度、水压、楼层管程核算，必要改容量/系统。安装位置、烟管、燃气管由授权人员确认。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/ac_wall.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>小红花净省电1.5匹一级变频壁挂机</h3><p>海尔 · KFR-35GW/E1-1Plus<br>1F父母房、1F北工作间、2F夫妻房、2F女儿房，各1套</p><b>¥3499 / 套</b><p><a href="https://www.haier.com/air_conditioners/20250214_255964.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>数量4含室内外机各4，不是8套。dimensionsMm为室内机；室外机820×325×550。容量是初选，须结合顶层/朝向/隔热/房间负荷核算，小房不能仅凭匹数断言合适。避开向床头和长期座位直吹，外机位置/冷凝排水另核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/ac.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>小红花净省电3匹一级变频柜机</h3><p>海尔 · KFR-72LW/E1-1Plus<br>1F 客餐厅</p><b>¥7199 / 套</b><p><a href="https://www.haier.com/air_conditioners/20250427_260359.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>dimensionsMm为室内机；外机960×400×703。需独立评估楼梯空气串流、客餐厅负荷、室外机位和供电，不能将一台柜机视为覆盖整栋复式。</details></article><article data-k="家电卫浴"><small>家电卫浴 · 需询价</small><h3>空调安装超基础范围预留</h3><p>授权安装服务 · 铜管/支架/打孔/高空作业，按现场核价<br>4卧+客厅</p><b>¥300–700 / 套</b><p><a href="https://www.haier.com/air_conditioners/20250214_255964.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>这是预算而非海尔标准收费单。仅计商品订单未包含的辅材/作业，基础安装免费部分不得重复收。长管与高空可能超预留。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 需询价</small><h3>卧室电视固定挂架与安装预留</h3><p>品牌授权服务 · 适配3台卧室电视VESA及墙体的挂架<br>1F父母房、2F夫妻房、2F女儿房</p><b>¥200–350 / 套</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>客厅默认用电视随箱底座放低柜，故仅3副壁挂预算。如已选送装一体SKU应扣除本行；墙体承载、插头凸出和门柜避让另核，严禁以裸机厚度作为上墙总凸出。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/hob.webp" alt=""><small>家电卫浴 · 需询价</small><h3>烟灶热水器安装辅材预留</h3><p>授权安装服务 · 烟管/止逆阀/合规燃气连接件/角阀等<br>1F 厨房与热水器点位</p><b>¥600–1200 / 项</b><p><a href="https://www.haier.com/water_heaters/rqrsq/20260511_290414.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>仅未包含辅材，非燃气改管施工报价。燃气改造、公共烟道问题、墙体开孔审批不在本预算内；必须授权安装并检测。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>A2750铝合金浴柜 1000mm基础款+镜柜</h3><p>九牧 · A2750，具体色号及SKU待确认<br>1F 卫A</p><b>¥1500–2500 / 套</b><p><a href="https://www.ejomoo.com/item/A2750.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销1222，但多尺寸/智能镜SKU混列，不能把1222冒充所选1000mm成交价。选基础镜柜减少电器维护点；官方明确不含龙头/角阀，已分行。原模型浴柜宽分别1100/900，1000版本只用于1F，不可把1000柜硬套2F900位置。厚度、挂装承载、排水位置及完整外包络未核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>A2750铝合金浴柜 900mm基础款+镜柜</h3><p>九牧 · A2750，具体色号及SKU待确认<br>2F 卫B</p><b>¥1400–2300 / 套</b><p><a href="https://www.ejomoo.com/item/A2750.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销1222，但多尺寸/智能镜SKU混列，不能把1222冒充所选900mm成交价。选基础镜柜减少电器维护点；官方明确不含龙头/角阀，已分行。原模型浴柜宽分别1100/900，1000版本只用于1F，不可把1000柜硬套2F900位置。厚度、挂装承载、排水位置及完整外包络未核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/toilet.webp" alt=""><small>家电卫浴 · 需询价</small><h3>T3双旋虹吸普通连体马桶</h3><p>九牧 · 11396KD，305/400坑距现场二选一<br>1F卫A、2F卫B，各1个</p><b>¥800–1200 / 个</b><p><a href="https://www.ejomoo.com/item/11396.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销798，页面同时有KD/KC及不含安装款，故不将默认价绑定所选KD包安装SKU；普通马桶无智能盖附加成本。坑距必须量到完成墙面后确认，不能看3D点位猜305。外包络尚未从官方图确认；现模型400×650仅示意。未计入群券/两件95折。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/shower.webp" alt=""><small>家电卫浴 · 需询价</small><h3>36718琴键置物花洒及手持喷枪</h3><p>九牧 · 36718 亮银1B候选<br>1F卫A、2F卫B，各1套</p><b>¥900–1200 / 套</b><p><a href="https://www.ejomoo.com/item/36718.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销857，亮银/枪灰两色尚未选定SKU；不虚构已锁价。花洒套件与玻璃隔断分别计，不是两套淋浴房。冷热中心距、龙头高度、水压与顶喷/吊顶冲突待核；不把营销锁温等同恒温阀。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>浴柜单孔冷热面盆龙头</h3><p>九牧 · 32680 亮银1B1单龙头候选<br>两卫各1个</p><b>¥250–400 / 个</b><p><a href="https://www.ejomoo.com/item/32680.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认促销229，单龙头/带角阀和颜色多SKU未锁定；预算不把229当角阀套装价。题名带两根软管；盆孔/出水高度须配浴柜。角阀统一另列，若实购套装已含需扣除。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/toilet.webp" alt=""><small>家电卫浴 · 需询价</small><h3>一字型不锈钢8mm玻璃定制隔断</h3><p>九牧 · E17 / M1E171S，门型经测量确定<br>两卫各1套</p><b>¥2200–3600 / 套</b><p><a href="https://www.ejomoo.com/item/M1E171S.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>页价1860不能当两个现场隔断的准确报价；亮银/雅黑标599元每㎡，枪灰659元每㎡，页面明确其他尺寸需改价且下单后30天内发货。需测实际隔断长度/高度、下限计费面积、石基、送装费用、开门是否碰马桶；不凭现3D900×1760足迹计算玻璃面积。可改移门但应重报型号，不强行做内外开门。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/shower.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>吸顶式风暖换气浴霸候选</h3><p>松下 · FV-RB20Y1-W<br>1F卫A、2F卫B，各1台</p><b>¥1500–1900 / 台</b><p><a href="https://iaq.panasonic.cn/product/three_level/11" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方索引搜索曾显示建议零售价1498，直开页面404，故不录verified_web_price。当前型号货源、安装开孔/深度和面板尺寸仍待品牌经销商确认，可用同等级后继款替换。预算包含设备预留，不含吊顶/新电路；换气必须接合规排风路径，不只朝吊顶内排。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>54×44cm不锈钢单槽及下水</h3><p>IKEA 宜家 · VRESJÖN 794.257.22<br>1F 厨房西侧1000×500台面</p><b>¥1189 / 套</b><p><a href="https://www.ikea.cn/cn/zh/p/vresjoen-wei-ye-huan-qian-ru-shi-shui-cao-dai-1-ge-cao-bu-xiu-gang-s79425722/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方适用至少600宽柜框；包含LILLVIKEN排水、滤器、盖子，不能再加同套下水管。外平面540×440；完整深度高度未核，dimensionsMm留空，包装高240不是产品高。500深台面只余60总宽，开孔/龙头/后挡水与结构净距需确认。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/utility_sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>37×44cm窄不锈钢单槽及下水</h3><p>IKEA 宜家 · VRESJÖN 694.257.08<br>1F 家政柜水槽侧</p><b>¥989 / 套</b><p><a href="https://www.ikea.cn/cn/zh/p/vresjoen-wei-ye-huan-qian-ru-shi-shui-cao-dai-1-ge-cao-bu-xiu-gang-s69425708/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方适合&gt;=400mm柜框；外平面370×440，包含排水、滤器、盖子。完整产品高度未核，不以包装高240代替。比FYNDIG460宽需500框更适合窄位；1100总柜仍必须统筹机器安装净空、柜板、存水弯及龙头。只计硬件，不重复家具侧柜壳/台面。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>高出水口普通混合型龙头</h3><p>IKEA 宜家 · ÄLMAREN 703.416.37<br>1F 厨房</p><b>¥499 / 个</b><p><a href="https://www.ikea.cn/cn/zh/p/aelmaren-ai-ma-lan-chu-fang-hun-he-xing-shui-long-tou-bu-xiu-gang-se-70341637/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>选择非抽拉款减少配重软管在小水槽柜内的占用；官方高360mm，完整宽深未核故不填三维。开孔、背墙和窗扇净距待核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/utility_sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>紧凑普通冷热龙头</h3><p>IKEA 宜家 · LAGAN 001.737.60<br>1F 家政窄水槽</p><b>¥199 / 个</b><p><a href="https://www.ikea.cn/cn/zh/p/lagan-la-gen-chu-fang-yong-dan-gan-hun-he-xing-shui-long-tou-du-ge-00173760/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>本行只有家政水槽龙头；洗衣机专用进水连接件计辅材。需要柜体厂家先核龙头与上柜/塔机位置，不凭平面尺寸批准。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>角阀、必要接管、法兰和防霉密封预留</h3><p>按品牌安装单确认 · 与已购套件去重后开明细<br>两卫+厨房+家政</p><b>¥400–800 / 项</b><p><a href="https://www.ejomoo.com/item/32680.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>这是估算，非网页五金套餐价。只补单品未包含的角阀等；IKEA两水槽已含排水管，不能重复。马桶若包法兰安装亦扣除。不含防水层、铺砖或管线改造。</details></article><article data-k="家电卫浴"><small>家电卫浴 · 历史官网价</small><h3>Wi-Fi 7路由器2.5G版</h3><p>小米 · Xiaomi路由器 BE3600 2.5G版<br>1F/2F 各1台，优先有线回程</p><b>¥199 / 台</b><p><a href="https://www.mi.com/xiaomi-routers/be-3600" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网目录标价199；两台合计398，不再买BE3600 Pro双只套餐。覆盖与穿墙需现场测速，建议预埋网线有线组网；光猫/宽带月费不含。</details></article><article data-k="家电卫浴"><small>家电卫浴 · 需询价</small><h3>两层有线回程与端接测试预留</h3><p>本地弱电施工 · 六类铜缆/模块/端接；长度按现场<br>1F到2F</p><b>¥500–1200 / 项</b><p><a href="https://www.mi.com/xiaomi-routers/be-3600" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>非小米报价；若装修弱电包已含此线路应整行扣除。未计宽带月费，不能称能保证整屋千兆。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>厨下双核1200G净水器</h3><p>米家 · 双核净水器1200G Pro，MR1253-A候选<br>1F 厨房水槽柜</p><b>¥1700–2200 / 台</b><p><a href="https://www.xiaomiyoupin.com/detail?gid=163130" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>有品检索快照显示单机1799、北京海淀有货，但含已过期9折券时间，直开只有JS外壳，故不用作当前锁定价。只单机不选前置/管线机三件套；水槽/存水弯占用及换芯空间待核。滤芯是后续耗材费用，不把宣称8年视为所有滤芯8年免换。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/oven.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>独嵌两用16套洗碗机N1</h3><p>米家 · 16套 N1（QMDW1602M待铭牌确认）<br>1F 厨房：未落实机位</p><b>¥3000–4000 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=18412" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方商品页有该型号但未读到当前价格/完整安装尺寸；不引用2025年2999促销当现价。现西柜深500，北侧灶台需开孔/备餐，不得强放常规600级机器；仅留可选预算，需先重新排柜及门打开活动区。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/robovac.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>扫拖机器人水箱版</h3><p>米家 · M40S 水箱版（OV31CN，版本下单复核）<br>优先1F，另一层人工清洁/搬运</p><b>¥2400–3200 / 台</b><p><a href="https://item.jd.com/10154432608427.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>正规官方旗舰店商品页确认型号但价格空白；小米目录2399起属于多版本起价，不锁为水箱版现价。只买1台，不能爬复式楼梯；水箱基站需补水/倒污水，前方通道及上方提桶余量待选位置。没有顺手再加自动上下水装置。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/win_sys.webp" alt=""><small>材料施工 · 需询价</small><h3>全屋原有外窗更换</h3><p>新豪轩 · 致轩100pro系统窗<br>两层原有外窗（不含新增南露台围护及露台门）</p><b>¥1200–2000 / ㎡洞口面积</b><p><a href="https://sunhohi.cn/productList/list.aspx?key=&amp;lcid=&amp;proclass=2&amp;protype=5" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网列有真实系列，无该户报价。先核查小区外观/开向要求，再核实水密、气密、抗风压及玻璃配置；100并非可据此推定壁厚或玻璃规格。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/win_sld.webp" alt=""><small>材料施工 · 需询价</small><h3>露台出入口隔热门</h3><p>新豪轩 · 埃森100断桥平开门<br>两层露台现有出入口</p><b>¥1500–2500 / ㎡门洞面积</b><p><a href="https://sunhohi.cn/productList/info.aspx?itemid=3156" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>必须逐门确认开向、净宽、防雨门槛、老人通行及逃生要求；官网未给实际价格。若改推拉必须重新选择系列，不默认同型号能推拉。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/tata_door.webp" alt=""><small>材料施工 · 需询价</small><h3>卧室和工作间木门</h3><p>TATA木门 · PB001<br>卧室/工作间/书房</p><b>¥2200–3500 / 樘</b><p><a href="https://www.tata.com.cn/product_detail/2718.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方提供购买、门店和量尺入口；不是品牌报价。门洞、墙厚、开向与完成地坪标高实测。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/bath_door.webp" alt=""><small>材料施工 · 需询价</small><h3>卫生间耐潮铝玻门</h3><p>TATA木门 · LB303P（铝合金平开门）<br>1F/2F卫生间</p><b>¥1500–2500 / 樘</b><p><a href="https://www.tata.com.cn/product_push.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>当前官网目录有LB303P。玻璃隐私、门底通风、开门扫掠和锁具紧急解锁需门店确认；不直接以模型门宽下单。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/door.webp" alt=""><small>材料施工 · 需询价</small><h3>入户安全门更换</h3><p>王力 · JD070 / 安全门2.0<br>入户</p><b>¥4500–8000 / 樘</b><p><a href="https://www.wanglianfang.com/products/2097524645717065730" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方明确单门可定制，列A7-3锁具；官网旧等级词不代替当前证书。先确认是否须防火门及等级、通道净宽；定制生产后的退换限制要读合同。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/stair_wood.webp" alt=""><small>材料施工 · 需询价</small><h3>保留水泥楼梯、仅更新踏面与踢面</h3><p>MOBO美步 · 实木楼梯构件定制服务（现场确认承接旧梯覆面）<br>内楼梯</p><b>¥650–1100 / 级（标准直步暂估）</b><p><a href="https://www.mobohome.com/h-col-114.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方证明楼梯定制服务，未承诺该户旧水泥梯覆面。首选哑光实木；互斥替代可用东鹏净奢石系列瓷砖加工踏步，暂按220–450元/级另询价，不能两项叠加。保留结构、不切梁板，不降低净空。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/stair_wood.webp" alt=""><small>材料施工 · 需询价</small><h3>楼梯连续扶手及栏杆更新</h3><p>MOBO美步 · 楼梯扶手/栏杆定制（单独覆面工程承接待确认）<br>内楼梯</p><b>¥700–1400 / 延米</b><p><a href="https://www.mobohome.com/h-col-114.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>此品牌仅作为真实服务询价入口，具体木种/金属构造并非页面现成SKU。一般建议连续易握、哑光、不尖锐；扶手高度、间距、锚固和荷载由专业人员按实际楼梯复核。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroom_canopy.webp" alt=""><small>材料施工 · 需询价</small><h3>北露台PC耐候采光防雨板材</h3><p>科特龙/广东红波 · PC耐力板系列<br>北露台</p><b>¥130–280 / ㎡板材</b><p><a href="https://www.ketelong.com/product/9/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方列有PC耐力板；不是只买PC树脂。实际板厚、UV保护面、抗冲击/燃烧性能及跨距依厂家技术资料定型。不得把板材表价当整棚价；供应商上海销售中心可通过官方联系页核实。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroom_canopy.webp" alt=""><small>材料施工 · 需询价</small><h3>北露台雨棚框架、泛水与排水</h3><p>承包商待比选 · 按批准方案定制；无已核实成品型号<br>北露台</p><b>¥350–750 / ㎡棚投影</b><p><a href="https://www.ketelong.com/product/9/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>品牌链接只证明可选板材，不证明厂家承接全部棚架施工。需勘测风荷载/锚固/抗腐蚀/坡度/滴水及检修；不得凭模型直接定梁尺寸。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/wood_fence.webp" alt=""><small>材料施工 · 需询价</small><h3>北露台栅栏/防护栏更新</h3><p>承包商待比选 · 耐候金属竖杆栏杆定制；无已核实成品型号<br>北露台</p><b>¥450–950 / 延米</b><p><a href="https://fgj.sh.gov.cn/gfxwj/20240306/a03420d81639493db42343592087bb91.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>未取得栏杆供货商依据，不能虚构品牌系列。核验原护栏不可擅自拆改、外观要求、净高/间距/锚固。必须预先取得物业管理与必要行政核查。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroof.webp" alt=""><small>材料施工 · 需询价</small><h3>南露台玻璃采光顶封闭系统</h3><p>新豪轩（系统询价）；南玻（夹层玻璃材料备选） · 阳光房定制＋夹层安全玻璃；非已确认品牌组合<br>南露台</p><b>¥1600–3000 / ㎡屋顶投影</b><p><a href="https://sunhohi.cn/productList/list.aspx?lcid=5" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>南玻官方夹层玻璃用于采光顶，不代表新豪轩默认使用南玻。要求专业核算完整玻璃构造、夹层膜、边部支承/锚固/风荷载/排水；不下单单片钢化顶，不臆定6+6等厚度即可。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/win_sys.webp" alt=""><small>材料施工 · 需询价</small><h3>南露台新增立面门窗围护</h3><p>新豪轩 · 系统窗系列；与采光顶一体深化<br>南露台</p><b>¥1200–2200 / ㎡立面围护</b><p><a href="https://sunhohi.cn/productList/list.aspx?key=&amp;lcid=&amp;proclass=2&amp;protype=5" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>新增玻璃顶封闭可能涉及外立面和构筑物；没有该小区批准证据。通风、冷凝、遮阳、门槛排水与夏季热环境应整体设计。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroof.webp" alt=""><small>材料施工 · 需询价</small><h3>南玻璃顶遮阳系统</h3><p>杜亚（电机及系统参考） · 电动天棚帘方案；电机待负载与环境选型<br>南露台</p><b>¥400–900 / ㎡遮阳面积</b><p><a href="https://www.dooya.com/solution/ddtpl/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>不能把品牌室内IP20电机装到露天。外遮阳需抗风/收回策略，内遮阳需温度适用性；与阳光房厂商共同深化，不承诺仅靠帘子即可隔热。</details></article><article data-k="材料施工"><small>材料施工 · 需询价</small><h3>露台防水与排水节点整修</h3><p>德高 · 外露防水涂料18KG（仅外露节点候选）<br>南北露台</p><b>¥80–160 / ㎡处理面积</b><p><a href="https://x.davco.cn/scb/product/367" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方适用于外露屋面/天沟/节点，不等于可直接充当可走人耐磨面层。先检查原防水构造及积水，需铺砖部位选经确认兼容的完整系统。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>内墙与顶面面漆</h3><p>立邦 · 净味120防潮易擦洗内墙乳胶漆<br>室内干区墙顶</p><b>¥40–65 / L面漆</b><p><a href="https://www.nipponpaint.com.cn/product/1143" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网规格5L/18L，建议零售价315–900元，未明确逐规格价格对应，因此unitPrice不设确价。预算按40–65元/L预留；官方理论12–13㎡/L/单遍，实际用量按墙顶净面积、遍数及损耗算。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>抗碱防霉底漆</h3><p>立邦 · 净味防霉强效底漆<br>室内墙顶</p><b>¥40–70 / L底漆</b><p><a href="https://www.nipponpaint.com.cn/product/1831" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网5L/18L、建议零售价328–788元，未对应单规格；不能推断实付价。与面漆相容性、基层湿度及用量由品牌和施工方确认。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>基层找平耐水腻子</h3><p>立邦 · 净味防碱耐水底层腻子<br>室内墙顶</p><b>¥2.5–4 / kg</b><p><a href="https://www.nipponpaint.com.cn/product/1401" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方列15kg/20kg、建议零售价48–56元，未确认各包装一一对应；底层不能直接冒充面层产品。原墙空鼓/粉化需先处理。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>耐水面层腻子</h3><p>德高 · S100面层耐水腻子粉<br>室内墙顶</p><b>¥3–5 / kg</b><p><a href="https://www.davco.cn/fspl_11/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录确认真实品名，无本户用量/零售价。若采用立邦整套涂装，可由其提供相容面层同级替代；不要未经试样直接跨品牌叠层。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>卧室及书房三层实木复合地板</h3><p>圣象 · KB5121 好奇蜡<br>卧室/工作间/2F书房干区</p><b>¥300–480 / ㎡铺装净面积</b><p><a href="https://powerdekor.com.cn/44/138" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网1210×165×14.5(3.0)mm，白蜡木表层、拉丝仿古、ENF。色样/含水条件/地暖兼容需现场确认；不能把木地板放露台或湿区。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>客餐厨及卫生间地砖</h3><p>东鹏 · 净奢石系列 意大利浅咖/墨丽塔（到店核SKU）<br>客餐厅/玄关/厨卫</p><b>¥130–240 / ㎡砖材</b><p><a href="https://www.dongpeng.net/news/info_9_itemid_18422.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网确认两款名称及对应适老检测报道；不把同品牌所有砖都称防滑。按样品/实际SKU的湿态防滑报告、低眩光及易清洁选择；卫生间优先便于找坡的小规格，尺寸待门店确认。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>厨卫易清洁墙砖</h3><p>诺贝尔 · 阿玛尼灰 RA615156R<br>厨房及两卫墙面</p><b>¥110–220 / ㎡砖材</b><p><a href="https://www.nabel.cc/product/detail/13?catId=36" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网1200×600mm；仅作真实产品候选，不强制全屋深灰。上墙胶粘体系、重量与基层须确认，可选同品牌浅色同级替代但不得冒充同SKU。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>厨卫非外露防水材料</h3><p>德高 · K11超柔防水浆料（柔韧Ⅱ型）<br>厨房及两卫</p><b>¥18–30 / kg</b><p><a href="https://www.davco.cn/fspl_11/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网列真实型号；涂层厚度、用量、墙面范围、管根阴角和闭水检验依现场系统说明及施工设计确定。不是用同产品包办玻璃顶或露台所有防水。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>墙地砖胶粘材料</h3><p>德高 · TTB III大板瓷砖胶 / 地宝地面系列<br>厨卫/客餐厅贴砖区</p><b>¥4–7 / kg</b><p><a href="https://www.davco.cn/faq_75/22112.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方列TTB III C2与地宝地面系列；不同代际/地区包装适用范围可能不同，以当前TDS和砖的尺寸/吸水率为准，不因名称有大板就无限制使用。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>瓷砖填缝材料</h3><p>德高 · 黑金刚瓷砖填缝料<br>贴砖区</p><b>¥12–25 / ㎡铺贴面积（换算预算）</b><p><a href="https://www.davco.cn/fspl_2/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录确认品名。预算不是官方元/㎡报价；淋浴区、厨房、露台的相容性和耐候要求分别核验。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>开关插座面板</h3><p>罗格朗 · 逸景；五孔示例K8/426/10USLGS<br>全屋</p><b>¥30–70 / 只（普通面板）</b><p><a href="https://www.legrand.com.cn/ecatalogue/cn/downloads/product/print/id/15906/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网确认具体五孔型号10A。全屋不能全用五孔：厨房/空调等按负载配专用回路和合适插座，点位清单由电工复核。</details></article><article data-k="材料施工"><small>材料施工 · 需询价</small><h3>配电箱及分路保护</h3><p>施耐德电气 · Resi9家用断路器＋天朗配电箱<br>配电箱</p><b>¥1800–3500 / 套</b><p><a href="https://www.schneider-electric.cn/zh/residential/inspirations/consumer/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方有当前系列与购买入口；不在研究中指定总开关安培/漏保型号。由合格电工按供电、线径、负载和保护配合设计。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>室内铜芯布电线</h3><p>起帆 · BV；阻燃或低烟无卤型号依电气设计选定<br>全屋</p><b>¥300–500 / 100m卷（2.5mm²仅作预算参照）</b><p><a href="https://www.qifancable.com/xinwendongtai/dianlanzhishi/budianxian/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方搜索页说明BV系列，直接抓取502；未核库存和成交价。不把普通BV称阻燃；品牌采购从公司官方渠道核真伪，电工按回路算1.5/2.5/4/6等线径用量。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>冷热给水管及同系列配件</h3><p>伟星 · 绿色家园系列-NA（NA-PPR复合管）<br>厨卫/家政</p><b>¥45–85 / 延米管路（含常规配件换算）</b><p><a href="https://www.vasen.com/product/product_info/122" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网区分S5/S4冷水、S3.2冷热水、S2.5热水；实际管径/系列由专业人员核算。采购同体系、厂家服务试压并留管路图；不凭颜色判断冷热级别。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>局部轻钢龙骨石膏板吊顶</h3><p>北新建材龙牌 · 龙牌不上人吊顶系统<br>必要遮管和照明局部顶面</p><b>¥150–240 / ㎡展开面积</b><p><a href="https://www.bnbm.com.cn/category/suspended_ceiling.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方有系统依据。避免为效果全屋过度吊顶；检修口、潮湿区板材和荷载需设计，不遮挡设备检修。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/lamp.webp" alt=""><small>材料施工 · 预算预留</small><h3>客卧主照明吸顶灯</h3><p>欧普照明 · 天境系列（具体功率/尺寸待照明设计）<br>客厅及卧室</p><b>¥400–1000 / 盏</b><p><a href="https://www.opple.com.cn/products/customerproducts/type/StyleLst" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录可检索系列；不把宣传护眼等同医学功效。父母使用一般建议低眩光、均匀基础照明和易操作开关，验看样灯。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/stair_wood.webp" alt=""><small>材料施工 · 预算预留</small><h3>楼梯/夜间通行感应地脚灯</h3><p>罗格朗 · 逸景 V6C/86LG/MV<br>楼梯/通道</p><b>¥120–260 / 只</b><p><a href="https://www.legrand.com.cn/sites/default/files/bojun-202507.pdf" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录列逸景带人体感应地脚灯；不代替楼梯主照明。核查感应盲区、照射方向和停电场景，避免直射眼睛。</details></article><article data-k="材料施工"><small>材料施工 · 需询价</small><h3>卧室遮光帘及公共区纱帘</h3><p>如鱼得水 · 深睡大师2（卧室候选）/布帘纱帘定制服务<br>卧室/客厅/书房</p><b>¥450–850 / 米成品窗宽（预算口径）</b><p><a href="https://ryds.cn/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>米指成品覆盖窗宽，不是布料展开米；合同写清褶皱倍率、窗高、轨道与辅料，避免报价口径偷换。高级系列超出预算则选基础布帘，不暗示同价能买旗舰。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/awning.webp" alt=""><small>材料施工 · 定制安装</small><h3>南北不封露台·全盒式铝合金双曲臂电动伸缩雨棚</h3><p>杜亚 DOOYA（管状电机系统） · 全盒式曲臂伸缩遮阳防雨棚（配遥控+风振自动收拢传感器候选）<br>2F南露台(3400×1900mm) + 2F北阳台(3400×2100mm)</p><b>¥2200–3600 / 套（共2套）</b><p><a href="https://www.dooya.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>适用于南北阳台均不封闭方案：壁挂于门头混凝土圈梁（必须采用M12不锈钢化学锚栓穿过保温抹灰层锁入实心梁，严禁打在空心砖上），零落地立柱、收拢后全藏入密封铝盒；门头外侧H2420预留IP55防雨电源接线盒；台风大风预警时自动/遥控收回。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/wood_fence.webp" alt=""><small>材料施工 · 成品模块直购</small><h3>北部阳台碳化防腐木竖格木头栅栏</h3><p>百年木业 / 京东园艺旗舰 · ACQ加压防腐芬兰木/深度碳化樟子松成品栅栏片 + 304不锈钢法兰立柱底座<br>2F北部阳台原950mm女儿墙压顶上方（净高500mm，总防护标高1450mm）</p><b>¥260–480 / 延米（约10.2m）</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>成品防腐木栅栏模块现场拼装，每隔约1.0m采用304不锈钢法兰底座打M10膨胀螺栓锁入女儿墙混凝土压顶（钻孔满注户外聚氨酯防水胶），竖板净间距严控≤95mm防儿童攀爬及防乌龟翻越，表面涂刷户外耐候木蜡油。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/turtle_box.webp" alt=""><small>家具 · 现货成品直购</small><h3>北阳台养乌龟专区（1只乌龟水陆两栖晒台箱+防腐木高架+低水位过滤）</h3><p>卡诺 Carno / 爬将军 · 800×560×300mm加厚PP带底排阀晒台龟箱+防鸟网盖 + 碳化木高脚架 + 创星 ATMAN AT-302过滤泵<br>2F北部阳台半阴晨光位（落地总包络 820×580×720mm）</p><b>¥386–526 / 整套</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>国内京东/天猫现货直购：专为1只草龟/黄缘龟配备浅水游泳区、防滑爬坡梯、天然青石晒背台、台下躲避洞与防喜鹊野猫透气网盖；420mm防腐木底座免蹲喂食，箱底带黄铜快排球阀可接软管直排北阳台拖把池废水地漏，创星5W静音泵插H680防雨漏保插座。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/fish_pond.webp" alt=""><small>家具 · 现货成品直购</small><h3>北阳台养鱼专区（户外防腐木框HDPE防水内胆生态鱼池+沼泽过滤）</h3><p>森森 SUNSUN / 牧渔 · 1050×680×620mm碳化防腐木地上景观鱼池(含0.8mm加厚HDPE防水内胆) + 森森沼泽过滤水泵套装<br>2F北部阳台靠北侧承重女儿墙梁位</p><b>¥738–1148 / 整套</b><p><a href="https://mall.jd.com/index-1000081167.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>国内森森/园艺旗舰店现货套缸直购，免砸地免做水泥池零伤原露台防水！上置火山石铜钱草沼泽过滤盒实现生态净水增氧，内配碗莲与耐寒锦鲤/草金鱼；【结构荷载安全红线】注水深度严控≤320mm（蓄水约180kg），水泵接带30mA漏保的IP55户外防水插座。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/pumpkin_box.webp" alt=""><small>家具 · 现货成品直购</small><h3>北阳台种南瓜专区（加深果蔬高脚种植箱+拱顶爬藤网架+美乐棵营养土）</h3><p>爱丽思 IRIS / 朵拉花园 · 1400×550×总高1680mm加深防腐木果蔬箱(箱深380mm配隔水接水盘) + 包塑钢管爬藤架 + 美乐棵果蔬土50L×3袋 + 贝贝南瓜苗与吊瓜网兜<br>2F北部阳台最东侧无雨棚遮挡全日照木栅栏边</p><b>¥453–613 / 整套</b><p><a href="https://mall.jd.com/index-1000003443.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>国内京东自营现货直购：专门布置在北阳台东侧露天阳光带（两个版本均无顶棚遮挡，保障南瓜每日≥6h直射光）；380mm深土层+羊粪底肥满足2株贝贝南瓜结果营养，自带防泥沙接水底盘绝不堵塞露台地漏，结瓜后用随附尼龙吊瓜网兜挂于PE包塑防烫钢管横档上。</details></article></div>
+    <div id="catList"><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F01.webp" alt=""><small>家具 · 历史官网价</small><h3>父母房与夫妻房窄外框双人床架</h3><p>IKEA 宜家中国 · SLATTUM 805.712.46<br>1F父母主卧；2F西南夫妻卧室</p><b>¥799 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/slattum-si-la-tu-ruan-bao-chuang-jia-wei-suo-er-shen-hui-se-80571246/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>外尺寸1540×2060×850，配1500×2000床垫；比模型1550宽小10、床头高度不同。包含床板架/中挺，不含床垫。为保持窄外框选基础床架，预算放床垫；固定布套不能水洗。不是整床含垫价。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F01.webp" alt=""><small>家具 · 历史官网价</small><h3>父母及夫妻房1500袋装弹簧床垫</h3><p>IKEA 宜家中国 · VÅGSTRANDA 504.507.50 加硬<br>1F父母主卧；2F西南夫妻卧室</p><b>¥2499 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/vagstranda-pocket-sprung-mattress-extra-firm-light-blue-50450750/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>产品页实际现价2499，不采用旧导购页2999。两层袋簧、28cm厚。加硬仅为候选，父母与夫妻分别试躺决定，不因年龄断言越硬越好；床架+床垫实装床面高度仍需核对，不复制模型床面高。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F03.webp" alt=""><small>家具 · 历史官网价</small><h3>女儿房1200窄外框床架</h3><p>IKEA 宜家中国 · SLATTUM 705.712.42<br>2F东南女儿房</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/slattum-si-la-tu-ruan-bao-chuang-jia-wei-suo-er-shen-hui-se-70571242/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>配1200×2000床垫；外宽比模型1250小10，长度2060相同。包含板条床底，不含床垫；固定布套不水洗。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F03.webp" alt=""><small>家具 · 历史官网价</small><h3>女儿房1200袋装弹簧床垫</h3><p>IKEA 宜家中国 · VALEVÅG 004.699.07 加硬<br>2F东南女儿房</p><b>¥1499 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/valevag-wa-le-wo-ge-dai-zhuang-dan-huang-chuang-dian-jia-ying-qian-lan-se-00469907/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>仅床垫，24cm厚；不是床垫+床褥2198组合。女儿年龄、体重及睡感未提供，先试躺，非医疗建议；实装总床高须复核。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/single.webp" alt=""><small>家具 · 需询价</small><h3>工作间保留1000睡面的小床定制询价</h3><p>索菲亚 · 量尺定制床/地台方案（尚未确认普通排骨架结构）<br>1F北工作间</p><b>¥2000–3500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/23642.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标外包络1040×2060、1000×2000床垫，不把它擅自换成900。官方已核为地台/榻榻米定制服务，不代表已承诺此精确尺寸或普通透气排骨架；优先询问可拆卸透气床板，不能接受则此项保持未选定。高度按实装床垫重定。预算不含床垫。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/single.webp" alt=""><small>家具 · 需询价</small><h3>工作间1000×2000非标床垫采购缺项</h3><p>喜临门（仅询价渠道） · 官网定制床垫入口，零售非标承接未核实<br>1F北工作间</p><b>¥1200–2500 / 项</b><p><a href="https://www.sleemon.cn/web/solution_mattress.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网有定制入口，但没有查到中国零售单张1000×2000的明确承接条款、型号或报价，不能认定可下单；dimensionsMm=null。保留1000要求，须门店书面确认规格、厚度、结构、退换及交期，未确认前不下单；此预算是占位，不是网页价格。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F07.webp" alt=""><small>家具 · 历史官网价</small><h3>工作间耐用安装调高办公桌</h3><p>IKEA 宜家中国 · MITTZON 995.258.48<br>1F北工作间（不设电视）</p><b>¥999 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/mittzon-mi-te-cong-shu-zhuo-hua-mu-tie-mian-hei-se-s99525848/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>占地1200×600与模型一致；h=850记录官方最大高，官方安装高度650–850，需重新装腿才能改高，不是电动升降桌。按本人使用确定安装高度。包含该组合桌面、架及插入模块。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F07.webp" alt=""><small>家具 · 需询价</small><h3>女儿房1200×550浅学习桌</h3><p>索菲亚 · 青少年房书桌定制服务<br>2F东南女儿房</p><b>¥1500–2600 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>保留模型1200×550目标（非现成SKU尺寸），深度不能直接套1200×600办公桌；需现场量尺并按年龄身高确认桌高和净膝空间。拟ENF康纯板/耐磨台面，材料与封边书面确认。成品备选MICKE803.542.76为1050×500×750、699元，更小而非精确替代，未重复计价；官方链接 https://www.ikea.cn/cn/zh/p/micke-mi-ke-shu-zhuo-bai-se-80354276/ 。</details></article><article data-k="家具"><small>家具 · 历史官网价</small><h3>工作间可调办公椅候选</h3><p>IKEA 宜家中国 · HATTEFJÄLL 405.389.56<br>1F北工作间</p><b>¥1799 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/40538956/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>整体680×680，远大于模型460×500；h为最大1140，座高460–560。虽可调座深/扶手，但不能沿用现三态椅位碰撞通过结果。必须重新检验真实脚轮和后退区，再决定采用；不是精确可放入的推荐。避开已下架的旧黑皮305.389.66。</details></article><article data-k="家具"><small>家具 · 历史官网价</small><h3>女儿房可调儿童学习椅候选</h3><p>IKEA 宜家中国 · GUNRIK 805.278.71<br>2F东南女儿房</p><b>¥999 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/gunrik-gu-li-ke-er-tong-shu-zhuo-yi-tian-lan-se-80527871/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>580×630比模型460×500分别多120/130；座高290–470。女儿年龄/身高未知，必须先试坐确认适用再选；不能自动认定儿童椅适合。真实三态椅位需重算。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/shelf.webp" alt=""><small>家具 · 历史官网价</small><h3>工作间浅文件书架</h3><p>IKEA 宜家中国 · BILLY 305.220.41<br>1F北工作间</p><b>¥299 / 组</b><p><a href="https://www.ikea.cn/cn/zh/p/billy-bi-li-shu-jia-bai-se-30522041/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>比模型600×300×2100更窄更矮，容量减少而非精确对应；必须按说明可靠固定墙面并复核墙材，天花安装空间≥2050。选择新货号305.220.41，不用明确即将下架的403.515.43。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/round.webp" alt=""><small>家具 · 历史官网价</small><h3>四人木餐桌候选</h3><p>IKEA 宜家中国 · HAUGA 705.792.24<br>1F餐厅</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/hauga-hao-jia-zhuo-zi-bai-se-hua-mu-tie-mian-70579224/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>实物1180×740×750，模型1200×700×750；深度+40，须重新验餐椅后退、厨房过道。贴面台面/实木底架，非全实木台面。若不能接受更深，按1200×700另询定制，不裁切成品硬适配。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/round.webp" alt=""><small>家具 · 历史官网价</small><h3>四把实木无扶手餐椅</h3><p>IKEA 宜家中国 · STEFAN 803.634.26<br>1F餐厅</p><b>¥199 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/stefan-si-di-fen-yi-zi-hei-he-se-80363426/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>每把420×490×900、座高450；比模型450×450深40高80，必须与餐桌一起重验。无扶手、实木架；坐垫另选未计。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F14.webp" alt=""><small>家具 · 历史官网价</small><h3>客厅可换洗布套三人沙发</h3><p>IKEA 宜家中国 · EKTORP 793.181.90 欧斯塔淡灰<br>1F客厅</p><b>¥2799 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/ektorp-ai-ke-tuo-san-ren-sha-fa-ou-si-ta-dan-hui-se-s79318190/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>占地小于模型2300×900，高度比850多30；需替换高度和外形再校验。价格为完整沙发组合，不是1500框架价；该颜色沙发套页显示定制款，交期须问店。布套护理按所选面料说明，不能把所有颜色视为相同护理。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F15.webp" alt=""><small>家具 · 历史官网价</small><h3>二楼紧凑双人沙发候选</h3><p>IKEA 宜家中国 · GLOSTAD 104.890.09<br>2F小客厅</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/glostad--10489009/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>1210×780×680，比模型1400×750深30；仅在重新验证直通路线/门侧空间后可采用。固定外套，不可当可拆洗中高端沙发；为紧凑小客厅的尺寸候选，需试坐。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/coffee.webp" alt=""><small>家具 · 历史官网价</small><h3>小型白蜡木贴面茶几</h3><p>IKEA 宜家中国 · ÖRTRÄSK 506.358.48<br>1F客厅</p><b>¥699 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/oertraesk-ao-qi-si-cha-ji-hei-se-bai-zha-mu-tie-mian-50635848/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方长750宽480高300；需将长边沿模型900方向放，转向后占地480×750落在600×900内。高度比模型400低100。选择木贴面台面/实心木腿，不写全实木桌面。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/F17.webp" alt=""><small>家具 · 历史官网价</small><h3>650圆形折叠露台桌</h3><p>IKEA 宜家中国 · SUNDSÖ 205.758.98<br>2F北露台</p><b>¥249 / 张</b><p><a href="https://www.ikea.cn/cn/zh/p/sundsoe-su-en-suo-zhuo-zi-hui-bai-hu-wai-chan-pin-20575898/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>圆桌直径650、高710（比模型720低10）；不要误用65×65方桌005.755.64。粉末涂层钢、可折叠；雨后擦干/遮盖，非永久免维护。</details></article><article data-k="家具"><small>家具 · 历史官网价</small><h3>两把户外折叠椅</h3><p>IKEA 宜家中国 · SUNDSÖ 705.758.86<br>2F北露台</p><b>¥179 / 把</b><p><a href="https://www.ikea.cn/cn/zh/p/sundsoe-su-en-suo-zhe-die-yi-hui-bai-hu-wai-chan-pin-70575886/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>占地小于模型460×500，高度840比820多20；座高460。仅户外用途；未计坐垫，天气差时折叠收纳。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>父母主卧移门衣柜</h3><p>索菲亚 · ENF康纯板定制衣柜（配置待合同）<br>1F父母主卧</p><b>¥5000–8500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>按模型2000×550×2400作为询价上限目标，非厂家实物规格。550为含门总深度，移门轨道后净深会减小，先确认衣架/挂衣方向，不把模型看作标准600深衣柜。预算含柜体、移门与基本内部层板，抽屉/五金升级另列合同；无现场尺寸时dimensionsMm=null。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>夫妻卧室移门衣柜</h3><p>索菲亚 · ENF康纯板定制衣柜（配置待合同）<br>2F西南夫妻卧室</p><b>¥5000–8500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标1950×550×2400；与父母柜不是同一成品故分开询价。确认含门总深、实际衣架空间、顶封板和安装余量；不恢复额外床头柜或侵占床边通道。预算不是官网报价。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>女儿房窄衣柜</h3><p>索菲亚 · 青少年房定制衣柜<br>2F东南女儿房</p><b>¥2500–4500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标900×550×2400。900宽双移门实际净开口较小，必须由品牌验证取物方式；如改平开门要重新校核学习椅和床侧，不在本轮自动改门型。清单只计此1柜。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/custom_ward.webp" alt=""><small>家具 · 需询价</small><h3>西北凹位向室内开门叠衣收纳柜</h3><p>索菲亚 · 按图内嵌柜；ENF康纯板；阻尼五金另指定<br>2F小客厅西侧凹位</p><b>¥2500–4500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>询价目标900×500×2200，框口模型960、两侧各30、前退24均非现场公差。用叠衣隔板不做正挂衣柜，不是步入间。柜前600取物区与800检验带间距136只来自模型。柜门/抽屉真实开启扫掠须重验；不得把透视按钮当真实门型。模型新增底板不证明现场承重。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/arch_shoe.webp" alt=""><small>家具 · 需询价</small><h3>玄关薄鞋柜</h3><p>索菲亚 · 玄关定制服务；耐磨饰面/康纯板候选<br>1F玄关</p><b>¥3000–5000 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标1200×400×2100，按净墙面复尺；清单含柜体/门板/基本层板，灯带、换鞋凳、石材另计若追加。层板角度与通风设计按鞋码确认；与餐桌及门扇保持原边界。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/tvstand.webp" alt=""><small>家具 · 需询价</small><h3>客厅2200电视低柜（不含电视）</h3><p>索菲亚 · 电视柜定制服务<br>1F客厅电视区</p><b>¥1800–3200 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标2200×400、柜身高约400，模型h1450包含电视而非柜高。仅低柜壳/柜门台面，不含电视、电气与挂架；应按controller选定电视脚座跨度和深度复核。工作间不新增TV或电视柜。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/washer_tower.webp" alt=""><small>家具 · 需询价</small><h3>阳台洗烘塔与窄盆家政柜壳</h3><p>索菲亚 · 阳台柜定制服务；湿区材料另核<br>1F阳台</p><b>¥3500–6500 / 项</b><p><a href="https://m.suofeiya.com/gonglue/25224.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>目标1100×650×2200；只含柜壳、收口、台面和常规安装，不含洗衣机/烘干机/叠放件/水槽龙头/水电。600机器净宽、背后管线、侧板厚、散热及检修须按家电手册复尺，不能简单1100-600即500可用盆。康纯板不能等同防水板；湿区材料与封边由门店明示。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/oppein_kitchen.webp" alt=""><small>家具 · 需询价</small><h3>L形地柜与台面两段（不含电器水槽）</h3><p>欧派 · 官方量尺设计与厨房定制服务<br>1F厨房</p><b>¥10000–18000 / 项</b><p><a href="https://www.oppein.com/cn/womendefuwu/gouwugonglue/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>按北段1940×600、西段1000×500目标询价，转角/收口/开孔要现场深化；计本模型两段地柜、门板、常规层板、台面及安装，非宣传延米套餐。灶/烟机、水槽龙头、燃气水电及未建模吊柜不计，防止与家电卫浴重复。灶台目标台面880、整体含灶900；水槽模型1100含龙头不是柜台面高度。板材与五金型号合同明确；官方服务流程不证明这些尺寸已可制作。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 43英寸 2026款</h3><p>小米 / REDMI · L43RC-AP<br>1F 南侧父母主卧</p><b>¥1400–1800 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 50英寸 2026款</h3><p>小米 / REDMI · L50RC-AP<br>2F 西南夫妻房</p><b>¥1600–2100 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 43英寸 2026款</h3><p>小米 / REDMI · L43RC-AP<br>2F 东南女儿房</p><b>¥1400–1800 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>REDMI A Pro 65英寸 2026款</h3><p>小米 / REDMI · L65RC-AP<br>1F 客厅</p><b>¥2400–3200 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>系列官方页在列；没有从官方读取到所选国行SKU实时成交价及完整安装尺寸，unitPrice与dimensionsMm留空。该预算不是国际版型号报价；国际版尺寸仅在notes.md作为对照。客厅按现有3D电视物件需采购映射计1台，若用户已有实物则应删除本行采购额；北工作间明确不加电视。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/freezer.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>精巧装Pro三门303L制冰版</h3><p>米家 · BCD-303WMSA<br>1F 厨房</p><b>¥2400–3200 / 台</b><p><a href="https://www.mi.com/fridge-303l-pro/specs" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方参数600×650×1900；原模型650×650×1750不代表安装腔。参数页文字建议左右、顶部、背部各预留10cm以上，尤其左右必须保证，现布局不能直接批准安装。2399为已结束众筹信息，不当作现价；需重新核实散热/门开启及运输路径。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/washer.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>云溪376直驱10kg滚筒洗衣机</h3><p>海尔 · XQG100-BD14376LU1<br>1F 阳台家政柜</p><b>¥3000–3800 / 台</b><p><a href="https://www.haier.com/laundry/20230222_206445.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>全机尺寸595×585×850，不以550上部机身深度替代全机。海尔2025-08-06用户说文章列参考2999，不视为2026现价。与同376干衣机分别计1台；需官方确认叠放兼容和专用连接架。600宽机位两侧总余5mm不可直接判定足够。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/washer_tower.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>376双擎热泵10kg干衣机</h3><p>海尔 · HGY100-F376WU1<br>1F 阳台家政柜</p><b>¥4000–4800 / 台</b><p><a href="https://www.haier.com/laundry/20231020_216226.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>全机595×621×850，不以593上部深度替代全机。官网2025年用户说参考4299仅为历史线索。柜深650减621仅29mm，不含背后管线/通风空间，须安装复核。洗衣机1+干衣机1已覆盖洗烘，不能再加一套洗烘套餐。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/washer_tower.webp" alt=""><small>家电卫浴 · 需询价</small><h3>洗烘专用叠放连接架及安装预留</h3><p>海尔授权服务 · 与376洗烘配套连接架，型号待服务商确认<br>1F 阳台家政柜</p><b>¥300–600 / 项</b><p><a href="https://www.haier.com/laundry/20231020_216226.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>不是第三台设备；只预留专用连接架和叠放工时。若购买渠道已含则扣除，禁止重复。柜体/台面已由家具清单计价。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/hob.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>侧吸式油烟机</h3><p>海尔 · CXW-219-C1908<br>1F 厨房北侧灶台</p><b>¥2499 / 台</b><p><a href="https://www.haier.com/kitchen_appliances/xyyj/20250624_265943.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方表述外形深×宽×高430×890×495；按宽深高重排。需核实烟道、止逆阀、安装高度及与窗开启的关系。与燃气灶分行，不另叠加烟灶套餐。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/hob.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>双眼5.2kW台嵌两用燃气灶</h3><p>海尔 · JZT-Q2BE6(12T)<br>1F 厨房北侧灶台</p><b>¥999 / 台</b><p><a href="https://www.haier.com/kitchen_appliances/rqz/20240328_236731.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>天然气12T版本；真实面板720×420，开孔650×350，完整含锅架高度未核故dimensionsMm留空。当前600宽示意灶须调整，不得当成可直接替换。北台1940×600尚需灶边安全间距与柜梁复核；无气源时改电灶，不能混买。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>云溪16L燃气热水器</h3><p>海尔 · JSQ31-16KL7SMAXFU1<br>1F 厨房或合规通风安装点，供应两卫</p><b>¥3299 / 台</b><p><a href="https://www.haier.com/water_heaters/rqrsq/20260511_290414.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>天然气强排机；不是装进浴室的电热水器。16L并不保证冬季两卫同时大流量淋浴；应结合进水温度、水压、楼层管程核算，必要改容量/系统。安装位置、烟管、燃气管由授权人员确认。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/ac_wall.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>小红花净省电1.5匹一级变频壁挂机</h3><p>海尔 · KFR-35GW/E1-1Plus<br>1F父母房、1F北工作间、2F夫妻房、2F女儿房，各1套</p><b>¥3499 / 套</b><p><a href="https://www.haier.com/air_conditioners/20250214_255964.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>数量4含室内外机各4，不是8套。dimensionsMm为室内机；室外机820×325×550。容量是初选，须结合顶层/朝向/隔热/房间负荷核算，小房不能仅凭匹数断言合适。避开向床头和长期座位直吹，外机位置/冷凝排水另核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/ac.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>小红花净省电3匹一级变频柜机</h3><p>海尔 · KFR-72LW/E1-1Plus<br>1F 客餐厅</p><b>¥7199 / 套</b><p><a href="https://www.haier.com/air_conditioners/20250427_260359.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>dimensionsMm为室内机；外机960×400×703。需独立评估楼梯空气串流、客餐厅负荷、室外机位和供电，不能将一台柜机视为覆盖整栋复式。</details></article><article data-k="家电卫浴"><small>家电卫浴 · 需询价</small><h3>空调安装超基础范围预留</h3><p>授权安装服务 · 铜管/支架/打孔/高空作业，按现场核价<br>4卧+客厅</p><b>¥300–700 / 套</b><p><a href="https://www.haier.com/air_conditioners/20250214_255964.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>这是预算而非海尔标准收费单。仅计商品订单未包含的辅材/作业，基础安装免费部分不得重复收。长管与高空可能超预留。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/tv_wall.webp" alt=""><small>家电卫浴 · 需询价</small><h3>卧室电视固定挂架与安装预留</h3><p>品牌授权服务 · 适配3台卧室电视VESA及墙体的挂架<br>1F父母房、2F夫妻房、2F女儿房</p><b>¥200–350 / 套</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=10050074" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>客厅默认用电视随箱底座放低柜，故仅3副壁挂预算。如已选送装一体SKU应扣除本行；墙体承载、插头凸出和门柜避让另核，严禁以裸机厚度作为上墙总凸出。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/hob.webp" alt=""><small>家电卫浴 · 需询价</small><h3>烟灶热水器安装辅材预留</h3><p>授权安装服务 · 烟管/止逆阀/合规燃气连接件/角阀等<br>1F 厨房与热水器点位</p><b>¥600–1200 / 项</b><p><a href="https://www.haier.com/water_heaters/rqrsq/20260511_290414.shtml" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>仅未包含辅材，非燃气改管施工报价。燃气改造、公共烟道问题、墙体开孔审批不在本预算内；必须授权安装并检测。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>A2750铝合金浴柜 1000mm基础款+镜柜</h3><p>九牧 · A2750，具体色号及SKU待确认<br>1F 卫A</p><b>¥1500–2500 / 套</b><p><a href="https://www.ejomoo.com/item/A2750.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销1222，但多尺寸/智能镜SKU混列，不能把1222冒充所选1000mm成交价。选基础镜柜减少电器维护点；官方明确不含龙头/角阀，已分行。原模型浴柜宽分别1100/900，1000版本只用于1F，不可把1000柜硬套2F900位置。厚度、挂装承载、排水位置及完整外包络未核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>A2750铝合金浴柜 900mm基础款+镜柜</h3><p>九牧 · A2750，具体色号及SKU待确认<br>2F 卫B</p><b>¥1400–2300 / 套</b><p><a href="https://www.ejomoo.com/item/A2750.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销1222，但多尺寸/智能镜SKU混列，不能把1222冒充所选900mm成交价。选基础镜柜减少电器维护点；官方明确不含龙头/角阀，已分行。原模型浴柜宽分别1100/900，1000版本只用于1F，不可把1000柜硬套2F900位置。厚度、挂装承载、排水位置及完整外包络未核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/toilet.webp" alt=""><small>家电卫浴 · 需询价</small><h3>T3双旋虹吸普通连体马桶</h3><p>九牧 · 11396KD，305/400坑距现场二选一<br>1F卫A、2F卫B，各1个</p><b>¥800–1200 / 个</b><p><a href="https://www.ejomoo.com/item/11396.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销798，页面同时有KD/KC及不含安装款，故不将默认价绑定所选KD包安装SKU；普通马桶无智能盖附加成本。坑距必须量到完成墙面后确认，不能看3D点位猜305。外包络尚未从官方图确认；现模型400×650仅示意。未计入群券/两件95折。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/shower.webp" alt=""><small>家电卫浴 · 需询价</small><h3>36718琴键置物花洒及手持喷枪</h3><p>九牧 · 36718 亮银1B候选<br>1F卫A、2F卫B，各1套</p><b>¥900–1200 / 套</b><p><a href="https://www.ejomoo.com/item/36718.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认页面促销857，亮银/枪灰两色尚未选定SKU；不虚构已锁价。花洒套件与玻璃隔断分别计，不是两套淋浴房。冷热中心距、龙头高度、水压与顶喷/吊顶冲突待核；不把营销锁温等同恒温阀。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>浴柜单孔冷热面盆龙头</h3><p>九牧 · 32680 亮银1B1单龙头候选<br>两卫各1个</p><b>¥250–400 / 个</b><p><a href="https://www.ejomoo.com/item/32680.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>默认促销229，单龙头/带角阀和颜色多SKU未锁定；预算不把229当角阀套装价。题名带两根软管；盆孔/出水高度须配浴柜。角阀统一另列，若实购套装已含需扣除。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/toilet.webp" alt=""><small>家电卫浴 · 需询价</small><h3>一字型不锈钢8mm玻璃定制隔断</h3><p>九牧 · E17 / M1E171S，门型经测量确定<br>两卫各1套</p><b>¥2200–3600 / 套</b><p><a href="https://www.ejomoo.com/item/M1E171S.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>页价1860不能当两个现场隔断的准确报价；亮银/雅黑标599元每㎡，枪灰659元每㎡，页面明确其他尺寸需改价且下单后30天内发货。需测实际隔断长度/高度、下限计费面积、石基、送装费用、开门是否碰马桶；不凭现3D900×1760足迹计算玻璃面积。可改移门但应重报型号，不强行做内外开门。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/shower.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>吸顶式风暖换气浴霸候选</h3><p>松下 · FV-RB20Y1-W<br>1F卫A、2F卫B，各1台</p><b>¥1500–1900 / 台</b><p><a href="https://iaq.panasonic.cn/product/three_level/11" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方索引搜索曾显示建议零售价1498，直开页面404，故不录verified_web_price。当前型号货源、安装开孔/深度和面板尺寸仍待品牌经销商确认，可用同等级后继款替换。预算包含设备预留，不含吊顶/新电路；换气必须接合规排风路径，不只朝吊顶内排。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>54×44cm不锈钢单槽及下水</h3><p>IKEA 宜家 · VRESJÖN 794.257.22<br>1F 厨房西侧1000×500台面</p><b>¥1189 / 套</b><p><a href="https://www.ikea.cn/cn/zh/p/vresjoen-wei-ye-huan-qian-ru-shi-shui-cao-dai-1-ge-cao-bu-xiu-gang-s79425722/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方适用至少600宽柜框；包含LILLVIKEN排水、滤器、盖子，不能再加同套下水管。外平面540×440；完整深度高度未核，dimensionsMm留空，包装高240不是产品高。500深台面只余60总宽，开孔/龙头/后挡水与结构净距需确认。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/utility_sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>37×44cm窄不锈钢单槽及下水</h3><p>IKEA 宜家 · VRESJÖN 694.257.08<br>1F 家政柜水槽侧</p><b>¥989 / 套</b><p><a href="https://www.ikea.cn/cn/zh/p/vresjoen-wei-ye-huan-qian-ru-shi-shui-cao-dai-1-ge-cao-bu-xiu-gang-s69425708/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方适合&gt;=400mm柜框；外平面370×440，包含排水、滤器、盖子。完整产品高度未核，不以包装高240代替。比FYNDIG460宽需500框更适合窄位；1100总柜仍必须统筹机器安装净空、柜板、存水弯及龙头。只计硬件，不重复家具侧柜壳/台面。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>高出水口普通混合型龙头</h3><p>IKEA 宜家 · ÄLMAREN 703.416.37<br>1F 厨房</p><b>¥499 / 个</b><p><a href="https://www.ikea.cn/cn/zh/p/aelmaren-ai-ma-lan-chu-fang-hun-he-xing-shui-long-tou-bu-xiu-gang-se-70341637/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>选择非抽拉款减少配重软管在小水槽柜内的占用；官方高360mm，完整宽深未核故不填三维。开孔、背墙和窗扇净距待核。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/utility_sink.webp" alt=""><small>家电卫浴 · 历史官网价</small><h3>紧凑普通冷热龙头</h3><p>IKEA 宜家 · LAGAN 001.737.60<br>1F 家政窄水槽</p><b>¥199 / 个</b><p><a href="https://www.ikea.cn/cn/zh/p/lagan-la-gen-chu-fang-yong-dan-gan-hun-he-xing-shui-long-tou-du-ge-00173760/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>本行只有家政水槽龙头；洗衣机专用进水连接件计辅材。需要柜体厂家先核龙头与上柜/塔机位置，不凭平面尺寸批准。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/vanity.webp" alt=""><small>家电卫浴 · 需询价</small><h3>角阀、必要接管、法兰和防霉密封预留</h3><p>按品牌安装单确认 · 与已购套件去重后开明细<br>两卫+厨房+家政</p><b>¥400–800 / 项</b><p><a href="https://www.ejomoo.com/item/32680.htm" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>这是估算，非网页五金套餐价。只补单品未包含的角阀等；IKEA两水槽已含排水管，不能重复。马桶若包法兰安装亦扣除。不含防水层、铺砖或管线改造。</details></article><article data-k="家电卫浴"><small>家电卫浴 · 历史官网价</small><h3>Wi-Fi 7路由器2.5G版</h3><p>小米 · Xiaomi路由器 BE3600 2.5G版<br>1F/2F 各1台，优先有线回程</p><b>¥199 / 台</b><p><a href="https://www.mi.com/xiaomi-routers/be-3600" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网目录标价199；两台合计398，不再买BE3600 Pro双只套餐。覆盖与穿墙需现场测速，建议预埋网线有线组网；光猫/宽带月费不含。</details></article><article data-k="家电卫浴"><small>家电卫浴 · 需询价</small><h3>两层有线回程与端接测试预留</h3><p>本地弱电施工 · 六类铜缆/模块/端接；长度按现场<br>1F到2F</p><b>¥500–1200 / 项</b><p><a href="https://www.mi.com/xiaomi-routers/be-3600" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>非小米报价；若装修弱电包已含此线路应整行扣除。未计宽带月费，不能称能保证整屋千兆。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/sink.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>厨下双核1200G净水器</h3><p>米家 · 双核净水器1200G Pro，MR1253-A候选<br>1F 厨房水槽柜</p><b>¥1700–2200 / 台</b><p><a href="https://www.xiaomiyoupin.com/detail?gid=163130" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>有品检索快照显示单机1799、北京海淀有货，但含已过期9折券时间，直开只有JS外壳，故不用作当前锁定价。只单机不选前置/管线机三件套；水槽/存水弯占用及换芯空间待核。滤芯是后续耗材费用，不把宣称8年视为所有滤芯8年免换。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/oven.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>独嵌两用16套洗碗机N1</h3><p>米家 · 16套 N1（QMDW1602M待铭牌确认）<br>1F 厨房：未落实机位</p><b>¥3000–4000 / 台</b><p><a href="https://www.mi.com/shop/buy/detail?product_id=18412" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方商品页有该型号但未读到当前价格/完整安装尺寸；不引用2025年2999促销当现价。现西柜深500，北侧灶台需开孔/备餐，不得强放常规600级机器；仅留可选预算，需先重新排柜及门打开活动区。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/robovac.webp" alt=""><small>家电卫浴 · 预算预留</small><h3>扫拖机器人水箱版</h3><p>米家 · M40S 水箱版（OV31CN，版本下单复核）<br>优先1F，另一层人工清洁/搬运</p><b>¥2400–3200 / 台</b><p><a href="https://item.jd.com/10154432608427.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>正规官方旗舰店商品页确认型号但价格空白；小米目录2399起属于多版本起价，不锁为水箱版现价。只买1台，不能爬复式楼梯；水箱基站需补水/倒污水，前方通道及上方提桶余量待选位置。没有顺手再加自动上下水装置。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/win_sys.webp" alt=""><small>材料施工 · 需询价</small><h3>全屋原有外窗更换</h3><p>新豪轩 · 致轩100pro系统窗<br>两层原有外窗（不含新增南露台围护及露台门）</p><b>¥1200–2000 / ㎡洞口面积</b><p><a href="https://sunhohi.cn/productList/list.aspx?key=&amp;lcid=&amp;proclass=2&amp;protype=5" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网列有真实系列，无该户报价。先核查小区外观/开向要求，再核实水密、气密、抗风压及玻璃配置；100并非可据此推定壁厚或玻璃规格。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/win_sld.webp" alt=""><small>材料施工 · 需询价</small><h3>露台出入口隔热门</h3><p>新豪轩 · 埃森100断桥平开门<br>两层露台现有出入口</p><b>¥1500–2500 / ㎡门洞面积</b><p><a href="https://sunhohi.cn/productList/info.aspx?itemid=3156" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>必须逐门确认开向、净宽、防雨门槛、老人通行及逃生要求；官网未给实际价格。若改推拉必须重新选择系列，不默认同型号能推拉。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/tata_door.webp" alt=""><small>材料施工 · 需询价</small><h3>卧室和工作间木门</h3><p>TATA木门 · PB001<br>卧室/工作间/书房</p><b>¥2200–3500 / 樘</b><p><a href="https://www.tata.com.cn/product_detail/2718.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方提供购买、门店和量尺入口；不是品牌报价。门洞、墙厚、开向与完成地坪标高实测。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/bath_door.webp" alt=""><small>材料施工 · 需询价</small><h3>卫生间耐潮铝玻门</h3><p>TATA木门 · LB303P（铝合金平开门）<br>1F/2F卫生间</p><b>¥1500–2500 / 樘</b><p><a href="https://www.tata.com.cn/product_push.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>当前官网目录有LB303P。玻璃隐私、门底通风、开门扫掠和锁具紧急解锁需门店确认；不直接以模型门宽下单。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/door.webp" alt=""><small>材料施工 · 需询价</small><h3>入户安全门更换</h3><p>王力 · JD070 / 安全门2.0<br>入户</p><b>¥4500–8000 / 樘</b><p><a href="https://www.wanglianfang.com/products/2097524645717065730" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方明确单门可定制，列A7-3锁具；官网旧等级词不代替当前证书。先确认是否须防火门及等级、通道净宽；定制生产后的退换限制要读合同。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/stair_wood.webp" alt=""><small>材料施工 · 需询价</small><h3>保留水泥楼梯、仅更新踏面与踢面</h3><p>MOBO美步 · 实木楼梯构件定制服务（现场确认承接旧梯覆面）<br>内楼梯</p><b>¥650–1100 / 级（标准直步暂估）</b><p><a href="https://www.mobohome.com/h-col-114.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方证明楼梯定制服务，未承诺该户旧水泥梯覆面。首选哑光实木；互斥替代可用东鹏净奢石系列瓷砖加工踏步，暂按220–450元/级另询价，不能两项叠加。保留结构、不切梁板，不降低净空。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/stair_wood.webp" alt=""><small>材料施工 · 需询价</small><h3>楼梯连续扶手及栏杆更新</h3><p>MOBO美步 · 楼梯扶手/栏杆定制（单独覆面工程承接待确认）<br>内楼梯</p><b>¥700–1400 / 延米</b><p><a href="https://www.mobohome.com/h-col-114.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>此品牌仅作为真实服务询价入口，具体木种/金属构造并非页面现成SKU。一般建议连续易握、哑光、不尖锐；扶手高度、间距、锚固和荷载由专业人员按实际楼梯复核。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroom_canopy.webp" alt=""><small>材料施工 · 需询价</small><h3>北露台PC耐候采光防雨板材</h3><p>科特龙/广东红波 · PC耐力板系列<br>北露台</p><b>¥130–280 / ㎡板材</b><p><a href="https://www.ketelong.com/product/9/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方列有PC耐力板；不是只买PC树脂。实际板厚、UV保护面、抗冲击/燃烧性能及跨距依厂家技术资料定型。不得把板材表价当整棚价；供应商上海销售中心可通过官方联系页核实。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroom_canopy.webp" alt=""><small>材料施工 · 需询价</small><h3>北露台雨棚框架、泛水与排水</h3><p>承包商待比选 · 按批准方案定制；无已核实成品型号<br>北露台</p><b>¥350–750 / ㎡棚投影</b><p><a href="https://www.ketelong.com/product/9/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>品牌链接只证明可选板材，不证明厂家承接全部棚架施工。需勘测风荷载/锚固/抗腐蚀/坡度/滴水及检修；不得凭模型直接定梁尺寸。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/wood_fence.webp" alt=""><small>材料施工 · 需询价</small><h3>北露台栅栏/防护栏更新</h3><p>承包商待比选 · 耐候金属竖杆栏杆定制；无已核实成品型号<br>北露台</p><b>¥450–950 / 延米</b><p><a href="https://fgj.sh.gov.cn/gfxwj/20240306/a03420d81639493db42343592087bb91.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>未取得栏杆供货商依据，不能虚构品牌系列。核验原护栏不可擅自拆改、外观要求、净高/间距/锚固。必须预先取得物业管理与必要行政核查。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroof.webp" alt=""><small>材料施工 · 需询价</small><h3>南露台玻璃采光顶封闭系统</h3><p>新豪轩（系统询价）；南玻（夹层玻璃材料备选） · 阳光房定制＋夹层安全玻璃；非已确认品牌组合<br>南露台</p><b>¥1600–3000 / ㎡屋顶投影</b><p><a href="https://sunhohi.cn/productList/list.aspx?lcid=5" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>南玻官方夹层玻璃用于采光顶，不代表新豪轩默认使用南玻。要求专业核算完整玻璃构造、夹层膜、边部支承/锚固/风荷载/排水；不下单单片钢化顶，不臆定6+6等厚度即可。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/win_sys.webp" alt=""><small>材料施工 · 需询价</small><h3>南露台新增立面门窗围护</h3><p>新豪轩 · 系统窗系列；与采光顶一体深化<br>南露台</p><b>¥1200–2200 / ㎡立面围护</b><p><a href="https://sunhohi.cn/productList/list.aspx?key=&amp;lcid=&amp;proclass=2&amp;protype=5" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>新增玻璃顶封闭可能涉及外立面和构筑物；没有该小区批准证据。通风、冷凝、遮阳、门槛排水与夏季热环境应整体设计。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/sunroof.webp" alt=""><small>材料施工 · 需询价</small><h3>南玻璃顶遮阳系统</h3><p>杜亚（电机及系统参考） · 电动天棚帘方案；电机待负载与环境选型<br>南露台</p><b>¥400–900 / ㎡遮阳面积</b><p><a href="https://www.dooya.com/solution/ddtpl/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>不能把品牌室内IP20电机装到露天。外遮阳需抗风/收回策略，内遮阳需温度适用性；与阳光房厂商共同深化，不承诺仅靠帘子即可隔热。</details></article><article data-k="材料施工"><small>材料施工 · 需询价</small><h3>露台防水与排水节点整修</h3><p>德高 · 外露防水涂料18KG（仅外露节点候选）<br>南北露台</p><b>¥80–160 / ㎡处理面积</b><p><a href="https://x.davco.cn/scb/product/367" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方适用于外露屋面/天沟/节点，不等于可直接充当可走人耐磨面层。先检查原防水构造及积水，需铺砖部位选经确认兼容的完整系统。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>内墙与顶面面漆</h3><p>立邦 · 净味120防潮易擦洗内墙乳胶漆<br>室内干区墙顶</p><b>¥40–65 / L面漆</b><p><a href="https://www.nipponpaint.com.cn/product/1143" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网规格5L/18L，建议零售价315–900元，未明确逐规格价格对应，因此unitPrice不设确价。预算按40–65元/L预留；官方理论12–13㎡/L/单遍，实际用量按墙顶净面积、遍数及损耗算。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>抗碱防霉底漆</h3><p>立邦 · 净味防霉强效底漆<br>室内墙顶</p><b>¥40–70 / L底漆</b><p><a href="https://www.nipponpaint.com.cn/product/1831" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网5L/18L、建议零售价328–788元，未对应单规格；不能推断实付价。与面漆相容性、基层湿度及用量由品牌和施工方确认。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>基层找平耐水腻子</h3><p>立邦 · 净味防碱耐水底层腻子<br>室内墙顶</p><b>¥2.5–4 / kg</b><p><a href="https://www.nipponpaint.com.cn/product/1401" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方列15kg/20kg、建议零售价48–56元，未确认各包装一一对应；底层不能直接冒充面层产品。原墙空鼓/粉化需先处理。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>耐水面层腻子</h3><p>德高 · S100面层耐水腻子粉<br>室内墙顶</p><b>¥3–5 / kg</b><p><a href="https://www.davco.cn/fspl_11/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录确认真实品名，无本户用量/零售价。若采用立邦整套涂装，可由其提供相容面层同级替代；不要未经试样直接跨品牌叠层。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>卧室及书房三层实木复合地板</h3><p>圣象 · KB5121 好奇蜡<br>卧室/工作间/2F书房干区</p><b>¥300–480 / ㎡铺装净面积</b><p><a href="https://powerdekor.com.cn/44/138" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网1210×165×14.5(3.0)mm，白蜡木表层、拉丝仿古、ENF。色样/含水条件/地暖兼容需现场确认；不能把木地板放露台或湿区。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>客餐厨及卫生间地砖</h3><p>东鹏 · 净奢石系列 意大利浅咖/墨丽塔（到店核SKU）<br>客餐厅/玄关/厨卫</p><b>¥130–240 / ㎡砖材</b><p><a href="https://www.dongpeng.net/news/info_9_itemid_18422.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网确认两款名称及对应适老检测报道；不把同品牌所有砖都称防滑。按样品/实际SKU的湿态防滑报告、低眩光及易清洁选择；卫生间优先便于找坡的小规格，尺寸待门店确认。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>厨卫易清洁墙砖</h3><p>诺贝尔 · 阿玛尼灰 RA615156R<br>厨房及两卫墙面</p><b>¥110–220 / ㎡砖材</b><p><a href="https://www.nabel.cc/product/detail/13?catId=36" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网1200×600mm；仅作真实产品候选，不强制全屋深灰。上墙胶粘体系、重量与基层须确认，可选同品牌浅色同级替代但不得冒充同SKU。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>厨卫非外露防水材料</h3><p>德高 · K11超柔防水浆料（柔韧Ⅱ型）<br>厨房及两卫</p><b>¥18–30 / kg</b><p><a href="https://www.davco.cn/fspl_11/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网列真实型号；涂层厚度、用量、墙面范围、管根阴角和闭水检验依现场系统说明及施工设计确定。不是用同产品包办玻璃顶或露台所有防水。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>墙地砖胶粘材料</h3><p>德高 · TTB III大板瓷砖胶 / 地宝地面系列<br>厨卫/客餐厅贴砖区</p><b>¥4–7 / kg</b><p><a href="https://www.davco.cn/faq_75/22112.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方列TTB III C2与地宝地面系列；不同代际/地区包装适用范围可能不同，以当前TDS和砖的尺寸/吸水率为准，不因名称有大板就无限制使用。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>瓷砖填缝材料</h3><p>德高 · 黑金刚瓷砖填缝料<br>贴砖区</p><b>¥12–25 / ㎡铺贴面积（换算预算）</b><p><a href="https://www.davco.cn/fspl_2/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录确认品名。预算不是官方元/㎡报价；淋浴区、厨房、露台的相容性和耐候要求分别核验。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>开关插座面板</h3><p>罗格朗 · 逸景；五孔示例K8/426/10USLGS<br>全屋</p><b>¥30–70 / 只（普通面板）</b><p><a href="https://www.legrand.com.cn/ecatalogue/cn/downloads/product/print/id/15906/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网确认具体五孔型号10A。全屋不能全用五孔：厨房/空调等按负载配专用回路和合适插座，点位清单由电工复核。</details></article><article data-k="材料施工"><small>材料施工 · 需询价</small><h3>配电箱及分路保护</h3><p>施耐德电气 · Resi9家用断路器＋天朗配电箱<br>配电箱</p><b>¥1800–3500 / 套</b><p><a href="https://www.schneider-electric.cn/zh/residential/inspirations/consumer/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方有当前系列与购买入口；不在研究中指定总开关安培/漏保型号。由合格电工按供电、线径、负载和保护配合设计。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>室内铜芯布电线</h3><p>起帆 · BV；阻燃或低烟无卤型号依电气设计选定<br>全屋</p><b>¥300–500 / 100m卷（2.5mm²仅作预算参照）</b><p><a href="https://www.qifancable.com/xinwendongtai/dianlanzhishi/budianxian/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方搜索页说明BV系列，直接抓取502；未核库存和成交价。不把普通BV称阻燃；品牌采购从公司官方渠道核真伪，电工按回路算1.5/2.5/4/6等线径用量。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>冷热给水管及同系列配件</h3><p>伟星 · 绿色家园系列-NA（NA-PPR复合管）<br>厨卫/家政</p><b>¥45–85 / 延米管路（含常规配件换算）</b><p><a href="https://www.vasen.com/product/product_info/122" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官网区分S5/S4冷水、S3.2冷热水、S2.5热水；实际管径/系列由专业人员核算。采购同体系、厂家服务试压并留管路图；不凭颜色判断冷热级别。</details></article><article data-k="材料施工"><small>材料施工 · 预算预留</small><h3>局部轻钢龙骨石膏板吊顶</h3><p>北新建材龙牌 · 龙牌不上人吊顶系统<br>必要遮管和照明局部顶面</p><b>¥150–240 / ㎡展开面积</b><p><a href="https://www.bnbm.com.cn/category/suspended_ceiling.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方有系统依据。避免为效果全屋过度吊顶；检修口、潮湿区板材和荷载需设计，不遮挡设备检修。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/lamp.webp" alt=""><small>材料施工 · 预算预留</small><h3>客卧主照明吸顶灯</h3><p>欧普照明 · 天境系列（具体功率/尺寸待照明设计）<br>客厅及卧室</p><b>¥400–1000 / 盏</b><p><a href="https://www.opple.com.cn/products/customerproducts/type/StyleLst" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录可检索系列；不把宣传护眼等同医学功效。父母使用一般建议低眩光、均匀基础照明和易操作开关，验看样灯。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/stair_wood.webp" alt=""><small>材料施工 · 预算预留</small><h3>楼梯/夜间通行感应地脚灯</h3><p>罗格朗 · 逸景 V6C/86LG/MV<br>楼梯/通道</p><b>¥120–260 / 只</b><p><a href="https://www.legrand.com.cn/sites/default/files/bojun-202507.pdf" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>官方目录列逸景带人体感应地脚灯；不代替楼梯主照明。核查感应盲区、照射方向和停电场景，避免直射眼睛。</details></article><article data-k="材料施工"><small>材料施工 · 需询价</small><h3>卧室遮光帘及公共区纱帘</h3><p>如鱼得水 · 深睡大师2（卧室候选）/布帘纱帘定制服务<br>卧室/客厅/书房</p><b>¥450–850 / 米成品窗宽（预算口径）</b><p><a href="https://ryds.cn/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>米指成品覆盖窗宽，不是布料展开米；合同写清褶皱倍率、窗高、轨道与辅料，避免报价口径偷换。高级系列超出预算则选基础布帘，不暗示同价能买旗舰。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/awning.webp" alt=""><small>材料施工 · 定制安装</small><h3>南北不封露台·全盒式铝合金双曲臂电动伸缩雨棚</h3><p>杜亚 DOOYA（管状电机系统） · 全盒式曲臂伸缩遮阳防雨棚（配遥控+风振自动收拢传感器候选）<br>2F南露台(3400×1900mm) + 2F北阳台(3400×2100mm)</p><b>¥2200–3600 / 套（共2套）</b><p><a href="https://www.dooya.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>适用于南北阳台均不封闭方案：壁挂于门头混凝土圈梁（必须采用M12不锈钢化学锚栓穿过保温抹灰层锁入实心梁，严禁打在空心砖上），零落地立柱、收拢后全藏入密封铝盒；门头外侧H2420预留IP55防雨电源接线盒；台风大风预警时自动/遥控收回。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/wood_fence.webp" alt=""><small>材料施工 · 成品模块直购</small><h3>北部阳台碳化防腐木竖格木头栅栏</h3><p>百年木业 / 京东园艺旗舰 · ACQ加压防腐芬兰木/深度碳化樟子松成品栅栏片 + 304不锈钢法兰立柱底座<br>2F北部阳台原950mm女儿墙压顶上方（净高500mm，总防护标高1450mm）</p><b>¥260–480 / 延米（约10.2m）</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>成品防腐木栅栏模块现场拼装，每隔约1.0m采用304不锈钢法兰底座打M10膨胀螺栓锁入女儿墙混凝土压顶（钻孔满注户外聚氨酯防水胶），竖板净间距严控≤95mm防儿童攀爬及防乌龟翻越，表面涂刷户外耐候木蜡油。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/turtle_box.webp" alt=""><small>家具 · 现货成品直购</small><h3>北阳台养乌龟专区（1只乌龟水陆两栖晒台箱+防腐木高架+低水位过滤）</h3><p>卡诺 Carno / 爬将军 · 800×560×300mm加厚PP带底排阀晒台龟箱+防鸟网盖 + 碳化木高脚架 + 创星 ATMAN AT-302过滤泵<br>2F北部阳台半阴晨光位（落地总包络 820×580×720mm）</p><b>¥386–526 / 整套</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>国内京东/天猫现货直购：专为1只草龟/黄缘龟配备浅水游泳区、防滑爬坡梯、天然青石晒背台、台下躲避洞与防喜鹊野猫透气网盖；420mm防腐木底座免蹲喂食，箱底带黄铜快排球阀可接软管直排北阳台拖把池废水地漏，创星5W静音泵插H680防雨漏保插座。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/fish_pond.webp" alt=""><small>家具 · 现货成品直购</small><h3>北阳台养鱼专区（户外防腐木框HDPE防水内胆生态鱼池+沼泽过滤）</h3><p>森森 SUNSUN / 牧渔 · 1050×680×620mm碳化防腐木地上景观鱼池(含0.8mm加厚HDPE防水内胆) + 森森沼泽过滤水泵套装<br>2F北部阳台靠北侧承重女儿墙梁位</p><b>¥738–1148 / 整套</b><p><a href="https://mall.jd.com/index-1000081167.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>国内森森/园艺旗舰店现货套缸直购，免砸地免做水泥池零伤原露台防水！上置火山石铜钱草沼泽过滤盒实现生态净水增氧，内配碗莲与耐寒锦鲤/草金鱼；【结构荷载安全红线】注水深度严控≤320mm（蓄水约180kg），水泵接带30mA漏保的IP55户外防水插座。</details></article><article data-k="家具"><img class="cat-img" loading="lazy" src="product/pumpkin_box.webp" alt=""><small>家具 · 现货成品直购</small><h3>北阳台种南瓜专区（加深果蔬高脚种植箱+拱顶爬藤网架+美乐棵营养土）</h3><p>爱丽思 IRIS / 朵拉花园 · 1400×550×总高1680mm加深防腐木果蔬箱(箱深380mm配隔水接水盘) + 包塑钢管爬藤架 + 美乐棵果蔬土50L×3袋 + 贝贝南瓜苗与吊瓜网兜<br>2F北部阳台最东侧无雨棚遮挡全日照木栅栏边</p><b>¥453–613 / 整套</b><p><a href="https://mall.jd.com/index-1000003443.html" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>国内京东自营现货直购：专门布置在北阳台东侧露天阳光带（两个版本均无顶棚遮挡，保障南瓜每日≥6h直射光）；380mm深土层+羊粪底肥满足2株贝贝南瓜结果营养，自带防泥沙接水底盘绝不堵塞露台地漏，结瓜后用随附尼龙吊瓜网兜挂于PE包塑防烫钢管横档上。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/boiler.webp" alt=""><small>家电卫浴 · 授权暖通门店包安装</small><h3>24–28kW 全预混冷凝采暖热水两用壁挂炉</h3><p>德国威能 Vaillant · ecoTEC plus VUW 24/28kW（或博世 Condens 7100W）<br>1F北厨房水槽台右侧实墙垛（统一供全屋9回路低温水地暖+两卫零冷水生活热水）</p><b>¥10800–15800 / 台</b><p><a href="https://www.vaillant.com.cn/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>一级能效全预混冷凝技术（热效率达108%，比常规炉省燃气20%–30%，无需另买单独燃气热水器）；底部H1320预留DN25采暖供回水阀、生活冷热与回水6分阀及独立16A防溅插座；注意冷凝炉Ø60/100同轴烟管须向室内微倾2°使冷凝水经中和后排入厨下50下水管，燃气表提前向燃气公司申请免费升级G2.5/G4表。</details></article><article data-k="材料施工"><img class="cat-img" loading="lazy" src="product/floor_heat.webp" alt=""><small>材料施工 · 暖通系统包工包料</small><h3>全屋超薄干式均热铝板水地暖系统（9回路阻氧管+双层黄铜分集水器）</h3><p>伟星 VASEN / 丹佛斯 Danfoss · 25mm高密XPS沟槽均热铝板干式模块 + Ø16×2.0 PE-RT II阻氧盘管 + 1F(5路)/2F(4路)锻造黄铜分集水器与电热执行器<br>1F全屋干区5回路 + 2F全屋干区4回路（共约76–85㎡采暖净面积）</p><b>¥18500–26800 / 全屋整套</b><p><a href="https://www.vasen.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>【顶层复式既有水泥楼梯必选方案】免回填80mm豆石混凝土（减重约15吨且避免首末级楼梯高低坎绊脚！），干式模块+14.5mm圣象三层实木地暖地板总抬高仅38–40mm，与美步实木楼梯踏步零高差平齐，开机35分钟即热；严格避让定制衣柜底600mm及两卫淋浴湿区防水层。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/thermostat.webp" alt=""><small>家电卫浴 · 现货标品</small><h3>全屋 6 温区独立液晶地暖房间温控器面板</h3><p>丹佛斯 Danfoss Icon / 海林 HaiLin · 86型大屏液晶/米家联动水温双感地暖温控器 × 6只<br>1F客餐厅、1F父母房、1F北工作间、2F夫妻主卧、2F东南女儿房、2F起居厅（H1350mm与照明开关并列）</p><b>¥260–480 / 只（6只约¥1600–2800）</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>每间卧室及客餐厅独立精准控温（如老人房设22℃、夜间无人厅区自动降为16℃节能保温），水电阶段在各房H1350mm暗埋86深底盒并穿3×0.75mm²控制线汇入本层分集水器接线中心。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/prefilter.webp" alt=""><small>家电卫浴 · 现货直购</small><h3>全屋入户 40μm 自动反冲洗黄铜前置过滤器</h3><p>倍世 BWT / 霍尼韦尔 Honeywell · 40微米316L不锈钢滤网隔铅黄铜反冲洗前置过滤器（带水压表）<br>1F北厨房水槽柜左区总进水阀后（保护威能壁挂炉板换、地暖分集水器、智能马桶与花洒）</p><b>¥599–899 / 台</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>终身免换滤芯，拦截市政管网铁锈泥沙颗粒，防止壁挂炉主换热器与地暖流量计结垢堵塞；排污软管直通厨下50PVC防臭下水三通，每季度旋开排污阀冲洗15秒即可。</details></article><article data-k="家电卫浴"><img class="cat-img" loading="lazy" src="product/towel_warmer.webp" alt=""><small>家电卫浴 · 现货直购</small><h3>1F/2F 两卫智能恒温碳纤维电热毛巾架（2台）</h3><p>艾芬达 AVONFLOW · GD22/P16 低碳钢喷塑白色智能数显电热毛巾架（IPX4防水·支持米家定时烘干除菌）<br>1F卫生间干湿过渡实墙、2F卫生间干区实墙（底高H1150mm）</p><b>¥599–899 / 台（两卫共2台）</b><p><a href="https://www.jd.com/" rel="noreferrer" target="_blank">商品或询价渠道 ↗</a></p><details><summary>适配与价格说明</summary>因两卫淋浴湿区严禁铺设水地暖盘管以保护双层防水膜，配置艾芬达碳纤维干式发热毛巾架实现冬季浴巾暖烘、梅雨季抑菌速干及卫浴辅助采暖；水电阶段在H1200mm预留暗装隐藏接线盒或带防溅盒五孔插座（接入卫生间30mA漏保回路）。</details></article></div>
   </div>
 </section>
 
@@ -770,6 +797,8 @@ const state = {
   xray: false,
   showDims: false,
   showMep: false,
+  mepFilter: 'all',
+  hideFurnForMep: false,
   roomKey: 'living1',
   yaw: 142,
   pitch: 50,
@@ -785,7 +814,7 @@ const state = {
 let scene, camera, renderer, raycaster, mouse, dragPlane, hitPt, dragOffset;
 let hemiLight, dirLight, fillLight, warmLights1F, warmLights2F, warmLights2FCmp = null;
 let g1F, g2F, g2FCmp = null, gDims1F, gDims2F, gDims2FCmp = null, gMep1F, gMep2F, gMep2FCmp = null, selBox;
-let wallHolders = [], wallMats = [], ceilingFixtures = [], draggableItems = [], dimAnchors = [], undoStack = [];
+let wallHolders = [], wallMats = [], ceilingFixtures = [], draggableItems = [], dimAnchors = [], undoStack = [], rugHolders = [];
 let framePending = false, showPins = false, pinSig = '', pieceFilter = 'all', activeSheet = null, currentDetailKey = null;
 
 const mount = document.getElementById('canvasMount');
@@ -1126,14 +1155,18 @@ function addBayWindow(parent, x1, y1, x2, y2, sillMm = 630, winHMm = 1700, dir =
 }
 
 function addRug(parent, cxMm, cyMm, wMm, dMm, mainHex = 0xded8cc, borderHex = 0xc6bdb0) {
-  const wm = wMm / 1000, dm = dMm / 1000;
+  const wm = wMm / 1000, dm = dMm / 1000, g = new THREE.Group();
   const baseMat = matStd(borderHex, 0.92, 0.01); baseMat.bumpMap = linenMap(); baseMat.bumpScale = 0.0016;
   const innerMat = matStd(mainHex, 0.90, 0.01); innerMat.bumpMap = linenMap(); innerMat.bumpScale = 0.0018;
   const rOuter = new THREE.Mesh(softBox(wm, 0.009, dm, 0.004), baseMat);
-  rOuter.position.set(cxMm / 1000, 0.0045, -cyMm / 1000); rOuter.receiveShadow = true;
+  rOuter.position.y = 0.0045; rOuter.receiveShadow = true;
   const rInner = new THREE.Mesh(softBox(wm - 0.12, 0.004, dm - 0.12, 0.002), innerMat);
-  rInner.position.set(cxMm / 1000, 0.009, -cyMm / 1000); rInner.receiveShadow = true;
-  parent.add(rOuter, rInner);
+  rInner.position.y = 0.009; rInner.receiveShadow = true;
+  g.add(rOuter, rInner);
+  g.position.set(cxMm / 1000, 0, -cyMm / 1000);
+  g.userData = { isRug: true };
+  rugHolders.push(g);
+  parent.add(g);
 }
 
 function addDimTag(parent, xMm, yMm, yHeightM, text, color = '#fef08a', bg = 'rgba(20,34,29,0.90)', alwaysShow = false) {
@@ -1229,20 +1262,240 @@ function toggleLights(forceVal) {
 }
 
 function syncMepBtns() {
-  const on = !!state.showMep;
-  for (const [id, openTxt, shutTxt] of [['qMep', '👷 关交底点位', '👷 施工交底'], ['btnMep', '👷 施工点位: 开', '👷 施工点位: 关'], ['mBtnMep', '👷关点位', '👷水电点位']]) {
+  const on = !!state.showMep, f = state.mepFilter || 'all';
+  document.body.classList.toggle('has-mep', on);
+  for (const [id, openTxt, shutTxt] of [['qMep', '🔥 关水电地暖', '🔥 水电·地暖'], ['btnMep', '🔥 水电·地暖: 开', '🔥 水电·地暖: 关'], ['mBtnMep', '🔥关管线', '🔥地暖水电']]) {
     const el = document.getElementById(id);
     if (el) { el.textContent = on ? openTxt : shutTxt; el.classList.toggle('active', on); el.classList.toggle('active-mep', on); }
   }
+  const bar = document.getElementById('mepBar');
+  if (bar) bar.hidden = !on;
+  for (const k of ['all', 'heat', 'plumb', 'elec']) {
+    document.getElementById('mf_' + k)?.classList.toggle('active', f === k);
+    document.getElementById('mmf_' + k)?.classList.toggle('active', f === k);
+  }
+  for (const gid of ['btnMepGhost', 'mBtnMepGhost']) {
+    const gb = document.getElementById(gid);
+    if (gb) {
+      gb.classList.toggle('active', !!state.hideFurnForMep);
+      gb.textContent = gid === 'mBtnMepGhost' ? (state.hideFurnForMep ? '👻显家具' : '👻隐家具') : (state.hideFurnForMep ? '👻 显示全部家具' : '👻 隐家具看满铺盘管');
+    }
+  }
+}
+
+function applyMepLayerVis() {
+  const on = !!state.showMep, f = state.mepFilter || 'all';
+  for (const mg of [gMep1F, gMep2F, gMep2FCmp]) {
+    if (!mg) continue;
+    mg.visible = on;
+    if (mg.userData.gHeat) mg.userData.gHeat.visible = on && (f === 'all' || f === 'heat');
+    if (mg.userData.gPlumb) mg.userData.gPlumb.visible = on && (f === 'all' || f === 'plumb');
+    if (mg.userData.gElec) mg.userData.gElec.visible = on && (f === 'all' || f === 'elec');
+    if (mg.userData.gFootprints) mg.userData.gFootprints.visible = on && !!state.hideFurnForMep;
+  }
+  const hideRugs = on && (f === 'all' || f === 'heat' || !!state.hideFurnForMep);
+  for (const r of rugHolders) r.visible = !hideRugs;
+  for (const it of draggableItems) {
+    if (!it || it.userData.fixedArch) continue;
+    it.visible = !(on && state.hideFurnForMep);
+  }
+  if (state.selected && !isObjVisible(state.selected)) selectObj(null);
+  syncMepBtns();
+}
+
+function setMepFilter(f) {
+  state.mepFilter = f;
+  if (!state.showMep) state.showMep = true;
+  applyMepLayerVis();
+  requestRender();
+}
+
+function toggleMepGhost() {
+  state.hideFurnForMep = !state.hideFurnForMep;
+  applyMepLayerVis();
+  requestRender();
 }
 
 function toggleMep(forceVal) {
   state.showMep = typeof forceVal === 'boolean' ? forceVal : !state.showMep;
-  if (gMep1F) gMep1F.visible = state.showMep;
-  if (gMep2F) gMep2F.visible = state.showMep;
-  if (gMep2FCmp) gMep2FCmp.visible = state.showMep;
-  syncMepBtns();
+  if (!state.showMep) state.hideFurnForMep = false;
+  applyMepLayerVis();
   requestRender();
+}
+
+function initMepSubGroups(mepRoot) {
+  const gHeat = new THREE.Group(), gPlumb = new THREE.Group(), gElec = new THREE.Group(), gFootprints = new THREE.Group();
+  mepRoot.add(gHeat, gPlumb, gElec, gFootprints);
+  mepRoot.userData = { gHeat, gPlumb, gElec, gFootprints };
+  return mepRoot.userData;
+}
+
+function buildSmoothTube(parent, ptsMm, radiusM, hexCol, cornerM = 0.048, emissiveHex = null) {
+  const clean = [];
+  for (const p of ptsMm) {
+    const v = new THREE.Vector3(p[0] / 1000, (p[2] ?? 20) / 1000, -p[1] / 1000);
+    if (!clean.length || clean[clean.length - 1].distanceTo(v) > 0.004) clean.push(v);
+  }
+  if (clean.length < 2) return 0;
+  const path = new THREE.CurvePath();
+  let cur = clean[0], lenM = 0;
+  for (let i = 1; i < clean.length - 1; i++) {
+    const prev = clean[i - 1], mid = clean[i], next = clean[i + 1];
+    const d1 = mid.distanceTo(cur), d2 = next.distanceTo(mid);
+    const r = Math.min(cornerM, d1 * 0.42, d2 * 0.42);
+    if (r > 0.006) {
+      const pA = mid.clone().addScaledVector(cur.clone().sub(mid).normalize(), r);
+      const pB = mid.clone().addScaledVector(next.clone().sub(mid).normalize(), r);
+      if (pA.distanceTo(cur) > 0.003) { path.add(new THREE.LineCurve3(cur, pA)); lenM += pA.distanceTo(cur); }
+      path.add(new THREE.QuadraticBezierCurve3(pA, mid, pB));
+      lenM += r * 1.65;
+      cur = pB;
+    } else {
+      path.add(new THREE.LineCurve3(cur, mid));
+      lenM += d1;
+      cur = mid;
+    }
+  }
+  const last = clean[clean.length - 1];
+  if (last.distanceTo(cur) > 0.002) { path.add(new THREE.LineCurve3(cur, last)); lenM += last.distanceTo(cur); }
+  if (!path.curves.length) return 0;
+  const segs = Math.min(460, Math.max(20, Math.round(lenM * 16)));
+  const mat = matStd(hexCol, 0.30, 0.18);
+  if (emissiveHex !== null) {
+    mat.emissive = new THREE.Color(emissiveHex).convertSRGBToLinear();
+    mat.emissiveIntensity = 0.22;
+  }
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(path, segs, radiusM, 7, false), mat);
+  parent.add(mesh);
+  return lenM;
+}
+
+function addDoubleSpiralLoop(gHeat, opts) {
+  const { x1, y1, x2, y2, pitch = 150, corner = 'NW', feedSup = [], feedRet = [], label = '', tagX = null, tagY = null } = opts;
+  const W = x2 - x1, D = y2 - y1;
+  if (W < pitch * 2.2 || D < pitch * 2.2) return;
+  // 1) Silver-foil reflective XPS dry aluminum module pad (厚22mm高密挤塑沟槽均热铝板模块)
+  const xpsMat = matStd(0xdbe4ec, 0.38, 0.52, 0.46);
+  const padMesh = new THREE.Mesh(new THREE.BoxGeometry((W + 90) / 1000, 0.006, (D + 90) / 1000), xpsMat);
+  padMesh.position.set((x1 + x2) / 2000, 0.008, -(y1 + y2) / 2000);
+  gHeat.add(padMesh);
+  // 2) Non-crossing interleaved double-spiral counterflow coils: S(0) = Coral-Red Supply, reverse(S(p)) = Amber-Gold Return!
+  const mapUV = (u, v, h = 21) => {
+    const xx = (corner === 'NE' || corner === 'SE') ? (x2 - u) : (x1 + u);
+    const yy = (corner === 'NW' || corner === 'NE') ? (y2 - v) : (y1 + v);
+    return [xx, yy, h];
+  };
+  const K = Math.max(1, Math.floor((Math.min(W, D) - pitch) / (4 * pitch)));
+  const mkSpiral = (off) => {
+    const pts = [[0, off]];
+    for (let k = 0; k < K; k++) {
+      const o = off + k * 2 * pitch;
+      const rgt = W - o, bot = D - o, lft = o, nxtTop = o + 2 * pitch;
+      if (rgt <= lft + pitch * 0.4 || bot <= o + pitch * 0.4) break;
+      pts.push([rgt, o], [rgt, bot], [lft, bot]);
+      if (k < K - 1 && nxtTop < bot - pitch * 0.4) pts.push([lft, nxtTop]);
+    }
+    return pts;
+  };
+  const s0 = mkSpiral(0), s1 = mkSpiral(pitch);
+  const last0 = s0[s0.length - 1], last1 = s1[s1.length - 1];
+  const midU = W * 0.5;
+  s0.push([last0[0], Math.min(D * 0.52, last0[1] - pitch * 0.5)], [midU, Math.min(D * 0.52, last0[1] - pitch * 0.5)]);
+  const joinPt = [midU, Math.max(D * 0.48, last1[1] - pitch * 0.5)];
+  const sup3d = [...feedSup.map(p => [p[0], p[1], p[2] ?? 21]), ...s0.map(([u, v]) => mapUV(u, v, 21))];
+  const ret3d = [mapUV(s0[s0.length - 1][0], s0[s0.length - 1][1], 21), mapUV(joinPt[0], joinPt[1], 21), ...s1.slice().reverse().map(([u, v]) => mapUV(u, v, 21)), ...feedRet.map(p => [p[0], p[1], p[2] ?? 21])];
+  const lSup = buildSmoothTube(gHeat, sup3d, 0.0095, 0xef4444, 0.052, 0xdc2626);
+  const lRet = buildSmoothTube(gHeat, ret3d, 0.0095, 0xf59e0b, 0.052, 0xd97706);
+  const totM = Math.round(lSup + lRet);
+  if (label) {
+    addDimTag(gHeat, tagX ?? ((x1 + x2) / 2), tagY ?? ((y1 + y2) / 2), 0.14, `${label} · 约${totM}m`, '#fecaca', 'rgba(127,29,29,0.92)');
+  }
+}
+
+function addManifoldUnit(gHeat, xMm, yMm, hMm, rotDeg, nLoops, label) {
+  const g = new THREE.Group(), w = 0.08 + nLoops * 0.062;
+  g.position.set(xMm / 1000, hMm / 1000, -yMm / 1000);
+  g.rotation.y = (rotDeg * Math.PI) / 180;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.44, 0.11), matStd(0xf8fafc, 0.32, 0.25));
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.46, 0.02), matStd(0x0f766e, 0.35, 0.4));
+  rim.position.z = -0.048;
+  const barSup = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, w, 14), matStd(0xd97706, 0.24, 0.85));
+  barSup.rotation.z = Math.PI / 2; barSup.position.set(0, 0.11, 0.02);
+  const barRet = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, w, 14), matStd(0xb45309, 0.24, 0.85));
+  barRet.rotation.z = Math.PI / 2; barRet.position.set(0, -0.05, 0.02);
+  g.add(rim, box, barSup, barRet);
+  for (let i = 0; i < nLoops; i++) {
+    const lx = -w / 2 + 0.04 + i * 0.062;
+    const fm = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.045, 10), matStd(0xef4444, 0.25, 0.3));
+    fm.position.set(lx, 0.145, 0.02);
+    const act = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.05, 10), matStd(0xffffff, 0.25, 0.1));
+    act.position.set(lx, -0.01, 0.02);
+    const pS = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, hMm / 1000 + 0.08, 8), matStd(0xef4444, 0.3));
+    pS.position.set(lx - 0.008, -(hMm / 2000) + 0.04, 0.015);
+    const pR = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, hMm / 1000 - 0.06, 8), matStd(0xf59e0b, 0.3));
+    pR.position.set(lx + 0.008, -(hMm / 2000) - 0.04, 0.028);
+    g.add(fm, act, pS, pR);
+  }
+  gHeat.add(g);
+  if (label) addDimTag(gHeat, xMm, yMm, (hMm / 1000) + 0.32, label, '#fde68a', 'rgba(124,45,18,0.94)');
+}
+
+function addTowelWarmer(gHeat, xMm, yMm, hMm, rotDeg, label) {
+  const g = new THREE.Group();
+  g.position.set(xMm / 1000, hMm / 1000, -yMm / 1000);
+  g.rotation.y = (rotDeg * Math.PI) / 180;
+  const st = matStd(0x334155, 0.26, 0.72);
+  for (const sx of [-0.21, 0.21]) {
+    const v = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.68, 12), st);
+    v.position.set(sx, 0, 0.055); g.add(v);
+  }
+  for (let r = -3; r <= 3; r++) {
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.42, 10), st);
+    bar.rotation.z = Math.PI / 2; bar.position.set(0, r * 0.092, 0.068); g.add(bar);
+  }
+  const scr = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.042, 0.018), matStd(0x0f172a, 0.15, 0.4));
+  scr.position.set(0.21, -0.26, 0.068);
+  const glow = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.018, 0.006), matStd(0xfef08a, 0.1));
+  glow.material.emissive = new THREE.Color(0xf97316).convertSRGBToLinear(); glow.material.emissiveIntensity = 0.9;
+  glow.position.set(0.21, -0.26, 0.076);
+  g.add(scr, glow);
+  gHeat.add(g);
+  if (label) addDimTag(gHeat, xMm, yMm, (hMm / 1000) + 0.42, label, '#fed7aa', 'rgba(124,45,18,0.92)');
+}
+
+function addBreakerBox(gElec, xMm, yMm, hMm, rotDeg, isWeak, label) {
+  const g = new THREE.Group(), w = isWeak ? 0.38 : 0.46, h = isWeak ? 0.28 : 0.32;
+  g.position.set(xMm / 1000, hMm / 1000, -yMm / 1000);
+  g.rotation.y = (rotDeg * Math.PI) / 180;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.065), matStd(isWeak ? 0x1e3a8a : 0xf8fafc, 0.30, 0.30));
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.024, h + 0.024, 0.022), matStd(isWeak ? 0x2563eb : 0xdc2626, 0.32, 0.45));
+  trim.position.z = -0.024;
+  g.add(trim, body);
+  const nSlots = isWeak ? 5 : 10;
+  for (let i = 0; i < nSlots; i++) {
+    const bx = -w * 0.40 + (i / (nSlots - 1)) * (w * 0.80);
+    const mcb = new THREE.Mesh(new THREE.BoxGeometry(0.024, h * 0.42, 0.018), matStd(i === 0 ? 0xdc2626 : (isWeak ? 0x38bdf8 : 0x334155), 0.35, 0.3));
+    mcb.position.set(bx, 0.02, 0.032); g.add(mcb);
+  }
+  gElec.add(g);
+  if (label) addDimTag(gElec, xMm, yMm, (hMm / 1000) + 0.22, label, isWeak ? '#93c5fd' : '#fca5a5', isWeak ? 'rgba(23,37,84,0.94)' : 'rgba(69,10,10,0.94)');
+}
+
+function addFloorFootprints(gFootprints, flNum, isCmpTarget = false) {
+  for (const it of draggableItems) {
+    if (!it || it.userData.fixedArch || it.userData.fl !== flNum) continue;
+    if (!!it.userData.isCmpGrp !== isCmpTarget) continue;
+    if ((it.userData.mountY || 0) > 400) continue;
+    const u = it.userData, wm = (u.w || 600) / 1000, dm = (u.d || 500) / 1000;
+    const isCab = ['wardrobe', 'cabinet', 'kitchen_counter', 'fridge', 'shrine', 'vanity', 'toilet', 'shower', 'washer'].includes(u.kind);
+    const geo = new THREE.EdgesGeometry(new THREE.BoxGeometry(wm, 0.008, dm));
+    const mat = new THREE.LineDashedMaterial({ color: isCab ? 0x38bdf8 : 0x94a3b8, dashSize: 0.08, gapSize: 0.05 });
+    const lines = new THREE.LineSegments(geo, mat);
+    lines.computeLineDistances();
+    lines.position.set(it.position.x, 0.015, it.position.z);
+    lines.rotation.y = it.rotation.y;
+    gFootprints.add(lines);
+  }
 }
 
 function addMepPoint(parent, xMm, yMm, hMm, rotDeg, type, label) {
@@ -1260,6 +1513,24 @@ function addMepPoint(parent, xMm, yMm, hMm, rotDeg, type, label) {
       slot.position.set(sx, 0, 0.006);
       g.add(slot);
     }
+  } else if (type === 'thermostat') {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.092, 0.016), matStd(0xf8fafc, 0.25, 0.2));
+    const lcd = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.072, 0.008), matStd(0x0f172a, 0.12, 0.4));
+    lcd.position.z = 0.006;
+    const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.006, 18), matStd(0xfef08a, 0.1));
+    glow.rotation.x = Math.PI / 2; glow.position.z = 0.009;
+    glow.material.emissive = new THREE.Color(0xf97316).convertSRGBToLinear(); glow.material.emissiveIntensity = 0.95;
+    g.add(frame, lcd, glow);
+  } else if (type === 'wifiAp') {
+    const discAp = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.026, 24), matStd(0xffffff, 0.22, 0.1));
+    discAp.rotation.x = Math.PI / 2;
+    const ringAp = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.005, 8, 24), matStd(0x38bdf8, 0.1));
+    ringAp.position.z = 0.014; ringAp.material.emissive = new THREE.Color(0x2563eb).convertSRGBToLinear(); ringAp.material.emissiveIntensity = 0.9;
+    g.add(discAp, ringAp);
+  } else if (type === 'floorDrain') {
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.012, 0.11), matStd(0x94a3b8, 0.24, 0.85));
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.016, 16), matStd(0x0ea5e9, 0.3, 0.5));
+    g.add(plate, core);
   } else if (type === 'conduit50') {
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.68, 14), matStd(0xf97316, 0.35, 0.2));
     pipe.position.set(0, 0.34, 0);
@@ -1285,8 +1556,8 @@ function addMepPoint(parent, xMm, yMm, hMm, rotDeg, type, label) {
   }
   parent.add(g);
   if (label) {
-    const col = type === 'water' ? '#7dd3fc' : type === 'corehole' ? '#67e8f9' : type === 'socket16' ? '#fdba74' : '#fde047';
-    const bg = type === 'water' ? 'rgba(12,34,56,0.92)' : 'rgba(24,33,28,0.92)';
+    const col = type === 'thermostat' ? '#fed7aa' : type === 'wifiAp' ? '#93c5fd' : (type === 'water' || type === 'floorDrain') ? '#7dd3fc' : type === 'corehole' ? '#67e8f9' : type === 'socket16' ? '#fdba74' : '#fde047';
+    const bg = type === 'thermostat' ? 'rgba(124,45,18,0.92)' : type === 'wifiAp' ? 'rgba(23,37,84,0.92)' : (type === 'water' || type === 'floorDrain') ? 'rgba(12,34,56,0.92)' : 'rgba(24,33,28,0.92)';
     addDimTag(parent, xMm, yMm, (hMm / 1000) + (type === 'conduit50' ? 0.78 : 0.14), label, col, bg);
   }
 }
@@ -2764,9 +3035,24 @@ function addFurn(parent, fl, spec) {
       if (rightW > 0.02) rbox(rightW, 0.036, dm + 0.02, wm / 2 - rightW / 2, 0.878, 0.01, stone, 0.004, 0.26);
       rbox(bw0 + 0.02, 0.036, (dm - bd0) / 2 + 0.02, bx, 0.878, z + 0.01 - ((dm - bd0) / 4), stone, 0.004, 0.26);
       rbox(bw0 + 0.02, 0.036, (dm - bd0) / 2, bx, 0.878, -z + (dm - bd0) / 4, stone, 0.004, 0.26);
-      // Mijia 1200G Under-Sink RO Water Purifier + S-trap plumbing inside sink bay!
-      rbox(0.16, 0.38, 0.36, bx - 0.18, 0.29, 0.01, 0xf8fafc, 0.022, 0.26, 0.08);
-      addBox(0.04, 0.08, 0.008, bx - 0.18, 0.38, 0.192, 0x38bdf8, 1, 0.15);
+      // Mijia 1200G Under-Sink RO Water Purifier + BWT 40μm Backwash Pre-filter + 1F 5-Loop Brass Floor Heating Manifold inside sink bay!
+      rbox(0.15, 0.38, 0.35, bx - 0.20, 0.29, 0.01, 0xf8fafc, 0.022, 0.26, 0.08);
+      addBox(0.04, 0.08, 0.008, bx - 0.20, 0.38, 0.188, 0x38bdf8, 1, 0.15);
+      // BWT 40μm Brass Backwash Pre-filter (倍世前置过滤器)
+      disc(0.032, 0.032, 0.16, bx + 0.08, 0.38, -0.14, 0xbae6fd, 0.18, 0.25, 16);
+      disc(0.036, 0.036, 0.055, bx + 0.08, 0.48, -0.14, 0xd97706, 0.28, 0.78, 16);
+      // 1F Danfoss / Vasen 5-Loop Forged Brass Underfloor Heating Manifold (1F 5回路地暖分集水器) inside right bay!
+      const mx0 = wm / 2 - 0.23, mz0 = -z + 0.09;
+      rbox(0.38, 0.42, 0.11, mx0, 0.34, mz0, 0xf4f4f0, 0.008, 0.42, 0.22);
+      rod(mx0 - 0.15, 0.44, mz0 + 0.02, mx0 + 0.15, 0.44, mz0 + 0.02, 0.014, 0.014, 0xc8963e, 0.26, 0.82);
+      rod(mx0 - 0.15, 0.28, mz0 + 0.02, mx0 + 0.15, 0.28, mz0 + 0.02, 0.014, 0.014, 0xb8862d, 0.26, 0.82);
+      for (let lp = 0; lp < 5; lp++) {
+        const lx0 = mx0 - 0.11 + lp * 0.055;
+        rod(lx0, 0.44, mz0 + 0.02, lx0, 0.485, mz0 + 0.02, 0.007, 0.007, 0xef4444, 0.25, 0.3);
+        rod(lx0, 0.28, mz0 + 0.02, lx0, 0.325, mz0 + 0.02, 0.009, 0.009, 0xf8fafc, 0.3, 0.1);
+        rod(lx0, 0.02, mz0 + 0.01, lx0, 0.43, mz0 + 0.01, 0.006, 0.006, 0xef4444, 0.35, 0.15);
+        rod(lx0 + 0.012, 0.02, mz0 + 0.03, lx0 + 0.012, 0.27, mz0 + 0.03, 0.006, 0.006, 0xf59e0b, 0.35, 0.15);
+      }
       rod(bx, 0.42, -0.02, bx, 0.71, -0.02, 0.022, 0.022, 0xdbe0e6, 0.4, 0.1);
       addBox(bw0, 0.014, bd0, bx, 0.715, 0, 0xb4bcc4, 1, 0.26, 0.80);
       for (const s of [-1, 1]) {
@@ -2789,14 +3075,19 @@ function addFurn(parent, fl, spec) {
       rod(bx - 0.14, 0.90, fz, bx - 0.14, 1.05, fz, 0.007, 0.006, steel, 0.20, 0.88);
       rod(bx - 0.14, 1.05, fz, bx - 0.14, 1.03, fz + 0.08, 0.006, 0.006, steel, 0.20, 0.88);
       disc(0.024, 0.024, 0.09, bx - 0.28, 0.94, -0.10, 0xe2dfd7, 0.30, 0.1, 14, 0.8);
-      // Haier 16L Constant-Temp Gas Water Heater (A11: 340×175×540mm) mounted on East solid wall pier (keeping North window open!)
-      const hx = wm / 2 - 0.21, hy = 1.46, hz = -z + 0.095;
-      rbox(0.34, 0.54, 0.175, hx, hy, hz, 0xf2efe9, 0.022, 0.24, 0.18);
-      rbox(0.31, 0.50, 0.012, hx, hy, hz + 0.088, 0xe6e1d6, 0.016, 0.16, 0.28);
-      rbox(0.095, 0.042, 0.008, hx, hy - 0.12, hz + 0.095, 0x14181f, 0.004, 0.12);
-      ledStrip(0.048, 0.014, 0.004, hx, hy - 0.12, hz + 0.100, 0xfef3c7, 0xf59e0b, 0.55);
-      rod(hx, hy + 0.27, hz, hx, hy + 0.44, hz, 0.032, 0.032, steel, 0.24, 0.85);
-      for (const vx of [-0.08, 0, 0.08]) rod(hx + vx, hy - 0.35, hz, hx + vx, hy - 0.27, hz, 0.010, 0.010, vx === 0 ? 0xd97706 : steel, 0.25, 0.8);
+      // Vaillant ecoTEC plus 24-28kW Condensing Combi Boiler (威能全预混冷凝式地暖生活热水两用壁挂炉: 420×280×680mm) on solid East pier!
+      const hx = wm / 2 - 0.22, hy = 1.48, hz = -z + 0.145;
+      rbox(0.41, 0.66, 0.26, hx, hy, hz, 0xf7f7f5, 0.024, 0.22, 0.14);
+      rbox(0.38, 0.61, 0.014, hx, hy, hz + 0.132, 0xfcfcfb, 0.018, 0.16, 0.20);
+      addBox(0.075, 0.024, 0.008, hx, hy + 0.22, hz + 0.140, 0x059669, 1, 0.25, 0.2); // Vaillant green emblem
+      rbox(0.145, 0.072, 0.010, hx, hy - 0.16, hz + 0.140, 0x111827, 0.008, 0.12, 0.35);
+      ledStrip(0.078, 0.026, 0.004, hx, hy - 0.16, hz + 0.146, 0xe0f2fe, 0x38bdf8, 0.65);
+      // Ø60/100mm stainless coaxial condensing flue + 5 bottom heating/DHW/gas brass manifolds
+      rod(hx, hy + 0.33, hz, hx, hy + 0.46, hz, 0.046, 0.046, 0xe2e8f0, 0.24, 0.75);
+      rod(hx, hy + 0.44, hz, hx, hy + 0.44, -z - 0.02, 0.045, 0.045, 0xe2e8f0, 0.24, 0.75);
+      for (const [vx, vCol] of [[-0.13, 0xef4444], [-0.065, 0xe11d48], [0, 0xf59e0b], [0.065, 0x0284c7], [0.13, 0x3b82f6]]) {
+        rod(hx + vx, 0.89, hz - 0.04, hx + vx, hy - 0.33, hz - 0.04, 0.011, 0.011, vCol, 0.28, 0.65);
+      }
     } else {
       rbox(wm, 0.036, dm + 0.02, 0, 0.878, 0.01, stone, 0.004, 0.26);
     }
@@ -3624,7 +3915,7 @@ function buildFloor1F(s) {
     addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·索菲亚1100凹位定制鞋柜', x: -2155, y: 8320, w: 1000, d: 400, h: 2200, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_robovac', kind: 'robovac', title: '1F餐厨侧·米家M40S扫拖机器人水箱基站', x: -240, y: 7350, w: 420, d: 457, h: 588, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙北段灶台+海尔烟灶套装(错开冰箱避水火冲)', x: -2060, y: 9830, w: 960, d: 600, h: 2240, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+净水+海尔16L燃热', x: -760, y: 10635, w: 1280, d: 580, h: 1750 });
+    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽柜+威能24kW冷凝地暖热水壁挂炉+1F五路分集水器+前置/1200G净水', x: -760, y: 10635, w: 1280, d: 580, h: 1750 });
     addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F方案1·米家303L三门制冰冰箱(南置错开灶火)', x: -335, y: 9330, w: 600, d: 650, h: 1900, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·九牧A2750铝合金镜柜浴柜(1000mm)', x: 1120, y: 7340, w: 1000, d: 460, h: 1800, rot: 0 });
     addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·九牧T3虹吸连体马桶(11396KD)', x: 2265, y: 6220, w: 380, d: 650, h: 760, rot: -90 });
@@ -3648,7 +3939,7 @@ function buildFloor1F(s) {
     addFurn(g1F, 1, { id: 'f1_long2110', kind: 'wardrobe', title: '1F方案2·索菲亚1960mm静音移门走廊家政储物柜', x: -205, y: 6820, w: 1960, d: 380, h: 2350, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_shoe_n', kind: 'cabinet', title: '1F玄关·索菲亚1000凹位高柜', x: -2155, y: 8320, w: 1000, d: 400, h: 2200, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙北段灶台+海尔烟灶套装(错开冰箱避水火冲)', x: -2060, y: 9840, w: 940, d: 600, h: 2240, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+净水+海尔16L燃热', x: -760, y: 10635, w: 1280, d: 580, h: 1750 });
+    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽柜+威能24kW冷凝地暖热水壁挂炉+1F五路分集水器+前置/1200G净水', x: -760, y: 10635, w: 1280, d: 580, h: 1750 });
     addFurn(g1F, 1, { id: 'f1_fr', kind: 'fridge', title: '1F厨房·米家303L制冰冰箱(南置)+北段欧派碗篮柜隔灶火', x: -325, y: 9510, w: 960, d: 620, h: 1920, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_bvan', kind: 'vanity', title: '1F卫浴·九牧A2750铝合金镜柜浴柜(1000mm)', x: 1120, y: 7340, w: 1000, d: 460, h: 1800, rot: 0 });
     addFurn(g1F, 1, { id: 'f1_btoi', kind: 'toilet', title: '1F卫浴·九牧T3虹吸连体马桶(11396KD)', x: 2265, y: 6220, w: 380, d: 650, h: 760, rot: -90 });
@@ -3684,7 +3975,7 @@ function buildFloor1F(s) {
     addFurn(g1F, 1, { id: 'f1_k_fr', kind: 'fridge', doubleDoor: true, mirror: s === 'U', title: '1F扩厨房·海尔505L超薄零嵌十字四门冰箱(南置错开灶火)', x: -305, y: 8500, w: 838, d: 600, h: 1908, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_k_oven', kind: 'cabinet', title: '1F扩厨房·欧派电器高柜(嵌米家微蒸烤一体机)', x: -305, y: 9235, w: 600, d: 600, h: 2150, rot: -90 });
     addFurn(g1F, 1, { id: 'f1_kw', kind: 'kitchen_counter', hob: true, title: '1F厨房·欧派西墙灶台+海尔5.2kW烟灶套装(水火既济错位布局)', x: -2060, y: 9380, w: 1860, d: 600, h: 2240, rot: 90 });
-    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽台+米家1200G净水+海尔16L燃热', x: -735, y: 10635, w: 1230, d: 580, h: 1750 });
+    addFurn(g1F, 1, { id: 'f1_kn', kind: 'kitchen_counter', sink: true, title: '1F厨房·欧派北窗水槽柜+威能24kW冷凝地暖热水壁挂炉+1F五路分集水器+前置/1200G净水', x: -735, y: 10635, w: 1230, d: 580, h: 1750 });
     // 1F North Room (West Desk facing East + 1315mm Wide Central Walkway + East Sliding Wardrobe+Bookcase + North Bed!)
     addFurn(g1F, 1, { id: 'f1_ntatami', kind: 'bed', title: '1F北工作间·索菲亚量尺定制1040×2060透气储物床', x: 1375, y: 10380, w: 1040, d: 2060, h: 780, rot: 90 });
     addFurn(g1F, 1, { id: 'f1_ndesk', kind: 'desk', title: '1F北工作间·宜家MITTZON 1200×560西墙办公桌', x: 440, y: 9020, w: 1200, d: 560, h: 750, rot: 90 });
@@ -3931,49 +4222,138 @@ function buildFloor2F(rawS) {
 
 function buildMep1F(s) {
   const isPlan3 = (s === '3' || s === 'U');
-  // South Balcony Laundry & Basin MEP
-  addMepPoint(gMep1F, -3656, -1320, 1120, 90, 'socket16', '🔌阳台洗烘10A+16A防溅插座 H1120');
-  addMepPoint(gMep1F, -3656, -1120, 1080, 90, 'water', '💧海尔洗烘止水角阀H1080 + 防反水三通地漏');
-  addMepPoint(gMep1F, -3656, -550, 500, 90, 'water', '💧阳台盆冷热角阀+50墙排 H500');
-  // Living Room MEP
-  addMepPoint(gMep1F, -3656, 320, 350, 90, 'socket', '⚡沙发南侧五孔+USB H350');
-  addMepPoint(gMep1F, -3656, 2720, 350, 90, 'socket', '⚡沙发北侧五孔+阅读灯插座 H350');
-  addMepPoint(gMep1F, -14, 1950, 350, -90, 'conduit50', '📺客厅电视50PVC暗管 H350→1030 + 六类网口');
-  addMepPoint(gMep1F, -14, 420, 300, -90, 'socket16', '🔌3匹柜机4平方专线25A插座 H300');
-  addMepPoint(gMep1F, -260, -108, 180, 180, 'corehole', '⭕客厅柜机铜管孔 Ø75 H180(外低内高3°)');
-  // Entry & Dining MEP
-  addMepPoint(gMep1F, -2356, s === 'U' ? 5820 : 6550, 1300, 90, 'switch', '⚡入户双控总开关H1300 + 鞋柜壁龛五孔H1050');
-  addMepPoint(gMep1F, -2356, 6250, 1150, 90, 'socket16', '🔌餐边水吧16A专线轨道插座 H1150');
-  addMepPoint(gMep1F, -14, 7450, 300, -90, 'socket', '⚡米家扫拖水箱基站10A插座 H300');
-  // Kitchen MEP
-  addMepPoint(gMep1F, -2356, 9400, 1150, 90, 'socket', '⚡厨房台面带开关防溅五孔×3 H1150');
-  addMepPoint(gMep1F, -2356, 9950, 2150, 90, 'socket16', '🔌油烟机插座H2150 + Ø160烟道止逆阀');
-  addMepPoint(gMep1F, -960, 10966, 500, 0, 'water', '💧厨房水槽冷热角阀+净水器防溅插座 H500');
-  addMepPoint(gMep1F, -330, 10966, 1350, 0, 'water', '💧海尔16L燃热冷热气阀H1350 + Ø60不锈钢排烟孔');
+  const { gHeat, gPlumb, gElec, gFootprints } = initMepSubGroups(gMep1F);
+  addFloorFootprints(gFootprints, 1, false);
+
+  // ==================== 1. 1F UNDERFLOOR HEATING (5 Double-Spiral Counterflow Loops · Dry Aluminum XPS Module 38mm) ====================
+  addManifoldUnit(gHeat, -510, 10890, 340, 0, 5, '♨️ 1F地暖5回路分集水器(丹佛斯电热执行器·厨下隐藏)');
+  addDimTag(gHeat, -310, 10910, 1.82, '🔥 威能24-28kW全预混冷凝两用壁挂炉(采暖+生活热水+Ø60/100同轴烟道)', '#fecaca', 'rgba(127,29,29,0.95)');
+  // 1F -> 2F DN25 Insulated Heating Supply/Return Vertical Risers
+  buildSmoothTube(gHeat, [[-340, 10860, 1120], [-340, 10860, 360], [-80, 10860, 45], [-80, 7660, 45], [-80, 7660, 2820]], 0.015, 0xef4444, 0.06, 0xdc2626);
+  buildSmoothTube(gHeat, [[-280, 10860, 1120], [-280, 10860, 300], [-35, 10860, 35], [-35, 7660, 35], [-35, 7660, 2820]], 0.015, 0xf59e0b, 0.06, 0xd97706);
+  addDimTag(gHeat, -60, 7660, 1.65, '♨️ 1F→2F DN25采暖保温主立管(直通二楼分集水器)', '#fed7aa', 'rgba(124,45,18,0.92)');
+
+  const dyMax = isPlan3 ? 7820 : 8650;
+  // Loop 1F-L1: Dining + Entryway (Pitch 150mm, skips West shoe/dining cabinets & East corridor cabinet)
+  addDoubleSpiralLoop(gHeat, {
+    x1: -1880, y1: 4380, x2: -500, y2: dyMax, pitch: 150, corner: 'NW',
+    feedSup: [[-630, 10860, 24], [-1150, 10200, 24], [-1150, dyMax + 160, 24], [-1880, dyMax + 80, 22]],
+    feedRet: [[-1730, dyMax + 80, 22], [-1030, dyMax + 160, 24], [-1030, 10200, 24], [-570, 10860, 24]],
+    label: '♨️ 1F-L1 餐厨玄关回路(间距150)', tagX: -1190, tagY: 6100
+  });
+  // Loop 1F-L2: Living Room Center & North (Pitch 150mm, skips NW shrine/freezer base & East TV stand)
+  addDoubleSpiralLoop(gHeat, {
+    x1: -3500, y1: 1680, x2: -540, y2: 3420, pitch: 150, corner: 'NE',
+    feedSup: [[-510, 10860, 24], [-890, 9600, 24], [-890, 4240, 24], [-540, 3420, 21]],
+    feedRet: [[-540, 3270, 21], [-790, 4180, 24], [-790, 9600, 24], [-460, 10860, 24]],
+    label: '♨️ 1F-L2 客厅主活动回路(间距150·避佛龛电视柜底)', tagX: -2020, tagY: 2550
+  });
+  // Loop 1F-L3: Living Room South Cold-Barrier Perimeter Zone (Dense Pitch 125mm right inside South Balcony glass doors!)
+  addDoubleSpiralLoop(gHeat, {
+    x1: -3500, y1: 140, x2: -540, y2: 1520, pitch: 125, corner: 'NE',
+    feedSup: [[-410, 10860, 24], [-680, 9400, 24], [-380, 4150, 24], [-380, 1520, 22]],
+    feedRet: [[-380, 1395, 22], [-300, 4150, 24], [-600, 9400, 24], [-370, 10860, 24]],
+    label: '♨️ 1F-L3 客厅南落地门加密热幕(间距125·阳台不铺)', tagX: -2020, tagY: 820
+  });
+  // Loop 1F-L4: 1F South Parents Master Bedroom (Pitch 150mm, strictly skips North 2180×560 wardrobe base!)
+  addDoubleSpiralLoop(gHeat, {
+    x1: 480, y1: 150, x2: 3460, y2: 3200, pitch: 150, corner: 'NW',
+    feedSup: [[-350, 10860, 24], [-180, 7800, 24], [620, 5600, 24], [620, 3955, 24], [480, 3200, 21]],
+    feedRet: [[480, 3050, 21], [740, 3955, 24], [740, 5600, 24], [-110, 7800, 24], [-310, 10860, 24]],
+    label: '♨️ 1F-L4 父母主卧独立回路(间距150·避北衣柜底)', tagX: 1970, tagY: 1680
+  });
+  // Loop 1F-L5: 1F North Workroom (Pitch 150mm, skips East wardrobe; wet bathroom strictly unheated -> electric towel warmer!)
+  addDoubleSpiralLoop(gHeat, {
+    x1: 320, y1: isPlan3 ? 7920 : 8780, x2: isPlan3 ? 1960 : 2420, y2: 10820, pitch: 150, corner: 'SW',
+    feedSup: [[-290, 10860, 24], [-60, 9800, 24], [320, isPlan3 ? 7920 : 8780, 21]],
+    feedRet: [[320, (isPlan3 ? 7920 : 8780) + 150, 21], [-20, 9650, 24], [-260, 10860, 24]],
+    label: '♨️ 1F-L5 北工作间独立回路(间距150)', tagX: 1150, tagY: 9450
+  });
+  // 1F Room Digital Thermostats + 1F Bathroom Wet-Zone Smart Electric Towel Warmer
+  addMepPoint(gHeat, -2356, 4680, 1300, 90, 'thermostat', '🌡️客餐厅地暖液晶温控器 H1300');
+  addMepPoint(gHeat, 1360, 3885, 1300, 0, 'thermostat', '🌡️1F父母房独立地暖温控器 H1300');
+  addMepPoint(gHeat, isPlan3 ? 1420 : 164, isPlan3 ? 7820 : 8920, 1300, isPlan3 ? 180 : 90, 'thermostat', '🌡️1F北房独立地暖温控器 H1300');
+  addTowelWarmer(gHeat, 1920, 5820, 1280, 180, '♨️1F湿区·艾芬达恒温电热毛巾架(湿区禁铺地暖防漏水)');
+
+  // ==================== 2. 1F HOT/COLD/RECIRCULATION PPR WATER + GREY PVC DRAINAGE ====================
+  // BWT Pre-filter + Cold Main (#0284c7), Hot Supply (#e11d48), Zero-Cold-Water Recirculation (#9333ea)
+  addDimTag(gPlumb, -840, 10940, 0.62, '💧总水表阀+倍世40μm反冲洗前置过滤器+软水旁通', '#7dd3fc', 'rgba(12,34,56,0.95)');
+  // Cold PPR trunk: Kitchen -> 1F Bath -> 2F Riser & 1F South Laundry Balcony
+  buildSmoothTube(gPlumb, [[-960, 10940, 480], [-330, 10940, 480], [-330, 10940, 1350]], 0.012, 0x0284c7, 0.04, 0x0369a1);
+  buildSmoothTube(gPlumb, [[-840, 10940, 480], [-840, 10940, 920], [180, 10940, 920], [180, 6420, 920], [2560, 6420, 920], [2560, 7135, 1050]], 0.012, 0x0284c7, 0.04, 0x0369a1);
+  buildSmoothTube(gPlumb, [[2560, 6420, 920], [2560, 6220, 350]], 0.011, 0x0284c7, 0.03, 0x0369a1);
+  buildSmoothTube(gPlumb, [[180, 7620, 920], [180, 7620, 2820]], 0.013, 0x0284c7, 0.04, 0x0369a1); // Cold riser to 2F
+  buildSmoothTube(gPlumb, [[-840, 10940, 900], [-2340, 10940, 900], [-2340, 4320, 900], [-3640, 4320, 900], [-3640, -1120, 900], [-3640, -1120, 1080]], 0.012, 0x0284c7, 0.04, 0x0369a1);
+  // Hot PPR trunk + Zero-Cold-Water Return loop (#9333ea)
+  buildSmoothTube(gPlumb, [[-380, 10940, 1350], [-380, 10940, 960], [-920, 10940, 960], [-920, 10940, 500]], 0.012, 0xe11d48, 0.04, 0xbe123c);
+  buildSmoothTube(gPlumb, [[-380, 10940, 960], [220, 10940, 960], [220, 6420, 960], [2520, 6420, 960], [2520, 7135, 1050]], 0.012, 0xe11d48, 0.04, 0xbe123c);
+  buildSmoothTube(gPlumb, [[220, 7580, 960], [220, 7580, 2820]], 0.013, 0xe11d48, 0.04, 0xbe123c); // Hot riser to 2F
+  buildSmoothTube(gPlumb, [[-2310, 10940, 940], [-2310, 4350, 940], [-3610, 4350, 940], [-3610, -550, 940], [-3610, -550, 500]], 0.011, 0xe11d48, 0.04, 0xbe123c);
+  buildSmoothTube(gPlumb, [[2480, 7135, 880], [260, 7135, 880], [260, 10900, 880], [-260, 10900, 1350]], 0.0095, 0x9333ea, 0.04, 0x7e22ce);
+  buildSmoothTube(gPlumb, [[260, 7540, 880], [260, 7540, 2820]], 0.010, 0x9333ea, 0.04, 0x7e22ce); // Recirculation riser to 2F
+  // Grey PVC-U Drainage + Aligned Ø110 Main Soil Stack (X=2520, Y=6080)
+  const soilStack1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.82, 18), matStd(0x64748b, 0.42, 0.25));
+  soilStack1.position.set(2.52, 1.41, -6.08); gPlumb.add(soilStack1);
+  addDimTag(gPlumb, 2520, 6080, 1.85, '⚙️ Ø110静音螺旋同轴排污主立管(1F/2F马桶上下直对)', '#cbd5e1', 'rgba(30,41,59,0.94)');
+  buildSmoothTube(gPlumb, [[isPlan3 ? 390 : 1120, isPlan3 ? 6420 : 7480, 16], [2520, 6420, 14], [2520, 6080, 12]], 0.022, 0x64748b, 0.05);
+  buildSmoothTube(gPlumb, [[2380, 7420, 16], [2520, 7100, 14], [2520, 6080, 12]], 0.022, 0x64748b, 0.05);
+  addMepPoint(gPlumb, 2380, 7420, 14, 0, 'floorDrain', '🚿1F淋浴区长条防臭地漏(1.5%找坡)');
+  addMepPoint(gPlumb, -3420, -1080, 14, 0, 'floorDrain', '🚿1F南阳台洗烘防反水专用三通地漏');
+  addMepPoint(gPlumb, -3656, -1120, 1080, 90, 'water', '💧海尔洗烘止水角阀H1080(设邻柜内防顶背)');
+  addMepPoint(gPlumb, -3656, -550, 500, 90, 'water', '💧阳台盆冷热角阀+50墙排 H500');
+  addMepPoint(gPlumb, -960, 10966, 500, 0, 'water', '💧水槽冷热角阀+1200G净水+前置排污阀 H500');
+  addMepPoint(gPlumb, -330, 10966, 1350, 0, 'water', '💧壁挂炉采暖供回DN25+生活冷热+燃气球阀 H1350');
   if (isPlan3) {
-    addMepPoint(gMep1F, -14, 8925, 500, -90, 'socket16', '🔌零嵌冰箱独立回路插座 H500(设于邻柜防顶背)');
-    addMepPoint(gMep1F, -14, 9235, 950, -90, 'socket16', '🔌蒸烤高柜双16A专线 H950(背留50散热道)');
+    addMepPoint(gPlumb, 164, 6420, 520, 90, 'water', '💧1F干区盆50墙排+冷热角阀 H520');
   } else {
-    addMepPoint(gMep1F, -14, 9380, 550, -90, 'socket', '🔌303L冰箱独立回路10A插座 H550');
+    addMepPoint(gPlumb, 1120, 7566, 520, 0, 'water', '💧1F卫浴盆50墙排+冷热角阀 H520');
   }
-  // 1F Parents Master Bedroom MEP (Exact 2060mm spacing outside 1840mm bed!)
-  addMepPoint(gMep1F, 3596, 890, 700, -90, 'socket', '⚡父母床南侧双控+起夜灯五孔 H700(床中距1030)');
-  addMepPoint(gMep1F, 3596, 2950, 700, -90, 'socket', '⚡父母床北侧双控+USB五孔 H700');
-  addMepPoint(gMep1F, 254, 560, 850, 90, 'socket', '⚡西墙梳妆台吹风机双五孔插座 H850');
-  addMepPoint(gMep1F, 254, 1920, 500, 90, 'conduit50', '📺父母房43寸电视50暗管 H500→1180');
-  addMepPoint(gMep1F, 254, 560, 2120, 90, 'socket16', '🔌父母房1.5匹空调16A插座 H2120');
-  addMepPoint(gMep1F, 320, -106, 1980, 180, 'corehole', '⭕父母房空调孔 Ø65 H1980(外倾3°)');
-  // 1F Bathroom MEP
+  addMepPoint(gPlumb, 2586, 6220, 350, -90, 'water', '💧1F马桶冷水角阀+智能盖防溅插座 H350');
+  addMepPoint(gPlumb, 2586, 7135, 1050, -90, 'water', '💧1F花洒连体双内丝弯头(左热右冷距150 H1050)');
+
+  // ==================== 3. 1F STRONG 20-CIRCUIT PANEL + FIBER/PoE WEAK BOX + CAT6A WI-FI 7 ====================
+  const panelY = isPlan3 ? 7860 : 8820;
+  addBreakerBox(gElec, -2358, panelY, 1720, 90, false, '⚡ 1F施耐德Resi9强电总配电箱(20回路·总开63A+分路漏保)');
+  addBreakerBox(gElec, -2358, panelY, 380, 90, true, '🌐 1F万兆光纤弱电箱(光猫桥接+2.5G八口PoE核心交换机)');
+  // 6mm² Feeder Riser from 1F Main Panel to 2F 12-Circuit Sub-panel + Perimeter Strong Conduits (#dc2626)
+  buildSmoothTube(gElec, [[-2358, panelY, 1720], [-2358, panelY, 18], [-2358, 6220, 18], [-2358, 6220, 2820]], 0.013, 0xdc2626, 0.04, 0xb91c1c);
+  buildSmoothTube(gElec, [[-2358, panelY, 18], [-2358, 10940, 18], [-15, 10940, 18], [-15, 8500, 18]], 0.010, 0xdc2626, 0.04, 0xb91c1c); // Kitchen dedicated 4mm²
+  buildSmoothTube(gElec, [[-2358, panelY, 18], [-2358, 4280, 18], [-3650, 4280, 18], [-3650, -1320, 18]], 0.010, 0xd97706, 0.04); // Living W + Balcony
+  buildSmoothTube(gElec, [[-2358, 4280, 18], [-20, 4280, 18], [-20, 420, 18]], 0.011, 0xdc2626, 0.04, 0xb91c1c); // 3P AC 4mm² dedicated line
+  buildSmoothTube(gElec, [[-20, 3940, 18], [3590, 3940, 18], [3590, 890, 18]], 0.010, 0xd97706, 0.04); // Parents Bedroom
+  // Cat6A Shielded Network Conduits (#2563eb, >=300mm spacing from strong electric!) + 1F Wi-Fi 7 PoE AP
+  buildSmoothTube(gElec, [[-2358, panelY, 380], [-2358, panelY, 12], [-18, panelY, 12], [-18, 5200, 12], [-18, 5200, 980]], 0.0095, 0x2563eb, 0.04, 0x1d4ed8);
+  buildSmoothTube(gElec, [[-18, 5200, 12], [-18, 1950, 12], [-18, 1950, 350]], 0.0095, 0x2563eb, 0.04, 0x1d4ed8); // Living TV Cat6A
+  buildSmoothTube(gElec, [[-18, panelY, 12], [164, 9020, 12], [164, 9020, 620]], 0.0095, 0x2563eb, 0.04, 0x1d4ed8); // North Room Desk Cat6A
+  buildSmoothTube(gElec, [[-18, 5200, 12], [-18, 5200, 2820]], 0.010, 0x2563eb, 0.04, 0x1d4ed8); // Dual Cat6A riser to 2F AP & Study
+  addMepPoint(gElec, -14, 5200, 980, -90, 'wifiAp', '🌐1F客餐厅中心·双频Wi-Fi 7 PoE面板/吸顶AP');
+
+  // 1F Switches, 10A/16A/25A Sockets & AC Core Holes
+  addMepPoint(gElec, -3656, -1320, 1120, 90, 'socket16', '🔌阳台洗烘10A+16A双防溅插座 H1120');
+  addMepPoint(gElec, -3656, 320, 350, 90, 'socket', '⚡沙发南侧五孔+USB H350');
+  addMepPoint(gElec, -3656, 2720, 350, 90, 'socket', '⚡沙发北侧五孔+阅读灯插座 H350');
+  addMepPoint(gElec, -14, 1950, 350, -90, 'conduit50', '📺客厅电视Ø50暗管 H350→1030 + Cat6A网口');
+  addMepPoint(gElec, -14, 420, 300, -90, 'socket16', '🔌客厅3匹柜机4mm²专线25A插座 H300');
+  addMepPoint(gElec, -260, -108, 180, 180, 'corehole', '⭕客厅柜机外墙孔 Ø75 H180(外倾3°)');
+  addMepPoint(gElec, -2356, s === 'U' ? 5820 : 6550, 1300, 90, 'switch', '⚡1F入户一键总控双控开关H1300 + 鞋柜五孔H1050');
+  addMepPoint(gElec, -2356, 6250, 1150, 90, 'socket16', '🔌餐边水吧4mm²专线16A轨道插座 H1150');
+  addMepPoint(gElec, -14, 7450, 300, -90, 'socket', '⚡米家扫拖基站10A插座 H300');
+  addMepPoint(gElec, -2356, 9400, 1150, 90, 'socket', '⚡厨房台面带开关防溅五孔×3 H1150(避灶正上方)');
+  addMepPoint(gElec, -2356, 9950, 2150, 90, 'socket16', '🔌油烟机插座H2150 + Ø160金属止逆阀');
   if (isPlan3) {
-    addMepPoint(gMep1F, 164, 6420, 520, 90, 'water', '💧干区盆50墙排+冷热角阀H520 + 镜柜插座H1650');
+    addMepPoint(gElec, -14, 8925, 500, -90, 'socket16', '🔌零嵌冰箱独立长电回路插座 H500(设邻柜防顶背)');
+    addMepPoint(gElec, -14, 9235, 950, -90, 'socket16', '🔌蒸烤高柜4mm²双16A专线 H950');
   } else {
-    addMepPoint(gMep1F, 1120, 7566, 520, 0, 'water', '💧卫浴盆冷热角阀H520 + 镜柜插座H1650');
+    addMepPoint(gElec, -14, 9380, 550, -90, 'socket', '🔌303L冰箱独立长电回路插座 H550');
   }
-  addMepPoint(gMep1F, 2586, 6220, 350, -90, 'water', '💧马桶角阀+智能盖防溅插座H350(贴砖实测305/400坑距)');
-  addMepPoint(gMep1F, 2586, 7135, 1050, -90, 'water', '💧花洒内丝弯头(左热右冷中心距150 H1050)+松下浴霸排风');
-  // 1F North Workroom MEP
-  addMepPoint(gMep1F, 164, 9020, 620, 90, 'socket', '⚡北房西墙书桌六类有线网口+五孔×3 H620');
-  addMepPoint(gMep1F, 2586, 9950, 2120, -90, 'socket16', '🔌北房1.5匹空调16A插座H2120 + Ø65外墙孔');
+  addMepPoint(gElec, 3596, 890, 700, -90, 'socket', '⚡父母床南侧双控+起夜感应灯五孔 H700');
+  addMepPoint(gElec, 3596, 2950, 700, -90, 'socket', '⚡父母床北侧双控+USB五孔 H700');
+  addMepPoint(gElec, 254, 560, 850, 90, 'socket', '⚡父母房妆台双五孔 H850');
+  addMepPoint(gElec, 254, 1920, 500, 90, 'conduit50', '📺父母房43寸电视Ø50暗管 H500→1180');
+  addMepPoint(gElec, 254, 560, 2120, 90, 'socket16', '🔌父母房1.5匹空调16A专线插座 H2120');
+  addMepPoint(gElec, 320, -106, 1980, 180, 'corehole', '⭕父母房空调孔 Ø65 H1980(外倾3°)');
+  addMepPoint(gElec, 164, 9020, 620, 90, 'socket', '⚡北工作间书桌Cat6A有线网口+五孔×3 H620');
+  addMepPoint(gElec, 2586, 9950, 2120, -90, 'socket16', '🔌北房1.5匹空调16A专线插座H2120 + Ø65外墙孔');
 }
 
 function buildMep2F(rawS) {
@@ -3982,42 +4362,137 @@ function buildMep2F(rawS) {
   const s = firstStage ? 'U' : rawS;
   const swMerged = (s === '3' || s === 'U');
   const hasEcoNorth = (openPlan || firstStage || s === 'U');
-  // 2F SW Couple Suite MEP
+  const isCmpTarget = (typeof g2FCmp !== 'undefined' && gMep2F === gMep2FCmp);
+  const { gHeat, gPlumb, gElec, gFootprints } = initMepSubGroups(gMep2F);
+  addFloorFootprints(gFootprints, 2, isCmpTarget);
+
+  // ==================== 1. 2F UNDERFLOOR HEATING (4 Double-Spiral Loops · Auto-Adapted to Open vs Enclosed Balcony!) ====================
+  addManifoldUnit(gHeat, -2410, 6720, 360, 90, 4, '♨️ 2F地暖4回路分集水器(含最高点自动排气阀·西凹位暗藏)');
+  // DN25 Riser Arrival from 1F Boiler -> 2F Manifold
+  buildSmoothTube(gHeat, [[-80, 7660, 0], [-80, 7520, 28], [-2410, 7520, 28], [-2410, 6720, 360]], 0.015, 0xef4444, 0.05, 0xdc2626);
+  buildSmoothTube(gHeat, [[-35, 7660, 0], [-35, 7460, 22], [-2360, 7460, 22], [-2360, 6720, 260]], 0.015, 0xf59e0b, 0.05, 0xd97706);
+
+  // Loop 2F-L1: 2F Family Lounge (Pitch 150mm, skips North bookcase & 2F Bathroom)
+  addDoubleSpiralLoop(gHeat, {
+    x1: -2180, y1: 4650, x2: 660, y2: 7180, pitch: 150, corner: 'NW',
+    feedSup: [[-2410, 6820, 24], [-2180, 7180, 21]],
+    feedRet: [[-2180, 7030, 21], [-2410, 6760, 24]],
+    label: '♨️ 2F-L1 起居厅回路(间距150)', tagX: -760, tagY: 5900
+  });
+
   if (swMerged) {
-    addMepPoint(gMep2F, -3656, -1210, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700(距床中1030)');
-    addMepPoint(gMep2F, -3656, 850, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700');
-    addMepPoint(gMep2F, -3656, 1520, 860, 90, 'socket', '⚡SYVDE梳妆台双五孔插座 H860');
-    addMepPoint(gMep2F, -14, 120, 500, -90, 'conduit50', '📺夫妻房50寸电视50暗管 H500→1180');
-    addMepPoint(gMep2F, -14, -960, 2120, -90, 'socket16', '🔌夫妻房1.5匹空调16A插座H2120 + 杜亚天棚帘电源H2450');
-    addMepPoint(gMep2F, -3656, 3180, 2200, 90, 'switch', '⚡步入式衣帽间24V感应灯带变压器检修盒 H2200');
-  } else if (openPlan) {
-    addMepPoint(gMep2F, -3656, 1240, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700(距床中1020)');
-    addMepPoint(gMep2F, -3656, 3280, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700 + 北墙衣柜24V灯线H2250');
-    addMepPoint(gMep2F, -14, 1420, 850, -90, 'socket', '⚡夫妻房800梳妆台双五孔插座 H850');
-    addMepPoint(gMep2F, -14, 2560, 500, -90, 'conduit50', '📺夫妻房50寸电视50PVC暗管 H500→1180');
-    addMepPoint(gMep2F, -14, 1420, 2120, -90, 'socket16', '🔌夫妻房1.5匹空调16A插座 H2120(铜管直出南露台)');
-    addMepPoint(gMep2F, -3350, 755, 2420, 0, 'socket16', '🔌南露台杜亚电动伸缩雨棚IP55防水电源盒 H2420');
-    addMepPoint(gMep2F, -1180, 7834, 2420, 180, 'socket16', '🔌北阳台杜亚电动伸缩雨棚IP55防水电源盒 H2420');
+    // ENCLOSED SOUTH SUNROOM SUITE ('F' / 'U' / '3'):
+    // Loop 2F-L2 extends into enclosed South Sunroom with dense 115mm cold-barrier spacing!
+    addDoubleSpiralLoop(gHeat, {
+      x1: -3500, y1: -1480, x2: -260, y2: 680, pitch: 115, corner: 'NW',
+      feedSup: [[-2410, 6680, 24], [-2340, 4420, 24], [-1320, 4120, 24], [-1320, 820, 24], [-3500, 680, 21]],
+      feedRet: [[-3500, 565, 21], [-1220, 760, 24], [-1220, 4120, 24], [-2280, 4420, 24], [-2410, 6630, 24]],
+      label: '♨️ 2F-L2 封南阳光房+主卧加密回路(间距115·顶楼防寒)', tagX: -1880, tagY: -420
+    });
+    // Loop 2F-L3a + L3b: Walk-in Closet Central Aisle (strictly skipping West & East tea-glass wardrobe bases!) + Suite Corridor
+    addDoubleSpiralLoop(gHeat, {
+      x1: -3010, y1: 2260, x2: -2150, y2: 3960, pitch: 140, corner: 'NW',
+      feedSup: [[-2410, 6600, 24], [-2410, 4300, 24], [-3010, 3960, 21]],
+      feedRet: [[-3010, 3820, 21], [-2320, 4300, 24], [-2410, 6560, 24]],
+      label: '♨️ 2F-L3 衣帽间通道回路(精准留空两侧衣柜底)', tagX: -2580, tagY: 3120
+    });
+    addDoubleSpiralLoop(gHeat, {
+      x1: -1160, y1: 880, x2: -260, y2: 3760, pitch: 150, corner: 'NW',
+      feedSup: [[-2220, 4480, 24], [-1160, 3760, 21]],
+      feedRet: [[-1160, 3610, 21], [-2160, 4480, 24]],
+      label: '', tagX: -710, tagY: 2320
+    });
   } else {
-    addMepPoint(gMep2F, -3656, 1900, 700, 90, 'socket', '⚡2F西南房床头双控五孔 H700');
-    addMepPoint(gMep2F, -14, 1420, 2120, -90, 'socket16', '🔌2F西南房1.5匹空调16A插座 H2120');
+    // UNENCLOSED OPEN TERRACE ('O' / '1' / '2'):
+    // Outdoor South Terrace (Y < 870) is STRICTLY UNHEATED! Coils stay inside thermal-break sliding door & skip North 2.35m wardrobe!
+    addDoubleSpiralLoop(gHeat, {
+      x1: -3500, y1: 1040, x2: -260, y2: 2180, pitch: 125, corner: 'NE',
+      feedSup: [[-2410, 6680, 24], [-2320, 4420, 24], [-360, 4120, 24], [-360, 2180, 21]],
+      feedRet: [[-360, 2055, 21], [-280, 4120, 24], [-2260, 4420, 24], [-2410, 6630, 24]],
+      label: '♨️ 2F-L2 不封版主卧南段加密回路(间距125·外露台不铺)', tagX: -1880, tagY: 1600
+    });
+    addDoubleSpiralLoop(gHeat, {
+      x1: -3500, y1: 2340, x2: -260, y2: 3250, pitch: 150, corner: 'NE',
+      feedSup: [[-2410, 6600, 24], [-2200, 4380, 24], [-480, 4120, 24], [-480, 3250, 21]],
+      feedRet: [[-480, 3100, 21], [-420, 4120, 24], [-2140, 4380, 24], [-2410, 6560, 24]],
+      label: '♨️ 2F-L3 主卧北段回路(避2.4m北墙大衣柜底)', tagX: -1880, tagY: 2800
+    });
   }
-  // 2F SE Daughter Bedroom MEP
-  addMepPoint(gMep2F, 3596, 980, 700, -90, 'socket', '⚡女儿床侧双控开关+五孔USB H700');
-  addMepPoint(gMep2F, 254, 1050, 620, 90, 'socket', '⚡女儿书桌护眼灯五孔×3 + 六类网口 H620');
-  addMepPoint(gMep2F, 254, 2450, 500, 90, 'conduit50', '📺女儿房43寸电视50暗管 H500→1180');
-  addMepPoint(gMep2F, 3596, 460, 2120, -90, 'socket16', '🔌女儿房1.5匹空调16A插座H2120 + Ø65穿墙孔H1980');
-  // 2F Lounge & Wired Mesh Router MEP
-  addMepPoint(gMep2F, -2356, 6500, 350, 90, 'socket', '⚡2F起居沙发侧五孔插座 H350');
-  addMepPoint(gMep2F, 760, 6320, 500, -90, 'conduit50', '📺2F电视50暗管 + 小米BE3600六类有线Mesh回程网口');
-  // 2F Independent Exterior Entry Door Switch & North Terrace MEP
-  addMepPoint(gMep2F, -2366, 8110, 1300, 90, 'switch', '⚡二楼进门双控感应迎宾灯总开关 H1300');
-  addMepPoint(gMep2F, 1315, 7566, 520, 0, 'water', '💧2F北墙浴柜50墙排+冷热角阀H520 + 镜柜插座H1650');
-  addMepPoint(gMep2F, 2586, 6220, 350, -90, 'water', '💧2F东墙马桶角阀+智能盖防溅插座H350(直对1F排污主立管)');
-  addMepPoint(gMep2F, 2586, 7130, 1050, -90, 'water', '💧2F东北角淋浴花洒内丝弯头H1050 + 松下浴霸排风');
-  addMepPoint(gMep2F, 1180, 7834, 1100, 180, 'water', '💧北阳台洗衣IP55防水插座H1100 + PPR防冻保温给水+废水地漏');
+
+  // Loop 2F-L4: 2F SE Daughter Bedroom (Pitch 150mm, skips North wardrobe, warms study desk & bedside!)
+  addDoubleSpiralLoop(gHeat, {
+    x1: 480, y1: 150, x2: 3460, y2: 3200, pitch: 150, corner: 'NW',
+    feedSup: [[-2410, 6520, 24], [-1800, 4520, 24], [620, 4120, 24], [620, 3200, 21]],
+    feedRet: [[620, 3050, 21], [740, 4120, 24], [-1740, 4520, 24], [-2410, 6480, 24]],
+    label: '♨️ 2F-L4 东南女儿房独立回路(间距150·书桌暖脚)', tagX: 1970, tagY: 1680
+  });
+
+  // 2F Room Digital Thermostats + 2F Bathroom Wet-Zone Smart Electric Towel Warmer
+  addMepPoint(gHeat, -2356, 4820, 1300, 90, 'thermostat', '🌡️2F起居厅地暖液晶温控器 H1300');
+  addMepPoint(gHeat, -1260, swMerged ? 3885 : 4165, 1300, 0, 'thermostat', '🌡️2F夫妻主卧独立地暖温控器 H1300');
+  addMepPoint(gHeat, 1360, 3885, 1300, 0, 'thermostat', '🌡️2F女儿房独立地暖温控器 H1300');
+  addTowelWarmer(gHeat, 920, 6560, 1280, 90, '♨️2F卫浴·艾芬达恒温电热毛巾架(湿区禁铺地暖)');
+
+  // ==================== 2. 2F HOT/COLD/RECIRCULATION PPR + OUTDOOR ANTI-FREEZE + SEWAGE VS RAIN DRAIN ====================
+  buildSmoothTube(gPlumb, [[180, 7620, 0], [180, 7620, 920], [1315, 7620, 920], [2560, 7620, 920], [2560, 6220, 350]], 0.012, 0x0284c7, 0.04, 0x0369a1);
+  buildSmoothTube(gPlumb, [[220, 7580, 0], [220, 7580, 960], [1315, 7580, 960], [2520, 7580, 960], [2520, 7130, 1050]], 0.012, 0xe11d48, 0.04, 0xbe123c);
+  buildSmoothTube(gPlumb, [[260, 7540, 0], [260, 7540, 880], [2480, 7540, 880], [2480, 7130, 880]], 0.0095, 0x9333ea, 0.04, 0x7e22ce);
+  // Outdoor 2F North Terrace Freeze-Insulated PPR Pipe (20mm black NBR thermal sleeve #1e293b)
+  buildSmoothTube(gPlumb, [[1180, 7620, 920], [1180, 7860, 920], [1980, 7860, 920], [1980, 7860, 520]], 0.018, 0x1e293b, 0.04, 0x0ea5e9);
+  addDimTag(gPlumb, 1620, 7920, 1.02, '❄️北露台外露PPR管满包20mm橡塑防冻保温棉+伴热带预留', '#bae6fd', 'rgba(15,23,42,0.94)');
+  // 2F Aligned Ø110 Soil Stack + Strict Rain/Sewage Separation on North Terrace!
+  const soilStack2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.25, 18), matStd(0x64748b, 0.42, 0.25));
+  soilStack2.position.set(2.52, 0.62, -6.08); gPlumb.add(soilStack2);
+  buildSmoothTube(gPlumb, [[1315, 7480, 16], [2420, 7480, 15], [2520, 6080, 12]], 0.022, 0x64748b, 0.05);
+  // North Terrace Washer + Mop Sink + Turtle Tank + Koi Pond -> Sewage Floor Drain (NEVER rainwater pipe!)
+  buildSmoothTube(gPlumb, [[180, 10600, 18], [1180, 10550, 16], [1980, 8220, 14], [2520, 7550, 12], [2520, 6080, 12]], 0.020, 0x0d9488, 0.06, 0x0f766e);
+  addMepPoint(gPlumb, 1980, 8250, 14, 0, 'floorDrain', '♻️北阳台废水专用地漏(接洗衣/龟箱/鱼池换水·严禁入雨水管)');
+  addMepPoint(gPlumb, -2180, 10820, 14, 0, 'floorDrain', '🌧️北露台西侧双防臭雨水地漏(2%坡向排水)');
+  if (!swMerged) addMepPoint(gPlumb, -3420, -1420, 14, 0, 'floorDrain', '🌧️2F南露台雨水主地漏+侧墙溢流口');
+  addMepPoint(gPlumb, 1315, 7566, 520, 0, 'water', '💧2F北墙浴柜50墙排+冷热角阀H520 + 镜柜插座H1650');
+  addMepPoint(gPlumb, 2586, 6220, 350, -90, 'water', '💧2F马桶角阀+智能盖插座H350(直对1F同轴立管)');
+  addMepPoint(gPlumb, 2586, 7130, 1050, -90, 'water', '💧2F淋浴花洒内丝弯头H1050 + 松下风暖浴霸');
+  addMepPoint(gPlumb, 1180, 7834, 1100, 180, 'water', '💧北阳台洗衣IP55防雨插座H1100 + 防冻给水角阀');
+
+  // ==================== 3. 2F INDEPENDENT 12-CIRCUIT SUB-PANEL + CAT6A WI-FI 7 ====================
+  addBreakerBox(gElec, -2476, 6220, 1720, 90, false, '⚡ 2F施耐德Resi9独立强电分箱(12回路·含露台鱼龟泵30mA漏保)');
+  buildSmoothTube(gElec, [[-2358, 6220, 0], [-2476, 6220, 1720]], 0.013, 0xdc2626, 0.04, 0xb91c1c);
+  buildSmoothTube(gElec, [[-2476, 6220, 18], [-2476, 7660, 18], [820, 7660, 18], [820, 10920, 18], [820, 10920, 680]], 0.010, 0xdc2626, 0.04, 0xb91c1c); // North terrace GFCI line
+  buildSmoothTube(gElec, [[-2476, 6220, 18], [-2476, 4320, 18], [-3650, 4320, 18], [-3650, swMerged ? -1200 : 1240, 18]], 0.010, 0xd97706, 0.04);
+  buildSmoothTube(gElec, [[-18, 5200, 0], [760, 5520, 12], [760, 5520, 980]], 0.0095, 0x2563eb, 0.04, 0x1d4ed8);
+  buildSmoothTube(gElec, [[760, 5520, 12], [760, 6320, 12], [760, 6320, 500]], 0.0095, 0x2563eb, 0.04, 0x1d4ed8);
+  buildSmoothTube(gElec, [[760, 5520, 12], [254, 3920, 12], [254, 1050, 12], [254, 1050, 620]], 0.0095, 0x2563eb, 0.04, 0x1d4ed8);
+  addMepPoint(gElec, 760, 5520, 980, -90, 'wifiAp', '🌐2F起居中心·双频Wi-Fi 7 PoE面板AP(解决复式楼板隔信号)');
+
+  // 2F Switches, Sockets & Terrace Waterproof Outlets
+  if (swMerged) {
+    addMepPoint(gElec, -3656, -1210, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700');
+    addMepPoint(gElec, -3656, 850, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700');
+    addMepPoint(gElec, -3656, 1520, 860, 90, 'socket', '⚡SYVDE翻盖妆台双五孔 H860');
+    addMepPoint(gElec, -14, 120, 500, -90, 'conduit50', '📺夫妻房50寸电视Ø50暗管 H500→1180');
+    addMepPoint(gElec, -14, -960, 2120, -90, 'socket16', '🔌夫妻房1.5匹空调16A专线H2120 + 天棚帘电源H2450');
+    addMepPoint(gElec, -3656, 3180, 2200, 90, 'switch', '⚡衣帽间24V感应灯带变压器检修盒 H2200');
+  } else if (openPlan) {
+    addMepPoint(gElec, -3656, 1240, 700, 90, 'socket', '⚡夫妻床南侧双控+USB五孔 H700');
+    addMepPoint(gElec, -3656, 3280, 700, 90, 'socket', '⚡夫妻床北侧双控+五孔 H700 + 衣柜灯线H2250');
+    addMepPoint(gElec, -14, 1420, 850, -90, 'socket', '⚡夫妻房翻盖妆台双五孔 H850');
+    addMepPoint(gElec, -14, 2560, 500, -90, 'conduit50', '📺夫妻房50寸电视Ø50暗管 H500→1180');
+    addMepPoint(gElec, -14, 1420, 2120, -90, 'socket16', '🔌夫妻房1.5匹空调16A专线 H2120(外机放南露台)');
+    addMepPoint(gElec, -3350, 755, 2420, 0, 'socket16', '🔌南露台杜亚电动伸缩雨棚IP55防水电源盒 H2420');
+    addMepPoint(gElec, -1180, 7834, 2420, 180, 'socket16', '🔌北阳台杜亚电动伸缩雨棚IP55防水电源盒 H2420');
+  } else {
+    addMepPoint(gElec, -3656, 1900, 700, 90, 'socket', '⚡2F西南房床头双控五孔 H700');
+    addMepPoint(gElec, -14, 1420, 2120, -90, 'socket16', '🔌2F西南房1.5匹空调16A专线 H2120');
+  }
+  addMepPoint(gElec, 3596, 980, 700, -90, 'socket', '⚡女儿床侧双控开关+五孔USB H700');
+  addMepPoint(gElec, 254, 1050, 620, 90, 'socket', '⚡女儿书桌Cat6A千兆网口+护眼灯五孔×3 H620');
+  addMepPoint(gElec, 254, 2450, 500, 90, 'conduit50', '📺女儿房43寸电视Ø50暗管 H500→1180');
+  addMepPoint(gElec, 3596, 460, 2120, -90, 'socket16', '🔌女儿房1.5匹空调16A专线H2120 + Ø65穿墙孔');
+  addMepPoint(gElec, -2356, 6500, 350, 90, 'socket', '⚡2F起居沙发侧五孔插座 H350');
+  addMepPoint(gElec, 760, 6320, 500, -90, 'conduit50', '📺2F电视Ø50暗管 + Cat6A有线网口');
+  addMepPoint(gElec, -2366, 8110, 1300, 90, 'switch', '⚡二楼进门双控迎宾灯总开关 H1300');
   if (hasEcoNorth) {
-    addMepPoint(gMep2F, 820, 10945, 680, 0, 'socket16', '🔌北阳台养龟+养鱼循环过滤泵IP55户外防水双插座 H680(带漏电保护)');
+    addMepPoint(gElec, 820, 10945, 680, 0, 'socket16', '🔌北阳台养龟+养鱼循环泵IP55防雨双插座 H680(接30mA漏保)');
   }
 }
 
@@ -4090,7 +4565,7 @@ function rebuildAll() {
     selBox.visible = false;
     scene.add(selBox);
   }
-  wallHolders = []; wallMats = []; ceilingFixtures = []; draggableItems = []; dimAnchors = []; undoStack = [];
+  wallHolders = []; wallMats = []; ceilingFixtures = []; draggableItems = []; dimAnchors = []; undoStack = []; rugHolders = [];
   state.selected = null;
   g2FCmp = null; gDims2FCmp = null; gMep2FCmp = null; warmLights2FCmp = null; entryMesh2FCmp = null;
   document.body.classList.remove('has-sel');
@@ -4155,6 +4630,7 @@ function rebuildAll() {
   setWallCut(state.wallPct);
   if (state.xray) wallMats.forEach(m => { m.transparent = true; m.opacity = 0.22; m.needsUpdate = true; });
   applyLightState(!!state.lightsOn);
+  applyMepLayerVis();
   if (typeof applyRealScene === 'function' && state.realScene) applyRealScene(true);
   updateHudText();
   requestRender();
@@ -4176,11 +4652,13 @@ function updateDimOverlay() {
     if (!isObjVisible(a)) continue;
     v.setFromMatrixPosition(a.matrixWorld).project(camera);
     if (v.z < -1 || v.z > 1) continue;
-    const sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
-    if (sx < 18 || sx > w - 18 || sy < 92 || sy > h - 52) continue;
-    if (!u.alwaysShow && placed.some(p => Math.abs(p[0] - sx) < 82 && Math.abs(p[1] - sy) < 22)) continue;
+    const rawSx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
+    const botLim = state.showMep ? h - 98 : h - 54;
+    if (rawSx < 14 || rawSx > w - 14 || sy < 94 || sy > botLim) continue;
+    const sx = Math.max(96, Math.min(w - 96, rawSx));
+    if (!u.alwaysShow && placed.some(p => Math.abs(p[0] - sx) < 92 && Math.abs(p[1] - sy) < 24)) continue;
     placed.push([sx, sy]);
-    html += '<div style="position:absolute;left:' + sx.toFixed(1) + 'px;top:' + sy.toFixed(1) + 'px;transform:translate(-50%,-50%);background:' + u.labelBg + ';color:' + u.labelColor + ';border:1px solid ' + u.labelColor + ';padding:' + (u.alwaysShow ? '3px 9px' : '2px 6px') + ';border-radius:6px;font-size:' + (u.alwaysShow ? '11px' : '10px') + ';font-weight:700;white-space:nowrap">' + u.canvasLabel + '</div>';
+    html += '<div style="position:absolute;left:' + sx.toFixed(1) + 'px;top:' + sy.toFixed(1) + 'px;transform:translate(-50%,-50%);max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;background:' + u.labelBg + ';color:' + u.labelColor + ';border:1px solid ' + u.labelColor + ';padding:' + (u.alwaysShow ? '3px 9px' : '2px 6px') + ';border-radius:6px;font-size:' + (u.alwaysShow ? '11px' : '10px') + ';font-weight:700;white-space:nowrap">' + u.canvasLabel + '</div>';
   }
   ov.innerHTML = html;
 }
@@ -4426,33 +4904,73 @@ function familyFitReport(s1, s2) {
 
 function buildDimAuditHtml() {
   return `
-    <div class="info-box" style="background:#ecfdf5;border-color:#6ee7b7">
-      <h3>👷 现场施工安装与选品交底说明（给师傅直接看）</h3>
-      <div>本台每一件物品均已严格锁定<b>国内在售真实成品 SKU（标明包装外径）</b>或<b>品牌工厂量尺定制（标明预留净腔与板厚）</b>。点击顶部<b>「👷 施工交底」</b>可在 3D 墙面直接显示全屋 38 处开关插座、16A 专线、50 电视暗管、冷热水角阀与空调穿墙孔标高；点击任意<b>门、窗、飘窗、楼梯、阳光房顶、雨棚或家具家电</b>即可查看分项安装交底单。</div>
+    <div class="info-box" style="background:#fff7ed;border-color:#fdba74">
+      <h3>🔥 全屋水电暖通深化总览（超薄干式水地暖 9 回路 + 双电箱 32 路 + 零冷水给排水）</h3>
+      <div>点击顶部<b>「🔥 水电·地暖」</b>即可在 3D 模型中分层切换查看：<b>♨️ 只看地暖(9回路回字形双螺旋盘管)</b>、<b>💧 冷热给排水+零冷水循环</b>、<b>⚡ 强电32路+万兆WiFi7</b>，并可点<b>「👻 隐家具看满铺盘管」</b>一键隐藏全部活动家具、显示衣柜/岛台禁铺虚线框，直观核对每一寸盘管走向！</div>
     </div>
     <div class="info-box">
-      <h3>① 水电工预埋标高交底表（罗格朗逸景 K8 + 施耐德 Resi9 + 伟星 NA-PPR）</h3>
+      <h3>① 全屋超薄干式水地暖 9 回路深化参数表（威能24–28kW冷凝两用炉 + 丹佛斯/伟星分集水器）</h3>
+      <div style="margin-bottom:6px;color:#7c2d12;font-size:12px"><b>🚨 顶复既有现浇楼梯零高差红线</b>：本户保留原 16 级现浇水泥楼梯（严禁湿式回填 80–90mm 豆石混凝土造成约 15 吨超重及首末级绊脚坎！）。1F/2F 全屋统一采用<b>「25mm 高密挤塑沟槽均热铝板干式地暖模块 + Ø16×2.0mm PE-RT II 阻氧管 + 14.5mm 圣象三层实木复合地暖地板」</b>，两层地面等厚仅抬高 <b>38–40mm</b>，与美步实木踏步覆面实现<b>全梯 16 级零高差顺接</b>，35 分钟极速升温！</div>
       <table class="dim-table">
-        <thead><tr><th>空间部位</th><th>强弱电 / 插座标高</th><th>给排水 / 穿墙孔位要求</th></tr></thead>
+        <thead><tr><th>回路编号与供暖分区</th><th>盘管间距 / 估算管长</th><th>独立温控与禁铺避让红线</th></tr></thead>
         <tbody>
-          <tr><td><b>1F 客厅阳台</b></td><td>沙发两侧五孔+USB <b>H350</b>；电视墙预埋 <b>Ø50PVC暗管(H350→1030)</b>+四联五孔+六类网口；3匹柜机 <b>4mm²专线25A插座 H300</b>；洗烘双防溅盒 <b>H1120</b></td><td>柜机外墙孔 <b>Ø75 H180(外低内高3°)</b>；海尔376洗烘专用止水角阀 <b>H1080</b>(错开机身背板)+防反水三通地漏；阳台盆冷热角阀+50墙排 <b>H500</b></td></tr>
-          <tr><td><b>1F 餐厨玄关</b></td><td>入户总控双控开关 <b>H1300</b>+鞋柜壁龛五孔 <b>H1050</b>；餐边水吧 <b>16A专线轨道插座 H1150</b>；厨房台面带开关五孔×3 <b>H1150</b>；油烟机插座 <b>H2150</b>；零嵌冰箱插座 <b>H500(设在相邻柜格内，严禁装冰箱正后方)</b>；蒸烤高柜双 <b>16A专线 H950</b>；扫拖水箱基站 <b>H300</b></td><td>水槽冷热角阀+米家1200G净水防溅插座 <b>H500</b>；海尔16L燃热冷热水+燃气阀 <b>H1350</b>+<b>Ø60同轴不锈钢排烟孔</b>直排室外；烟道配 <b>Ø160金属止逆阀</b></td></tr>
-          <tr><td><b>1F 父母房+北房</b></td><td>父母1840床两侧双控+USB五孔 <b>中心间距2060mm / H700</b>（床底预留感应灯带插头）；梳妆台双五孔 <b>H850</b>；西墙43"电视 <b>Ø50暗管(H500→1180)</b>；北房书桌五孔×3+六类网口 <b>H620</b>；两卧1.5匹挂机 <b>16A插座 H2100</b></td><td>父母房南墙、北房东墙各打 <b>Ø65空调孔 H1980(向外微倾3°塞防鼠泥)</b>；导风避开枕头直吹</td></tr>
-          <tr><td><b>1F/2F 两卫+北阳台生态</b></td><td>九牧镜柜灯线+五孔 <b>H1650</b>+吹风机防溅插座 <b>H1150</b>；马桶防溅五孔 <b>H350</b>；2F北阳台洗衣机 <b>IP55防水插座 H1100</b>；北女儿墙内侧预留 <b>养龟+养鱼循环过滤泵IP55防雨双插座 H680(必须接30mA漏电保护器)</b></td><td>台盆改 <b>50墙排 H520</b>；贴完墙砖实测马桶坑距(<b>305或400mm</b>)；2F露台室外PPR管包 <b>加厚防冻保温棉</b>；乌龟箱底部快排软管与鱼池换水接入拖把池 <b>污水地漏(严禁入雨水管)</b>；种南瓜箱配防泥沙接水隔水底盘</td></tr>
-          <tr><td><b>2F 夫妻卧/女儿房/伸缩棚</b></td><td>夫妻1840床两侧双控+USB <b>中心距2040–2060mm / H700</b>+妆台双五孔 <b>H850</b>；【南北不封版】南北外墙圈梁下各预留 <b>杜亚电动伸缩雨棚IP55防水接线盒 H2420</b>；女儿书桌五孔×3+六类网口 <b>H620</b>；起居电视墙预埋 <b>1F→2F六类Mesh有线回程网口</b></td><td>夫妻房、女儿房各配 <b>Ø65空调孔 H1980</b> 及室外冷凝水合规引流至露台地漏；北阳台鱼池水位严控 <b>≤320mm(水重≈180kg靠北承重墙梁)</b></td></tr>
+          <tr><td><b>1F-L1 · 餐厨玄关+干区过道回路</b></td><td>中心距 <b>150mm</b> · 实盘约 <b>37–48m</b><br>(回字双螺旋逆向盘管)</td><td>联动 <b>客餐厅温控器①(H1300)</b>；避开西墙200导台、玄关鞋柜底及楼梯踏步底；<b>严禁穿入1F湿卫淋浴马桶区防刺穿防水层</b>（卫浴配艾芬达电热毛巾架）</td></tr>
+          <tr><td><b>1F-L2 · 客厅核心主活动回路</b></td><td>中心距 <b>150mm</b> · 实盘约 <b>46–56m</b><br>(供回水交替均温零交叉)</td><td>联动 <b>客餐厅温控器①(H1300)</b>；精准退让北角胡桃木佛龛、东墙电视柜及方案1/2餐边高柜底</td></tr>
+          <tr><td><b>1F-L3 · 客厅南落地门加密热幕</b></td><td>中心距 <b>125mm(靠窗加密)</b> · 实盘约 <b>49–58m</b><br>(阻隔南向大落地玻璃冷辐射)</td><td>联动 <b>客餐厅温控器①(H1300)</b>；<b>1F南阳台家政洗烘洗水区不铺地暖</b>（留给地面找坡排水与洗烘塔检修）</td></tr>
+          <tr><td><b>1F-L4 · 1F东南父母主卧独立回路</b></td><td>中心距 <b>150mm</b> · 实盘约 <b>78–84m</b><br>(单路严控≤90m·老人房夜间高舒适温区)</td><td>独立 <b>父母房温控器②(H1300)</b>；<b>北墙定制衣柜底600mm严禁铺管</b>防板材受热挥发变形</td></tr>
+          <tr><td><b>1F-L5 · 1F北工作间/次卧回路</b></td><td>中心距 <b>150mm</b> · 实盘约 <b>33–42m</b></td><td>独立 <b>1F北房温控器③(H1300)</b>；退让东侧床底储物柜与西墙定制衣柜底</td></tr>
+          <tr><td><b>2F-L1 · 2F起居厅/门厅(+800库)</b></td><td>中心距 <b>150mm</b> · 实盘约 <b>47–58m</b><br>(经DN25保温主立管入2F分水器)</td><td>独立 <b>2F起居厅温控器④(H1300)</b>；<b>2F湿卫及北敞开露台严禁铺地暖</b>（2F卫配艾芬达恒温电热毛巾架）</td></tr>
+          <tr><td><b>2F-L2 · 2F南阳光房/主卧南加密回路</b></td><td>封阳台版: <b>115mm顶楼防寒加密(约79m)</b><br>不封版: <b>125mm主卧南段加密(约46m)</b></td><td>独立 <b>夫妻主卧温控器⑤(H1300)</b>；封南阳台版因三面落地玻散热大按115mm加密满铺；<b>不封版南外露台属防水区严禁铺管</b></td></tr>
+          <tr><td><b>2F-L3 · 2F主卧北段 / 衣帽间通道</b></td><td>不封版: <b>主卧北段约28m(避2.4m大柜底)</b><br>封阳台版: <b>衣帽间中央通道约14–22m</b></td><td>随 <b>夫妻主卧温控器⑤</b> 同步控温；封阳台版仅铺衣帽间中央赤脚换衣走道，<b>精准留空东西两侧茶玻衣柜底</b></td></tr>
+          <tr><td><b>2F-L4 · 2F东南女儿房独立回路</b></td><td>中心距 <b>150mm</b> · 实盘约 <b>73–80m</b></td><td>独立 <b>女儿房温控器⑥(H1300)</b>；退让北墙静音移门衣柜底，学习桌脚下满铺保障冬夜学习暖脚</td></tr>
         </tbody>
       </table>
     </div>
     <div class="info-box">
-      <h3>② 泥瓦、木作、全屋断桥系统窗、伸缩雨棚与北阳台木栅栏交底表</h3>
+      <h3>② 一二楼双强电配电箱（共32回路）+ 万兆光纤 Cat6A 双 Wi-Fi 7 拓扑表</h3>
+      <table class="dim-table">
+        <thead><tr><th>配电箱 / 弱电中心</th><th>总开关与核心回路配置（施耐德 Resi9 断路器 + 熊猫低烟无卤阻燃铜线）</th><th>关键施工保护规范</th></tr></thead>
+        <tbody>
+          <tr><td><b>1F 强电总箱 (20回路)</b><br>入户门内侧 H1750mm</td><td>总开 <b>2P 63A</b> + 过欠压保护器；①2F分箱主馈线 <b>2P 40A(6mm²)</b>；②客厅3匹柜机专线 <b>25A漏保(4mm²)</b>；③厨房蒸烤高柜双16A专线 <b>20A漏保(4mm²)</b>；④厨房台面+烟机+水槽净水 <b>20A漏保(4mm²)</b>；⑤餐边导台轨道插座专线 <b>20A漏保(4mm²)</b>；⑥<b>零嵌冰箱不断电专线 16A(2.5mm²·离家不断电)</b>；⑦<b>威能壁挂炉+1F分水器自控专线 16A漏保(2.5mm²)</b>；⑧1F阳台洗烘塔双机专线 <b>20A漏保(4mm²)</b>；⑨1F卫松下风暖+电热毛巾架+智能马桶 <b>20A漏保(4mm²)</b>；⑩父母房挂机16A；⑪北房挂机16A；⑫–⑭1F普插×3路(漏保)；⑮–⑰1F照明+楼梯双控感应灯×3路(1.5mm²)</td><td>所有插座、厨卫、空调、地暖回路<b>100%独立配 30mA A型/AC型漏电保护</b>；强弱电交叉处裹锡箔防干扰，PVC阻燃穿线管穿线率≤40%保活线可抽换。</td></tr>
+          <tr><td><b>2F 强电分箱 (12回路)</b><br>二楼入户门旁 H1750mm</td><td>总开 <b>2P 40A</b>；①夫妻主卧1.5匹挂机 <b>16A漏保(2.5mm²)</b>；②女儿房1.5匹挂机 <b>16A漏保(2.5mm²)</b>；③2F卫松下风暖浴霸+艾芬达电热毛巾架+马桶 <b>20A漏保(4mm²)</b>；④2F分集水器电热执行器+温控器 <b>10A(1.5mm²)</b>；⑤<b>2F北阳台洗衣机+养龟养鱼水泵户外防雨专线 16A高灵敏30mA漏保(2.5mm²)</b>；⑥<b>南北电动伸缩雨棚/阳光房天棚帘专线 16A漏保(2.5mm²)</b>；⑦–⑨2F主卧/女儿房/起居厅普插×3路；⑩–⑫2F室内外照明×3路</td><td>二楼独立设分箱，免除二楼跳闸摸黑下楼合闸之苦；<b>北阳台养龟养鱼水泵插座必须经过 30mA 漏保且装 IP55 防雨盒(H680mm)</b>！</td></tr>
+          <tr><td><b>全屋万兆弱电箱 + Wi-Fi 7</b><br>1F入户下方 H450mm</td><td>入户单模光纤 → <b>400×300加深散热弱电箱(内置双五孔电源+光猫+2.5G 8口PoE交换机)</b> → 全屋超六类 <b>Cat6A屏蔽网线</b>星型直达：①1F客厅电视柜双网口；②<b>1F客餐厅吸顶/面板 Wi-Fi 7 AP</b>；③1F北工作间书桌；④<b>1F→2F双根Cat6A主干+光纤冗余</b>直通 <b>2F起居厅吸顶 Wi-Fi 7 AP</b>；⑤2F女儿房书桌；⑥2F夫妻主卧书桌/梳妆区</td><td>彻底消除复式钢筋混凝土楼板导致的二楼 Wi-Fi 信号衰减，全屋单 SSID 漫游零卡顿。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box">
+      <h3>③ 全屋给排水、零冷水循环、两卫同轴排污与露台防冻雨污分流表</h3>
+      <table class="dim-table">
+        <thead><tr><th>水路系统</th><th>管材规格与走向（伟星 NA-PPR 抗菌管 + 联塑静音 PVC 排水）</th><th>防漏 / 防臭 / 防冻施工铁律</th></tr></thead>
+        <tbody>
+          <tr><td><b>冷热给水 + 零冷水大循环</b></td><td>入户总阀 → <b>倍世BWT 40μm自动反冲洗前置过滤器</b> → <b>米家1200G双核RO直饮机</b>(厨下) + 全屋冷水干管(<b>DN25</b>) + <b>威能24–28kW冷凝两用炉生活热水(DN25)+DN20零冷水专用回水管</b>串联1F卫→2F卫→1F南阳台→回壁挂炉</td><td>全程走顶不走地（“水走天、电走地”避让干式地暖层），热水管与回水管满套 <b>15mm橡塑保温棉</b>；打压 <b>0.8MPa 稳压30分钟压降≤0.02MPa</b> 拍照留档。</td></tr>
+          <tr><td><b>1F/2F 两卫同轴排污</b></td><td>1F卫与2F卫马桶严格上下同轴就近接入东南角 <b>Ø110mm螺旋消音主排污立管</b>（2F立管包阻尼隔音棉+红砖包管）；两卫台盆全部改 <b>Ø50墙排(H500–520mm)</b>；淋浴区设304不锈钢长条防臭地漏</td><td>严禁二楼马桶跨层长距离移位；所有Ø50支管保留存水弯防返臭；卫生间湿区双遍德高K11柔韧防水+48小时闭水试验。</td></tr>
+          <tr><td><b>2F 北阳台防冻与雨污分流</b></td><td>经2F卫穿墙引冷热水至北阳台洗衣机/拖把池；<b>乌龟箱底快排软管、生态鱼池虹吸换水、北阳台洗衣机排水100%接入东侧污水立管地漏</b>；北露台雨水地漏与伸缩棚前檐雨水独立排入雨水立管</td><td>【环保与物业铁律】<b>洗衣皂水与鱼龟换水绝对禁止排入雨水立管！</b> 北阳台室外裸露PPR水管及角阀必须包裹 <b>20mm加厚NBR防冻保温管+防晒铝箔胶带</b>，防寒潮冻裂。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box">
+      <h3>④ 各房间开关插座与水电预埋标高交底表（罗格朗逸景 K8）</h3>
+      <table class="dim-table">
+        <thead><tr><th>空间部位</th><th>强弱电 / 插座标高</th><th>给排水 / 穿墙孔位要求</th></tr></thead>
+        <tbody>
+          <tr><td><b>1F 客厅阳台</b></td><td>沙发两侧五孔+USB <b>H350</b>；电视墙预埋 <b>Ø50PVC暗管(H350→1030)</b>+四联五孔+Cat6A网口；客厅地暖温控器 <b>H1350</b>；3匹柜机 <b>4mm²专线插座 H300</b>；洗烘双防溅盒 <b>H1120</b></td><td>柜机外墙孔 <b>Ø75 H180(外低内高3°)</b>；海尔376洗烘专用止水角阀 <b>H1080</b>(错开机身背板)+防反水三通地漏；阳台盆冷热角阀+50墙排 <b>H500</b></td></tr>
+          <tr><td><b>1F 餐厨玄关</b></td><td>入户总控双控开关+门厅强弱电箱 <b>H1750/H450</b>；餐边水吧 <b>16A专线轨道插座 H1150</b>；厨房台面带开关五孔×3 <b>H1150</b>；油烟机插座 <b>H2150</b>；零嵌冰箱插座 <b>H500(设在相邻柜格内，严禁装冰箱正后方)</b>；蒸烤高柜双 <b>16A专线 H950</b></td><td>水槽下H500留<b>BWT前置过滤+1200G净水+1F五回路地暖分集水器</b>检修位；东侧实墙挂<b>威能24–28kW冷凝两用壁挂炉</b>（底留冷热供回水6分阀+燃气阀 H1320，打<b>Ø60/100同轴不锈钢排烟孔外扬2°防冷凝水倒流</b>）；烟道配 <b>Ø160金属止逆阀</b></td></tr>
+          <tr><td><b>1F 父母房+北房</b></td><td>父母床两侧双控+USB五孔 <b>中心距2060mm / H700</b>+地暖温控器 <b>H1350</b>；妆台双五孔 <b>H850</b>；西墙43"电视 <b>Ø50暗管(H500→1180)</b>；北房书桌五孔×3+Cat6A网口 <b>H620</b>+地暖温控器 <b>H1350</b>；两卧挂机 <b>16A插座 H2100</b></td><td>父母房南墙、北房东墙各打 <b>Ø65空调孔 H1980(向外微倾3°塞防鼠泥)</b>；导风避开枕头直吹</td></tr>
+          <tr><td><b>1F/2F 两卫+北阳台生态</b></td><td>九牧镜柜灯线+五孔 <b>H1650</b>+吹风机防溅插座 <b>H1150</b>；<b>艾芬达电热毛巾架暗装接线盒/防溅插座 H1200</b>；马桶防溅五孔 <b>H350</b>；2F北阳台洗衣机 <b>IP55防水插座 H1100</b>；女儿墙内侧预留 <b>养龟+养鱼过滤泵IP55防雨双插座 H680(接30mA漏保)</b></td><td>台盆改 <b>50墙排 H520</b>；贴完墙砖实测马桶坑距(<b>305或400mm</b>)；2F干区壁龛内暗藏 <b>2F四回路地暖分集水器箱(H450)</b>；乌龟箱快排与鱼池换水接入拖把池 <b>污水地漏(严禁入雨水管)</b></td></tr>
+          <tr><td><b>2F 夫妻卧/女儿房/伸缩棚</b></td><td>夫妻床两侧双控+USB <b>中心距2040–2060mm / H700</b>+主卧/女儿房/起居厅地暖温控器×3 <b>H1350</b>；【南北不封版】南北外墙圈梁下各预留 <b>杜亚电动伸缩雨棚IP55防水接线盒 H2420</b>；起居厅顶预留 <b>PoE Cat6A吸顶Wi-Fi 7 AP点</b></td><td>夫妻房、女儿房各配 <b>Ø65空调孔 H1980</b> 及室外冷凝水合规引流至露台地漏；北阳台鱼池水位严控 <b>≤320mm(水重≈180kg靠北承重墙梁)</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box">
+      <h3>⑤ 泥瓦、木作、全屋断桥系统窗、伸缩雨棚与北阳台木栅栏交底表</h3>
       <table class="dim-table">
         <thead><tr><th>分项工种</th><th>指定国内在售品牌与型号</th><th>师傅现场施工红线</th></tr></thead>
         <tbody>
-          <tr><td><b>地面铺贴与防水</b></td><td>厨卫阳台露台：<b>德高K11柔韧Ⅱ型+外露防水 + 东鹏净奢石防滑砖</b>；卧房书房：<b>圣象KB5121三层实木复合地板(14.5mm)</b>；墙面：<b>立邦净味120体系</b></td><td>淋浴墙面防水刷至 <b>H1800mm</b>（背靠衣柜墙满刷至顶）；南北不封露台满做外露型柔性防水+48h闭水并复核2%坡向雨水地漏；地板与地砖极窄平压条顺接无高低坎。</td></tr>
-          <tr><td><b>全屋100%断桥系统门窗</b></td><td>全屋所有外窗/三面飘窗/800库窗：<b>新豪轩致轩100pro断桥隔热系统窗</b>；南北露台隔热门：<b>新豪轩埃森100系统推拉门</b>；入户门：<b>王力JD070</b></td><td>【全屋零普通铝窗】全部采用PA66尼龙隔热条+5G+20A+5G中空钢化玻璃+304金刚网一体纱扇+注胶角码工艺；拆旧窗先抹 <b>外低内高5%防水砂浆泻水坡+外披水板</b>；露台系统推拉门采用高低防雨水倒灌排水轨。</td></tr>
-          <tr><td><b>伸缩雨棚与北阳台木栅栏</b></td><td>南北伸缩棚：<b>杜亚管状电机·全盒式铝合金双曲臂伸缩雨棚</b>；北阳台护栏：<b>ACQ防腐芬兰木/碳化樟子松竖格木头栅栏(总高1450mm)</b></td><td>伸缩雨棚严禁打在空心砖抹灰层，必须用 <b>M12不锈钢化学锚栓锚入外墙钢筋混凝土圈梁</b>，大风≥6级自动/遥控收回铝盒；北阳台木栅栏用 <b>304不锈钢法兰底座膨胀螺栓锁入950mm女儿墙压顶</b>（钻孔灌防水密封胶），竖向木板净距 <b>≤95mm</b> 防攀爬防乌龟钻出。</td></tr>
-          <tr><td><b>室内门与楼梯</b></td><td>卧室/工作间门：<b>TATA木门 PB001(洞口900/800×2100)</b>；卫生间门：<b>TATA LB303P铝玻门</b>；楼梯：<b>MOBO美步实木踏步覆面+扶手</b></td><td>方案3新开1F北房门洞须先植筋加设 <b>钢筋混凝土预制过梁</b>；木门在地板铺完后安装，门底留8–10mm回风缝；楼梯仅在原现浇梯上找平覆实木踏步，严禁切割原结构梯梁。</td></tr>
-          <tr><td><b>全屋定制净腔</b></td><td>橱柜：<b>欧派ENF防潮柜+15mm石英石台面</b>；衣柜/玄关/家政柜：<b>索菲亚ENF康纯板</b></td><td>① <b>海尔505L零嵌十字冰箱</b>机身830×594×1900，留净腔 <b>宽838×深600×高1908mm</b>；② <b>海尔376洗烘塔</b>留内净宽 <b>634×净深642×净高1730mm</b>；③ 无衣帽间版2F夫妻卧北墙做 <b>2400×580×2400mm</b> 一门到顶大衣柜，留出640mm开柜过道。</td></tr>
+          <tr><td><b>地面铺贴、干式地暖与防水</b></td><td>全屋干区：<b>25mm均热铝板干式地暖模块 + 圣象KB5121地暖专用三层实木复合地板(14.5mm)</b>；厨卫阳台露台：<b>德高K11柔韧Ⅱ型+外露防水 + 东鹏防滑砖</b></td><td>干式地暖铺设前先做自流平/水泥精密找平（2米靠尺误差≤2mm），模块铝板严禁打钉穿透Ø16地暖管！南北不封露台满做外露型柔性防水+48h闭水并复核2%坡向雨水地漏。</td></tr>
+          <tr><td><b>全屋100%断桥系统门窗</b></td><td>全屋所有外窗/三面飘窗/800库窗：<b>新豪轩致轩100pro断桥隔热系统窗</b>；南北露台隔热门：<b>新豪轩埃森100系统推拉门</b>；入户门：<b>王力JD070</b></td><td>【全屋零普通铝窗】全部采用PA66尼龙隔热条+5G+20A+5G中空钢化Low-E玻璃+304金刚网一体纱扇+注胶角码工艺，大幅降低冬季地暖热负荷！</td></tr>
+          <tr><td><b>伸缩雨棚与北阳台木栅栏</b></td><td>南北伸缩棚：<b>杜亚管状电机·全盒式铝合金双曲臂伸缩雨棚</b>；北阳台护栏：<b>ACQ防腐芬兰木/碳化樟子松竖格木头栅栏(总高1450mm)</b></td><td>伸缩雨棚严禁打在空心砖抹灰层，必须用 <b>M12不锈钢化学锚栓锚入外墙钢筋混凝土圈梁</b>，大风≥6级自动/遥控收回铝盒；北阳台木栅栏竖向木板净距 <b>≤95mm</b> 防攀爬防乌龟钻出。</td></tr>
+          <tr><td><b>室内门与楼梯</b></td><td>卧室/工作间门：<b>TATA木门 PB001(洞口900/800×2100)</b>；卫生间门：<b>TATA LB303P铝玻门</b>；楼梯：<b>MOBO美步实木踏步覆面+扶手</b></td><td>木门在干式地暖+木地板铺装完后复尺安装，门底留10mm通风回风缝；楼梯实木踏步厚度与1F/2F干式地暖完成面(38–40mm)精准拉通，<b>首末级踏步高差严控≤2mm</b>！</td></tr>
+          <tr><td><b>全屋定制净腔</b></td><td>橱柜：<b>欧派ENF防潮柜+15mm石英石台面</b>；衣柜/玄关/家政柜：<b>索菲亚ENF康纯板</b></td><td>① <b>海尔505L零嵌十字冰箱</b>机身830×594×1900，留净腔 <b>宽838×深600×高1908mm</b>；② <b>海尔376洗烘塔</b>留内净宽 <b>634×净深642×净高1730mm</b>；③ 所有落地定制大衣柜底部下方留空地暖盘管，防止板材长期受热挥发变形。</td></tr>
         </tbody>
       </table>
     </div>
@@ -4463,17 +4981,17 @@ function buildDimAuditHtml() {
     <table class="dim-table">
       <thead><tr><th>空间</th><th>旧估算图</th><th>11/23 尺寸与方案值</th><th>变化/说明</th></tr></thead>
       <tbody>
-        <tr><td><b>1F 客厅</b></td><td>3377×3311<br>(11.18㎡)</td><td><b>3670×4180</b><br>(15.34㎡)</td><td class="diff-up">+4.16㎡ ↑</td></tr>
-        <tr><td><b>1F 南阳台</b></td><td>3377×1303<br>(4.40㎡)</td><td><b>3670×1415</b><br>(5.19㎡)</td><td class="diff-up">+0.79㎡ ↑</td></tr>
-        <tr><td><b>1F 父母房</b></td><td>3249×3311<br>(10.76㎡)</td><td><b>3370×3890</b><br>(13.11㎡)</td><td class="diff-up">+2.35㎡ ↑</td></tr>
-        <tr><td><b>1F 餐厅门厅</b></td><td>2431×4415<br>(10.73㎡)</td><td><b>2370×4640</b><br>(11.00㎡)</td><td class="diff-up">+0.27㎡ ↑</td></tr>
-        <tr><td><b>1F 北厨房</b></td><td>2242×2035<br>(4.56㎡)</td><td><b>原4.55㎡</b><br><b>方案3: 6.94㎡</b></td><td class="diff-up">方案3 +2.39㎡ ↑</td></tr>
-        <tr><td><b>1F 卫生间</b></td><td>旧图误扩<br>(6.51㎡)</td><td><b>2450×1740</b><br>(4.26㎡)</td><td>东墙内收1010mm</td></tr>
-        <tr><td><b>1F 北工作间</b></td><td>2592×2935<br>(7.61㎡)</td><td><b>2450×3160</b><br>(7.74㎡)</td><td class="diff-up">现状面积；改门为方案3假设</td></tr>
-        <tr><td><b>2F 南露台</b></td><td>3377×1303<br>(4.40㎡)</td><td><b>3670×2405</b><br>(8.83㎡)</td><td class="diff-up">不封版配3.4m电动伸缩雨棚</td></tr>
-        <tr><td><b>2F 西南房</b></td><td>3377×3311<br>(11.18㎡)</td><td><b>不封版: 11.71㎡</b><br><b>封通版: 20.5㎡</b></td><td class="diff-up">不封版取消衣帽间改2.4m北墙柜</td></tr>
-        <tr><td><b>2F 东南房</b></td><td>2906×3311<br>(9.62㎡)</td><td><b>3370×3890</b><br>(13.11㎡)</td><td class="diff-up">+3.49㎡ ↑</td></tr>
-        <tr><td><b>2F 北大露台</b></td><td>两段折算<br>(13.42㎡)</td><td><b>4970×3160</b><br>(15.71㎡)</td><td class="diff-up">950原墙＋木头栅栏＋养龟养鱼种南瓜</td></tr>
+        <tr><td><b>1F 客厅</b></td><td>3377×3311<br>(11.18㎡)</td><td><b>3670×4180</b><br>(15.34㎡)</td><td class="diff-up">+4.16㎡ ↑ · 2路地暖</td></tr>
+        <tr><td><b>1F 南阳台</b></td><td>3377×1303<br>(4.40㎡)</td><td><b>3670×1415</b><br>(5.19㎡)</td><td class="diff-up">+0.79㎡ ↑ · 家政洗烘区</td></tr>
+        <tr><td><b>1F 父母房</b></td><td>3249×3311<br>(10.76㎡)</td><td><b>3370×3890</b><br>(13.11㎡)</td><td class="diff-up">+2.35㎡ ↑ · 独立地暖温控</td></tr>
+        <tr><td><b>1F 餐厅门厅</b></td><td>2431×4415<br>(10.73㎡)</td><td><b>2370×4640</b><br>(11.00㎡)</td><td class="diff-up">+0.27㎡ ↑ · 双电箱+满铺地暖</td></tr>
+        <tr><td><b>1F 北厨房</b></td><td>2242×2035<br>(4.56㎡)</td><td><b>原4.55㎡</b><br><b>方案3: 6.94㎡</b></td><td class="diff-up">壁挂炉+前置+1F五路分水器</td></tr>
+        <tr><td><b>1F 卫生间</b></td><td>旧图误扩<br>(6.51㎡)</td><td><b>2450×1740</b><br>(4.26㎡)</td><td>湿区禁铺地暖·配电热毛巾架</td></tr>
+        <tr><td><b>1F 北工作间</b></td><td>2592×2935<br>(7.61㎡)</td><td><b>2450×3160</b><br>(7.74㎡)</td><td class="diff-up">135mm加密地暖+独立温控</td></tr>
+        <tr><td><b>2F 南露台</b></td><td>3377×1303<br>(4.40㎡)</td><td><b>3670×2405</b><br>(8.83㎡)</td><td class="diff-up">封版铺加密地暖 / 不封版防水禁铺</td></tr>
+        <tr><td><b>2F 西南房</b></td><td>3377×3311<br>(11.18㎡)</td><td><b>不封版: 11.71㎡</b><br><b>封通版: 20.5㎡</b></td><td class="diff-up">独立地暖温控+避让衣柜底</td></tr>
+        <tr><td><b>2F 东南房</b></td><td>2906×3311<br>(9.62㎡)</td><td><b>3370×3890</b><br>(13.11㎡)</td><td class="diff-up">+3.49㎡ ↑ · 独立地暖温控</td></tr>
+        <tr><td><b>2F 北大露台</b></td><td>两段折算<br>(13.42㎡)</td><td><b>4970×3160</b><br>(15.71㎡)</td><td class="diff-up">PPR防冻保温+雨污严格分流</td></tr>
       </tbody>
     </table>
   `;
@@ -4574,7 +5092,7 @@ function getPieceSpec(u, key){
  }
  if(kd==='kitchen_counter'){
   const isSink=t.includes('水槽');
-  return {cat:'app',buyType:'custom',sku:isSink?'欧派量尺定制防潮水槽柜 + 宜家VRESJÖN不锈钢大单槽(794.257.22) + ÄLMAREN龙头(703.416.37) + 米家双核1200G净水器 + 海尔云溪16L恒温燃热(JSQ31-16KL7SMAXFU1)':'欧派量尺定制防潮灶台地柜吊柜 + 海尔侧吸油烟机(CXW-219-C1908) + 海尔5.2kW天然气灶(JZT-Q2BE6 12T)',zone:isSink?'540×440mm手工大单槽(台下盆工艺一抹净水) + 高抛混合龙头 + 厨下1200G直饮净水器 + 右侧实墙16L恒温强排燃气热水器':'双眼5.2kW猛火钢化黑玻燃气灶 + 灶下双层304不锈钢碗碟锅具阻尼拉篮 + 890宽大吸力挥手智控侧吸烟机 + 两侧防潮吊柜(底嵌手扫感应切菜灯)',mat:'欧派18mm厨房防潮板 + 15mm食品级高密石英石台面(前滴水线+后圆弧挡水条) + 304不锈钢水槽柜铝箔防潮底板',mep:isSink?'水槽柜内H500mm留冷热角阀+双防溅10A插座(供1200G净水器与小厨宝)+50PVC防臭斜三通下水；燃热下方H1350mm留冷热角阀、燃气球阀及带开关10A防溅插座，外墙打Ø60mm不锈钢排烟孔(外倾2°)。':'油烟机插座留于H2150mm吊柜内或烟机罩后，吊顶前率先在公共烟道口用水泥+结构胶密封安装Ø160mm金属防烟宝止逆阀并预埋180铝箔烟管！台面H1150mm留3只带一键断电开关五孔插座。',install:isSink?'水槽务必寄到欧派台面工厂做【台下盆加固扣件一体加工】，现场绝无玻璃胶发黑脱落隐患；海尔16L燃热必须由海尔授权技师用不锈钢波纹管规范安装并测气密！':'按身高定台面黄金高度（洗菜区可做880–900mm高低台防弯腰，炒菜区820–850mm）；海尔JZT-Q2BE6燃气灶实物面板720×420mm，台面严格按650×350mm开孔，灶具下方橱柜门板须装透气网孔！',budget:isSink?'宜家水槽+龙头(¥1,688) + 海尔16L燃热(¥3,299) + 米家1200G净水(¥1,799) + 欧派橱柜分摊':'欧派全厨柜体台面定制(¥10,000–18,000) + 海尔烟机C1908(¥2,499) + 海尔燃气灶Q2BE6(¥999)',check:'务必确认小区气源为天然气12T，燃气管穿橱柜隔板须套PVC保护套管且严禁暗封在无通风死腔内。'};
+  return {cat:'app',buyType:'custom',sku:isSink?'欧派量尺定制防潮水槽柜 + 威能Vaillant 24–28kW全预混冷凝采暖热水两用壁挂炉(ecoTEC plus) + 丹佛斯/伟星1F五回路地暖分集水器 + 倍世BWT 40μm反冲洗前置过滤器 + 米家双核1200G净水器 + 宜家VRESJÖN大单槽(794.257.22)':'欧派量尺定制防潮灶台地柜吊柜 + 海尔侧吸油烟机(CXW-219-C1908) + 海尔5.2kW天然气灶(JZT-Q2BE6 12T)',zone:isSink?'540×440mm手工大单槽(台下盆工艺) + 厨下左区BWT前置过滤器与米家1200G直饮净水器 + 厨下右区1F五回路精铜分集水器(含电热执行器) + 右侧东墙垛24–28kW冷凝两用壁挂炉(同时供全屋9路水地暖42℃低温水+两卫零冷水生活热水)':'双眼5.2kW猛火钢化黑玻燃气灶 + 灶下双层304不锈钢碗碟锅具阻尼拉篮 + 890宽大吸力挥手智控侧吸烟机 + 两侧防潮吊柜(底嵌手扫感应切菜灯)',mat:'欧派18mm厨房防潮板 + 15mm食品级高密石英石台面(前滴水线+后圆弧挡水条) + 304不锈钢水槽柜铝箔防潮镂空底板(便于地暖主立管穿入)',mep:isSink?'水槽柜内H500mm留总进水阀、BWT前置排水三通、双防溅10A插座(供1200G净水器与地暖电热执行器接线盒)+50PVC防臭斜三通(同时接入壁挂炉冷凝水软管！)；壁挂炉底H1320mm留地暖供回水DN25活接球阀、生活冷热水+零冷水回水6分阀、燃气球阀及独立16A带开关防溅插座，北外墙打Ø110mm孔穿Ø60/100同轴不锈钢烟管（注意：全预混冷凝炉烟管须向室内微倾2°使酸性冷凝水回流排入厨下50下水管，严禁外淌腐蚀外立面！）。':'油烟机插座留于H2150mm吊柜内或烟机罩后，吊顶前率先在公共烟道口用水泥+结构胶密封安装Ø160mm金属防烟宝止逆阀并预埋180铝箔烟管！台面H1150mm留3只带一键断电开关五孔插座。',install:isSink?'水槽务必寄到欧派台面工厂做【台下盆加固扣件一体加工】；橱柜复尺时水槽柜右侧背板与底板按地暖暖通师定位预留5回路分集水器检修净宽(≥520mm)；威能冷凝炉必须由厂家授权技师安装、调试一二楼9回路水力平衡并加注系统保护剂！':'按身高定台面黄金高度（洗菜区可做880–900mm高低台防弯腰，炒菜区820–850mm）；海尔JZT-Q2BE6燃气灶实物面板720×420mm，台面严格按650×350mm开孔，灶具下方橱柜门板须装透气网孔！',budget:isSink?'威能/博世24–28kW冷凝两用壁挂炉(¥10,800–15,800) + 全屋干式地暖含双分集水器(¥18,500–26,800) + BWT前置(¥699) + 米家1200G净水(¥1,799) + 宜家水槽龙头(¥1,688)':'欧派全厨柜体台面定制(¥10,000–18,000) + 海尔烟机C1908(¥2,499) + 海尔燃气灶Q2BE6(¥999)',check:'点击「🚪开柜门」可直接透视橱柜下方的1F五回路黄铜分集水器、BWT前置过滤器与1200G净水器；燃气表须向燃气公司申请免费升级为G2.5/G4大流量表以保障壁挂炉+双眼猛火灶同开！'};
  }
  if(kd==='fridge'){
   const isZero=u.w>=820&&u.w<1050,isFreezer=id==='f1_freezer';
@@ -4589,11 +5107,11 @@ function getPieceSpec(u, key){
  if(kd==='ac_wall')return {cat:'app',buyType:'direct',sku:'海尔 Haier · 小红花净省电 1.5匹新一级变频壁挂空调（型号 KFR-35GW/E1-1Plus · 室内机实物 885×210×305mm，外机 820×325×550mm）',zone:'1.5匹超一级能效(APF 5.30)全直流变频冷暖挂机 + 隐藏温显 + 双导风翼防直吹天幕风/地毯风 + 自清洁抗菌蒸发器',mat:'抗UV哑光珠光白ABS机身 + 香槟金腰线与小红花徽标 + 全铜管双转子变频外机',mep:'室内机侧上方H2100mm独立回路2.5mm²线配16A带开关三孔插座；外墙距顶约520mm(底高H1980mm)水钻打Ø65mm穿墙孔，孔向室外倾斜3°防暴雨倒灌，装PVC护口套与防鼠防火泥密封。',install:'【海尔官方包标准送装】室内机顶距吊顶/石膏线留≥120mm回风净空；安装位置已全部避开正对枕头直吹；R32环保冷媒机安装时必须用真空泵严格抽真空≥15分钟保压检漏！',budget:'海尔官方旗舰店直购 · ¥3,499 / 套（4间卧室共4套，预留加长铜管高空费 ¥300–600/套）',check:'提前与物业确认4台室外机机位支架承重及冷凝水管统一并入阳台/露台雨水管，严禁外墙悬空滴水。'};
  if(kd==='ac_round')return {cat:'app',buyType:'direct',sku:'海尔 Haier · 小红花净省电 3匹新一级变频立式圆柱柜机（型号 KFR-72LW/E1-1Plus · 室内机实物 386×396×1810mm，外机 960×400×703mm）',zone:'3匹大风量超一级能效变频冷暖柜机 + 1300m³/h大循环风量覆盖客餐厅 + 广角柔风竖摆叶 + 圆形数显触控屏',mat:'珠光白抗黄变圆筒机身 + 香槟金金属拉丝出风框 + 全铜管大排量外机',mep:'【水电硬性规范】3匹大功率柜机必须从施耐德配电箱单独拉一路【4mm²国标铜芯专线 + 独立25A–32A漏电断路器】，客厅东南角墙面H300mm装16A大功率插座/明装接线盒；南外墙H180mm打Ø75mm外倾穿墙孔。',install:'【海尔官方包送装】置于客厅东南角斜向西北送风，避开直吹沙发久坐区同时兼顾餐厅；机身距墙留≥120mm便于后侧进风滤网拆洗，抽真空≥20分钟。',budget:'海尔官方旗舰店直购 · ¥7,199 / 套（同尺寸替代：小米巨省电Pro 3匹柜机 ¥5,499）',check:'复式楼梯口冬季易产生热空气上浮，可在楼梯口预留隐形空调帘滑轨提升冬夏控温效率。'};
 
- return {cat:'furn',buyType:'direct',sku:'详见全屋96项国内在售采购对照表',zone:'按实测尺寸1:1深化布置',mat:'ENF环保板材 / 国内品牌标品',mep:'按房间点位预留五孔插座。',install:'现场复尺核对门洞与通道净宽。',budget:'详见采购清单',check:'核对电梯及楼梯搬运净空。'};
+ return {cat:'furn',buyType:'direct',sku:'详见全屋101项国内在售采购对照表',zone:'按实测尺寸1:1深化布置',mat:'ENF环保板材 / 国内品牌标品',mep:'按房间点位预留五孔插座。',install:'现场复尺核对门洞与通道净宽。',budget:'详见采购清单',check:'核对电梯及楼梯搬运净空。'};
 }
 
 function pieceKey(o){const u=o.userData;return u.fl+'-'+(u.fl===1?state.s1:(u.s2Scheme||state.s2))+'-'+u.id}
-const CUTOUT_RATIOS={"F01":1,"F03":1,"F07":1.3408,"F14":2.1239,"F15":1.5287,"F17":0.7917,"F18":0.5583,"ac":0.2074,"ac_wall":2.414,"arch_shoe":0.77,"awning":1,"bath_door":0.774,"bedsofa":2.0513,"coffee":1.526,"custom_ward":0.77,"dining":2.0601,"door":0.518,"dressing":1.1594,"fish_pond":0.7729,"freezer":0.3194,"fridge":1.1211,"hob":0.76,"kit_sld":1,"kitchen":0.5979,"lamp":0.4242,"lshape":3,"nordkisa":1,"oppein_kitchen":1.3514,"outcab":0.9021,"oven":1.3917,"plant":0.5167,"pumpkin_box":0.798,"robovac":0.68,"round":1.1215,"screen":0.5917,"shelf":0.3979,"shoe":0.9521,"shower":0.776,"shrine":1,"side":1,"single":1,"sink":1.3239,"stair_wood":0.8072,"storage":0.5396,"sunroof":0.768,"sunroom_canopy":0.778,"tata_door":0.776,"toilet":0.58,"turtle_box":1.3333,"tv":1.5873,"tv_wall":0.686,"tvstand":1,"utility_sink":0.776,"vanity":0.922,"ward":0.7958,"washer":0.7143,"washer_tower":0.598,"wic_ward":0.816,"win_bay":0.76,"win_sld":0.776,"win_sys":0.76,"wood_fence":1.0101};
+const CUTOUT_RATIOS={"F01":1,"F03":1,"F07":1.3408,"F14":2.1239,"F15":1.5287,"F17":0.7917,"F18":0.5583,"ac":0.2074,"ac_wall":2.414,"arch_shoe":0.77,"awning":1,"bath_door":0.774,"bedsofa":2.0513,"boiler":0.774,"coffee":1.526,"custom_ward":0.77,"dining":2.0601,"door":0.518,"dressing":1.1594,"fish_pond":0.7729,"floor_heat":0.76,"freezer":0.3194,"fridge":1.1211,"hob":0.76,"kit_sld":1,"kitchen":0.5979,"lamp":0.4242,"lshape":3,"nordkisa":1,"oppein_kitchen":1.3514,"outcab":0.9021,"oven":1.3917,"plant":0.5167,"prefilter":0.76,"pumpkin_box":0.798,"robovac":0.68,"round":1.1215,"screen":0.5917,"shelf":0.3979,"shoe":0.9521,"shower":0.776,"shrine":1,"side":1,"single":1,"sink":1.3239,"stair_wood":0.8072,"storage":0.5396,"sunroof":0.768,"sunroom_canopy":0.778,"tata_door":0.776,"thermostat":0.76,"toilet":0.58,"towel_warmer":0.778,"turtle_box":1.3333,"tv":1.5873,"tv_wall":0.686,"tvstand":1,"utility_sink":0.776,"vanity":0.922,"ward":0.7958,"washer":0.7143,"washer_tower":0.598,"wic_ward":0.816,"win_bay":0.76,"win_sld":0.776,"win_sys":0.76,"wood_fence":1.0101};
 const realCutTexCache=new Map();
 function getRealCutTex(ref){
  if(realCutTexCache.has(ref))return realCutTexCache.get(ref);
@@ -4970,7 +5488,7 @@ function renderPieceSheet() {
 function filterMobCat() {
   const q = document.getElementById('mCatQ').value.toLowerCase().trim();
   const k = document.getElementById('mCatK').value;
-  const syn = { '冰箱': ['冰箱', '制冰', 'fridge'], '空调': ['空调', '壁挂机', '柜机', '小红花'], '洗衣': ['洗衣', '干衣', '洗烘'], '电视': ['电视', 'redmi'], '乌龟': ['乌龟', '龟箱', '卡诺'], '养鱼': ['养鱼', '鱼池', '森森', '锦鲤'], '南瓜': ['南瓜', '爬藤', '种植箱', '爱丽思'], '雨棚': ['伸缩', '雨棚', '杜亚'], '栅栏': ['栅栏', '防腐木'] };
+  const syn = { '冰箱': ['冰箱', '制冰', 'fridge'], '空调': ['空调', '壁挂机', '柜机', '小红花'], '洗衣': ['洗衣', '干衣', '洗烘'], '电视': ['电视', 'redmi'], '地暖': ['地暖', '壁挂炉', '威能', '分集水器', '温控器', '毛巾架'], '水电': ['前置', '壁挂炉', '地暖', '温控', '毛巾架'], '乌龟': ['乌龟', '龟箱', '卡诺'], '养鱼': ['养鱼', '鱼池', '森森', '锦鲤'], '南瓜': ['南瓜', '爬藤', '种植箱', '爱丽思'], '雨棚': ['伸缩', '雨棚', '杜亚'], '栅栏': ['栅栏', '防腐木'] };
   const terms = q ? (syn[q] || [q]) : null;
   let n = 0;
   for (const a of document.querySelectorAll('#catList article')) {
@@ -5168,10 +5686,17 @@ function initMobileApp() {
   hitPt = new THREE.Vector3();
   dragOffset = new THREE.Vector3();
 
-  const qBalc = new URLSearchParams(location.search).get('balcony') || '';
+  const qs = new URLSearchParams(location.search);
+  const qBalc = qs.get('balcony') || '';
   if (qBalc === 'enclosed' || qBalc === 'F') state.s2 = 'F';
   else if (qBalc === '800' || qBalc === 'U') state.s2 = 'U';
   else if (qBalc === 'compare' || qBalc === 'cmp') state.floorView = 'compare2f';
+  const qMep = qs.get('mep') || '';
+  if (qMep) {
+    state.showMep = true;
+    if (['all', 'heat', 'plumb', 'elec'].includes(qMep)) state.mepFilter = qMep;
+  }
+  if (qs.get('ghost') === '1') state.hideFurnForMep = true;
   buildRoomStrip();
   rebuildAll();
   if (state.floorView === 'compare2f') focusRoom('compare2f', 'compare2f');
