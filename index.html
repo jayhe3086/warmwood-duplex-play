@@ -243,6 +243,8 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
 #mepBar button.active{background:#0d9488;color:#fff;border-color:#5eead4;box-shadow:0 0 10px rgba(45,212,191,.35)}
 #mepBar button.heat.active{background:#dc2626;border-color:#fca5a5;box-shadow:0 0 10px rgba(239,68,68,.4)}
 #mepBar button.ghost.active{background:#7c3aed;border-color:#c4b5fd;color:#fff}
+#mepBar button.lbl.active{background:#b45309;border-color:#fcd34d;color:#fff}
+#mepBar .mep-hover{width:100%;text-align:center;font-size:11.5px;font-weight:700;color:#fde68a;padding:2px 6px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mepBar .mep-leg{width:100%;text-align:center;font-size:10.5px;color:#cbd5e1;padding-top:2px;border-top:1px solid rgba(255,255,255,.12)}
 .quietView>header,.quietView>.scheme-ribbon,.quietView #roomListPanel,.quietView #rightDrawer,.quietView #mobRoomStrip,.quietView .stage-toolbar,.quietView #mobDock,.quietView .hud-badge{display:none!important}
 .quietView main{display:flex!important;flex:1;min-height:0}.quietView .center-stage{flex:1;min-width:0;width:100%}.quietView .hud-top{width:auto;justify-content:flex-end}.quietView .floor-pills button{min-height:38px}body:not(.quietView) #quickNav>:not(#qToggle):not(.balc-seg){display:none}body:not(.quietView) #quickNav{justify-content:space-between;padding-block:3px} @media(max-width:480px){#quickNav{gap:4px;padding:3px 5px}#quickNav b{display:none}#quickNav select{flex:1}#quickNav button{padding:4px 8px;font-size:12px}}
@@ -349,11 +351,13 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
 
       <div id="dragLiveHud" hidden></div>
       <div id="mepBar" hidden role="toolbar" aria-label="水电暖通分层开关">
+        <div id="mepHoverInfo" class="mep-hover">👆 鼠标移到任意地暖盘管/水管/插座可看规格（默认已关闭遮挡文字）</div>
         <button id="mf_all" class="active" onclick="setMepFilter('all')">🔥 全部水电地暖</button>
         <button id="mf_heat" class="heat" onclick="setMepFilter('heat')">♨️ 只看地暖(9回路)</button>
         <button id="mf_plumb" onclick="setMepFilter('plumb')">💧 冷热给排水+零冷水</button>
         <button id="mf_elec" onclick="setMepFilter('elec')">⚡ 强电32路+万兆WiFi7</button>
         <button id="btnMepGhost" class="ghost" onclick="toggleMepGhost()">👻 隐家具看满铺盘管</button>
+        <button id="btnMepLbl" class="lbl" onclick="toggleMepLabels()">🏷️ 回路微标: 关</button>
         <button style="background:#fef3c7;color:#92400e;border-color:#fcd34d" onclick="openDimModal()">📋 回路与地暖施工表</button>
         <div class="mep-leg">🔴🟠 地暖供/回水双盘管(避柜底·湿区禁铺改电热毛巾架) ｜ 🌹红/💧蓝/🟣紫 = 热水/冷水/零冷水回水 ｜ ⚙️灰 = 同轴排污排水 ｜ ⚡红琥珀/🌐宝蓝 = 强电专线/Cat6A网线</div>
       </div>
@@ -689,6 +693,7 @@ const state = {
   showMep: false,
   mepFilter: 'all',
   hideFurnForMep: false,
+  mepLabels: false,
   roomKey: 'bird',
   rightTab: 'scheme',
   yaw: 162,
@@ -705,7 +710,7 @@ const state = {
 let scene, camera, renderer, raycaster, mouse, dragPlane, hitPt, dragOffset;
 let hemiLight, dirLight, fillLight, warmLights1F, warmLights2F, warmLights2FCmp = null;
 let g1F, g2F, g2FCmp = null, gDims1F, gDims2F, gDims2FCmp = null, gMep1F, gMep2F, gMep2FCmp = null, selBox;
-let wallHolders = [], wallMats = [], ceilingFixtures = [], draggableItems = [], dimAnchors = [], undoStack = [], rugHolders = [];
+let wallHolders = [], wallMats = [], ceilingFixtures = [], draggableItems = [], dimAnchors = [], undoStack = [], rugHolders = [], mepPickables = [];
 let framePending = false;
 
 const mount = document.getElementById('canvasMount');
@@ -757,6 +762,7 @@ function initEngine() {
     if (['all', 'heat', 'plumb', 'elec'].includes(qMep)) state.mepFilter = qMep;
   }
   if (qs.get('ghost') === '1') state.hideFurnForMep = true;
+  if (qs.get('labels') === '1') state.mepLabels = true;
   rebuildAll();
   if (state.floorView === 'compare2f') focusRoom('compare2f', 'compare2f');
   else focusRoom('bird');
@@ -778,7 +784,8 @@ function updateDimOverlay() {
   const ov = document.getElementById('dimOverlay');
   if (!ov) return;
   const isCmp = state.floorView === 'compare2f';
-  if ((!state.showDims && !state.showMep && !isCmp) || !camera) { ov.innerHTML = ''; return; }
+  const showMepTags = !!(state.showMep && state.mepLabels);
+  if ((!state.showDims && !showMepTags && !isCmp) || !camera) { ov.innerHTML = ''; return; }
   const w = mount.clientWidth, h = mount.clientHeight;
   if (!w || !h) return;
   scene.updateMatrixWorld(true);
@@ -788,16 +795,25 @@ function updateDimOverlay() {
   let html = '';
   for (const a of dimAnchors) {
     const u = a.userData;
-    if (!u.alwaysShow && !state.showDims && !state.showMep) continue;
+    if (u.isMepTag) {
+      if (!showMepTags || !u.shortLabel) continue;
+    } else if (!u.alwaysShow && !state.showDims) {
+      continue;
+    }
     if (!isObjVisible(a)) continue;
     v.setFromMatrixPosition(a.matrixWorld).project(camera);
     if (v.z < -1 || v.z > 1) continue;
     const sx = (v.x * 0.5 + 0.5) * w;
     const sy = (-v.y * 0.5 + 0.5) * h;
-    if (sx < 24 || sx > w - 24 || sy < 44 || sy > h - 22) continue;
-    if (!u.alwaysShow && placed.some(p => Math.abs(p[0] - sx) < 76 && Math.abs(p[1] - sy) < 22)) continue;
+    if (sx < 24 || sx > w - 24 || sy < 44 || sy > (state.showMep ? h - 88 : h - 22)) continue;
+    const minDx = u.isMepTag ? 96 : 76, minDy = u.isMepTag ? 26 : 22;
+    if (!u.alwaysShow && placed.some(p => Math.abs(p[0] - sx) < minDx && Math.abs(p[1] - sy) < minDy)) continue;
     placed.push([sx, sy]);
-    html += `<div style="position:absolute;left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;transform:translate(-50%,-50%);background:${u.labelBg};color:${u.labelColor};border:1px solid ${u.labelColor};padding:${u.alwaysShow?'4px 10px':'2px 7px'};border-radius:${u.alwaysShow?'8px':'5px'};font-size:${u.alwaysShow?'11.5px':'10.5px'};font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.38)">${u.canvasLabel}</div>`;
+    const txt = u.isMepTag ? u.shortLabel : u.canvasLabel;
+    const pad = u.alwaysShow ? '4px 10px' : (u.isMepTag ? '1px 5px' : '2px 7px');
+    const fs = u.alwaysShow ? '11.5px' : (u.isMepTag ? '9.5px' : '10.5px');
+    const bg = u.isMepTag ? 'rgba(15,23,20,0.56)' : u.labelBg;
+    html += `<div style="position:absolute;left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;transform:translate(-50%,-50%);pointer-events:none;background:${bg};color:${u.labelColor};border:1px solid ${u.labelColor}99;padding:${pad};border-radius:${u.alwaysShow?'8px':'4px'};font-size:${fs};font-weight:700;white-space:nowrap">${txt}</div>`;
   }
   ov.innerHTML = html;
 }
@@ -1190,10 +1206,28 @@ function addRug(parent, cxMm, cyMm, wMm, dMm, mainHex = 0xded8cc, borderHex = 0x
   parent.add(g);
 }
 
+function shortMepLabel(text) {
+  const mLoop = text.match(/([12]F-L\d).*?约(\d+m)/);
+  if (mLoop) return `${mLoop[1]}·${mLoop[2]}`;
+  if (text.includes('5回路分集水器')) return '1F分水器(5路)';
+  if (text.includes('4回路分集水器')) return '2F分水器(4路)';
+  if (text.includes('壁挂炉') && text.includes('威能')) return '威能冷凝炉';
+  if (text.includes('采暖保温主立管')) return 'DN25主立管';
+  if (text.includes('前置过滤器')) return 'BWT前置';
+  if (text.includes('同轴排污主立管')) return 'Ø110排污立管';
+  if (text.includes('防冻保温棉')) return '20mm防冻管';
+  if (text.includes('强电总配电箱')) return '1F总电箱(20路)';
+  if (text.includes('强电分箱')) return '2F分电箱(12路)';
+  if (text.includes('光纤弱电箱')) return '万兆弱电箱';
+  if (text.includes('Wi-Fi 7')) return 'WiFi7 AP';
+  return ''; // Minor sockets/valves stay 0-label even in micro-badge mode; hover/tap shows full spec!
+}
+
 function addDimTag(parent, xMm, yMm, yHeightM, text, color = '#fef08a', bg = 'rgba(20,34,29,0.90)', alwaysShow = false) {
   const anchor = new THREE.Object3D();
   anchor.position.set(xMm / 1000, yHeightM, -yMm / 1000);
-  anchor.userData = { canvasLabel: text, labelColor: color, labelBg: bg, alwaysShow };
+  const isMepTag = !alwaysShow && parent !== gDims1F && parent !== gDims2F && parent !== gDims2FCmp;
+  anchor.userData = { canvasLabel: text, shortLabel: isMepTag ? shortMepLabel(text) : text, isMepTag, labelColor: color, labelBg: bg, alwaysShow };
   parent.add(anchor);
   dimAnchors.push(anchor);
 }
@@ -1302,6 +1336,13 @@ function syncMepBtns() {
       gb.textContent = gid === 'mBtnMepGhost' ? (state.hideFurnForMep ? '👻显家具' : '👻隐家具') : (state.hideFurnForMep ? '👻 显示全部家具' : '👻 隐家具看满铺盘管');
     }
   }
+  for (const lid of ['btnMepLbl', 'mBtnMepLbl']) {
+    const lb = document.getElementById(lid);
+    if (lb) {
+      lb.classList.toggle('active', !!state.mepLabels);
+      lb.textContent = lid === 'mBtnMepLbl' ? (state.mepLabels ? '🏷️隐微标' : '🏷️微标') : (state.mepLabels ? '🏷️ 隐藏回路微标' : '🏷️ 回路微标: 关');
+    }
+  }
 }
 
 function applyMepLayerVis() {
@@ -1337,6 +1378,44 @@ function toggleMepGhost() {
   requestRender();
 }
 
+function toggleMepLabels() {
+  state.mepLabels = !state.mepLabels;
+  syncMepBtns();
+  requestRender();
+}
+
+function setMepHoverText(txt) {
+  const fallback = typeof initMobileApp !== 'undefined'
+    ? '👆 点任意盘管/水管/插座看规格（零文字挡管）'
+    : '👆 鼠标移到任意地暖盘管/水管/插座可看规格（默认已关闭遮挡文字）';
+  for (const id of ['mepHoverInfo', 'mMepHoverInfo']) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt ? ('🔍 ' + txt) : fallback;
+  }
+}
+
+function pickMepInfoAt(clientX, clientY, domEl) {
+  if (!state.showMep || !camera || !raycaster || !mepPickables.length) return false;
+  const rect = domEl.getBoundingClientRect();
+  if (!rect.width || !rect.height) return false;
+  mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  const hits = raycaster.intersectObjects(mepPickables.filter(isObjVisible), true);
+  for (const h of hits) {
+    let n = h.object;
+    while (n) {
+      if (n.userData && n.userData.mepInfo) {
+        setMepHoverText(n.userData.mepInfo);
+        return true;
+      }
+      n = n.parent;
+    }
+  }
+  setMepHoverText('');
+  return false;
+}
+
 function toggleMep(forceVal) {
   state.showMep = typeof forceVal === 'boolean' ? forceVal : !state.showMep;
   if (!state.showMep) state.hideFurnForMep = false;
@@ -1351,7 +1430,7 @@ function initMepSubGroups(mepRoot) {
   return mepRoot.userData;
 }
 
-function buildSmoothTube(parent, ptsMm, radiusM, hexCol, cornerM = 0.048, emissiveHex = null) {
+function buildSmoothTube(parent, ptsMm, radiusM, hexCol, cornerM = 0.048, emissiveHex = null, mepInfo = '') {
   const clean = [];
   for (const p of ptsMm) {
     const v = new THREE.Vector3(p[0] / 1000, (p[2] ?? 20) / 1000, -p[1] / 1000);
@@ -1387,6 +1466,7 @@ function buildSmoothTube(parent, ptsMm, radiusM, hexCol, cornerM = 0.048, emissi
     mat.emissiveIntensity = 0.22;
   }
   const mesh = new THREE.Mesh(new THREE.TubeGeometry(path, segs, radiusM, 7, false), mat);
+  if (mepInfo) { mesh.userData.mepInfo = mepInfo; mepPickables.push(mesh); }
   parent.add(mesh);
   return lenM;
 }
@@ -1428,8 +1508,11 @@ function addDoubleSpiralLoop(gHeat, opts) {
   const lSup = buildSmoothTube(gHeat, sup3d, 0.0095, 0xef4444, 0.052, 0xdc2626);
   const lRet = buildSmoothTube(gHeat, ret3d, 0.0095, 0xf59e0b, 0.052, 0xd97706);
   const totM = Math.round(lSup + lRet);
+  const fullInfo = label ? `${label} · 约${totM}m` : `♨️ 水地暖回字双螺旋回路 · 约${totM}m`;
+  padMesh.userData.mepInfo = fullInfo;
+  mepPickables.push(padMesh);
   if (label) {
-    addDimTag(gHeat, tagX ?? ((x1 + x2) / 2), tagY ?? ((y1 + y2) / 2), 0.14, `${label} · 约${totM}m`, '#fecaca', 'rgba(127,29,29,0.92)');
+    addDimTag(gHeat, tagX ?? ((x1 + x2) / 2), tagY ?? ((y1 + y2) / 2), 0.14, fullInfo, '#fecaca', 'rgba(127,29,29,0.92)');
   }
 }
 
@@ -1458,7 +1541,11 @@ function addManifoldUnit(gHeat, xMm, yMm, hMm, rotDeg, nLoops, label) {
     g.add(fm, act, pS, pR);
   }
   gHeat.add(g);
-  if (label) addDimTag(gHeat, xMm, yMm, (hMm / 1000) + 0.32, label, '#fde68a', 'rgba(124,45,18,0.94)');
+  if (label) {
+    g.userData.mepInfo = label;
+    mepPickables.push(g);
+    addDimTag(gHeat, xMm, yMm, (hMm / 1000) + 0.32, label, '#fde68a', 'rgba(124,45,18,0.94)');
+  }
 }
 
 function addTowelWarmer(gHeat, xMm, yMm, hMm, rotDeg, label) {
@@ -1481,7 +1568,11 @@ function addTowelWarmer(gHeat, xMm, yMm, hMm, rotDeg, label) {
   glow.position.set(0.21, -0.26, 0.076);
   g.add(scr, glow);
   gHeat.add(g);
-  if (label) addDimTag(gHeat, xMm, yMm, (hMm / 1000) + 0.42, label, '#fed7aa', 'rgba(124,45,18,0.92)');
+  if (label) {
+    g.userData.mepInfo = label;
+    mepPickables.push(g);
+    addDimTag(gHeat, xMm, yMm, (hMm / 1000) + 0.42, label, '#fed7aa', 'rgba(124,45,18,0.92)');
+  }
 }
 
 function addBreakerBox(gElec, xMm, yMm, hMm, rotDeg, isWeak, label) {
@@ -1499,7 +1590,11 @@ function addBreakerBox(gElec, xMm, yMm, hMm, rotDeg, isWeak, label) {
     mcb.position.set(bx, 0.02, 0.032); g.add(mcb);
   }
   gElec.add(g);
-  if (label) addDimTag(gElec, xMm, yMm, (hMm / 1000) + 0.22, label, isWeak ? '#93c5fd' : '#fca5a5', isWeak ? 'rgba(23,37,84,0.94)' : 'rgba(69,10,10,0.94)');
+  if (label) {
+    g.userData.mepInfo = label;
+    mepPickables.push(g);
+    addDimTag(gElec, xMm, yMm, (hMm / 1000) + 0.22, label, isWeak ? '#93c5fd' : '#fca5a5', isWeak ? 'rgba(23,37,84,0.94)' : 'rgba(69,10,10,0.94)');
+  }
 }
 
 function addFloorFootprints(gFootprints, flNum, isCmpTarget = false) {
@@ -1577,6 +1672,8 @@ function addMepPoint(parent, xMm, yMm, hMm, rotDeg, type, label) {
   }
   parent.add(g);
   if (label) {
+    g.userData.mepInfo = label;
+    mepPickables.push(g);
     const col = type === 'thermostat' ? '#fed7aa' : type === 'wifiAp' ? '#93c5fd' : (type === 'water' || type === 'floorDrain') ? '#7dd3fc' : type === 'corehole' ? '#67e8f9' : type === 'socket16' ? '#fdba74' : '#fde047';
     const bg = type === 'thermostat' ? 'rgba(124,45,18,0.92)' : type === 'wifiAp' ? 'rgba(23,37,84,0.92)' : (type === 'water' || type === 'floorDrain') ? 'rgba(12,34,56,0.92)' : 'rgba(24,33,28,0.92)';
     addDimTag(parent, xMm, yMm, (hMm / 1000) + (type === 'conduit50' ? 0.78 : 0.14), label, col, bg);
@@ -3785,7 +3882,7 @@ function rebuildAll() {
     selBox.visible = false;
     scene.add(selBox);
   }
-  wallHolders = []; wallMats = []; ceilingFixtures = []; draggableItems = []; dimAnchors = []; undoStack = []; rugHolders = [];
+  wallHolders = []; wallMats = []; ceilingFixtures = []; draggableItems = []; dimAnchors = []; undoStack = []; rugHolders = []; mepPickables = [];
   state.selected = null;
   g2FCmp = null; gDims2FCmp = null; gMep2FCmp = null; warmLights2FCmp = null; entryMesh2FCmp = null;
   document.getElementById('btnUndo').disabled = true;
@@ -3841,10 +3938,8 @@ function rebuildAll() {
       draggableItems[i].userData.isCmpGrp = true;
       draggableItems[i].userData.s2Scheme = 'F';
     }
-    addDimTag(g2F, -1835, -2450, 1.85, '🌿【不封阳台版】南露台电动伸缩雨棚 + 主卧2.4m大柜(无衣帽间)', '#86efac', 'rgba(18,45,32,0.94)', true);
-    addDimTag(g2F, 115, 11700, 1.85, '🌿 北阳台：杜亚伸缩雨棚覆盖2F进门 + 木栅栏·养龟养鱼种南瓜', '#a7f3d0', 'rgba(18,45,32,0.92)', true);
-    addDimTag(g2FCmp, -1835, -2450, 2.82, '🏠【封南阳台版】Low-E阳光房 + 21㎡夫妻大套房(含4.2㎡衣帽间)', '#fde68a', 'rgba(69,39,12,0.94)', true);
-    addDimTag(g2FCmp, 115, 11700, 2.75, '🏠 北阳台：科特龙PC局部防雨棚 + 木栅栏·养龟养鱼种南瓜', '#fef08a', 'rgba(69,39,12,0.92)', true);
+    addDimTag(g2F, 0, -2950, 0.05, '🌿 不封阳台版 · 双伸缩棚(无衣帽间)', '#86efac', 'rgba(18,45,32,0.88)', true);
+    addDimTag(g2FCmp, 0, -2950, 0.05, '🏠 封南阳台版 · 阳光房+4.2㎡衣帽间', '#fde68a', 'rgba(69,39,12,0.88)', true);
   }
 
   applyFloorTransforms();
@@ -4400,7 +4495,10 @@ function buildMep1F(s) {
   buildSmoothTube(gPlumb, [[260, 7540, 880], [260, 7540, 2820]], 0.010, 0x9333ea, 0.04, 0x7e22ce); // Recirculation riser to 2F
   // Grey PVC-U Drainage + Aligned Ø110 Main Soil Stack (X=2520, Y=6080)
   const soilStack1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.82, 18), matStd(0x64748b, 0.42, 0.25));
-  soilStack1.position.set(2.52, 1.41, -6.08); gPlumb.add(soilStack1);
+  soilStack1.position.set(2.52, 1.41, -6.08);
+  soilStack1.userData.mepInfo = '⚙️ Ø110静音螺旋同轴排污主立管(1F/2F马桶上下直对)';
+  mepPickables.push(soilStack1);
+  gPlumb.add(soilStack1);
   addDimTag(gPlumb, 2520, 6080, 1.85, '⚙️ Ø110静音螺旋同轴排污主立管(1F/2F马桶上下直对)', '#cbd5e1', 'rgba(30,41,59,0.94)');
   buildSmoothTube(gPlumb, [[isPlan3 ? 390 : 1120, isPlan3 ? 6420 : 7480, 16], [2520, 6420, 14], [2520, 6080, 12]], 0.022, 0x64748b, 0.05);
   buildSmoothTube(gPlumb, [[2380, 7420, 16], [2520, 7100, 14], [2520, 6080, 12]], 0.022, 0x64748b, 0.05);
@@ -4549,7 +4647,10 @@ function buildMep2F(rawS) {
   addDimTag(gPlumb, 1620, 7920, 1.02, '❄️北露台外露PPR管满包20mm橡塑防冻保温棉+伴热带预留', '#bae6fd', 'rgba(15,23,42,0.94)');
   // 2F Aligned Ø110 Soil Stack + Strict Rain/Sewage Separation on North Terrace!
   const soilStack2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.25, 18), matStd(0x64748b, 0.42, 0.25));
-  soilStack2.position.set(2.52, 0.62, -6.08); gPlumb.add(soilStack2);
+  soilStack2.position.set(2.52, 0.62, -6.08);
+  soilStack2.userData.mepInfo = '⚙️ Ø110静音螺旋同轴排污主立管(2F通气段)';
+  mepPickables.push(soilStack2);
+  gPlumb.add(soilStack2);
   buildSmoothTube(gPlumb, [[1315, 7480, 16], [2420, 7480, 15], [2520, 6080, 12]], 0.022, 0x64748b, 0.05);
   // North Terrace Washer + Mop Sink + Turtle Tank + Koi Pond -> Sewage Floor Drain (NEVER rainwater pipe!)
   buildSmoothTube(gPlumb, [[180, 10600, 18], [1180, 10550, 16], [1980, 8220, 14], [2520, 7550, 12], [2520, 6080, 12]], 0.020, 0x0d9488, 0.06, 0x0f766e);
@@ -4919,6 +5020,7 @@ function bindCanvasEvents() {
 
     activeId = e.pointerId; btn = e.button;
     lx = downX = e.clientX; ly = downY = e.clientY;
+    if (state.showMep) pickMepInfoAt(e.clientX, e.clientY, dom);
 
     const rect = dom.getBoundingClientRect();
     mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -4964,7 +5066,10 @@ function bindCanvasEvents() {
       return;
     }
 
-    if (e.pointerId !== activeId) return;
+    if (e.pointerId !== activeId) {
+      if (activeId === null && state.showMep && e.pointerType === 'mouse') pickMepInfoAt(e.clientX, e.clientY, dom);
+      return;
+    }
     const dx = e.clientX - lx, dy = e.clientY - ly;
     lx = e.clientX; ly = e.clientY;
 
