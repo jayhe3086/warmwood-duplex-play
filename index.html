@@ -264,7 +264,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
     <button onclick="openMobQrModal()" style="background:#e8f3ed;border-color:#98c4ab;color:#1b4631;font-weight:700">📱 手机扫码版</button>
     <button class="btn-amber" onclick="openCadGalleryModal()">图纸说明</button>
     <button onclick="openDimModal()">📏 实测尺寸核对表</button>
-    <a href="catalog.html" class="catalog-link">自选计价 · 121项</a>
+    <a href="catalog.html" class="catalog-link">下拉选品 · 63类238款</a>
   </div>
 </header>
 
@@ -5182,7 +5182,7 @@ function renderRightPanel() {
         <p style="margin:4px 0"><b>④ 1F 客厅、圆餐桌与佛龛（明堂聚气 · 礼敬清净）</b>：客厅北角胡桃木佛龛<b>坐北朝南</b>背靠240实墙（二楼正上方为洁净卧室地板、无厨卫压顶），龛前留足810mm礼敬明堂配24V电子长明供灯；圆餐桌团圆无尖角冲射，梯口干区旁设常绿散尾葵旺生气。</p>
         <p style="margin:4px 0 0"><b>⑤ 两卫同轴与北阳台坎宫生态（玄武镇宅 · 河图六鲤活水朝堂）</b>：1F/2F马桶上下同轴藏于门后（开门见盆不见厕，门内开避楼梯）；2F北阳台属<b>北方坎水宫</b>，安放<b>1只灵龟</b>（玄武归本位镇宅长寿）+ <b>6尾锦鲤</b>（应河图「天一生水、地六成之」旺财成数），森森沼泽瀑布自北向南<b>朝屋内跌水内流（活水朝堂不外泻）</b>，东侧紫气阳光带种贝贝南瓜硕果盈门。</p>
         <p style="margin:4px 0 0"><b>⑥ 11F–12F 顶层复式外立面与窗户核定</b>：经外立面实拍与实测DWG交叉核准，11楼（复式下层）北墙仅<b>厨房正中 1 扇 790mm 系统窗 + 北卧 1100mm 三面凸飘窗</b>（平层户型的第二扇北窄窗为北卫窗，而本套顶复两层卫生间均位于东侧退台槽，已1:1补齐<b>1F/2F东外墙磨砂明卫窗 + 1F/2F复式楼梯间东向采光窗</b>）。</p>
-      </details><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><button style="padding:8px 11px" onclick="applyBalconyMode('O')">🌿 南北不封·双伸缩棚版</button><button style="padding:8px 11px" onclick="applyBalconyMode('F')">🏠 封南露台·衣帽间版</button><button style="padding:8px 11px;background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700" onclick="applyBalconyMode('compare')">⚖️ 封vs不封同屏对比</button><button style="padding:8px 11px;background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700" onclick="toggleMep(true)">🔥 3D水电·地暖总览</button><a href="catalog.html" class="catalog-link" style="display:inline-flex;align-items:center">🛒121项按价自选计价器</a></div>
+      </details><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><button style="padding:8px 11px" onclick="applyBalconyMode('O')">🌿 南北不封·双伸缩棚版</button><button style="padding:8px 11px" onclick="applyBalconyMode('F')">🏠 封南露台·衣帽间版</button><button style="padding:8px 11px;background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700" onclick="applyBalconyMode('compare')">⚖️ 封vs不封同屏对比</button><button style="padding:8px 11px;background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700" onclick="toggleMep(true)">🔥 3D水电·地暖总览</button><a href="catalog.html" class="catalog-link" style="display:inline-flex;align-items:center">🛒63大类下拉选品比价器</a></div>
       ${familyFitReport(state.s1, state.s2)}
       <div class="info-box">
         <h3>🏠 当前一楼：${m1.name}</h3>
@@ -5581,7 +5581,7 @@ function openPiece(key){
     <button id="pbDoorBtn" onclick="toggleDoors()">${state.doorsOpen?'🚪 场景门窗柜门：已开启(点此关闭)':'🚪 开启门窗/柜门看内部'}</button>
     <button onclick="pieceBook.close();toggleRealScene(true)" style="background:#fff7ed;border-color:#fdba74;color:#9a3412">🖼️ 在3D场景中直接看全屋实物</button>
     <button onclick="pieceBook.close();toggleMep(true)" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46">🔥 查看3D水电·地暖盘管</button>
-    <a href="catalog.html" style="background:#fffbeb;border:1px solid #fcd34d;color:#92400e">🛒 全屋121项按价格自选计价器 ↗</a>
+    <a href="catalog.html" style="background:#fffbeb;border:1px solid #fcd34d;color:#92400e">🛒 全屋63大类下拉选品比价器 ↗</a>
    </div>
    ${refsHtml}
    <figure><img style="height:195px" src="${r.image}"><figcaption><b>🧊 1:1 施工深化 3D 模型对照</b><br>${escP(r.title)}<br><small style="color:#5c7065">点上方「360° 旋转拆解近看」可旋转并开启门扇/窗扇/抽屉查看内部构造</small></figcaption></figure>
