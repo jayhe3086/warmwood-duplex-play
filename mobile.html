@@ -10,10 +10,19 @@
 <meta name="theme-color" content="#182420">
 <link rel="icon" href="data:,">
 <title>暖木复式 · 手机3D看房与全屋深化台</title>
-<script src="meshes.js"></script>
-<script src="pieces.js?v=20261202a"></script>
-<script src="three.min.js"></script>
 <style>
+  #bootSplash {
+    position: fixed; inset: 0; z-index: 9999; background: #182420; color: #ecfdf5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 24px; text-align: center; transition: opacity 0.25s;
+  }
+  #bootSplash .bs-logo {
+    width: 56px; height: 56px; border-radius: 16px; background: #275840; border: 1.5px solid #86efac;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  #bootSplash .bs-bar { width: min(240px, 72vw); height: 6px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
+  #bootSplash .bs-fill { height: 100%; width: 18%; background: linear-gradient(90deg, #34d399, #fbbf24); border-radius: 99px; transition: width 0.25s; }
+  #bootSplash small { color: #a7f3d0; font-size: 12px; line-height: 1.5; max-width: 290px; }
   :root {
     --bg: #18231f;
     --paper: #f6f7f2;
@@ -347,6 +356,12 @@
 </style>
 </head>
 <body>
+<div id="bootSplash">
+  <div class="bs-logo">🏠</div>
+  <strong style="font-size:16px">暖木复式 · 手机 3D 看房台</strong>
+  <div class="bs-bar"><div class="bs-fill" id="bootFill"></div></div>
+  <small id="bootMsg">正在连接国内加速节点加载 3D 模型 (0/3)…</small>
+</div>
 <div id="app">
   <div id="viewport">
     <div id="canvasMount"></div>
@@ -564,7 +579,7 @@
   </div>
 </div>
 
-<script>
+<script id="mainAppPayload" type="text/plain">
 function createCanvas2DFallbackRenderer() {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -5825,7 +5840,59 @@ function initMobileApp() {
   }).observe(mount);
 }
 
-window.addEventListener('DOMContentLoaded', initMobileApp);
+initMobileApp();
+</script>
+<script>
+(function() {
+  var isGh = location.hostname.indexOf('github.io') >= 0;
+  var ghCdn1 = 'https://testingcf.jsdelivr.net/gh/jayhe3086/warmwood-duplex-play@main/';
+  var ghCdn2 = 'https://gcore.jsdelivr.net/gh/jayhe3086/warmwood-duplex-play@main/';
+  var done = 0;
+  function step(lbl) {
+    done++;
+    var f = document.getElementById('bootFill'), m = document.getElementById('bootMsg');
+    if (f) f.style.width = Math.min(100, Math.round(done * 33.4)) + '%';
+    if (m) m.textContent = lbl + ' (' + done + '/3)…';
+  }
+  function loadWithFallback(urls, checkFn, label) {
+    return new Promise(function(resolve, reject) {
+      var idx = 0, settled = false;
+      function tryNext() {
+        if (settled) return;
+        if (checkFn()) { settled = true; step(label); resolve(); return; }
+        if (idx >= urls.length) { reject(new Error('加载失败: ' + label)); return; }
+        var u = urls[idx++];
+        var s = document.createElement('script');
+        var timer = setTimeout(function() { s.onload = s.onerror = null; tryNext(); }, isGh && idx < urls.length ? 4500 : 25000);
+        s.src = u;
+        s.onload = function() { clearTimeout(timer); if (!settled && checkFn()) { settled = true; step(label); resolve(); } else if (!settled) tryNext(); };
+        s.onerror = function() { clearTimeout(timer); if (!settled) tryNext(); };
+        document.head.appendChild(s);
+      }
+      tryNext();
+    });
+  }
+  var threeUrls = isGh
+    ? ['https://s4.zstatic.net/ajax/libs/three.js/r128/three.min.js', ghCdn1 + 'three.min.js', 'three.min.js']
+    : ['three.min.js', 'https://s4.zstatic.net/ajax/libs/three.js/r128/three.min.js'];
+  var meshUrls = isGh ? [ghCdn1 + 'meshes.js', ghCdn2 + 'meshes.js', 'meshes.js'] : ['meshes.js'];
+  var pieceUrls = isGh ? [ghCdn1 + 'pieces.js?v=20261202a', ghCdn2 + 'pieces.js?v=20261202a', 'pieces.js?v=20261202a'] : ['pieces.js?v=20261202a'];
+
+  Promise.all([
+    loadWithFallback(threeUrls, function() { return typeof THREE !== 'undefined'; }, '3D渲染引擎就绪'),
+    loadWithFallback(meshUrls, function() { return typeof SOLIDS !== 'undefined'; }, '全屋家具模型就绪'),
+    loadWithFallback(pieceUrls, function() { return typeof PIECES !== 'undefined'; }, '实物图库就绪')
+  ]).then(function() {
+    var appScript = document.createElement('script');
+    appScript.text = document.getElementById('mainAppPayload').textContent;
+    document.body.appendChild(appScript);
+    var sp = document.getElementById('bootSplash');
+    if (sp) { sp.style.opacity = '0'; setTimeout(function() { sp.remove(); }, 240); }
+  }).catch(function(err) {
+    var m = document.getElementById('bootMsg');
+    if (m) m.innerHTML = '⚠️ 当前移动网络拦截了 GitHub 节点<br>请连家里同一 Wi-Fi 打开局域网秒开链接，或右上角用系统浏览器重试';
+  });
+})();
 </script>
 </body>
 </html>
