@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>暖木复式 · 米家全屋智能 2.5G 中枢组网、零火预埋核对与 18 大自动化落地方案</title>
+<style>
+  :root {
+    --mi: #ea580c;
+    --mi-lt: #fff7ed;
+    --green: #1b5e40;
+    --teal: #0f4c5c;
+    --ink: #18261e;
+    --sub: #4b6155;
+    --line: #d4e0d7;
+    --bg: #f4f6f2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0 auto; max-width: 1240px; padding: 12px 14px 96px;
+    background: var(--bg); color: var(--ink);
+    font: 13.5px/1.58 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  a { color: var(--green); text-decoration: none; font-weight: 700; }
+  button { font: inherit; cursor: pointer; }
+
+  .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 99px;
+    background: #fff; border: 1px solid #c3d5c8; color: var(--green); font-weight: 700; font-size: 12px;
+  }
+  .nav-btn.active-page { background: var(--mi); color: #fff; border-color: var(--mi); }
+  .nav-btn.pri { background: var(--green); color: #fff; border-color: var(--green); }
+  .nav-btn.amber { background: #d97706; color: #fff; border-color: #b45309; }
+
+  .hero {
+    background: linear-gradient(135deg, #7c2d12 0%, #c2410c 48%, #0f4c5c 100%);
+    color: #fff7ed; border-radius: 18px; padding: 17px 20px; margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(124, 45, 18, 0.18);
+  }
+  .hero h1 { margin: 0 0 5px; font-size: 20px; color: #fff; }
+  .hero p { margin: 0 0 12px; font-size: 12.8px; color: #fed7aa; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; }
+  .kpi {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(254,215,170,0.3);
+    border-radius: 12px; padding: 9px 11px;
+  }
+  .kpi small { display: block; font-size: 11px; color: #fed7aa; }
+  .kpi strong { display: block; font-size: 16px; color: #fde047; margin-top: 2px; }
+  .kpi span { display: block; font-size: 11px; color: #ffedd5; margin-top: 1px; }
+
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    margin-bottom: 14px; box-shadow: 0 4px 14px rgba(18, 40, 28, 0.04);
+  }
+  .card-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #eaefe9;
+  }
+  .card-hdr h2 { margin: 0; font-size: 16px; color: #163022; }
+  .tag { padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 800; background: var(--mi-lt); color: #9a3412; border: 1px solid #fdba74; }
+
+  .svg-wrap { overflow-x: auto; background: #fafcf9; border: 1px solid #dce6df; border-radius: 12px; padding: 10px; }
+
+  .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr)); gap: 11px; }
+  .room-box { background: #f9fbf9; border: 1px solid #d5e3da; border-radius: 12px; padding: 11px 12px; }
+  .room-box h3 { margin: 0 0 8px; font-size: 14px; color: #14432d; display: flex; justify-content: space-between; }
+  .w-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; margin-bottom: 6px;
+    background: #fff; border: 1px solid #dce7e0; border-radius: 9px; cursor: pointer;
+  }
+  .w-item:last-child { margin-bottom: 0; }
+  .w-item.done { background: #ecfdf5; border-color: #4ade80; }
+  .w-item.done b { text-decoration: line-through; opacity: 0.78; }
+  .w-item input { width: 16px; height: 16px; margin-top: 3px; accent-color: #16a34a; flex-shrink: 0; }
+  .w-body b { font-size: 12.6px; color: #0f291e; display: block; }
+  .w-wire { font-size: 11.8px; color: #c2410c; font-weight: 700; margin-top: 2px; }
+  .w-tip { font-size: 11.3px; color: #52685c; margin-top: 1px; }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+  .pill {
+    padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: #f5f9f6;
+    color: #214030; font-size: 12px; font-weight: 700;
+  }
+  .pill.active { background: var(--mi); color: #fff; border-color: var(--mi); }
+
+  .scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 10px; }
+  .sc-card {
+    background: #fffaf5; border: 1px solid #fed7aa; border-radius: 12px; padding: 11px 13px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .sc-card h4 { margin: 0; font-size: 13.5px; color: #7c2d12; }
+  .if-box { background: #fff; border-left: 3.5px solid #0284c7; padding: 6px 9px; border-radius: 6px; font-size: 12px; color: #1e3a5f; }
+  .then-box { background: #f0fdf4; border-left: 3.5px solid #16a34a; padding: 6px 9px; border-radius: 6px; font-size: 12px; color: #14532d; }
+
+  .sku-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 6px; }
+  .sku-chip { background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 6px 9px; font-size: 11.8px; }
+  .sku-chip b { color: #9a3412; }
+
+  #sToast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px); z-index: 60;
+    background: rgba(24, 38, 30, 0.96); color: #ecfdf5; border: 1.5px solid #fb923c; border-radius: 99px;
+    padding: 8px 16px; font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: 0.2s;
+  }
+  #sToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media print {
+    body { max-width: none; padding: 0; background: #fff; font-size: 11px; }
+    .top-bar, #sToast, .no-print { display: none !important; }
+    .hero { background: #7c2d12 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="nav-pills">
+    <a id="back3d" class="nav-btn" href="index.html">🏠 3D 看房台</a>
+    <a class="nav-btn" href="catalog.html">🛒 102大类选品</a>
+    <a class="nav-btn" href="construction.html">🛠️ 8阶段施工验收</a>
+    <a class="nav-btn" href="drawings.html">📐 2D 施工图纸集</a>
+    <a class="nav-btn" href="boq.html">🧾 工长防增项比价</a>
+    <a class="nav-btn active-page" href="smart.html">⚡ 米家智能方案</a>
+  </div>
+  <div class="nav-pills">
+    <button type="button" class="nav-btn amber" onclick="copyElectricianBrief()">📋 复制【电工零火&网线预埋交底单】</button>
+    <button type="button" class="nav-btn pri" onclick="window.print()">🖨️ 打印米家配网与自动化手册</button>
+  </div>
+</div>
+
+<header class="hero">
+  <h1>⚡ 暖木复式 · 米家全屋智能 2.5G 有线中枢架构与 18 大自动化落地方案</h1>
+  <p>围绕您定稿的「小米生态全家桶」量身定制：解决顶层双层复式钢筋混凝土楼板隔断 Wi-Fi/蓝牙信号痛点，断外网仍可本地毫秒级执行开灯、起夜护老与燃气机械手关阀！</p>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <small>🌐 核心组网架构</small>
+      <strong>2.5G 有线 Mesh + 双中枢</strong>
+      <span>BE6500 Pro(内置中枢) + BE3600</span>
+    </div>
+    <div class="kpi">
+      <small>🔌 水电预埋核对进度</small>
+      <strong id="kpiWireProg">0 / 17 项已核对</strong>
+      <span>封槽前必查：零火线+双网口+H2450窗帘插</span>
+    </div>
+    <div class="kpi">
+      <small>🤖 开箱即配自动化规则</small>
+      <strong>18 条全场景联动</strong>
+      <span>归家·适老起夜·暖通节能·漏水断气·露台</span>
+    </div>
+    <div class="kpi">
+      <small>🟠 米家智能+网络+家电联动预算</small>
+      <strong id="kpiMiSum">¥--</strong>
+      <span id="kpiMiSub">实时同步您在 102 选品库的所选型号</span>
+    </div>
+  </div>
+</header>
+
+<!-- 1. Dual-Floor Topology SVG -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>① 复式双层「2.5G 有线回程 + 本地蓝牙 Mesh 2.0 中枢」零死角拓扑图</h2>
+    <span class="tag">关键铁律：1F 客厅电视柜必须拉 2 根 Cat6A 网线！</span>
+  </div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 980 265" width="100%" style="min-width:780px;display:block" role="img" aria-label="米家双层2.5G有线中枢网络拓扑图">
+      <!-- 1F Weak Box -->
+      <rect x="16" y="65" width="215" height="135" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="123" y="90" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1e40af">1F 入户加深弱电箱 (H450)</text>
+      <rect x="30" y="102" width="187" height="36" rx="6" fill="#fff" stroke="#60a5fa"/>
+      <text x="123" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">运营商千兆/万兆光猫（改桥接）</text>
+      <rect x="30" y="148" width="187" height="40" rx="6" fill="#1e40af"/>
+      <text x="123" y="167" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">TP-LINK TL-SH1008</text>
+      <text x="123" y="181" text-anchor="middle" font-size="10" fill="#dbeafe">8口全 2.5G 铁壳核心交换机</text>
+
+      <!-- Dual Cat6A to 1F Living Main Router -->
+      <path d="M217,120 L315,62" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="266" y="77" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">网线① WAN拨号</text>
+      <path d="M315,92 L217,162" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <text x="274" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563eb">网线② 2.5G回传LAN</text>
+
+      <!-- 1F Main Hub Router -->
+      <rect x="315" y="18" width="290" height="106" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+      <text x="460" y="42" text-anchor="middle" font-size="13" font-weight="900" fill="#9a3412">🟠 1F 客厅：小米路由器 BE6500 Pro</text>
+      <text x="460" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">【全屋主路由 + 内置本地米家中枢网关】</text>
+      <text x="460" y="79" text-anchor="middle" font-size="10.5" fill="#431407">• 接管 1F 全部零火开关/吸顶灯/窗帘/门锁/水浸/燃气机械手</text>
+      <text x="460" y="96" text-anchor="middle" font-size="10.5" fill="#166534" font-weight="700">• 断外网仍可本地毫秒级执行自动化与燃气关阀！</text>
+      <text x="460" y="113" text-anchor="middle" font-size="10" fill="#64748b">• 顺带有线直连 1F 客厅 65-75" 小米 Mini LED 电视</text>
+
+      <!-- 2F Sub Mesh Router -->
+      <path d="M217,174 L315,195" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="266" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563eb">跨层Cat6A主干</text>
+      <rect x="315" y="142" width="290" height="104" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+      <text x="460" y="165" text-anchor="middle" font-size="13" font-weight="900" fill="#115e59">🟢 2F 起居中心：小米 BE3600 2.5G版</text>
+      <text x="460" y="183" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">【2.5G 有线回程 Mesh 子路由 + 2F 蓝牙从网关】</text>
+      <text x="460" y="202" text-anchor="middle" font-size="10.5" fill="#134e4a">• 彻底穿透现浇复式楼板，2F 两卧及北露台满格高速漫游</text>
+      <text x="460" y="219" text-anchor="middle" font-size="10.5" fill="#134e4a">• 就近接入 2F 门锁、主卧/女儿房空调窗帘及北露台鱼泵插座</text>
+
+      <!-- Wired Study Desks & Ecosystem Devices -->
+      <path d="M605,70 L675,70" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M605,194 L675,194" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="675" y="18" width="288" height="106" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+      <text x="819" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">1F 蓝牙 Mesh 2.0 / Wi-Fi 终端群</text>
+      <text x="819" y="60" text-anchor="middle" font-size="10.5" fill="#422006">🔐 1F智能锁 ｜ 💡 4盏主灯+射灯 ｜ 🪟 3窗电动窗帘3</text>
+      <text x="819" y="78" text-anchor="middle" font-size="10.5" fill="#422006">❄️ 3P柜机+两卧1.5P ｜ 🧊 508L冰箱+洗烘塔+净烟机</text>
+      <text x="819" y="96" text-anchor="middle" font-size="10.5" fill="#b91c1c" font-weight="800">🚨 天然气机械手 + 烟感2 + 厨下/1F分水器水浸×3</text>
+      <text x="819" y="113" text-anchor="middle" font-size="10" fill="#1d4ed8">💻 1F北工作间书桌：交换机 Cat6A 万兆网口直达</text>
+
+      <rect x="675" y="142" width="288" height="104" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
+      <text x="819" y="164" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">2F 蓝牙 Mesh 2.0 / 露台守护终端群</text>
+      <text x="819" y="183" text-anchor="middle" font-size="10.5" fill="#14532d">🔐 2F外廊锁 ｜ 💡 3盏主灯 ｜ 🪟 主卧+女儿房窗帘3</text>
+      <text x="819" y="201" text-anchor="middle" font-size="10.5" fill="#14532d">❄️ 两卧1.5P空调 ｜ 🚿 浴霸Pro+毛巾架+毫米波人在</text>
+      <text x="819" y="219" text-anchor="middle" font-size="10.5" fill="#0f766e" font-weight="800">🐟 北露台鱼池泵功率监控插座 + 2F分水器水浸卫士</text>
+      <text x="819" y="235" text-anchor="middle" font-size="10" fill="#1d4ed8">💻 2F女儿学习桌+起居电视：Cat6A 有线直达</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. Room-by-Room Wiring Pre-check -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>② 水电进场必核：全屋 6 大分区零火线 / 窗帘插座 / 传感器预埋打卡表</h2>
+    <span class="tag">水电封槽前逐项打勾，零返工遗憾</span>
+  </div>
+  <div class="room-grid" id="wireMount"></div>
+</section>
+
+<!-- 3. 18 Ready-to-Use Automation Recipes -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>③ 米家 App 照抄即用：18 条全屋智能自动化配置表（如果 IF → 就执行 THEN）</h2>
+    <span class="tag">优先走本地中枢执行 · 极速稳定</span>
+  </div>
+  <div class="filter-row no-print">
+    <button type="button" class="pill active" data-sc="all" onclick="filterScene('all')">全部 18 条场景</button>
+    <button type="button" class="pill" data-sc="home" onclick="filterScene('home')">🔑 归家 / 离家 / 双层梯灯 (3)</button>
+    <button type="button" class="pill" data-sc="elder" onclick="filterScene('elder')">🧓 1F 父母起夜与适老看护 (3)</button>
+    <button type="button" class="pill" data-sc="climate" onclick="filterScene('climate')">♨️ 地暖 + 5空调 + 卫浴除湿 (5)</button>
+    <button type="button" class="pill" data-sc="safety" onclick="filterScene('safety')">🚨 燃气机械手 / 4处水浸救命 (4)</button>
+    <button type="button" class="pill" data-sc="terrace" onclick="filterScene('terrace')">🐢 2F 露台雨棚防风 & 锦鲤池守护 (3)</button>
+  </div>
+  <div class="scene-grid" id="sceneMount"></div>
+</section>
+
+<!-- 4. Live Synced Xiaomi/Smart SKU List from Catalog -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>④ 与「102大类选品计价器」实时同步的全屋智能 & 家电设备清单</h2>
+    <a href="catalog.html" style="font-size:12.5px">去选品器更换档位 ↗</a>
+  </div>
+  <div class="sku-chips" id="miSkuMount"></div>
+</section>
+
+<div id="sToast" role="status" aria-live="polite"></div>
+
+<script>
+if (location.search.includes('from=mobile') || (window.innerWidth <= 760 && window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) {
+  const b = document.getElementById('back3d');
+  if (b) { b.href = 'mobile.html'; b.textContent = '📱 手机3D看房'; }
+}
+
+const SLOTS_MI = [{"id":"S22","title":"1F+2F 双入户甲级防盗安全门（含全自动智能锁 · 共2樘）","qty":2,"unit":"樘","defIdx":0,"opts":[{"n":"盼盼 甲级防盗门 + 小米全自动指纹锁","p":2680},{"n":"步阳 精雕甲级安全门 + 德施曼3D人脸锁","p":3880},{"n":"王力安防 JD070 安全门2.0(含A7-3全自动智能锁)","p":5600},{"n":"王力/日上 精雕铸铝复合隔音装甲门","p":8800}]},{"id":"S34","title":"全屋 86 型开关插座面板（含床头 Type-C 快充与 IP55 防水盒）","qty":68,"unit":"只","defIdx":2,"opts":[{"n":"公牛 G18 大板无边框开关插座面板(含北阳台IP55防溅盒)","p":24},{"n":"西门子 远景Pro 超薄哑光白开关插座面板","p":38},{"n":"罗格朗 逸景K8 超薄肤感无边框面板(含床头30W快充+IP55防雨盒)","p":54},{"n":"绿米 Aqara E1/Z1 Pro 全屋零火智能语音开关面板套装","p":96}]},{"id":"S35","title":"餐边/厨房电力轨道插座(2条) + 楼梯 6 只人体感应地脚灯","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"公牛 60cm明装电力轨道插座×2(含8只适配头) + 公牛LED地脚灯×6","p":780},{"n":"罗格朗 逸景嵌入式轨道插座×2(8000W防触电) + V6C人体光敏感应楼梯地脚灯×6","p":1480},{"n":"施耐德/公牛 嵌入式超薄暗装铝轨道×2 + 极简深杯防眩楼梯洗墙感应灯×6","p":2280}]},{"id":"S36","title":"全屋双层 Wi-Fi 7 主路由 + Mesh 子路由 / AC+AP 无线组网","qty":1,"unit":"全屋","defIdx":2,"opts":[{"n":"小米路由器 BE3600 (2.5G网口版) × 2台(1F+2F有线Mesh)","p":349},{"n":"小米路由器 BE5000 (2.5G版) × 2台(或TP-LINK 7DR5130易展×2)","p":549},{"n":"小米 BE6500 Pro(全4×2.5G网口+内置中枢网关) + BE3600 2.5G子路由","p":699},{"n":"华硕 RT-BE86U/BE88U + TUF小旋风Pro Wi-Fi 7 万兆Mesh套装","p":2198},{"n":"锐捷/华为坤灵 全屋2.5G PoE一体机 + Wi-Fi 7 超薄吸顶/面板AP × 4只","p":2980}]},{"id":"S37","title":"2.5G / 万兆多口交换机 + Cat6A 成品跳线 / 模块 / 水晶头小件包","qty":1,"unit":"套","defIdx":2,"opts":[{"n":"兮克/腾达 5口2.5G金属交换机 + 绿联Cat6A成品跳线×8 + 免打模块","p":199},{"n":"TP-LINK TL-SH1005 (5口全2.5G铁壳交换机) + 绿联Cat6A屏蔽跳线×10 + 模块","p":289},{"n":"TP-LINK TL-SH1008 (8口全2.5G铁壳交换机) + 绿联Cat6A屏蔽跳线×12 + 安普免打模块×12","p":629},{"n":"兮克/TP-LINK 8口2.5G PoE+双10G光口轻量网管交换机 + 康普跳线包","p":969}]},{"id":"S38","title":"全屋智能家居中枢网关 + 人体存在传感器 + 门窗传感器套件","qty":1,"unit":"套","defIdx":2,"opts":[{"n":"仅用传统物理开关，暂不购置智能传感器","p":0},{"n":"领普ES1/米家人体存在传感器×3 + 门窗磁×2 + 无线开关×2(复用BE6500Pro内置中枢)","p":329},{"n":"小米中枢网关(¥229) + 领普/米家毫米波人体存在传感器×4 + 门窗磁×4 + 无线场景开关×2","p":669},{"n":"绿米 Aqara M3中枢网关(Matter/Apple Home) + FP2毫米波存在传感器×4 + 无线开关组","p":1899}]},{"id":"S39","title":"居家安全报警三件套（天然气报警 + 烟雾报警 + 水浸漏水传感器）","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"小米天然气卫士(¥175) + 小米烟感卫士2(¥169) + 小米水浸卫士2 × 3只(¥237)","p":581},{"n":"米家天然气卫士(配电动关气机械手) + 烟感卫士2×2 + 水浸卫士2×4(厨下/双分水器/洗衣机)","p":869},{"n":"上述全套 + 厨下智能电动总水阀(检测到漏水1秒自动断水防泡地板)","p":1398}]},{"id":"S50","title":"1F 厨房大容量风冷无霜零嵌冰箱","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"小米米家 303L 三门风冷无霜自动制冰冰箱 BCD-303WMSA(宽600mm)","p":2399},{"n":"小米米家 508L 分储超薄平嵌十字四门冰箱(598mm超薄)","p":3499},{"n":"海尔 Haier 麦浪/和景 505L 超薄零嵌全空间保鲜十字冰箱","p":4899},{"n":"美的 M60系列 508L 双系统双循环自动制冰零嵌冰箱","p":6299},{"n":"卡萨帝 Casarte 505L 原石系列原创平嵌细胞级养鲜十字冰箱","p":9999}]},{"id":"S51","title":"1F 南阳台 10kg 滚筒洗衣机 + 10kg 热泵干衣机洗烘叠放塔","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"仅买海尔云溪376直驱10kg超薄洗衣机(自然晾晒免干衣机)","p":3299},{"n":"小米米家 10kg直驱滚筒 + 10kg热泵烘干洗烘套装","p":4699},{"n":"小天鹅 小乌梅2.0 10kg超薄全嵌水魔方热泵洗烘套装","p":6999},{"n":"海尔 云溪376直驱精华洗10kg洗衣机 + 376双擎1:1正反转热泵干衣机(含原厂连接架)","p":7899},{"n":"卡萨帝 中子F2 12kg洗干护理一体集成机(1.5m黄金高度免弯腰)","p":12999}]},{"id":"S53","title":"1F 厨房大吸力油烟机 + 5.2kW 猛火防干烧天然气灶套装","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"美的 23m³/min挥手智控侧吸烟机 + 5.0kW钢化黑玻燃气灶套装","p":2199},{"n":"小米米家 智能净烟机 P1/S2 + 5.2kW定时防干烧燃气灶套装","p":2799},{"n":"华帝 理想家超薄近吸烟机(25m³/min) + 5.2kW聚能猛火灶套装","p":2999},{"n":"海尔 有效风恒风量侧吸烟机C1908 + 5.2kW防干烧天然气灶Q2BE6","p":3498},{"n":"老板 / 方太 玥影超薄顶侧双吸油烟机 + 5.2kW烟灶联动旗舰套装","p":5999}]},{"id":"S54","title":"1F 厨房嵌入式微蒸烤炸一体机","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"暂不买嵌入式蒸烤箱（高柜留活动层板放现有微波炉/电饭煲）","p":0},{"n":"小米米家 嵌入式微蒸烤炸一体机 S1 (52L大容量)","p":2499},{"n":"美的 寻味Pro / 凯度 TD Pro 双热风陶瓷内胆微蒸烤一体机","p":3699},{"n":"博世 Bosch / 方太 72L嵌入式精准温控蒸烤一体机","p":6299}]},{"id":"S56","title":"四间卧室 1.5 匹新一级变频冷暖壁挂空调（共4套）","qty":4,"unit":"套","defIdx":0,"opts":[{"n":"小米 巨省电Pro 1.5匹超一级能效变频挂机 KFR-35GW/V1A1","p":2199},{"n":"美的 酷省电Pro / 风尊二代 1.5匹新一级防直吹变频挂机","p":2699},{"n":"海尔 小红花净省电 1.5匹新一级双导风翼防直吹挂机 E1-1Plus","p":3499},{"n":"格力 云锦III 1.5匹新一级双排铜管冷暖变频挂机","p":3799},{"n":"三菱电机 菱尚 1.5匹全直流变频超静音挂机 MSZ-WG12VA","p":5199}]},{"id":"S57","title":"1F 客餐厅 3 匹新一级变频立式圆柱柜机","qty":1,"unit":"套","defIdx":0,"opts":[{"n":"小米 巨省电 3匹新一级变频防直吹圆柱柜机","p":4799},{"n":"美的 酷省电 / 锐云 3匹新一级大风口变频圆柱柜机","p":5899},{"n":"海尔 小红花净省电 3匹超一级能效大循环风量柜机 KFR-72LW/E1-1Plus","p":7199},{"n":"格力 云颜 / 京致 3匹新一级上下分段送风旗舰柜机","p":8999}]},{"id":"S58","title":"1F 客厅 65–75 英寸 4K 超高清主电视","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"小米 REDMI A Pro 65英寸 120Hz金属全面屏电视","p":2499},{"n":"小米电视 S Pro Mini LED 65英寸 千级分区高刷电视","p":4299},{"n":"TCL Q10K / 海信 E8N Pro 75英寸低反光旗舰MiniLED电视","p":6999},{"n":"索尼 SONY BRAVIA XR70 65英寸 MiniLED旗舰电视","p":9999}]},{"id":"S59","title":"卧室 / 2F 起居壁挂全面屏电视（含伸缩挂架 · 默认3台）","qty":3,"unit":"台","defIdx":2,"opts":[{"n":"卧室暂不挂电视（预埋好Ø50穿线暗管留白墙面）","p":0},{"n":"小米 REDMI A43 / A50 金属全面屏电视(含固定挂架)","p":1199},{"n":"小米 REDMI A Pro 2026款 4K高色域全面屏(50\"/43\"混配 + 旋转伸缩壁挂架)","p":1799},{"n":"小米 S55 Mini LED / 雷鸟鹤6 Pro 壁挂护眼高刷款","p":2699}]},{"id":"S60","title":"厨下大通量双核直饮 RO 反渗透净水器","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"小米米家 净水器 N800G (3秒接满一杯水)","p":1099},{"n":"小米米家 双核净水器 1200G Pro (零陈水纯水回流)","p":1899},{"n":"美的白泽 / 史密斯佳尼特 1000G厨下即热直饮净热一体机","p":3299}]},{"id":"S63","title":"全能双机械臂防缠毛扫拖洗烘一体机器人（水箱基站）","qty":1,"unit":"台","defIdx":2,"opts":[{"n":"暂不买扫拖机器人（靠无线吸尘器/人工清洁）","p":0},{"n":"小米米家 M30S 机械臂热水洗自动集尘扫拖机器人(水箱版)","p":2199},{"n":"小米米家 M40S 双机械臂实时割毛防缠扫拖水箱基站","p":2799},{"n":"石头 P20 Pro 扫拖旗舰 × 2台(1F+2F每层各驻守1台免上下搬运)","p":6598}]},{"id":"S65","title":"新房除甲醛空气净化器 / 梅雨季大抽湿除湿机","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"暂不购置（开全屋系统窗自然通风+空调除湿）","p":0},{"n":"小米米家 空气净化器 5 Pro 除甲醛增强版(或德业T22A3 22L静音除湿机)","p":1499},{"n":"352 X88C全效除醛空气净化器 + 德业D50A3顶复双层大除湿机两台套","p":4898}]},{"id":"S67","title":"1F 南阳台超薄隐形电动智能升降晾衣架（LED照明/烘干）","qty":1,"unit":"套","defIdx":2,"opts":[{"n":"好太太 航空铝双杆手摇升降晾衣架(免接线)","p":369},{"n":"小米米家 智能晾衣机青春/基础版(直流静音升降+大屏LED灯·包安装)","p":649},{"n":"小米米家 智能晾衣机3 超薄隐形款(9cm贴顶不挡系统窗内开·包安装)","p":1099},{"n":"邦先生 星空2.0 / M66PRO 极窄嵌入式UV除菌热风烘干智能晾衣架","p":1999}]},{"id":"S72","title":"两卫吸顶双电机 PTC 风暖换气浴霸（共2台）","qty":2,"unit":"台","defIdx":0,"opts":[{"n":"小米米家 智能双核无线开关风暖浴霸 Pro","p":599},{"n":"奥普 Q360C 热能环360°环抱风暖浴霸","p":999},{"n":"松下 FV-RB20Y1-W 双电机PTC风暖强力换气浴霸","p":1499},{"n":"松下 nanoeX 纳诺怡除菌语音旗舰风暖浴霸","p":2399}]},{"id":"S73","title":"两卫智能恒温电热毛巾架（烘干浴巾 + 卫浴辅热 · 共2台）","qty":2,"unit":"台","defIdx":1,"opts":[{"n":"暂不装电热毛巾架（改普通毛巾杆 · 墙面留暗线盒备装）","p":0},{"n":"小米米家 低碳钢智能恒温定时电热毛巾架","p":499},{"n":"艾芬达 GD22 智能碳纤维数显恒温电热毛巾架(IPX4防溅·隐藏暗装走线)","p":899},{"n":"卡迪欧 全304不锈钢拉丝免维护智能恒温电热毛巾架","p":1399}]},{"id":"S82","title":"全屋低眩光护眼吸顶主灯(7盏) + 餐厅氛围吊灯","qty":1,"unit":"全屋","defIdx":0,"opts":[{"n":"小米米家 超薄智能吸顶灯全屋7盏套餐(Ra95) + 简约餐厅吊灯","p":1680},{"n":"欧普照明 天境系列超薄上下光环吸顶灯×7 + 北欧暖木奶油餐厅吊灯","p":3280},{"n":"德国柏曼Paulmann / 松下 全光谱Ra98类自然光护眼主灯+餐吊灯套餐","p":6800}]},{"id":"S85","title":"全屋静音窗帘轨道 / 智能电动窗帘电机套装（共5窗）","qty":5,"unit":"窗","defIdx":2,"opts":[{"n":"加厚铝合金纳米消音双滑轨(包安装 · 顺滑无声)","p":148},{"n":"小米米家窗帘伴侣(轨道版 · 免留电源即挂即用)","p":279},{"n":"米家隐藏式智能窗帘3 / 杜亚DT98米家版(含定制静音轨包安装)","p":589},{"n":"绿米 Aqara C3 / 杜亚旗舰 超静音布纱双电机双轨套装(支持Apple Home)","p":1098}]}];
+const ROOM_WIRING = [{"room":"1F 玄关 & 弱电中枢区","items":[{"cid":"w01","dev":"1F 盼盼甲级门 + 小米全自动智能门锁","wire":"锂电池供电（每6–8个月Type-C应急口充电），无需强电预埋","tip":"装门时测试门舌顺畅度，开启蓝牙Mesh直连客厅BE6500 Pro中枢"},{"cid":"w02","dev":"入户零火三键智能开关（H1300）","wire":"【必留零线】86加深暗盒（深≥50mm），接玄关灯+餐厅灯+第3键转无线“一键离家关全屋”","tip":"电工穿线务必红火+蓝零+花地+控灯线齐全，严禁只拉单火线！"},{"cid":"w03","dev":"400×300 加深弱电箱 + TP-LINK 8口2.5G交换机","wire":"箱内预留 2 个10A五孔插座；6路 Cat6A 屏蔽网线汇聚于此并贴标签","tip":"光猫改桥接模式，由1F客厅小米BE6500 Pro主路由拨号防NAT双层限速"}]},{"room":"1F 客厅 & 南洗烘阳台","items":[{"cid":"w04","dev":"小米 BE6500 Pro 主路由（内置中枢网关）","wire":"电视柜隐藏散热格内留【双 Cat6A 网口】（1口WAN进、1口LAN回传弱电箱交换机！）+ 10A插座","tip":"若放电视柜必须打双网线才能回传交换机带全屋2.5G有线Mesh！"},{"cid":"w05","dev":"小米 3P 变频柜机 + 小米客厅超薄吸顶主灯","wire":"柜机 4mm² 专线 H300；开关盒留零线并开启米家“凌动开关/转无线开关”常通电模式","tip":"吸顶灯绝不能被物理断电，配合凌动/智能开关保持24h蓝牙Mesh在线"},{"cid":"w06","dev":"米家隐藏式智能窗帘 3（客厅主窗）","wire":"暗藏窗帘盒（宽200×深160欧松板打底）右端 H2450 预留 10A 五孔插座","tip":"插座装在窗帘盒顶内侧靠边，窗帘挂好后100%看不见任何电源线"},{"cid":"w07","dev":"米家 10kg 洗烘塔 + 米家超薄晾衣机 3","wire":"洗烘双防溅插座 H1120 设在邻格洗手盆柜内；阳台顶中心留零火常电灯线","tip":"洗烘完毕联动晾衣机自动下降或小爱音箱播报“衣服烘好啦”"}]},{"room":"1F 扩建厨房 & 餐边水吧","items":[{"cid":"w08","dev":"米家天然气卫士（带电动关阀机械手）+ 烟感卫士 2","wire":"燃气表/总球阀旁 H1600 预留 10A 插座供机械手；烟感CR17450电池顶装（距灶＞1.5m防误报）","tip":"机械手卡箍直接夹在燃气总球阀手柄上，漏气0.5秒物理拧死总阀！"},{"cid":"w09","dev":"厨下米家水浸卫士 2（×2只）+ 1200G Pro 净水器","wire":"水槽下 H500 留双五孔插座；1只水浸贴地放净水器旁、1只放1F五路地暖分集水器正下方","tip":"CR2450纽扣电池续航3年免布线，沾水立即全屋音箱+手机强提醒"},{"cid":"w10","dev":"米家净烟机 P1/S2 + 米家508L零嵌冰箱 + M40S扫拖机","wire":"净烟机 H2150；冰箱独立不断电专线 H500（设蒸烤底柜内）；餐边柜底留 H300 扫拖基站插座","tip":"灶具点火自动联动净烟机开吸（烟灶蓝牙直联），关火延时3分钟除余味"}]},{"room":"1F 父母主卧 & 1F 北工作间（适老重点）","items":[{"cid":"w11","dev":"父母房双控智能零火开关 + 床底起夜感应灯 + 无线呼救键","wire":"门边与床头双86零火底盒；床底 H200 留五孔插米家夜灯；床头贴1枚米家无线开关做紧急呼叫键","tip":"老人半夜不摸黑找开关，脚落地微亮暖黄柔光，按无线键2F主卧手机+音箱立刻响铃"},{"cid":"w12","dev":"两卧小米巨省电 Pro 1.5P 空调 + 智能窗帘 3（×2窗）","wire":"各路16A空调专线 H2120；两处窗帘盒右端 H2450 留五孔插座","tip":"在飘窗开扇贴1枚米家门窗传感器2，开窗通风超5分钟自动停空调防忘关"}]},{"room":"1F + 2F 双明卫（防老人久坐误关灯）","items":[{"cid":"w13","dev":"米家人在传感器 Pro（毫米波雷达 ×2只）","wire":"在两卫镜柜顶 H1850 或吊顶内预留五孔插座（USB-C供电）对准马桶及淋浴区","tip":"普通红外传感器老人坐马桶不动会关灯！毫米波雷达连呼吸微动都能识别，绝不误关灯"},{"cid":"w14","dev":"米家智能浴霸 Pro（×2）+ 米家电热毛巾架（×2）+ 水浸卫士","wire":"浴霸顶面留 4mm² 零火专线（墙壁无线面板免拉8芯控制线！）；毛巾架 H1200 留暗盒/防溅五孔","tip":"梅雨季湿度＞78%自动开启电热毛巾架50℃烘毛巾+浴霸换气除霉"}]},{"room":"2F 起居厅 · 夫妻主卧 · 女儿房 · 北生态露台","items":[{"cid":"w15","dev":"2F 起居中心：小米 BE3600 2.5G 有线 Mesh 子路由","wire":"2F 电视墙/书柜旁 Cat6A 网口直插1F交换机 + 10A插座，实现上下两层同一Wi-Fi名无缝漫游","tip":"内置蓝牙Mesh网关扩展2F信号，2F所有门窗/温湿度传感器满格秒连"},{"cid":"w16","dev":"2F 分集水器水浸卫士 + 夫妻/女儿房空调窗帘吸顶灯","wire":"2F西凹位4路分水器底放1只水浸卫士2；两卧开关盒全留零线、窗帘盒右端 H2450 留插座","tip":"顶楼夏季西晒暴热：下午14:00若室内＞30℃自动合上南向遮光帘降温节能"},{"cid":"w17","dev":"2F 北露台鱼池/龟箱水泵智能计量插座 + 伸缩雨棚风雨保护","wire":"北露台 H680 IP55防雨盒内插「米家智能插座3（带功率统计）」，实时监测鱼池过滤泵功率","tip":"一旦水泵堵转或跳闸功率归零，手机立刻收推送防夏天6尾锦鲤缺氧翻塘！"}]}];
+const SCENES = [{"id":"A01","cat":"home","title":"🔑 1F / 2F 双入户指纹解锁「分时段归家迎宾」","ifCond":"1F 或 2F 小米智能门锁室外指纹/密码开门 + 室内光照度偏暗（或 17:30–次日 06:30）","thenAct":"毫秒级点亮对应楼层玄关灯与过道灯 → 客厅窗帘缓缓拉开 → 小爱音箱轻声播报室内温湿度（白天光线充足时仅撤防不开灯）。"},{"id":"A02","cat":"home","title":"🚪 玄关「一键离家总控」安心断非必要设备","ifCond":"出门顺手单击 1F（或 2F）入户开关右键「离家键」（或双门反锁且全屋人在传感器 20 分钟无人）","thenAct":"一键关闭全屋 7 盏主灯、12 只射灯、5 台小米空调、4 台电视、2 台电热毛巾架 → 启动门窗安防警戒 → 10 分钟后派米家 M40S 扫拖机器人自动全屋清洁（508L冰箱与鱼龟泵不断电！）。"},{"id":"A03","cat":"home","title":"🪜 复式 16 级楼梯「上下楼光随人动」防踏空","ifCond":"18:00–07:00 期间，1F 梯口或 2F 梯口人体传感器检测到有人靠近楼梯","thenAct":"同步渐亮 6 只楼梯踏步地脚灯 + 二楼过道柔光灯 20% 亮度，人离开楼梯 90 秒后柔和渐灭，老人孩子上下楼绝不踩空。"},{"id":"A04","cat":"elder","title":"🧓 1F 父母主卧「半夜起夜 15% 微光护航」不晃睡意","ifCond":"22:30–06:00 期间，父母床下人体传感器检测到双脚落地","thenAct":"仅点亮床底感应灯带 + 1F 干区洗手台与马桶微光 15%（色温 2700K 极暖黄，绝不开刺眼吸顶大灯），父母回床 3 分钟后自动熄灭。"},{"id":"A05","cat":"elder","title":"🆘 1F 父母床头 / 卫生间「一键无线呼救」跨层强提醒","ifCond":"单击/长按父母床头或 1F 马桶旁贴装的「米家无线开关（紧急键）」","thenAct":"2F 夫妻主卧吸顶灯闪烁提示 + 全屋小爱音箱最大音量播报“一楼爸妈呼叫请注意” + 夫妻双方手机米家 App 强弹窗通知！"},{"id":"A06","cat":"elder","title":"🚿 卫生间毫米波「如厕不误关灯 + 超 35 分钟异常守护」","ifCond":"1F/2F 卫生间米家人在传感器 Pro 检测到有人进入 / 持续停留超过 35 分钟","thenAct":"进门即亮镜前灯与主灯（静态坐马桶呼吸微动保持常亮）；若夜间老人在卫浴间静止超 35 分钟未出，自动向子女手机发送关怀提醒。"},{"id":"A07","cat":"climate","title":"♨️❄️ 寒冬回家「小米空调速热 25 分钟 → 威能地暖无缝接棒」","ifCond":"冬季采暖季（室温＜17℃）点击米家“速暖回家”或下班路上提前一键开启","thenAct":"威能水地暖保持 40–42℃ 全天经济恒温打底；归家前开启客厅 3P 与卧室小米空调制热 25 分钟快速拉升空气温度，室温达 21℃ 自动停空调仅靠地暖静音温足顶凉！"},{"id":"A08","cat":"climate","title":"🪟 卧室开窗通风「超 5 分钟自动停空调」防忘关跑冷气","ifCond":"四间卧室任一飘窗/外窗上的「米家门窗传感器 2」处于打开状态持续满 5 分钟，且该房小米空调正在运行","thenAct":"自动暂停该房间小米空调并向手机推送提醒，关窗后可自动恢复原设定温度，一年省下数百元电费。"},{"id":"A09","cat":"climate","title":"😴 四卧「睡眠温度曲线 + 早晨阳光唤醒窗帘」","ifCond":"每晚 23:00 触发睡眠模式 / 工作日早晨 07:10 唤醒","thenAct":"夜间小米空调进入 18dB 静音防直吹睡眠曲线（凌晨微升 1℃ 防冻醒老人小孩）；早晨 07:10 米家智能窗帘 3 先开 25% 透入柔和晨光自然唤醒，07:25 全开。"},{"id":"A10","cat":"climate","title":"🌧️ 上海黄梅天「两卫自动烘毛巾 + 定时排湿防霉」","ifCond":"两卫温湿度计检测到相对湿度连续 30 分钟 ＞ 78%","thenAct":"自动开启米家电热毛巾架 50℃ 烘干 90 分钟 + 米家浴霸 Pro 换气扇排湿 30 分钟，毛巾永远蓬松干爽无异味。"},{"id":"A11","cat":"climate","title":"🛁 冬夜「一键备浴」提前暖透卫生间与浴巾","ifCond":"睡前喊“小爱同学，我要洗澡”或点击卫浴门外无线场景键","thenAct":"立即开启对应楼层米家浴霸 Pro 极速风暖 2800W 预热 + 电热毛巾架升温热敷浴巾，10 分钟后进去洗澡全身暖融融。"},{"id":"A12","cat":"safety","title":"🔥 厨房燃气泄漏「0.5 秒机械手物理断气 + 强排救命」","ifCond":"厨房米家天然气卫士检测到甲烷浓度超标报警（本地中枢直连，断外网照常生效！）","thenAct":"0.5 秒内驱动机械手物理拧死燃气总球阀 → 强制启动米家净烟机最大档抽排（严禁在此场景触发普通非防爆电灯开关！）→ 全屋声光警报 + 手机电话级强推送！"},{"id":"A13","cat":"safety","title":"💧 全屋 4 处水浸卫士「厨下/双层分水器漏水秒级定位」","ifCond":"厨下净水器旁 / 1F 地暖分水器底 / 2F 地暖分水器底 / 1F 洗衣盆柜底任一水浸卫士 2 沾水导通","thenAct":"立即在全屋音箱播报具体漏水位置（如“警报！二楼分水器底部检测到渗水”）+ 手机高优告警，守护全屋 62㎡ 圣象实木地板不被泡坏！"},{"id":"A14","cat":"safety","title":"🚨 火灾烟雾报警「全屋亮灯指路 + 门锁解除反锁」","ifCond":"厨房或二楼过道「米家烟感卫士 2」触发高浓度烟雾火警","thenAct":"全屋所有吸顶灯与楼梯地脚灯 100% 满亮照亮逃生通道 → 断掉全屋空调防烟气扩散 → 手机与本地高分贝蜂鸣器同步鸣响。"},{"id":"A15","cat":"safety","title":"🍳 烟灶自动联动 + 空气净化器 PM2.5 巡航","ifCond":"燃气灶点火开火 / 室内米家空气净化器检测到 PM2.5 ＞ 35 或甲醛偏高","thenAct":"点火瞬间米家净烟机自动开灯并启动高速拢烟，关火延时 3 分钟排净余烟自动关机；新房入住期净化器自动高速除醛净化。"},{"id":"A16","cat":"terrace","title":"🌬️ 顶楼 2F 露台「大风/暴雨自动收回电动伸缩雨棚」","ifCond":"室外天气预警风力 ≥ 5 级 / 伸缩棚自带风振传感器晃动触发 / 夜间 22:00 无人使用露台","thenAct":"自动将南北双套杜亚全盒式电动伸缩雨棚完全收回铝合金保护盒内，100% 杜绝顶楼阵风掀翻雨棚风险！"},{"id":"A17","cat":"terrace","title":"🐟 2F 北阳台「6 尾锦鲤 + 灵龟过滤水泵断电防翻塘监控」","ifCond":"北阳台 IP55 盒内的「米家智能插座 3」检测到鱼池循环水泵运行功率 ＜ 2W（停泵/跳闸/堵转）超过 10 分钟","thenAct":"立即向手机推送“⚠️ 二楼锦鲤池过滤泵已停机，请检查漏保或水泵！”预警，防止盛夏高温停泵缺氧死鱼。"},{"id":"A18","cat":"terrace","title":"🌅 2F 北露台「傍晚庭院暖光氛围自动亮起」","ifCond":"每日日落后 15 分钟（或二楼推拉门打开进入北露台喂龟赏鱼）","thenAct":"自动开启北露台防水壁灯/碳化木栅栏暖黄太阳能氛围灯带，22:30 自动关闭不扰邻、不吸引夏夜蚊虫。"}];
+const WCHK_KEY = 'warmwood_smart_chk_v1';
+let curSceneCat = 'all';
+let wSaved = {};
+let toastT = null;
+
+function showToast(msg) {
+  const el = document.getElementById('sToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+function renderWiring() {
+  try { wSaved = JSON.parse(localStorage.getItem(WCHK_KEY) || '{}'); } catch (_) {}
+  let total = 0, done = 0;
+  const html = ROOM_WIRING.map(r => {
+    const itemsHtml = r.items.map(it => {
+      total++;
+      const checked = !!wSaved[it.cid];
+      if (checked) done++;
+      return '<label class="w-item' + (checked ? ' done' : '') + '">' +
+        '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleWire(\'' + it.cid + '\', this.checked)">' +
+        '<div class="w-body"><b>' + it.dev + '</b><div class="w-wire">🔌 预埋要求：' + it.wire + '</div><div class="w-tip">💡 调试要点：' + it.tip + '</div></div></label>';
+    }).join('');
+    return '<div class="room-box"><h3><span>' + r.room + '</span><small style="color:#64748b">' + r.items.length + ' 处节点</small></h3>' + itemsHtml + '</div>';
+  }).join('');
+  document.getElementById('wireMount').innerHTML = html;
+  document.getElementById('kpiWireProg').textContent = done + ' / ' + total + ' 项已核对（' + Math.round(done / total * 100) + '%）';
+}
+
+function toggleWire(cid, val) {
+  if (val) wSaved[cid] = 1;
+  else delete wSaved[cid];
+  try { localStorage.setItem(WCHK_KEY, JSON.stringify(wSaved)); } catch (_) {}
+  renderWiring();
+}
+
+function renderScenes() {
+  const list = curSceneCat === 'all' ? SCENES : SCENES.filter(s => s.cat === curSceneCat);
+  document.getElementById('sceneMount').innerHTML = list.map(s =>
+    '<div class="sc-card">' +
+      '<h4>' + s.id + ' · ' + s.title + '</h4>' +
+      '<div class="if-box"><b>【如果 IF】</b>' + s.ifCond + '</div>' +
+      '<div class="then-box"><b>【就执行 THEN】</b>' + s.thenAct + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function filterScene(cat) {
+  curSceneCat = cat;
+  document.querySelectorAll('[data-sc]').forEach(b => b.classList.toggle('active', b.dataset.sc === cat));
+  renderScenes();
+}
+
+function syncMiCatalog() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('warmwood_slots_v4') || 'null'); } catch (_) {}
+  let sum = 0;
+  const chips = SLOTS_MI.map(s => {
+    const sv = saved && saved[s.id];
+    const qty = (sv && Number.isFinite(sv.qty)) ? sv.qty : s.qty;
+    const opts = (sv && sv.custom) ? [...s.opts, { n: sv.custom.name, p: sv.custom.price }] : s.opts;
+    const oi = (sv && Number.isFinite(sv.oi) && opts[sv.oi]) ? sv.oi : s.defIdx;
+    const sel = sv ? !!sv.sel : (opts[oi].p > 0);
+    const sub = sel ? Math.round(opts[oi].p * qty) : 0;
+    sum += sub;
+    return '<div class="sku-chip"><b>' + s.id + '（×' + qty + s.unit + '）：</b>' +
+      (sel ? (opts[oi].n.slice(0, 28) + ' · ¥' + sub.toLocaleString('zh-CN')) : '未选用') + '</div>';
+  }).join('');
+  document.getElementById('miSkuMount').innerHTML = chips;
+  document.getElementById('kpiMiSum').textContent = '¥' + (sum / 10000).toFixed(2) + ' 万（¥' + sum.toLocaleString('zh-CN') + '）';
+}
+
+function copyElectricianBrief() {
+  const txt = [
+    '【米家全屋智能 · 电工水电预埋6条死命令】',
+    '1. 全屋所有墙壁开关86暗盒一律穿入零线（做零火线底盒，深≥50mm），严禁单火线！',
+    '2. 1F客厅电视柜至1F入户弱电箱必须穿【2根 Cat6A 万兆屏蔽网线】（1根光猫桥接进小米BE6500Pro主路由WAN口，1根从LAN口回传弱电箱8口2.5G交换机供全屋与2F子路由）！',
+    '3. 客厅+四间卧室暗藏窗帘盒（宽200×深160欧松板打底）右端 H2450mm 各预留1个10A五孔插座供米家隐藏窗帘3。',
+    '4. 1F+2F两卫镜柜顶 H1850mm 预留五孔插座供米家毫米波人在传感器Pro；两卫浴霸Pro仅留顶面4mm²零火电源线（配无线控制面板免拉排线）。',
+    '5. 厨房燃气总球阀旁 H1600mm 留10A插座供天然气电动关阀机械手；零嵌冰箱插座(H500)与阳台洗烘塔插座(H1120)严禁装机器正后方，一律装相邻柜格内！',
+    '6. 2F北露台 H680mm 装IP55防雨插座盒（直连2F配电箱30mA高敏漏保），插米家智能功率插座监控锦鲤池循环水泵防停泵！'
+  ].join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('✅ 已复制电工零火与双网口预埋交底单，可直接发给水电师傅！'));
+  } else {
+    prompt('请复制电工预埋交底单：', txt);
+  }
+}
+
+renderWiring();
+renderScenes();
+syncMiCatalog();
+</script>
+</body>
+</html>

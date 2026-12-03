@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>暖木复式 · 全套 2D CAD 矢量施工图纸集（拆砌门窗 · 家具净距 · 强弱电 · 9路干式地暖 · 定制立面）</title>
+<style>
+  :root {
+    --green: #1b5e40;
+    --green-lt: #eaf6f0;
+    --teal: #0f4c5c;
+    --amber: #c2410c;
+    --ink: #14261d;
+    --sub: #4b6155;
+    --line: #cbd9cf;
+    --bg: #eff3ee;
+    --sheet-bg: #ffffff;
+    --cad-wall: #1e293b;
+    --cad-grid: #f1f5f9;
+  }
+  body.blueprint-dark {
+    --sheet-bg: #0b192c;
+    --cad-wall: #e2e8f0;
+    --cad-grid: #132a46;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0 auto; max-width: 1280px; padding: 12px 14px 90px;
+    background: var(--bg); color: var(--ink);
+    font: 13.5px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  a { color: var(--green); text-decoration: none; font-weight: 700; }
+  button { font: inherit; cursor: pointer; }
+
+  .top-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+  }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 99px;
+    background: #fff; border: 1px solid #c3d5c8; color: var(--green); font-weight: 700; font-size: 12px;
+  }
+  .nav-btn.active-page { background: #0f4c5c; color: #fff; border-color: #0f4c5c; }
+  .nav-btn.pri { background: var(--green); color: #fff; border-color: var(--green); }
+  .nav-btn.amber { background: #d97706; color: #fff; border-color: #b45309; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f2942 0%, #164e63 58%, #1b5e40 100%);
+    color: #f0fdfa; border-radius: 18px; padding: 16px 20px; margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(15, 41, 66, 0.18);
+  }
+  .hero h1 { margin: 0 0 5px; font-size: 20px; color: #fff; }
+  .hero p { margin: 0 0 10px; font-size: 12.8px; color: #bae6fd; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+  .h-badge {
+    padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(186,230,253,0.3); color: #e0f2fe;
+  }
+
+  .ctrl-bar {
+    position: sticky; top: 6px; z-index: 30;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    border: 1px solid #bfd2c5; border-radius: 14px; padding: 9px 12px; margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(15, 35, 25, 0.08);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-lbl { font-size: 12px; font-weight: 800; color: #334e40; }
+  .pill {
+    padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: #f5f9f6;
+    color: #1f3b2d; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .pill.enc.active { background: #d97706; color: #fff; border-color: #b45309; }
+  .pill.dark-btn.active { background: #0f2942; color: #7dd3fc; border-color: #0284c7; }
+
+  .dw-sheet {
+    background: var(--sheet-bg); border: 2px solid #334155; border-radius: 12px;
+    padding: 14px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    transition: background 0.2s, color 0.2s;
+  }
+  body.blueprint-dark .dw-sheet { border-color: #38bdf8; color: #e2e8f0; }
+  .sheet-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #475569;
+  }
+  body.blueprint-dark .sheet-hdr { border-bottom-color: #1e4976; }
+  .sheet-hdr h2 { margin: 0; font-size: 16.5px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+  body.blueprint-dark .sheet-hdr h2 { color: #f0f9ff; }
+  .dw-code {
+    background: #0f172a; color: #fde047; padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800;
+  }
+  body.blueprint-dark .dw-code { background: #0284c7; color: #fff; }
+  .sheet-meta { font-size: 11.8px; color: #475569; font-weight: 700; }
+  body.blueprint-dark .sheet-meta { color: #93c5fd; }
+
+  .svg-scroll {
+    overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: var(--sheet-bg);
+  }
+  body.blueprint-dark .svg-scroll { border-color: #1e3a5f; }
+  .svg-inner { min-width: 880px; transform-origin: top left; }
+  svg.cad-svg { display: block; width: 100%; height: auto; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+  .legend-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 10px; margin-top: 9px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 12px; color: #334155;
+  }
+  body.blueprint-dark .legend-bar { background: #10243e; border-color: #1e4976; color: #cbd5e1; }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .lg-sw { display: inline-block; width: 16px; height: 9px; border-radius: 2px; }
+
+  .title-block {
+    margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px;
+    border: 1.5px solid #475569; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; background: #f8fafc; color: #1e293b;
+  }
+  body.blueprint-dark .title-block { background: #0d2138; border-color: #38bdf8; color: #e0f2fe; }
+
+  .elev-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 12px;
+  }
+  .elev-card {
+    border: 1.5px solid #94a3b8; border-radius: 10px; padding: 10px; background: var(--sheet-bg);
+  }
+  body.blueprint-dark .elev-card { border-color: #2563eb; }
+  .elev-card h3 { margin: 0 0 6px; font-size: 14px; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
+  body.blueprint-dark .elev-card h3 { color: #e0f2fe; }
+  .elev-note { margin: 6px 0 0; font-size: 11.8px; color: #475569; line-height: 1.5; }
+  body.blueprint-dark .elev-note { color: #93c5fd; }
+
+  @media (max-width: 680px) {
+    body { padding: 8px 8px 72px; }
+    .hero h1 { font-size: 17.5px; }
+    .dw-sheet { padding: 10px; }
+  }
+
+  @media print {
+    @page { size: A3 landscape; margin: 8mm; }
+    body, body.blueprint-dark {
+      max-width: none; padding: 0; background: #fff !important; color: #000 !important;
+      --sheet-bg: #ffffff; --cad-wall: #0f172a; --cad-grid: #f8fafc;
+    }
+    .top-bar, .hero, .ctrl-bar, .no-print { display: none !important; }
+    .dw-sheet {
+      box-shadow: none; border: 1.5px solid #000; page-break-after: always; break-after: page;
+      margin-bottom: 0; padding: 8px;
+    }
+    .dw-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+    .svg-scroll { overflow: visible; border: 0; }
+    .svg-inner { min-width: 0; width: 100% !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="nav-pills">
+    <a id="back3d" class="nav-btn" href="index.html">🏠 3D 看房台</a>
+    <a class="nav-btn" href="catalog.html">🛒 102大类选品</a>
+    <a class="nav-btn" href="construction.html">🛠️ 8阶段施工验收</a>
+    <a class="nav-btn active-page" href="drawings.html">📐 2D 施工图纸集</a>
+    <a class="nav-btn" href="boq.html">🧾 工长防增项比价</a>
+    <a class="nav-btn" href="smart.html">⚡ 米家智能方案</a>
+  </div>
+  <div class="nav-pills">
+    <button type="button" class="nav-btn pri" onclick="window.print()">🖨️ A3/A4 横版打印全套施工蓝图</button>
+  </div>
+</div>
+
+<header class="hero">
+  <h1>📐 暖木复式 · 全套 2D CAD 级矢量施工平面与立面图纸集（共 5 大图幅）</h1>
+  <p>100% 基于激光实测毫米坐标（X: -3790～+3730mm，Y: -1655～+11630mm）矢量绘制，与 3D 模型、9 路超薄干式地暖及 102 类小米优先选品方案完全同源。支持工地放大看细节或直接导出 PDF 贴墙交底。</p>
+  <div class="hero-badges">
+    <span class="h-badge">DW-01 拆砌墙红蓝定位 & 13洞口分级图</span>
+    <span class="h-badge">DW-02 家具家电尺寸与通道净距图</span>
+    <span class="h-badge">DW-03 32路强弱电与零火开关插座标高图</span>
+    <span class="h-badge">DW-04 水走天给排水 & 9路双螺旋地暖盘管图</span>
+    <span class="h-badge">DW-05 全屋 6 大定制柜内部毫米立面图</span>
+  </div>
+</header>
+
+<div class="ctrl-bar">
+  <div class="ctrl-row">
+    <span class="ctrl-lbl">🏠 阳台方案同步：</span>
+    <button type="button" class="pill active" id="dm_open" onclick="setDwMode('open')">🌿 不封南阳台 · 双伸缩棚版（无衣帽间）</button>
+    <button type="button" class="pill enc" id="dm_enc" onclick="setDwMode('enc')">🏠 封南阳台 · 阳光房+4.2㎡衣帽间版</button>
+    <span class="ctrl-lbl" style="margin-left:8px">🎨 图纸底色：</span>
+    <button type="button" class="pill active" id="th_light" onclick="setTheme(false)">📄 白底工程图（打印省墨）</button>
+    <button type="button" class="pill dark-btn" id="th_dark" onclick="setTheme(true)">🟦 深蓝 CAD 审图模式</button>
+    <span class="ctrl-lbl" style="margin-left:8px">🔍 缩放：</span>
+    <button type="button" class="pill active" data-zm="1" onclick="setZoom(1)">100%</button>
+    <button type="button" class="pill" data-zm="1.35" onclick="setZoom(1.35)">135%</button>
+    <button type="button" class="pill" data-zm="1.7" onclick="setZoom(1.7)">170%</button>
+  </div>
+  <div class="ctrl-row">
+    <span class="ctrl-lbl">📑 图幅筛选：</span>
+    <button type="button" class="pill active" data-sh="all" onclick="filterSheet('all')">全部 5 张施工图</button>
+    <button type="button" class="pill" data-sh="dw1" onclick="filterSheet('dw1')">DW-01 拆砌墙与门窗</button>
+    <button type="button" class="pill" data-sh="dw2" onclick="filterSheet('dw2')">DW-02 家具与净距</button>
+    <button type="button" class="pill" data-sh="dw3" onclick="filterSheet('dw3')">DW-03 强弱电插座标高</button>
+    <button type="button" class="pill" data-sh="dw4" onclick="filterSheet('dw4')">DW-04 给排水与9路地暖</button>
+    <button type="button" class="pill" data-sh="dw5" onclick="filterSheet('dw5')">DW-05 定制柜立面分格</button>
+  </div>
+</div>
+
+<div id="sheetsMount"></div>
+
+<script>
+if (location.search.includes('from=mobile') || (window.innerWidth <= 760 && window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) {
+  const b = document.getElementById('back3d');
+  if (b) { b.href = 'mobile.html'; b.textContent = '📱 手机3D看房'; }
+}
+
+let dwMode = 'open'; // 'open' | 'enc'
+let darkTheme = false;
+let curZoom = 1;
+let curSheet = 'all';
+
+// Coordinate transform helper:
+// Real house coords: X in [-3900..+3900] (width 7800mm), Y in [-1800..+11750] (depth 13550mm, North UP = larger Y -> smaller SVG y)
+// Each floor box in SVG: width 540px, height 840px; scale = 0.056 px/mm (1000mm = 56px)
+const SC = 0.056;
+function fx1(mmX) { return +(258 + mmX * SC).toFixed(1); } // 1F origin X (left panel: 20..500)
+function fx2(mmX) { return +(808 + mmX * SC).toFixed(1); } // 2F origin X (right panel: 570..1050)
+function fy(mmY)  { return +(725 - mmY * SC).toFixed(1); } // Y=+11630 -> y=73.7; Y=-1655 -> y=817.7
+
+function rect1(x1, y1, x2, y2, attrs) {
+  const lx = Math.min(fx1(x1), fx1(x2)), rx = Math.max(fx1(x1), fx1(x2));
+  const ty = Math.min(fy(y1), fy(y2)), by = Math.max(fy(y1), fy(y2));
+  return '<rect x="' + lx + '" y="' + ty + '" width="' + (rx - lx).toFixed(1) + '" height="' + (by - ty).toFixed(1) + '" ' + attrs + '/>';
+}
+function rect2(x1, y1, x2, y2, attrs) {
+  const lx = Math.min(fx2(x1), fx2(x2)), rx = Math.max(fx2(x1), fx2(x2));
+  const ty = Math.min(fy(y1), fy(y2)), by = Math.max(fy(y1), fy(y2));
+  return '<rect x="' + lx + '" y="' + ty + '" width="' + (rx - lx).toFixed(1) + '" height="' + (by - ty).toFixed(1) + '" ' + attrs + '/>';
+}
+function line1(x1, y1, x2, y2, attrs) {
+  return '<line x1="' + fx1(x1) + '" y1="' + fy(y1) + '" x2="' + fx1(x2) + '" y2="' + fy(y2) + '" ' + attrs + '/>';
+}
+function line2(x1, y1, x2, y2, attrs) {
+  return '<line x1="' + fx2(x1) + '" y1="' + fy(y1) + '" x2="' + fx2(x2) + '" y2="' + fy(y2) + '" ' + attrs + '/>';
+}
+function poly(fxFn, pts, attrs) {
+  const d = pts.map((p, i) => (i === 0 ? 'M' : 'L') + fxFn(p[0]) + ',' + fy(p[1])).join(' ');
+  return '<path d="' + d + '" fill="none" ' + attrs + '/>';
+}
+
+// Double-spiral counterflow coil generator in SVG (exact match to 3D addDoubleSpiralLoop!)
+function spiralSvg(fxFn, x1, y1, x2, y2, pitchMm, supColor, retColor) {
+  const step = Math.max(pitchMm * 2.1, 270); // clean visual spacing at 1:100 CAD scale while showing true double-spiral topology
+  let lx = x1, rx = x2, by = y1, ty = y2;
+  const sup = [], ret = [];
+  let iter = 0;
+  while (rx - lx > step * 1.1 && ty - by > step * 1.1 && iter < 8) {
+    sup.push([lx, by], [rx, by], [rx, ty], [lx + step * 0.5, ty]);
+    ret.push([lx + step * 0.45, by + step * 0.45], [rx - step * 0.45, by + step * 0.45], [rx - step * 0.45, ty - step * 0.45], [lx + step * 0.9, ty - step * 0.45]);
+    lx += step; rx -= step; by += step; ty -= step;
+    iter++;
+  }
+  return poly(fxFn, sup, 'stroke="' + supColor + '" stroke-width="1.55" stroke-linejoin="round"') +
+         poly(fxFn, ret, 'stroke="' + retColor + '" stroke-width="1.35" stroke-dasharray="4 2" stroke-linejoin="round"');
+}
+
+// Dimension line helper
+function dimH(fxFn, x1, x2, yMm, offPx, txt, col) {
+  const xa = fxFn(x1), xb = fxFn(x2), y = fy(yMm) + offPx;
+  const c = col || (darkTheme ? '#94a3b8' : '#475569');
+  return '<g stroke="' + c + '" stroke-width="0.9">' +
+    '<line x1="' + xa + '" y1="' + (y - 4) + '" x2="' + xa + '" y2="' + (y + 4) + '"/>' +
+    '<line x1="' + xb + '" y1="' + (y - 4) + '" x2="' + xb + '" y2="' + (y + 4) + '"/>' +
+    '<line x1="' + xa + '" y1="' + y + '" x2="' + xb + '" y2="' + y + '"/>' +
+    '</g><text x="' + ((xa + xb) / 2).toFixed(1) + '" y="' + (y - 3) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + c + '">' + txt + '</text>';
+}
+function dimV(fxFn, xMm, y1, y2, offPx, txt, col) {
+  const x = fxFn(xMm) + offPx, ya = fy(y1), yb = fy(y2);
+  const c = col || (darkTheme ? '#94a3b8' : '#475569');
+  const cy = ((ya + yb) / 2).toFixed(1);
+  return '<g stroke="' + c + '" stroke-width="0.9">' +
+    '<line x1="' + (x - 4) + '" y1="' + ya + '" x2="' + (x + 4) + '" y2="' + ya + '"/>' +
+    '<line x1="' + (x - 4) + '" y1="' + yb + '" x2="' + (x + 4) + '" y2="' + yb + '"/>' +
+    '<line x1="' + x + '" y1="' + ya + '" x2="' + x + '" y2="' + yb + '"/>' +
+    '</g><text x="' + (x + (offPx > 0 ? 11 : -7)) + '" y="' + cy + '" text-anchor="middle" transform="rotate(-90 ' + (x + (offPx > 0 ? 11 : -7)) + ' ' + cy + ')" font-size="9.5" font-weight="700" fill="' + c + '">' + txt + '</text>';
+}
+
+function calloutTag(x, y, code, bg, fg) {
+  const w = [...code].reduce((acc, ch) => acc + (ch.charCodeAt(0) > 255 ? 9.6 : 5.8), 0) + 12;
+  return '<g transform="translate(' + x + ',' + y + ')">' +
+    '<rect x="' + (-w / 2).toFixed(1) + '" y="-8.5" width="' + w.toFixed(1) + '" height="16" rx="4" fill="' + bg + '" stroke="#fff" stroke-width="0.9"/>' +
+    '<text x="0" y="3" text-anchor="middle" font-size="9.2" font-weight="800" fill="' + fg + '">' + code + '</text></g>';
+}
+
+// Base architectural shell for 1F (left) & 2F (right)
+function renderBaseFloorShell(opts = {}) {
+  const enc = dwMode === 'enc';
+  const wallCol = darkTheme ? '#e2e8f0' : '#1e293b';
+  const slabWood = darkTheme ? 'rgba(180,130,70,0.14)' : '#fcf8f2';
+  const slabTile = darkTheme ? 'rgba(56,189,248,0.10)' : '#f1f5f9';
+  const slabBath = darkTheme ? 'rgba(14,165,233,0.18)' : '#e0f2fe';
+  const slabTer  = darkTheme ? 'rgba(34,197,94,0.12)' : '#ecfdf5';
+  const txtMain  = darkTheme ? '#f1f5f9' : '#0f172a';
+  const txtSub   = darkTheme ? '#93c5fd' : '#475569';
+  const gridStroke = darkTheme ? '#162d4c' : '#f1f5f9';
+
+  let g = '';
+  // Subtle 1m CAD grid
+  for (let xm = -3000; xm <= 3000; xm += 1000) {
+    g += '<line x1="' + fx1(xm) + '" y1="42" x2="' + fx1(xm) + '" y2="835" stroke="' + gridStroke + '" stroke-width="0.8"/>';
+    g += '<line x1="' + fx2(xm) + '" y1="42" x2="' + fx2(xm) + '" y2="835" stroke="' + gridStroke + '" stroke-width="0.8"/>';
+  }
+  for (let ym = -1000; ym <= 11000; ym += 1000) {
+    g += '<line x1="25" y1="' + fy(ym) + '" x2="515" y2="' + fy(ym) + '" stroke="' + gridStroke + '" stroke-width="0.8"/>';
+    g += '<line x1="575" y1="' + fy(ym) + '" x2="1065" y2="' + fy(ym) + '" stroke="' + gridStroke + '" stroke-width="0.8"/>';
+  }
+
+  // Floor headers + Compass + Scale bar
+  g += '<text x="265" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="' + txtMain + '">1F（11楼下层 · 扩厨干湿分离融合版）平面图</text>';
+  g += '<text x="815" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="' + txtMain + '">2F（12楼上层 · ' + (enc ? '🏠封南阳台阳光房+衣帽间版' : '🌿不封南阳台双伸缩棚版') + '）平面图</text>';
+  g += '<line x1="545" y1="15" x2="545" y2="855" stroke="' + (darkTheme ? '#334155' : '#cbd5e1') + '" stroke-dasharray="5 4" stroke-width="1.2"/>';
+
+  // North arrow + 3m scale bar
+  g += '<g transform="translate(1055, 58)">' +
+       '<circle cx="0" cy="0" r="15" fill="none" stroke="' + txtMain + '" stroke-width="1.2"/>' +
+       '<polygon points="0,-13 -5,5 0,1 5,5" fill="#ef4444"/>' +
+       '<text x="0" y="-18" text-anchor="middle" font-size="10" font-weight="900" fill="#ef4444">N 北</text></g>';
+  g += '<g transform="translate(32, 852)">' +
+       '<rect x="0" y="0" width="' + (1000 * SC).toFixed(1) + '" height="5" fill="' + txtMain + '"/>' +
+       '<rect x="' + (1000 * SC).toFixed(1) + '" y="0" width="' + (1000 * SC).toFixed(1) + '" height="5" fill="none" stroke="' + txtMain + '"/>' +
+       '<rect x="' + (2000 * SC).toFixed(1) + '" y="0" width="' + (1000 * SC).toFixed(1) + '" height="5" fill="' + txtMain + '"/>' +
+       '<text x="0" y="-4" font-size="9.5" font-weight="700" fill="' + txtSub + '">比例尺 0</text>' +
+       '<text x="' + (1000 * SC).toFixed(1) + '" y="-4" text-anchor="middle" font-size="9.5" fill="' + txtSub + '">1m</text>' +
+       '<text x="' + (2000 * SC).toFixed(1) + '" y="-4" text-anchor="middle" font-size="9.5" fill="' + txtSub + '">2m</text>' +
+       '<text x="' + (3000 * SC).toFixed(1) + '" y="-4" text-anchor="middle" font-size="9.5" fill="' + txtSub + '">3m (单位:mm)</text></g>';
+
+  // -------- 1F Room Slabs --------
+  g += rect1(-3670, -1655, 0, -120, 'fill="' + slabTile + '"');
+  g += rect1(-3670, -120, 0, 4180, 'fill="' + slabTile + '"');
+  g += rect1(-2370, 4180, 0, 8000, 'fill="' + slabTile + '"');
+  g += rect1(-2370, 8000, 0, 11000, 'fill="' + slabBath + '"');
+  g += rect1(120, -120, 3610, 3955, 'fill="' + slabWood + '"');
+  g += rect1(1180, -720, 2680, -120, 'fill="' + slabWood + '"'); // 1F S Bay
+  g += rect1(0, 3955, 3730, 5715, 'fill="' + slabTile + '"');
+  g += rect1(150, 5715, 2720, 7700, 'fill="' + slabBath + '"');
+  g += rect1(150, 7700, 2720, 11000, 'fill="' + slabWood + '"');
+  g += rect1(660, 11000, 1760, 11630, 'fill="' + slabWood + '"'); // 1F N Bay
+
+  // -------- 2F Room Slabs --------
+  g += rect2(-3670, -1655, 0, 870, 'fill="' + (enc ? slabWood : slabTer) + '"');
+  g += rect2(-3670, 870, 0, 4240, 'fill="' + slabWood + '"');
+  g += rect2(120, -120, 3610, 3955, 'fill="' + slabWood + '"');
+  g += rect2(1180, -720, 2680, -120, 'fill="' + slabWood + '"'); // 2F SE Bay
+  g += rect2(0, 3955, 3730, 5710, 'fill="' + slabWood + '"');
+  g += rect2(-2490, 4240, 850, 7700, 'fill="' + slabWood + '"');
+  g += rect2(-3270, 6670, -2490, 7700, 'fill="' + slabWood + '"');
+  g += rect2(850, 5710, 2720, 7700, 'fill="' + slabBath + '"');
+  g += rect2(-2450, 7700, 2680, 11060, 'fill="' + slabTer + '"');
+
+  // -------- 16-Step U-Turn Concrete Staircase (1F & 2F: X=1008..3610, Y=4040..5580) --------
+  const stStroke = darkTheme ? '#64748b' : '#94a3b8';
+  for (const fxFn of [fx1, fx2]) {
+    const sx1 = fxFn(1008), sx2 = fxFn(3150), sx3 = fxFn(3610), syTop = fy(5580), syMid = fy(4810), syBot = fy(4040);
+    g += '<rect x="' + sx1 + '" y="' + syTop + '" width="' + (sx3 - sx1).toFixed(1) + '" height="' + (syBot - syTop).toFixed(1) + '" fill="' + (darkTheme ? 'rgba(148,163,184,0.12)' : '#f8fafc') + '" stroke="' + stStroke + '" stroke-width="1"/>';
+    g += '<line x1="' + sx1 + '" y1="' + syMid + '" x2="' + sx2 + '" y2="' + syMid + '" stroke="' + stStroke + '" stroke-width="1"/>';
+    for (let k = 0; k <= 7; k++) {
+      const tx = fxFn(1008 + k * 295);
+      g += '<line x1="' + tx + '" y1="' + syTop + '" x2="' + tx + '" y2="' + syMid + '" stroke="' + stStroke + '" stroke-width="0.8"/>';
+      g += '<line x1="' + tx + '" y1="' + syMid + '" x2="' + tx + '" y2="' + syBot + '" stroke="' + stStroke + '" stroke-width="0.8"/>';
+    }
+  }
+
+  // -------- 1F Structural Walls --------
+  const wAttr = 'stroke="' + wallCol + '" stroke-width="4.5" stroke-linecap="square"';
+  const pAttr = 'stroke="' + wallCol + '" stroke-width="2.6" stroke-linecap="square"';
+  const winSys = 'stroke="#0284c7" stroke-width="4.2"';
+  const winEco = 'stroke="#65a30d" stroke-width="4.2"';
+  const doorSld = 'stroke="#0d9488" stroke-width="3.2" stroke-dasharray="7 3"';
+
+  // 1F Exterior Perimeter
+  g += line1(-3790, -1655, -3790, 4300, wAttr);
+  g += line1(-3790, 4300, -2490, 4300, wAttr);
+  g += line1(-2490, 4300, -2490, 4580, wAttr); // S of 1F Entry
+  g += line1(-2490, 5630, -2490, 11100, wAttr); // N of 1F Entry
+  g += line1(-2490, 11100, -1320, 11100, wAttr);
+  g += line1(-530, 11100, 660, 11100, wAttr);
+  g += line1(1760, 11100, 2720, 11100, wAttr);
+  g += line1(2720, 11100, 2720, 6560, wAttr);
+  g += line1(2720, 5940, 2720, 5700, wAttr);
+  g += line1(2720, 5700, 3730, 5700, wAttr);
+  g += line1(3730, 5700, 3730, 5260, wAttr);
+  g += line1(3730, 4360, 3730, -120, wAttr);
+  g += line1(3730, -120, 2680, -120, wAttr);
+  g += line1(1180, -120, 120, -120, wAttr);
+  g += line1(120, -1655, 120, 3955, wAttr); // Central Spine
+  // 1F Interior Partitions (Plan U / 3 Fusion)
+  g += line1(1240, 3955, 3610, 3955, pAttr);
+  g += line1(75, 5840, 75, 10980, opts.highlightDemo ? 'stroke="#2563eb" stroke-width="3.2"' : pAttr);
+  g += line1(150, 7700, 480, 7700, pAttr);
+  g += line1(1280, 7700, 2600, 7700, pAttr);
+  g += line1(1360, 5715, 2600, 5715, pAttr);
+  g += line1(1360, 6650, 1360, 7700, opts.highlightDemo ? 'stroke="#2563eb" stroke-width="3.2"' : pAttr);
+
+  // 1F Windows & Doors
+  g += line1(-3670, -1655, 0, -1655, winEco); // W04 1F S Balc
+  g += line1(-3670, -120, 0, -120, doorSld);  // D02 1F Balc Sliding
+  g += line1(-2370, 8000, 0, 8000, doorSld);  // D04 Kitchen 3-link
+  g += line1(-1320, 11100, -530, 11100, winEco); // W05 Kitchen Win
+  g += poly(fx1, [[660, 11100], [660, 11630], [1760, 11630], [1760, 11100]], winSys); // W02 N Bay
+  g += poly(fx1, [[1180, -120], [1180, -720], [2680, -720], [2680, -120]], winSys);   // W01 S Bay
+  g += line1(2720, 5940, 2720, 6560, winEco); // W06 1F Bath Win
+  g += line1(3730, 4360, 3730, 5260, winEco); // W08 1F Stair Win
+  g += line1(-2490, 4580, -2490, 5630, 'stroke="#dc2626" stroke-width="3.5"'); // 1F Entry Door
+
+  // -------- 2F Structural Walls --------
+  g += line2(-3790, -1655, -3790, 4365, wAttr);
+  g += line2(-3790, 4365, -2490, 4365, wAttr);
+  g += line2(-2490, 4365, -2490, 6670, wAttr);
+  g += line2(-3270, 6670, -2490, 6670, wAttr);
+  g += line2(-3270, 6670, -3270, 7700, wAttr);
+  g += line2(-3270, 7700, -1050, 7700, wAttr);
+  g += line2(120, -1655, 120, 3955, wAttr);
+  g += line2(120, -120, 1180, -120, wAttr);
+  g += line2(2680, -120, 3730, -120, wAttr);
+  g += line2(3730, -120, 3730, 4360, wAttr);
+  g += line2(3730, 5260, 3730, 5700, wAttr);
+  g += line2(2720, 5700, 3730, 5700, wAttr);
+  g += line2(1240, 3955, 3610, 3955, pAttr);
+  g += line2(1655, 5710, 2600, 5710, pAttr);
+  g += line2(2720, 5700, 2720, 5940, wAttr);
+  g += line2(2720, 6560, 2720, 7700, wAttr);
+  g += line2(850, 7700, 2720, 7700, wAttr);
+  g += line2(850, enc ? 5400 : 5710, 850, 7700, pAttr);
+  // 2F North Terrace Parapet + Carbonized Wood Fence (10.2m)
+  g += poly(fx2, [[-2450, 7820], [-2450, 8250]], pAttr);
+  g += line2(-2450, 8250, -2450, 9200, 'stroke="#dc2626" stroke-width="3.5"'); // 2F Entry Door
+  g += poly(fx2, [[-2450, 9200], [-2450, 11060], [2680, 11060], [2680, 7820]], 'stroke="#92400e" stroke-width="3.2" stroke-dasharray="9 3"');
+
+  // 2F Mode-Specific South Terrace & Master Bedroom Walls
+  if (enc) {
+    g += line2(-3670, -1655, 0, -1655, winSys); // W13 Sunroom Window
+    g += line2(-3670, 2150, -2830, 2150, opts.highlightDemo ? 'stroke="#2563eb" stroke-width="3.2"' : pAttr);
+    g += line2(-2070, 2150, -1450, 2150, opts.highlightDemo ? 'stroke="#2563eb" stroke-width="3.2"' : pAttr);
+    g += line2(-1450, 2150, -1450, 4180, opts.highlightDemo ? 'stroke="#2563eb" stroke-width="3.2"' : pAttr);
+    g += line2(-1390, 3955, -1120, 3955, pAttr);
+    g += line2(-220, 3955, 0, 3955, pAttr);
+  } else {
+    g += line2(-3670, -1655, 0, -1655, 'stroke="#64748b" stroke-width="3" stroke-dasharray="6 3"'); // South parapet
+    g += line2(-3670, 870, 0, 870, doorSld); // D01 2F South Sliding Door
+    g += line2(-2490, 4240, -1120, 4240, pAttr);
+    g += line2(-220, 4240, 0, 4240, pAttr);
+  }
+  // 2F Other Windows & Doors
+  g += line2(-1050, 7700, 100, 7700, doorSld); // D03 2F N Terrace Sliding
+  g += poly(fx2, [[1180, -120], [1180, -720], [2680, -720], [2680, -120]], winSys); // W03 2F SE Bay
+  g += line2(2720, 5940, 2720, 6560, winEco);  // W07 2F Bath Win
+  g += line2(3730, 4360, 3730, 5260, winEco);  // W09 2F Stair Win
+
+  // Subtle Room Watermarks
+  const lbl = (fxFn, xm, ym, t1, t2) =>
+    '<text x="' + fxFn(xm) + '" y="' + fy(ym) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + txtMain + '" opacity="0.82">' + t1 + '</text>' +
+    (t2 ? '<text x="' + fxFn(xm) + '" y="' + (fy(ym) + 12) + '" text-anchor="middle" font-size="9" fill="' + txtSub + '" opacity="0.85">' + t2 + '</text>' : '');
+
+  if (!opts.hideRoomLabels) {
+    g += lbl(fx1, -1835, -920, '1F南阳台', '3670×1415 (5.2㎡)');
+    g += lbl(fx1, -1850, 2100, '1F客厅', '3670×4180 (15.3㎡)');
+    g += lbl(fx1, -1185, 6100, '餐厅·玄关', '2370×3820 (9.1㎡)');
+    g += lbl(fx1, -1185, 9550, '1F扩建厨房', '2370×2930 (6.94㎡)');
+    g += lbl(fx1, 1925, 1900, '1F父母主卧', '3370×3890 (13.1㎡)');
+    g += lbl(fx1, 2250, 4810, '16级现浇梯', '零高差+39.5mm');
+    g += lbl(fx1, 740, 6680, '干区盆', '');
+    g += lbl(fx1, 2020, 6680, '1F明卫湿区', '同轴Ø110');
+    g += lbl(fx1, 1420, 9350, '1F北工作间', '2450×3160 (7.7㎡)');
+
+    g += lbl(fx2, -1835, -420, enc ? '2F南阳光房并入主卧' : '2F南敞开露台', enc ? '3670×2405 (夹胶Low-E顶)' : '3670×2405 (电动伸缩棚)');
+    g += lbl(fx2, enc ? -1835 : -1835, enc ? 900 : 2500, '2F夫妻主卧', enc ? '20.5㎡大套房' : '3670×3370 (无衣帽间)');
+    if (enc) g += lbl(fx2, -2560, 3150, '步入衣帽间', '4.2㎡双排茶玻');
+    g += lbl(fx2, 1925, 1900, '2F东南女儿房', '3370×3890 (13.1㎡)');
+    g += lbl(fx2, -820, 5980, '2F起居厅/门厅', '约11.2㎡');
+    g += lbl(fx2, 1800, 6700, '2F明卫', '900淋浴+马桶');
+    g += lbl(fx2, 120, 9550, '2F北生态露台 (15.7㎡)', '碳化木栏+1龟+6锦鲤+南瓜');
+  }
+
+  // Outer Dimension Chains
+  g += dimH(fx1, -3670, 0, -1655, 22, '3670 (西跨客阳净宽)');
+  g += dimH(fx1, 240, 3610, -720, 22, '3370 (东跨主卧净宽)');
+  g += dimV(fx1, -3790, -1655, 4300, -16, '5955 (南阳台+客厅)');
+  g += dimV(fx1, -2490, 4300, 11100, -16, '6800 (餐玄3820+扩厨2930)');
+  g += dimV(fx1, 3730, -120, 3955, 16, '3890 (东南卧进深)');
+  g += dimV(fx1, 2720, 5700, 11100, 16, '5400 (1F卫1740+北房3160)');
+
+  g += dimH(fx2, -3670, 0, -1655, 22, '3670 (2F西南跨)');
+  g += dimH(fx2, -2450, 2680, 11060, -14, '5130 (2F北露台总宽 · 10.2m护栏)');
+  g += dimV(fx2, -3790, -1655, 4365, -16, enc ? '5835 (打通主卧大套房总深)' : '2405露台 + 3370主卧');
+
+  return g;
+}
+
+// ===========================================================================
+// SHEET 1: DW-01 Demolition, New Partitions & 13 Window/Door Schedule
+// ===========================================================================
+function buildSheetDW01() {
+  const enc = dwMode === 'enc';
+  let g = renderBaseFloorShell({ highlightDemo: true });
+
+  // Red Dashed = Demolition
+  g += line1(-2370, 8940, 0, 8940, 'stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4"');
+  g += calloutTag(fx1(-1185), fy(8940), '拆原厨房南墙南移940mm', '#fee2e2', '#991b1b');
+  g += line1(75, 7850, 75, 8750, 'stroke="#2563eb" stroke-width="4.5"');
+  g += calloutTag(fx1(75) + 46, fy(8300), '封原北房西门砌150墙', '#dbeafe', '#1e40af');
+  g += calloutTag(fx1(880), fy(7700) - 12, '新开800北房门+植筋过梁', '#dbeafe', '#1e40af');
+  g += calloutTag(fx1(1360) - 18, fy(7150), '新砌L墙干湿分离+止水坎', '#dbeafe', '#1e40af');
+
+  if (enc) {
+    g += line2(-3670, 870, 0, 870, 'stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4"');
+    g += calloutTag(fx2(-1835), fy(870), '拆2F原推拉门并入套房', '#fee2e2', '#991b1b');
+    g += calloutTag(fx2(-2450), fy(2150) - 11, '新建120轻钢隔音墙围4.2㎡衣帽间', '#dbeafe', '#1e40af');
+  }
+
+  // 13 Window & Door Callout Badges
+  g += calloutTag(fx1(1930), fy(-720) + 11, 'W01 系统飘窗', '#0f4c5c', '#fff');
+  g += calloutTag(fx1(1210), fy(11630) - 11, 'W02 系统飘窗', '#0f4c5c', '#fff');
+  g += calloutTag(fx1(-1835), fy(-1655) + 11, 'W04 凤铝75(避洗烘)', '#365314', '#ecfccb');
+  g += calloutTag(fx1(-925), fy(11100) - 11, 'W05 凤铝75(下固380)', '#365314', '#ecfccb');
+  g += calloutTag(fx1(2720) + 38, fy(6250), 'W06 磨砂75', '#365314', '#ecfccb');
+  g += calloutTag(fx1(3730) + 38, fy(4810), 'W08 高窗75', '#365314', '#ecfccb');
+  g += calloutTag(fx1(-1835), fy(-120) - 10, 'D02 埃森100三轨门', '#0d9488', '#fff');
+  g += calloutTag(fx1(-1185), fy(8000) + 12, 'D04 极窄三联动无地轨', '#0d9488', '#fff');
+  g += calloutTag(fx1(1360) + 36, fy(6250), 'D05 系统卫门', '#0d9488', '#fff');
+  g += calloutTag(fx1(-2490) - 38, fy(5105), '1F甲级门+小米锁', '#991b1b', '#fff');
+
+  g += calloutTag(fx2(1930), fy(-720) + 11, 'W03 系统飘窗', '#0f4c5c', '#fff');
+  g += calloutTag(fx2(2720) + 38, fy(6250), 'W07 磨砂75', '#365314', '#ecfccb');
+  g += calloutTag(fx2(3730) + 38, fy(4810), 'W09 护栏窗75', '#365314', '#ecfccb');
+  g += calloutTag(fx2(-475), fy(7700) - 11, 'D03 北露台高低轨系统门', '#0d9488', '#fff');
+  g += calloutTag(fx2(1300), fy(5710) + 12, 'D06 系统卫门', '#0d9488', '#fff');
+  g += calloutTag(fx2(-2450) - 42, fy(8725), '2F外廊门+小米锁', '#991b1b', '#fff');
+  if (enc) {
+    g += calloutTag(fx2(-1835), fy(-1655) + 11, 'W13 阳光房致轩100pro+夹胶Low-E顶', '#0f4c5c', '#fde047');
+  } else {
+    g += calloutTag(fx2(-1835), fy(870) - 11, 'D01 主卧埃森100三轨落地门', '#0f4c5c', '#fde047');
+  }
+
+  return wrapSheet('dw1', 'DW-01', '1F & 2F 拆砌墙红蓝定位与全屋 13 处门窗分级施工图', '比例 1:100 · 尺寸单位 mm · 卧室飘窗+全玻璃门=系统级 / 非卧室外窗=凤铝75同色深枪灰', g, [
+    ['#1e293b', '原保留承重墙/剪力墙'],
+    ['#ef4444', '红色虚线：拆除旧隔墙/旧门窗框'],
+    ['#2563eb', '蓝色实线：新砌墙体/轻钢隔音墙（含150止水反坎+植筋挂网）'],
+    ['#0284c7', '新豪轩致轩100pro系统窗（3卧室飘窗+阳光房）'],
+    ['#0d9488', '新豪轩埃森100/系统玻璃门（露台/三联动/两卫）'],
+    ['#65a30d', '凤铝75高性价比断桥窗（阳台/厨房/两卫/楼梯间·同深枪灰色）']
+  ]);
+}
+
+// ===========================================================================
+// SHEET 2: DW-02 Furniture, Appliances & Passageway Net Clearance Plan
+// ===========================================================================
+function buildSheetDW02() {
+  const enc = dwMode === 'enc';
+  let g = renderBaseFloorShell({ hideRoomLabels: true });
+  const fFill = darkTheme ? 'rgba(251,191,36,0.16)' : 'rgba(245,158,11,0.13)';
+  const fStrk = darkTheme ? '#fbbf24' : '#b45309';
+  const aFill = darkTheme ? 'rgba(249,115,22,0.22)' : 'rgba(234,88,12,0.16)';
+  const aStrk = '#ea580c';
+  const ecoFill = darkTheme ? 'rgba(34,197,94,0.22)' : 'rgba(22,163,74,0.18)';
+
+  const box1 = (x1, y1, x2, y2, lbl, isApp) =>
+    rect1(x1, y1, x2, y2, 'fill="' + (isApp ? aFill : fFill) + '" stroke="' + (isApp ? aStrk : fStrk) + '" stroke-width="1.3" rx="2"') +
+    '<text x="' + ((fx1(x1) + fx1(x2)) / 2).toFixed(1) + '" y="' + ((fy(y1) + fy(y2)) / 2 + 3).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="' + (darkTheme ? '#fef3c7' : '#78350f') + '">' + lbl + '</text>';
+
+  const box2 = (x1, y1, x2, y2, lbl, isApp, isEco) =>
+    rect2(x1, y1, x2, y2, 'fill="' + (isEco ? ecoFill : (isApp ? aFill : fFill)) + '" stroke="' + (isEco ? '#16a34a' : (isApp ? aStrk : fStrk)) + '" stroke-width="1.3" rx="2"') +
+    '<text x="' + ((fx2(x1) + fx2(x2)) / 2).toFixed(1) + '" y="' + ((fy(y1) + fy(y2)) / 2 + 3).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="' + (darkTheme ? '#fef3c7' : (isEco ? '#14532d' : '#78350f')) + '">' + lbl + '</text>';
+
+  // 1F Furniture & Appliances
+  g += box1(-3660, -1580, -3010, -920, '米家洗烘塔634', true);
+  g += box1(-3660, -880, -3100, -220, '阳台搓衣盆', false);
+  g += box1(-3620, 450, -2720, 3250, '客厅主沙发 2800×900', false);
+  g += box1(-2150, 1250, -1550, 2450, '白蜡木茶几', false);
+  g += box1(-420, 950, -10, 2950, '悬浮电视柜+65"TV', true);
+  g += box1(-480, 120, -40, 560, '小米3P柜机', true);
+  g += box1(-2460, 5660, -2110, 7850, '鞋柜+200导台', false);
+  g += box1(-1550, 5650, -450, 6750, 'Ø1100圆餐桌', false);
+  g += box1(-520, 7350, -50, 7820, 'M40S基站', true);
+  // 1F Expanded Kitchen L-counter + 508L Zero-Embed Fridge + Steam-Oven
+  g += box1(-2370, 8150, -1770, 10980, '600深烟灶台面', false);
+  g += box1(-1770, 10380, -40, 10980, '水槽+1200G净水', false);
+  g += box1(-640, 8450, -10, 9290, '米家508L零嵌838', true);
+  g += box1(-640, 9300, -10, 9920, '微蒸烤高柜', true);
+  // 1F Parents Room + Bath + North Room
+  g += box1(1550, 890, 3590, 2730, '父母1800大床', false);
+  g += box1(1410, 3360, 3590, 3940, '2180×580大衣柜', false);
+  g += box1(260, 250, 720, 1050, '800翻盖妆台', false);
+  g += box1(260, 1500, 460, 2460, '43"壁挂TV', true);
+  g += box1(180, 6050, 980, 6550, '干区浴室柜', false);
+  g += box1(2000, 5980, 2650, 6420, '马桶(Ø110)', false);
+  g += box1(1800, 6820, 2680, 7660, '淋浴900×1200', false);
+  g += box1(1550, 8800, 2580, 10820, '1000储物小床', false);
+  g += box1(180, 8600, 740, 9800, '办公桌Cat6A', false);
+
+  // 2F Furniture & North Terrace Eco Zone
+  if (enc) {
+    g += box2(-3620, -1180, -1560, 660, '夫妻1800大床(阳光房套房)', false);
+    g += box2(-3620, 1050, -3120, 2050, '1000妆台', false);
+    g += box2(-420, -420, -140, 680, '50"壁挂TV', true);
+    g += box2(-3620, 2260, -3070, 4100, '西茶玻柜550', false);
+    g += box2(-2020, 2260, -1470, 4100, '东茶玻柜550', false);
+    g += calloutTag(fx2(-2545), fy(3180), '净走道≥1050', '#dcfce7', '#166534');
+  } else {
+    g += box2(-3450, -750, -250, 50, '南露台杜亚电动伸缩棚投影', false, true);
+    g += box2(-3620, 1380, -1560, 3220, '夫妻1800大床', false);
+    g += box2(-3620, 3660, -1270, 4210, '2350×550北衣柜', false);
+    g += box2(-520, 1020, -70, 1780, '翻盖妆台', false);
+    g += box2(-380, 2050, -100, 3150, '50"壁挂TV', true);
+  }
+  g += box2(2040, 980, 3580, 2520, '女儿1500床', false);
+  g += box2(1500, 3360, 3580, 3920, '2080衣柜+次净衣', false);
+  g += box2(260, 420, 820, 1780, '1360学习桌', false);
+  g += box2(260, 2000, 450, 2960, '43"壁挂TV', true);
+  g += box2(-2400, 4680, -1590, 6650, '2F三人沙发1970', false);
+  g += box2(-2180, 7340, -1080, 7660, 'BILLY书柜', false);
+  g += box2(-3220, 6750, -2720, 7550, '西凹储物柜', false);
+  g += box2(580, 5750, 820, 6850, '50"起居TV', true);
+  g += box2(940, 7180, 1690, 7660, '750镜柜浴柜', false);
+  g += box2(1800, 6780, 2690, 7670, '900转角淋浴', false);
+  g += box2(2020, 5980, 2670, 6420, '马桶(直对1F)', false);
+  // 2F North Terrace Eco Zone
+  g += box2(880, 7820, 1480, 8410, '北露台洗衣机', true);
+  g += box2(1530, 7820, 2430, 8380, '防晒拖把池', false);
+  g += box2(-330, 10280, 490, 10880, '🐢1只灵龟晒台箱', false, true);
+  g += box2(650, 10180, 1700, 10880, '🐟6尾锦鲤池≤180kg', false, true);
+  g += box2(2020, 8860, 2580, 10260, '🎃东晒贝贝南瓜架', false, true);
+
+  return wrapSheet('dw2', 'DW-02', '1F & 2F 全屋家具、小米家电净腔与通道净距核对平面图', '比例 1:100 · 已校核零嵌冰箱838净宽、洗烘塔634净宽、扫拖机零门槛通行及鱼池承重靠梁', g, [
+    ['#f59e0b', '实木活动家具 / 全屋定制柜体实测投影'],
+    ['#ea580c', '小米/米家全屋大家电精准落位（零嵌冰箱/洗烘塔/5空调/4电视/M40S基站）'],
+    ['#16a34a', '2F 北露台生态休闲三件套（坎位1龟 + 活水6锦鲤≤320mm水深 + 东侧全日照贝贝南瓜）']
+  ]);
+}
+
+// ===========================================================================
+// SHEET 3: DW-03 32-Circuit Electrical, Zero-Live Switches, Outlets & Cat6A
+// ===========================================================================
+function buildSheetDW03() {
+  const enc = dwMode === 'enc';
+  let g = renderBaseFloorShell({ hideRoomLabels: true });
+
+  // Strong Panels & Weak Box
+  g += rect1(-2460, 7660, -2200, 8060, 'fill="#dc2626" stroke="#fff" stroke-width="1.2" rx="3"');
+  g += calloutTag(fx1(-2330) - 52, fy(7860) - 8, '⚡1F总电箱20路 H1750', '#991b1b', '#fde047');
+  g += calloutTag(fx1(-2330) - 52, fy(7860) + 10, '🌐弱电箱2.5G交换机 H450', '#1e40af', '#fff');
+
+  g += rect2(-2580, 6020, -2320, 6420, 'fill="#dc2626" stroke="#fff" stroke-width="1.2" rx="3"');
+  g += calloutTag(fx2(-2450) - 50, fy(6220), '⚡2F分电箱12路 H1750', '#991b1b', '#fde047');
+
+  // Cat6A 10Gbps Shielded Network Star Topology (Blue Dashed)
+  const netAttr = 'stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3"';
+  g += poly(fx1, [[-2330, 7860], [-80, 7860], [-80, 2000]], netAttr); // 1F Living BE6500 Pro + TV
+  g += poly(fx1, [[-80, 7860], [260, 9020]], netAttr);                  // 1F North Study Desk
+  g += poly(fx1, [[-80, 5200], [650, 5200]], netAttr);                  // Riser to 2F
+  g += poly(fx2, [[650, 5520], [720, 6320]], netAttr);                  // 2F BE3600 Mesh + Lounge TV
+  g += poly(fx2, [[650, 5520], [320, 1050]], netAttr);                  // 2F Daughter Study Desk
+  g += poly(fx2, [[650, 5520], [-260, enc ? 120 : 2560]], netAttr);     // 2F Master TV Cat6A
+
+  // Helper for MEP socket/switch pins
+  const pt = (fxFn, xm, ym, col, sym, lbl, dx = 0, dy = -10) =>
+    '<circle cx="' + fxFn(xm) + '" cy="' + fy(ym) + '" r="4.6" fill="' + col + '" stroke="#fff" stroke-width="1"/>' +
+    '<text x="' + fxFn(xm) + '" y="' + (fy(ym) + 2.8).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fff">' + sym + '</text>' +
+    (lbl ? '<text x="' + (fxFn(xm) + dx).toFixed(1) + '" y="' + (fy(ym) + dy).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="' + (darkTheme ? '#e2e8f0' : '#0f172a') + '">' + lbl + '</text>' : '');
+
+  // 1F Electrical Points
+  g += pt(fx1, -3100, -1450, '#ea580c', '16', '洗烘双防溅H1120(邻柜!)', 24, 14);
+  g += pt(fx1, -1835, -900, '#eab308', 'L', '米家晾衣机零火灯线', 0, -9);
+  g += pt(fx1, -3580, 380, '#16a34a', '5', '沙发南USB H350', 32, -6);
+  g += pt(fx1, -3580, 2900, '#16a34a', '5', '沙发北H350', 26, -6);
+  g += pt(fx1, -120, 1950, '#2563eb', 'TV', 'BE6500Pro+Ø50暗管H350→1030', -45, -9);
+  g += pt(fx1, -180, 360, '#dc2626', '25', '3P柜机专线H300+Ø75孔', -36, 13);
+  g += pt(fx1, -160, -80, '#7c3aed', 'C', '窗帘盒插座H2450', -28, -8);
+  g += pt(fx1, 3450, -80, '#7c3aed', 'C', '窗帘插座H2450', -22, -8);
+  g += pt(fx1, 1650, 10950, '#7c3aed', 'C', '窗帘H2450', 0, 13);
+  g += pt(fx1, -2350, 5800, '#0284c7', 'K', '入户零火总控H1300', 38, -7);
+  g += pt(fx1, -2350, 6450, '#dc2626', '轨', '餐边4mm²轨道插H1150', 42, -7);
+  g += pt(fx1, -180, 7450, '#16a34a', '5', '扫拖基站H300', -28, -7);
+  g += pt(fx1, -2350, 9450, '#16a34a', '5', '厨房带开关五孔×3 H1150', 48, -7);
+  g += pt(fx1, -2100, 10150, '#ea580c', '16', '净烟机H2150+燃气卫士', 44, -7);
+  g += pt(fx1, -180, 8880, '#dc2626', '冰', '508L冰箱长电专线H500(邻柜!)', -48, -8);
+  g += pt(fx1, -180, 9550, '#dc2626', '蒸', '微蒸烤4mm²双16A H950', -44, 13);
+  g += pt(fx1, -420, 10920, '#ea580c', '炉', '威能炉+厨下净水插座', 0, 14);
+  g += pt(fx1, 3550, 890, '#16a34a', 'K', '床南双控USB H700', -36, -7);
+  g += pt(fx1, 3550, 2950, '#16a34a', 'K', '床北双控+夜灯H200', -36, -7);
+  g += pt(fx1, 320, 560, '#ea580c', '16', '1.5P空调H2120+Ø65孔', 42, -7);
+  g += pt(fx1, 320, 1950, '#2563eb', 'TV', '43"TV Ø50暗管', 32, -7);
+  g += pt(fx1, 2000, 5850, '#ea580c', '浴', '米家浴霸Pro+毛巾架H1200+马桶H350', 0, 14);
+  g += pt(fx1, 260, 9020, '#2563eb', '网', '书桌Cat6A+五孔×3 H620', 44, -7);
+  g += pt(fx1, 2580, 9950, '#ea580c', '16', '北房1.5P空调H2120', -36, -7);
+
+  // 2F Electrical Points
+  if (enc) {
+    g += pt(fx2, -3550, -1180, '#16a34a', 'K', '主卧床南双控USB H700', 42, -7);
+    g += pt(fx2, -3550, 720, '#16a34a', 'K', '主卧床北双控 H700', 38, -7);
+    g += pt(fx2, -180, -880, '#ea580c', '16', '1.5P空调H2120+天棚帘H2450', -48, -7);
+    g += pt(fx2, -160, -1550, '#7c3aed', 'C', '阳光房窗帘插座H2450', -38, 13);
+    g += pt(fx2, -3550, 3180, '#eab308', 'L', '衣帽间24V感应灯带电源H2200', 48, -7);
+  } else {
+    g += pt(fx2, -3350, 750, '#dc2626', '棚', '南伸缩棚IP55电源H2420', 40, -9);
+    g += pt(fx2, -3550, 1280, '#16a34a', 'K', '主卧床南双控USB H700', 42, -7);
+    g += pt(fx2, -3550, 3250, '#16a34a', 'K', '主卧床北双控 H700', 38, -7);
+    g += pt(fx2, -180, 1420, '#ea580c', '16', '主卧1.5P空调H2120', -36, -7);
+    g += pt(fx2, -160, 960, '#7c3aed', 'C', '主卧窗帘插座H2450', -32, 13);
+    g += pt(fx2, -1150, 7840, '#dc2626', '棚', '北伸缩棚IP55电源H2420', -15, -9);
+  }
+  g += pt(fx2, 3550, 980, '#16a34a', 'K', '女儿床双控USB H700', -38, -7);
+  g += pt(fx2, 320, 1050, '#2563eb', '网', '女儿书桌Cat6A+五孔×3 H620', 48, -7);
+  g += pt(fx2, 3550, 420, '#ea580c', '16', '女儿1.5P空调H2120+Ø65孔', -42, 13);
+  g += pt(fx2, 3450, -80, '#7c3aed', 'C', '女儿房窗帘H2450', -30, -8);
+  g += pt(fx2, 680, 5520, '#2563eb', 'AP', '小米BE3600有线Mesh+TV网口', -35, -9);
+  g += pt(fx2, 2000, 5850, '#ea580c', '浴', '2F浴霸Pro+毛巾架H1200+马桶H350', 0, 14);
+  g += pt(fx2, -2350, 8150, '#0284c7', 'K', '2F外廊入户零火双控H1300', 46, 13);
+  g += pt(fx2, 1180, 7850, '#dc2626', 'IP', '北阳台洗衣IP55防雨插H1100', 25, -9);
+  g += pt(fx2, 820, 10920, '#dc2626', '泵', '鱼龟水泵IP55双插H680(30mA漏保!)', 0, 14);
+
+  return wrapSheet('dw3', 'DW-03', '1F & 2F 强弱电 32 回路 · 全屋零火开关 · 插座精确标高与 Cat6A 组网图', '比例 1:100 · 全屋开关底盒必留零线 · 零嵌冰箱与洗烘塔插座严禁设在机身正后方 · 强弱电间距≥300mm', g, [
+    ['#dc2626', '施耐德 1F(20路)+2F(12路) 配电箱 / 4mm²大功率专线 / IP55户外漏保插座'],
+    ['#ea580c', '16A 空调 / 浴霸Pro / 壁挂炉 / 净烟机专用插座'],
+    ['#16a34a', '10A 五孔 / Type-C 快充插座（标注离完成面毫米标高 H）'],
+    ['#7c3aed', '5 处暗藏窗帘盒右端 H2450 米家隐藏式窗帘 3 专用电源'],
+    ['#2563eb', '蓝色虚线：Cat6A 万兆屏蔽网线星型直通 1F 弱电箱 8 口 2.5G 交换机']
+  ]);
+}
+
+// ===========================================================================
+// SHEET 4: DW-04 Ceiling PPR Plumbing, Drainage & 9-Loop Dry Floor Heating
+// ===========================================================================
+function buildSheetDW04() {
+  const enc = dwMode === 'enc';
+  let g = renderBaseFloorShell({ hideRoomLabels: true });
+
+  // Forbidden Heating Zones (Wardrobes + Wet Bathrooms + Open Terraces)
+  const noHeat = darkTheme ? 'rgba(148,163,184,0.22)' : 'rgba(203,213,225,0.45)';
+  g += rect1(1410, 3360, 3590, 3940, 'fill="' + noHeat + '"'); // 1F Master Wardrobe
+  g += rect1(150, 5715, 2720, 7700, 'fill="' + noHeat + '"');  // 1F Bath
+  g += rect1(-3670, -1655, 0, -120, 'fill="' + noHeat + '"');  // 1F Laundry Balc
+  g += rect2(850, 5710, 2720, 7700, 'fill="' + noHeat + '"');  // 2F Bath
+  g += rect2(1500, 3360, 3580, 3920, 'fill="' + noHeat + '"'); // 2F SE Wardrobe
+  if (enc) {
+    g += rect2(-3620, 2260, -3070, 4100, 'fill="' + noHeat + '"'); // WIC W
+    g += rect2(-2020, 2260, -1470, 4100, 'fill="' + noHeat + '"'); // WIC E
+  } else {
+    g += rect2(-3620, 3560, -1270, 4210, 'fill="' + noHeat + '"'); // 2F SW Wardrobe
+  }
+
+  // 1F 5 Double-Spiral Heating Loops
+  g += spiralSvg(fx1, -1880, 4380, -500, 7820, 150, '#ef4444', '#f59e0b');  // 1F-L1
+  g += spiralSvg(fx1, -3500, 1680, -540, 3420, 150, '#ef4444', '#f59e0b');  // 1F-L2
+  g += spiralSvg(fx1, -3500, 140, -540, 1520, 125, '#dc2626', '#f97316');   // 1F-L3 (125mm dense)
+  g += spiralSvg(fx1, 480, 150, 3460, 3200, 150, '#ef4444', '#f59e0b');     // 1F-L4
+  g += spiralSvg(fx1, 320, 7920, 1960, 10820, 150, '#ef4444', '#f59e0b');   // 1F-L5
+
+  // 2F 4 Double-Spiral Heating Loops
+  g += spiralSvg(fx2, -2180, 4650, 660, 7180, 150, '#ef4444', '#f59e0b');   // 2F-L1
+  if (enc) {
+    g += spiralSvg(fx2, -3500, -1480, -260, 680, 115, '#dc2626', '#f97316'); // 2F-L2 Sunroom dense 115mm
+    g += spiralSvg(fx2, -3010, 2260, -2150, 3960, 140, '#ef4444', '#f59e0b'); // 2F-L3a WIC aisle
+    g += spiralSvg(fx2, -1160, 880, -260, 3760, 150, '#ef4444', '#f59e0b');   // 2F-L3b Suite corridor
+  } else {
+    g += spiralSvg(fx2, -3500, 1040, -260, 2180, 125, '#dc2626', '#f97316'); // 2F-L2 Open south dense 125mm
+    g += spiralSvg(fx2, -3500, 2340, -260, 3250, 150, '#ef4444', '#f59e0b'); // 2F-L3 Master north
+  }
+  g += spiralSvg(fx2, 480, 150, 3460, 3200, 150, '#ef4444', '#f59e0b');     // 2F-L4 SE Daughter
+
+  // Boiler, Manifolds & Ceiling PPR Water / Recirculation / Soil Stack
+  g += poly(fx1, [[-900, 10940], [180, 10940], [180, 6420], [2560, 6420]], 'stroke="#0284c7" stroke-width="2"'); // Cold PPR
+  g += poly(fx1, [[-380, 10900], [240, 10900], [240, 6480], [2520, 6480]], 'stroke="#9333ea" stroke-width="1.8" stroke-dasharray="6 2"'); // Zero-cold-water loop
+  g += poly(fx1, [[-840, 10940], [-2320, 10940], [-2320, 4320], [-3620, 4320], [-3620, -1100]], 'stroke="#0284c7" stroke-width="1.8"'); // 1F Balc water
+  g += poly(fx2, [[200, 7600], [2520, 7600], [2520, 6220]], 'stroke="#0284c7" stroke-width="2"');
+  g += poly(fx2, [[1180, 7600], [1180, 7950], [1980, 7950]], 'stroke="#0f172a" stroke-width="3"'); // 20mm insulated outdoor pipe
+  // North Terrace Sewage Drain Line (Teal -> Ø110 Soil Stack, NEVER rainwater!)
+  g += poly(fx2, [[180, 10580], [1180, 10550], [1980, 8220], [2520, 7550], [2520, 6080]], 'stroke="#0d9488" stroke-width="2.3" stroke-dasharray="5 2"');
+
+  // Key Equipment Badges & Loop Labels
+  g += calloutTag(fx1(-330), fy(10920) - 10, '🔥威能24kW冷凝炉+1F五路分水器', '#991b1b', '#fde047');
+  g += calloutTag(fx1(-60), fy(7660), 'DN25采暖立管↑2F', '#7c2d12', '#fed7aa');
+  g += calloutTag(fx1(2520), fy(6080), 'Ø110同轴排污立管', '#1e293b', '#f8fafc');
+  g += calloutTag(fx1(-1190), fy(6100), '1F-L1 餐玄(150)', '#7f1d1d', '#fff');
+  g += calloutTag(fx1(-2020), fy(2550), '1F-L2 客厅(150)', '#7f1d1d', '#fff');
+  g += calloutTag(fx1(-2020), fy(820), '1F-L3 落地门加密(125)', '#b91c1c', '#fde047');
+  g += calloutTag(fx1(1970), fy(1680), '1F-L4 父母房(150)', '#7f1d1d', '#fff');
+  g += calloutTag(fx1(1150), fy(9450), '1F-L5 北房(150)', '#7f1d1d', '#fff');
+
+  g += calloutTag(fx2(-2410), fy(6720), '♨️2F四路分水器+排气阀', '#991b1b', '#fde047');
+  g += calloutTag(fx2(2520), fy(6080), 'Ø110同轴立管(直对1F)', '#1e293b', '#f8fafc');
+  g += calloutTag(fx2(-760), fy(5900), '2F-L1 起居(150)', '#7f1d1d', '#fff');
+  g += calloutTag(fx2(-1880), fy(enc ? -420 : 1600), enc ? '2F-L2 阳光房加密(115)' : '2F-L2 主卧南加密(125)', '#b91c1c', '#fde047');
+  g += calloutTag(fx2(enc ? -2580 : -1880), fy(enc ? 3120 : 2800), enc ? '2F-L3 衣帽间通道(留空柜底)' : '2F-L3 主卧北(避衣柜底)', '#7f1d1d', '#fff');
+  g += calloutTag(fx2(1970), fy(1680), '2F-L4 女儿房(150)', '#7f1d1d', '#fff');
+  g += calloutTag(fx2(1380), fy(9350), '♻️龟箱/鱼池废水→污水地漏(禁入雨水管)', '#115e59', '#ccfbf1');
+
+  // 6 Room Thermostat Icons
+  for (const [fn, tx, ty] of [[fx1,-2356,4680],[fx1,1360,3885],[fx1,1420,7820],[fx2,-2356,4820],[fx2,-1260,enc?3885:4165],[fx2,1360,3885]]) {
+    g += '<rect x="' + (fn(tx)-6) + '" y="' + (fy(ty)-6) + '" width="12" height="12" rx="2" fill="#0f766e" stroke="#fff" stroke-width="1"/>' +
+         '<text x="' + fn(tx) + '" y="' + (fy(ty)+3) + '" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff">T</text>';
+  }
+
+  return wrapSheet('dw4', 'DW-04', '1F & 2F「水走天」零冷水给排水 & 9 回路超薄干式铝板水地暖盘管图', '总抬高严控 38–40mm（25mm XPS铝板模块 + 14.5mm三层实木 = 原16级楼梯零高差）· 6只T字块为独立温控器(H1300)', g, [
+    ['#ef4444', '超薄干式地暖 PE-RT II 阻氧管双螺旋供回回路（落地窗边 115–125mm 加密）'],
+    ['#94a3b8', '灰色阴影禁铺区：定制衣柜底 / 两卫湿区（改米家电热毛巾架）/ 敞开露台'],
+    ['#0284c7', '伟星 PPR 冷热水顶面走管（「水走天」零地面交叉，北露台包 20mm 保温棉）'],
+    ['#9333ea', '紫色虚线：全屋零冷水回水循环管（2F 龙头 5 秒出热水）'],
+    ['#0d9488', '青色虚线：2F 北露台洗衣/龟箱/鱼池废水专管接入东侧污水地漏（雨污严格分流）']
+  ]);
+}
+
+function wrapSheet(id, code, title, meta, svgInner, legends) {
+  if (curSheet !== 'all' && curSheet !== id) return '';
+  const lgHtml = legends.map(([c, t]) => '<span class="lg-item"><span class="lg-sw" style="background:' + c + '"></span>' + t + '</span>').join('');
+  return '<section class="dw-sheet" id="' + id + '">' +
+    '<div class="sheet-hdr"><h2><span class="dw-code">' + code + '</span> ' + title + '</h2><span class="sheet-meta">' + meta + '</span></div>' +
+    '<div class="svg-scroll"><div class="svg-inner" style="width:' + Math.round(curZoom * 100) + '%">' +
+    '<svg class="cad-svg" viewBox="0 0 1100 870" role="img" aria-label="' + title + '">' + svgInner + '</svg>' +
+    '</div></div>' +
+    '<div class="legend-bar">' + lgHtml + '</div>' +
+    '<div class="title-block">' +
+      '<div><b>工程名称：</b>暖木复式 1F–2F 全屋深化设计</div>' +
+      '<div><b>图幅编号：</b>' + code + '（毫米实测矢量版）</div>' +
+      '<div><b>当前模式：</b>' + (dwMode === 'enc' ? '🏠 封南阳台·阳光房衣帽间版' : '🌿 不封南阳台·双伸缩棚版') + '</div>' +
+      '<div><b>施工核验：</b>现场弹线须按 1m 标高基准线复尺</div>' +
+    '</div></section>';
+}
+
+// ===========================================================================
+// SHEET 5: DW-05 6 Custom Millwork Elevation Blueprints (Internal Divisions)
+// ===========================================================================
+function buildSheetDW05() {
+  if (curSheet !== 'all' && curSheet !== 'dw5') return '';
+  const enc = dwMode === 'enc';
+  const strk = darkTheme ? '#93c5fd' : '#1e293b';
+  const sub  = darkTheme ? '#7dd3fc' : '#475569';
+  const cabBg = darkTheme ? '#132a46' : '#faf8f5';
+  const appBg = darkTheme ? '#1e3a5f' : '#eff6ff';
+  const warnCol = '#dc2626';
+
+  const cards = [
+    {
+      code: 'E-01 · 1F 扩厨高柜+L形台面立面图',
+      dim: '总高 2400 · 台面高 860 · 吊柜底 H1520',
+      svg: '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="20" y="15" width="460" height="200" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="24" y="56" width="118" height="159" fill="' + appBg + '" stroke="#ea580c" stroke-width="1.8"/>' +
+        '<text x="83" y="125" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ea580c">米家508L零嵌</text>' +
+        '<text x="83" y="140" text-anchor="middle" font-size="9.5" fill="' + sub + '">净腔 838×600×1908</text>' +
+        '<text x="83" y="40" text-anchor="middle" font-size="9" fill="' + sub + '">顶置散热吊柜 H490</text>' +
+        '<rect x="146" y="15" width="88" height="200" fill="none" stroke="' + strk + '" stroke-width="1.4"/>' +
+        '<rect x="151" y="96" width="78" height="54" fill="' + appBg + '" stroke="#ea580c" stroke-width="1.5"/>' +
+        '<text x="190" y="123" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ea580c">微蒸烤S1净腔</text>' +
+        '<text x="190" y="136" text-anchor="middle" font-size="8.5" fill="' + sub + '">560×550×455</text>' +
+        '<circle cx="158" cy="174" r="4.2" fill="' + warnCol + '"/><text x="195" y="177" text-anchor="middle" font-size="8.3" font-weight="800" fill="' + warnCol + '">冰箱插座设此格</text>' +
+        '<text x="190" y="191" text-anchor="middle" font-size="8" fill="' + sub + '">H500穿孔过线</text>' +
+        '<rect x="238" y="15" width="242" height="68" fill="none" stroke="' + strk + '" stroke-width="1.3"/>' +
+        '<text x="359" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="' + strk + '">吊柜深350 + 底藏感应灯带 + 米家净烟机P1</text>' +
+        '<rect x="238" y="142" width="242" height="73" fill="none" stroke="' + strk + '" stroke-width="1.4"/>' +
+        '<line x1="358" y1="142" x2="358" y2="215" stroke="' + strk + '"/>' +
+        '<text x="298" y="178" text-anchor="middle" font-size="9.5" fill="' + strk + '">悍高双层碗碟拉篮</text>' +
+        '<text x="418" y="172" text-anchor="middle" font-size="9.5" fill="' + strk + '">台下大单槽+前置</text>' +
+        '<text x="418" y="186" text-anchor="middle" font-size="9" fill="#0284c7">+米家1200G净水</text>' +
+        '<text x="359" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + warnCol + '">⚡带开关防溅五孔×3 (H1150 · 避灶正上)</text>' +
+        '<text x="250" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="' + sub + '">石英石台面 H860（含挡水沿 · 洗菜不弯腰）</text></svg>',
+      note: '🔴 避坑死命令：米家 508L 冰箱插座(H500)必须开孔穿入右侧蒸烤底柜内，严禁装冰箱正后方顶出机身！'
+    },
+    {
+      code: 'E-02 · 1F 玄关悬空鞋柜 + 200餐边导台立面',
+      dim: '总宽 2190 · 鞋柜深 360 / 水吧导台悬挑 200',
+      svg: '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="20" y="15" width="230" height="182" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="20" y="197" width="230" height="22" fill="rgba(250,204,21,0.22)" stroke="#ca8a04" stroke-dasharray="4 2"/>' +
+        '<text x="135" y="211" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">底部悬空 180mm 放常穿拖鞋 + 感应灯带</text>' +
+        '<rect x="30" y="102" width="210" height="32" fill="' + appBg + '" stroke="#0284c7"/>' +
+        '<text x="135" y="122" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0284c7">中空随手台 H1050（钥匙/五孔插座）</text>' +
+        '<text x="135" y="62" text-anchor="middle" font-size="10" fill="' + strk + '">上层换季鞋盒区（活动层板）</text>' +
+        '<text x="135" y="168" text-anchor="middle" font-size="10" fill="' + strk + '">下层高频鞋区（可抽拉斜层板）</text>' +
+        '<rect x="262" y="15" width="218" height="204" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="272" y="96" width="198" height="36" fill="' + appBg + '" stroke="#dc2626" stroke-width="1.5"/>' +
+        '<text x="371" y="118" text-anchor="middle" font-size="9.8" font-weight="800" fill="#dc2626">⚡4mm²餐边电力轨道插座 H1150</text>' +
+        '<rect x="382" y="162" width="88" height="57" fill="' + appBg + '" stroke="#ea580c" stroke-width="1.5"/>' +
+        '<text x="426" y="188" text-anchor="middle" font-size="9" font-weight="800" fill="#ea580c">米家M40S</text>' +
+        '<text x="426" y="202" text-anchor="middle" font-size="8.5" fill="' + sub + '">无底板净高≥620</text>' +
+        '<text x="322" y="188" text-anchor="middle" font-size="9.5" fill="' + strk + '">零食茶饮储物格</text>' +
+        '<text x="255" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="' + sub + '">ENF级欧松实木芯 · 免拉手反弹/45°斜切边</text></svg>',
+      note: '🟠 扫拖机柜格务必做成「无底板悬空门（离地留 140mm 进出缝）」，内备 H300 10A 插座。'
+    },
+    {
+      code: 'E-03 · 1F 南阳台洗烘高柜 + 防晒盆柜立面',
+      dim: '总宽 1550×高 2400 · 避让西侧 720 固定窗扇',
+      svg: '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="30" y="15" width="195" height="202" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="40" y="58" width="175" height="159" fill="' + appBg + '" stroke="#ea580c" stroke-width="1.8"/>' +
+        '<line x1="40" y1="137" x2="215" y2="137" stroke="#ea580c" stroke-dasharray="4 2"/>' +
+        '<text x="127" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">米家10kg热泵烘干机</text>' +
+        '<text x="127" y="178" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">米家10kg直驱洗衣机</text>' +
+        '<text x="127" y="40" text-anchor="middle" font-size="9.5" fill="' + strk + '">顶柜收纳洗衣液柔顺剂</text>' +
+        '<text x="127" y="234" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f4c5c">净腔严控：宽634 × 深642 × 高1730mm</text>' +
+        '<rect x="230" y="128" width="230" height="89" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<text x="345" y="155" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + strk + '">全铝合金防晒陶瓷搓衣盆柜</text>' +
+        '<circle cx="265" cy="182" r="6" fill="#dc2626"/><text x="355" y="185" text-anchor="middle" font-size="9.2" font-weight="800" fill="#dc2626">⚡洗烘双插座H1120+止水角阀全设此柜内!</text>' +
+        '<text x="345" y="204" text-anchor="middle" font-size="9" fill="#0284c7">底部设潜水艇防反水三通专用地漏</text></svg>',
+      note: '🔴 所有水龙头、插座、排水三通 100% 装在右侧洗手盆柜内侧开50mm过线孔，洗烘塔才能完全平齐柜面！'
+    },
+    {
+      code: 'E-04 · 1F 父母主卧一门到顶适老大衣柜',
+      dim: '宽 2180 × 深 580 × 高 2400mm（柜底禁铺地暖）',
+      svg: '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="25" y="15" width="450" height="202" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<line x1="25" y1="55" x2="475" y2="55" stroke="' + strk + '" stroke-width="1.4"/>' +
+        '<line x1="175" y1="55" x2="175" y2="217" stroke="' + strk + '" stroke-width="1.4"/>' +
+        '<line x1="325" y1="55" x2="325" y2="217" stroke="' + strk + '" stroke-width="1.4"/>' +
+        '<text x="250" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="' + strk + '">顶部通长换季蚕丝被/羽绒被大格 (H450mm)</text>' +
+        '<line x1="35" y1="68" x2="165" y2="68" stroke="#0284c7" stroke-width="2.5"/>' +
+        '<text x="100" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="' + strk + '">长衣大衣悬挂区</text>' +
+        '<text x="100" y="150" text-anchor="middle" font-size="9" fill="' + sub + '">净高 1420mm</text>' +
+        '<line x1="185" y1="68" x2="315" y2="68" stroke="#0284c7" stroke-width="2.5"/>' +
+        '<text x="250" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="' + strk + '">上衣短挂区 H950</text>' +
+        '<rect x="180" y="142" width="140" height="24" fill="' + appBg + '" stroke="' + strk + '"/>' +
+        '<rect x="180" y="168" width="140" height="24" fill="' + appBg + '" stroke="' + strk + '"/>' +
+        '<text x="250" y="158" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f4c5c">免弯腰中置内抽屉×2 (H650-900)</text>' +
+        '<line x1="335" y1="68" x2="465" y2="68" stroke="#0284c7" stroke-width="2.5"/>' +
+        '<line x1="335" y1="142" x2="465" y2="142" stroke="#0284c7" stroke-width="2.5"/>' +
+        '<text x="400" y="108" text-anchor="middle" font-size="9.5" fill="' + strk + '">短衣挂区</text>' +
+        '<text x="400" y="182" text-anchor="middle" font-size="9.5" fill="' + strk + '">裤架/叠放活层板</text>' +
+        '<text x="250" y="235" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + sub + '">老人少叠多挂原则：80% 挂衣杆 + 门内隐藏试衣镜 + 开门亮灯带</text></svg>',
+      note: '🟢 适老细节：抽屉设在腰部高度（离地 650–900mm），父母拿取内衣袜子完全不用蹲下弯腰。'
+    },
+    {
+      code: enc ? 'E-05 · 2F 夫妻套房 4.2㎡ 双排茶玻衣帽间立面' : 'E-05 · 2F 夫妻主卧 2350mm 北墙静音移门大衣柜',
+      dim: enc ? '东西对称 1840×550×2400 ×2排 · 中央净过道 ≥1050mm' : '宽 2350 × 深 550 × 高 2400mm（静音双轨移门不挡床）',
+      svg: enc ? (
+        '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="20" y="15" width="185" height="202" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="295" y="15" width="185" height="202" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="205" y="15" width="90" height="202" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-dasharray="4 3"/>' +
+        '<text x="250" y="112" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">中央换衣走道</text>' +
+        '<text x="250" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">净宽 1050mm</text>' +
+        '<text x="250" y="146" text-anchor="middle" font-size="8.8" fill="#b45309">♨️仅走道铺地暖</text>' +
+        '<text x="250" y="160" text-anchor="middle" font-size="8.8" fill="#b45309">两侧柜底严格留空</text>' +
+        '<text x="112" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + strk + '">西排：女主人长裙/包包茶玻柜</text>' +
+        '<text x="112" y="125" text-anchor="middle" font-size="9.5" fill="#0284c7">极窄黑铝框熏黑茶玻门 + 竖向灯带</text>' +
+        '<text x="112" y="185" text-anchor="middle" font-size="9" fill="' + sub + '">首饰丝绒格抽屉 + 旋转裤架</text>' +
+        '<text x="387" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + strk + '">东排：男主人西装/衬衫/被褥柜</text>' +
+        '<text x="387" y="125" text-anchor="middle" font-size="9.5" fill="#0284c7">上下双层挂衣杆 + 28寸行李箱仓</text>' +
+        '<text x="387" y="185" text-anchor="middle" font-size="9" fill="' + sub + '">顶部 H2200 藏 24V 灯带变压器检修口</text></svg>'
+      ) : (
+        '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="20" y="15" width="460" height="202" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<line x1="20" y1="55" x2="480" y2="55" stroke="' + strk + '" stroke-width="1.4"/>' +
+        '<line x1="250" y1="55" x2="250" y2="217" stroke="' + strk + '" stroke-width="1.6"/>' +
+        '<text x="250" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="' + strk + '">顶部通长四件套与冬被收纳仓 (H450mm)</text>' +
+        '<text x="135" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="' + strk + '">左侧女主人长裙挂区 + 首饰抽屉</text>' +
+        '<text x="365" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="' + strk + '">右侧男主人上下双挂杆 + 西裤架</text>' +
+        '<text x="250" y="185" text-anchor="middle" font-size="9.5" fill="#0284c7">超薄阻尼双轨移门：不占床边过道，床尾净距宽敞</text>' +
+        '<text x="250" y="235" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + sub + '">点击上方「🏠封南阳台」可实时切换查看 4.2㎡ 步入式衣帽间立面图</text></svg>'
+      ),
+      note: enc ? '🟠 封南阳台模式：两侧衣柜底严禁铺地暖管，仅在中央 1050mm 换衣通道铺设 2F-L3 暖脚回路。' : '🟢 不封南阳台模式：取消衣帽间隔墙，主卧方正通透，2350mm 移门大衣柜储物量充足。'
+    },
+    {
+      code: 'E-06 · 2F 东南女儿房衣柜+次净衣+1360书桌组',
+      dim: '衣柜宽 2080 (含380圆弧次净衣格) + 书桌 1360×560×750',
+      svg: '<svg class="cad-svg" viewBox="0 0 500 250">' +
+        '<rect x="20" y="15" width="265" height="202" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="2"/>' +
+        '<rect x="20" y="55" width="58" height="162" fill="' + appBg + '" stroke="#0d9488" stroke-width="1.5"/>' +
+        '<text x="49" y="125" text-anchor="middle" font-size="9" font-weight="800" fill="#0d9488">门后380</text>' +
+        '<text x="49" y="140" text-anchor="middle" font-size="9" font-weight="800" fill="#0d9488">次净衣挂区</text>' +
+        '<text x="180" y="115" text-anchor="middle" font-size="10" font-weight="800" fill="' + strk + '">1700宽主衣柜（校服/裙装分挂）</text>' +
+        '<text x="180" y="140" text-anchor="middle" font-size="9" fill="' + sub + '">圆角防撞拉手 + ENF无醛实木多层</text>' +
+        '<rect x="300" y="35" width="180" height="75" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="1.5"/>' +
+        '<text x="390" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + strk + '">上墙课本展示架 (离桌520放护眼灯)</text>' +
+        '<rect x="300" y="148" width="180" height="20" fill="' + cabBg + '" stroke="' + strk + '" stroke-width="1.8"/>' +
+        '<line x1="305" y1="168" x2="305" y2="217" stroke="' + strk + '" stroke-width="2"/>' +
+        '<line x1="475" y1="168" x2="475" y2="217" stroke="' + strk + '" stroke-width="2"/>' +
+        '<text x="390" y="135" text-anchor="middle" font-size="9" font-weight="800" fill="#2563eb">⚡桌下H620 Cat6A网口+五孔×3</text>' +
+        '<text x="390" y="195" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">♨️书桌脚下 2F-L4 地暖满铺暖脚</text></svg>',
+      note: '🟢 门后预留 380mm 开放次净衣挂钩与书包格，孩子放学进门顺手挂外套放书包不乱丢床上。'
+    }
+  ];
+
+  return '<section class="dw-sheet" id="dw5">' +
+    '<div class="sheet-hdr"><h2><span class="dw-code">DW-05</span> 全屋 6 大核心定制柜施工立面与内部毫米分格图</h2><span class="sheet-meta">复尺交底专用 · 欧派橱柜 + 索菲亚全屋定制 ENF 级同源尺寸</span></div>' +
+    '<div class="elev-grid">' +
+    cards.map(c => '<div class="elev-card"><h3><span>' + c.code + '</span><small style="font-size:11px;color:#0284c7">' + c.dim + '</small></h3>' + c.svg + '<p class="elev-note">' + c.note + '</p></div>').join('') +
+    '</div></section>';
+}
+
+function renderAll() {
+  const m = document.getElementById('sheetsMount');
+  if (!m) return;
+  m.innerHTML = buildSheetDW01() + buildSheetDW02() + buildSheetDW03() + buildSheetDW04() + buildSheetDW05();
+}
+
+function setDwMode(m) {
+  dwMode = m === 'enc' ? 'enc' : 'open';
+  document.getElementById('dm_open')?.classList.toggle('active', dwMode === 'open');
+  document.getElementById('dm_enc')?.classList.toggle('active', dwMode === 'enc');
+  try { localStorage.setItem('warmwood_constr_mode_v1', dwMode); } catch (_) {}
+  renderAll();
+}
+
+function setTheme(dark) {
+  darkTheme = !!dark;
+  document.body.classList.toggle('blueprint-dark', darkTheme);
+  document.getElementById('th_light')?.classList.toggle('active', !darkTheme);
+  document.getElementById('th_dark')?.classList.toggle('active', darkTheme);
+  renderAll();
+}
+
+function setZoom(z) {
+  curZoom = z;
+  document.querySelectorAll('[data-zm]').forEach(b => b.classList.toggle('active', +b.dataset.zm === z));
+  renderAll();
+}
+
+function filterSheet(s) {
+  curSheet = s;
+  document.querySelectorAll('[data-sh]').forEach(b => b.classList.toggle('active', b.dataset.sh === s));
+  renderAll();
+}
+
+try {
+  const m = localStorage.getItem('warmwood_constr_mode_v1');
+  if (m === 'enc' || m === 'open') {
+    dwMode = m;
+    document.getElementById('dm_open')?.classList.toggle('active', dwMode === 'open');
+    document.getElementById('dm_enc')?.classList.toggle('active', dwMode === 'enc');
+  } else {
+    const slots = JSON.parse(localStorage.getItem('warmwood_slots_v4') || 'null');
+    if (slots && slots.S26 && slots.S26.sel && slots.S26.oi > 0) setDwMode('enc');
+  }
+} catch (_) {}
+renderAll();
+</script>
+</body>
+</html>
