@@ -356,15 +356,23 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
         </div>
         <div id="sunDiagTxt" style="font-size:11px;color:#a7f3d0">✨ 拖动滑块可观察阳光穿过 1F 南客厅、三处卧室飘窗与 2F 北露台东侧贝贝南瓜架的真实阴影变化</div>
       </div>
-      <div id="walkHudBar" hidden style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:16;background:rgba(16,36,28,0.95);backdrop-filter:blur(10px);border:1.5px solid #4ade80;color:#ecfdf5;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;gap:6px;min-width:min(94%,650px);box-shadow:0 10px 28px rgba(0,0,0,0.38)">
+      <button id="bigWalkFab" type="button" onclick="toggleWalkMode()" title="一键切换 1.65m 真人漫游 / 全屋鸟瞰" style="position:absolute;left:14px;top:76px;z-index:17;width:68px;height:68px;padding:4px;border-radius:18px;border:2px solid #4ade80;background:linear-gradient(145deg,#15803d,#0f5132);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer">
+        <span id="bigWalkIco" style="font-size:25px;line-height:1">🚶</span>
+        <b id="bigWalkTxt" style="font-size:11px;line-height:1.15">漫游中</b>
+        <small id="bigWalkSub" style="font-size:9px;color:#bbf7d0;line-height:1">点看鸟瞰</small>
+      </button>
+      <div id="walkHudBar" hidden style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:16;background:rgba(16,36,28,0.95);backdrop-filter:blur(10px);border:1.5px solid #4ade80;color:#ecfdf5;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;gap:6px;min-width:min(92%,680px);box-shadow:0 10px 28px rgba(0,0,0,0.38)">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
-          <strong style="font-size:12px;color:#86efac">🚶 1.65m 真人平视漫游：<span id="walkSpotLbl">1F 客厅中心</span>（鼠标拖拽转头 · 键盘 WASD / 方向键行走）</strong>
-          <div style="display:flex;gap:4px">
+          <strong style="font-size:12px;color:#86efac">🚶 1.65m 真人漫游：<span id="walkSpotLbl">1F 客厅望南阳台</span> · <span id="walkZoomLbl" style="color:#fde047">🔍1.0x(滚轮/双指可缩放)</span></strong>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
             <button type="button" onclick="walkMove(0.55,0)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#15803d;color:#fff;border:0;font-weight:800">▲前进</button>
             <button type="button" onclick="walkMove(-0.55,0)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#fff;border:0">▼后退</button>
             <button type="button" onclick="walkMove(0,-0.45)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#fff;border:0">◀左移</button>
             <button type="button" onclick="walkMove(0,0.45)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#fff;border:0">▶右移</button>
-            <button type="button" onclick="toggleWalkMode()" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#dc2626;color:#fff;border:0;font-weight:700">退出漫游×</button>
+            <button type="button" onclick="setWalkZoom(90)" style="padding:3px 7px;font-size:11px;border-radius:6px;background:#0f4c5c;color:#bae6fd;border:1px solid #38bdf8;font-weight:700">0.7x广角</button>
+            <button type="button" onclick="setWalkZoom(68)" style="padding:3px 7px;font-size:11px;border-radius:6px;background:#0f4c5c;color:#fff;border:1px solid #38bdf8;font-weight:700">1x标准</button>
+            <button type="button" onclick="setWalkZoom(34)" style="padding:3px 7px;font-size:11px;border-radius:6px;background:#0f4c5c;color:#fde047;border:1px solid #facc15;font-weight:700">2x放大</button>
+            <button type="button" onclick="toggleWalkMode()" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#d97706;color:#fff;border:0;font-weight:800">🦅切全屋鸟瞰</button>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px">
@@ -751,6 +759,7 @@ const state = {
   lightsOn: false,
   realScene: false,
   walkMode: false,
+  walkFov: 68,
   walkPos: new THREE.Vector3(-1.85, 1.65, -2.1),
   sunActive: false,
   sunSeason: 'winter',
@@ -816,7 +825,8 @@ function initEngine() {
   if (qs.get('labels') === '1') state.mepLabels = true;
   rebuildAll();
   if (state.floorView === 'compare2f') focusRoom('compare2f', 'compare2f');
-  else focusRoom('bird');
+  else if (qs.get('view') === 'bird' || state.showMep) focusRoom('bird');
+  else teleportWalk('living1');
   syncBalconyBtns();
   bindCanvasEvents();
   buildMobileStrip();
@@ -891,7 +901,10 @@ function requestRender() {
 
 function updateCamera() {
   if (state.walkMode) {
-    if (camera.fov !== 64) { camera.fov = 64; camera.updateProjectionMatrix(); }
+    const wf = Math.max(24, Math.min(92, Number(state.walkFov) || 68));
+    if (Math.abs(camera.fov - wf) > 0.05) { camera.fov = wf; camera.updateProjectionMatrix(); }
+    const zLbl = document.getElementById('walkZoomLbl');
+    if (zLbl) zLbl.textContent = '🔍' + (68 / wf).toFixed(1) + 'x(滚轮/双指缩放)';
     const yr = (state.yaw * Math.PI) / 180;
     const pr = (Math.max(-52, Math.min(52, state.pitch)) * Math.PI) / 180;
     const grp = state.floorView === '2f' ? g2F : g1F;
@@ -5121,10 +5134,16 @@ function setFloorView(fv) {
 }
 
 function focusRoom(rk, viewOverride=null) {
+  const birdKeys = ['bird', 'top1', 'top2', 'compare2f'];
+  if (state.walkMode && !birdKeys.includes(rk) && !viewOverride && WALK_SPOTS[rk]) {
+    document.querySelectorAll('[data-rk]').forEach(b => b.classList.toggle('active', b.dataset.rk === rk));
+    document.querySelectorAll('[data-mob-rk]').forEach(b => b.classList.toggle('active', b.dataset.mobRk === rk));
+    teleportWalk(rk);
+    return;
+  }
   if (state.walkMode) {
     state.walkMode = false;
-    const wb = document.getElementById('walkHudBar'); if (wb) wb.hidden = true;
-    const btn = document.getElementById('btnWalk'); if (btn) btn.textContent = '🚶 真人漫游';
+    syncWalkUi();
   }
   const wasCmp = state.floorView === 'compare2f';
   state.roomKey = rk;
@@ -5165,8 +5184,14 @@ function focusRoom(rk, viewOverride=null) {
   updateCamera();
 }
 
-function fitCurrentView() { focusRoom(state.roomKey || 'bird',state.floorView); }
-function zoomBy(f) { state.dist = Math.max(2.5, Math.min(65, state.dist * f)); updateCamera(); }
+function fitCurrentView() {
+  if (state.walkMode) { state.walkFov = 68; state.pitch = -3; updateCamera(); return; }
+  focusRoom(state.roomKey || 'bird',state.floorView);
+}
+function zoomBy(f) {
+  if (state.walkMode) { state.walkFov = Math.max(24, Math.min(92, (state.walkFov || 68) * f)); updateCamera(); return; }
+  state.dist = Math.max(2.5, Math.min(65, state.dist * f)); updateCamera();
+}
 
 function setMode(m) {
   state.mode = m;
@@ -5346,6 +5371,7 @@ function bindCanvasEvents() {
     mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
 
+    if (state.walkMode && state.mode !== 'drag') return;
     const vis = draggableItems.filter(isObjVisible);
     const hits = raycaster.intersectObjects(vis, true);
     if (state.mode!=='pan' && !e.shiftKey && hits.length > 0 && btn === 0) {
@@ -5376,6 +5402,13 @@ function bindCanvasEvents() {
       const [p1, p2] = [...pointers.values()];
       const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
       const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      if (state.walkMode) {
+        if (pinchDist > 12 && dist > 12) state.walkFov = Math.max(24, Math.min(92, (state.walkFov || 68) * (pinchDist / dist)));
+        walkMove((my - pinchY) * 0.01, -(mx - pinchX) * 0.01);
+        pinchDist = dist; pinchX = mx; pinchY = my;
+        updateCamera();
+        return;
+      }
       if (pinchDist > 12 && dist > 12) state.dist = Math.max(2.5, Math.min(65, state.dist * (pinchDist / dist)));
       const dx = mx - pinchX, dy = my - pinchY, sp = state.dist * 0.0018, yr = (state.yaw * Math.PI) / 180;
       state.target.x -= (dx * Math.cos(yr) - dy * Math.sin(yr)) * sp;
@@ -5428,6 +5461,16 @@ function bindCanvasEvents() {
     clearTimeout(longTimer);
     if(!pointers.has(e.pointerId))return;
     pointers.delete(e.pointerId);
+    if (e.type !== 'pointercancel' && state.walkMode && !dragTarget && pointers.size === 0 && Math.hypot(e.clientX - downX, e.clientY - downY) < 7) {
+      const rect = dom.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(draggableItems.filter(isObjVisible), true);
+      let root = hits.length ? hits[0].object : null;
+      while (root && !root.userData.draggable) root = root.parent;
+      selectObj(root || null);
+    }
     if(e.type==='pointercancel' && dragTarget && dragStart){dragTarget.position.copy(dragStart);selectObj(dragTarget);}
     if (dragTarget && dragStart && dragTarget.position.distanceTo(dragStart) > 0.01) {
       pushUndo({ type: 'move', obj: dragTarget, pos: dragStart.clone() });
@@ -5443,6 +5486,11 @@ function bindCanvasEvents() {
   dom.addEventListener('contextmenu', e => e.preventDefault());
   dom.addEventListener('wheel', e => {
     e.preventDefault();
+    if (state.walkMode) {
+      state.walkFov = Math.max(24, Math.min(92, (state.walkFov || 68) * (e.deltaY > 0 ? 1.08 : 0.92)));
+      updateCamera();
+      return;
+    }
     state.dist = Math.max(2.5, Math.min(65, state.dist * (e.deltaY > 0 ? 1.09 : 0.91)));
     updateCamera();
   }, { passive: false });
@@ -5796,34 +5844,62 @@ function toggleSunPlay() {
 }
 
 const WALK_SPOTS = {
-  entry1:   { fv: '1f', x: -2.10, z: -5.20, yaw: 72,  pitch: -4, lbl: '1F 玄关进门看客餐' },
-  living1:  { fv: '1f', x: -1.85, z: -2.40, yaw: 0,   pitch: -3, lbl: '1F 客厅望南阳台' },
-  kitchen1: { fv: '1f', x: -1.35, z: -8.35, yaw: 145, pitch: -5, lbl: '1F 扩厨看508L零嵌高柜' },
-  master1:  { fv: '1f', x: 1.85,  z: -2.95, yaw: 5,   pitch: -4, lbl: '1F 父母房看南飘窗' },
-  sw2:      { fv: '2f', x: -1.85, z: -2.60, yaw: 0,   pitch: -3, lbl: '2F 夫妻主卧望南露台' },
-  se2:      { fv: '2f', x: 1.80,  z: -2.90, yaw: -22, pitch: -5, lbl: '2F 女儿房看学习桌与飘窗' },
-  lounge2:  { fv: '2f', x: -0.80, z: -5.95, yaw: 165, pitch: -3, lbl: '2F 起居厅望北露台' },
-  terrace2: { fv: '2f', x: 0.25,  z: -8.85, yaw: 150, pitch: -8, lbl: '2F 北露台看灵龟·锦鲤·南瓜' }
+  entry1:   { fv: '1f', x: -2.15, z: -5.25, yaw: 32,  pitch: -7,  lbl: '1F 玄关进门看客餐' },
+  entry2:   { fv: '2f', x: -2.05, z: -8.65, yaw: 112, pitch: -7,  lbl: '2F 外廊进门看露台' },
+  living1:  { fv: '1f', x: -0.78, z: -3.12, yaw: -32, pitch: -9,  lbl: '1F 客厅全景望南阳台' },
+  dining1:  { fv: '1f', x: -1.55, z: -4.25, yaw: 168, pitch: -7,  lbl: '1F 餐厅望扩建厨房' },
+  kitchen1: { fv: '1f', x: -1.25, z: -8.15, yaw: 172, pitch: -9,  lbl: '1F 扩厨看零嵌高柜与水槽' },
+  master1:  { fv: '1f', x: 0.78,  z: -3.55, yaw: 28,  pitch: -8,  lbl: '1F 父母房看大床与南飘窗' },
+  bath1:    { fv: '1f', x: 0.55,  z: -6.35, yaw: 118, pitch: -9,  lbl: '1F 干湿分离卫浴' },
+  north1:   { fv: '1f', x: 0.88,  z: -7.95, yaw: 158, pitch: -8,  lbl: '1F 北工作间看书桌与飘窗' },
+  stairs1:  { fv: '1f', x: 0.85,  z: -4.55, yaw: 82,  pitch: 6,   lbl: '1F 现浇楼梯起步' },
+  stairs2:  { fv: '2f', x: 0.85,  z: -4.85, yaw: 92,  pitch: -14, lbl: '2F 梯口平视' },
+  sw2:      { fv: '2f', x: -0.68, z: -3.65, yaw: -26, pitch: -8,  lbl: '2F 夫妻主卧望大床与露台' },
+  se2:      { fv: '2f', x: 0.78,  z: -3.55, yaw: 28,  pitch: -8,  lbl: '2F 女儿房看大床书桌与飘窗' },
+  bath2:    { fv: '2f', x: 0.95,  z: -6.05, yaw: 138, pitch: -9,  lbl: '2F 明卫看镜柜淋浴' },
+  lounge2:  { fv: '2f', x: -1.45, z: -4.65, yaw: 162, pitch: -7,  lbl: '2F 起居厅望北露台' },
+  terrace2: { fv: '2f', x: -1.35, z: -8.25, yaw: 142, pitch: -10, lbl: '2F 北露台看灵龟·锦鲤·南瓜' }
 };
+
+function syncWalkUi() {
+  const on = !!state.walkMode;
+  const bar = document.getElementById('walkHudBar'); if (bar) bar.hidden = !on;
+  const eh = document.getElementById('entryHint'); if (eh) eh.style.bottom = on ? '96px' : '8px';
+  const btn = document.getElementById('btnWalk'); if (btn) btn.textContent = on ? '🚶 漫游中(点切鸟瞰)' : '🚶 真人漫游';
+  const qb = document.getElementById('qWalk'); if (qb) qb.textContent = on ? '🦅 切全屋鸟瞰' : '🚶 真人漫游';
+  const fab = document.getElementById('bigWalkFab');
+  if (fab) {
+    fab.style.background = on ? 'linear-gradient(145deg,#15803d,#0f5132)' : 'linear-gradient(145deg,#ea580c,#b45309)';
+    fab.style.borderColor = on ? '#4ade80' : '#fde047';
+    document.getElementById('bigWalkIco').textContent = on ? '🚶' : '🚶';
+    document.getElementById('bigWalkTxt').textContent = on ? '漫游中' : '真人漫游';
+    document.getElementById('bigWalkSub').textContent = on ? '点看鸟瞰' : '点进房间';
+  }
+}
+
+function setWalkZoom(fov) {
+  state.walkFov = Math.max(24, Math.min(92, fov));
+  updateCamera();
+}
 
 function toggleWalkMode() {
   state.walkMode = !state.walkMode;
-  const bar = document.getElementById('walkHudBar');
-  if (bar) bar.hidden = !state.walkMode;
-  const btn = document.getElementById('btnWalk');
-  if (btn) btn.textContent = state.walkMode ? '🚶 漫游中(点此退出)' : '🚶 真人漫游';
+  syncWalkUi();
   if (state.walkMode) {
     selectObj(null);
     teleportWalk(state.floorView === '2f' ? 'sw2' : 'living1');
   } else {
-    focusRoom(state.floorView === '2f' ? 'sw2' : 'bird');
+    focusRoom('bird');
   }
 }
 
 function teleportWalk(key) {
   const sp = WALK_SPOTS[key] || WALK_SPOTS.living1;
   state.walkMode = true;
+  state.roomKey = key;
   state.floorView = sp.fv;
+  document.querySelectorAll('[data-rk]').forEach(b => b.classList.toggle('active', b.dataset.rk === key));
+  document.querySelectorAll('[data-mob-rk]').forEach(b => b.classList.toggle('active', b.dataset.mobRk === key));
   syncBalconyBtns();
   applyFloorTransforms();
   setWallCut(96);
@@ -5832,8 +5908,10 @@ function teleportWalk(key) {
   state.pitch = sp.pitch;
   const lbl = document.getElementById('walkSpotLbl');
   if (lbl) lbl.textContent = sp.lbl;
-  const bar = document.getElementById('walkHudBar');
-  if (bar) bar.hidden = false;
+  const eh = document.getElementById('entryHint');
+  if (eh) eh.style.bottom = '96px';
+  updateHudText();
+  syncWalkUi();
   updateCamera();
 }
 

@@ -145,14 +145,33 @@
   }
   #mRightStack button.active { background: #3b7a57; color: #fff; border-color: #86efac; }
 
+  /* Left Prominent Walkthrough Toggle FAB */
+  #mBigWalkFab {
+    position: absolute; left: 8px; top: calc(var(--safe-t) + 88px); z-index: 17;
+    width: 62px; height: 62px; padding: 4px 2px; border-radius: 16px;
+    border: 2px solid #4ade80; background: linear-gradient(145deg, #15803d, #0f5132); color: #fff;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.38);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  }
+  #mBigWalkFab .w-ico { font-size: 22px; line-height: 1; }
+  #mBigWalkFab .w-txt { font-size: 11px; font-weight: 800; line-height: 1.15; }
+  #mBigWalkFab .w-sub { font-size: 9px; color: #bbf7d0; line-height: 1; }
+  #mBigWalkFab.bird-mode {
+    border-color: #fde047; background: linear-gradient(145deg, #ea580c, #b45309);
+  }
+  #mBigWalkFab.bird-mode .w-sub { color: #fef3c7; }
+
   /* Live Drag Toast */
   #dragLiveHud {
-    position: absolute; left: 50%; top: calc(var(--safe-t) + 96px); transform: translateX(-50%); z-index: 20;
+    position: absolute; left: 76px; right: 52px; top: calc(var(--safe-t) + 94px); z-index: 20;
     background: rgba(18, 33, 26, 0.95); border: 1.5px solid #fbbf24; color: #fef3c7;
-    padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; text-align: center;
     pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
   }
   #dragLiveHud[hidden], #mSunBar[hidden], #mWalkBar[hidden], #mobSyncDrawer[hidden] { display: none !important; }
+  body.has-mep #mWalkBar { bottom: 118px !important; }
+  body.has-sel #mWalkBar { bottom: 124px !important; }
 
   /* Entry Door Quick Pill */
   #entryHint {
@@ -161,6 +180,7 @@
     border-radius: 11px; font-size: 11.5px; display: flex; align-items: center; gap: 6px;
     box-shadow: 0 4px 14px rgba(0,0,0,0.16);
   }
+  body.in-walk #entryHint { bottom: 114px; }
   #entryHint[hidden] { display: none !important; }
   #entryHint button { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
 
@@ -549,25 +569,26 @@
       <div id="mSunDiag" style="font-size:10.5px;color:#a7f3d0;line-height:1.35">✨ 拖动时间条观察客厅、飘窗与2F北露台南瓜区真实日照</div>
     </div>
 
-    <div id="mWalkBar" hidden style="position:absolute;left:8px;right:8px;bottom:54px;z-index:16;background:rgba(16,36,28,0.95);backdrop-filter:blur(10px);border:1.5px solid #4ade80;border-radius:12px;padding:7px 9px;color:#ecfdf5;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 22px rgba(0,0,0,0.38)">
+    <button id="mBigWalkFab" type="button" onclick="toggleWalkMode()" aria-label="一键切换1.65m真人漫游与全屋鸟瞰">
+      <span id="mBigWalkIco" class="w-ico">🚶</span>
+      <span id="mBigWalkTxt" class="w-txt">漫游中</span>
+      <span id="mBigWalkSub" class="w-sub">点看鸟瞰</span>
+    </button>
+
+    <div id="mWalkBar" hidden style="position:absolute;left:8px;right:54px;bottom:52px;z-index:16;background:rgba(16,36,28,0.95);backdrop-filter:blur(10px);border:1.5px solid #4ade80;border-radius:12px;padding:6px 8px;color:#ecfdf5;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 22px rgba(0,0,0,0.38)">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
-        <strong style="font-size:11.5px;color:#86efac">🚶1.65m平视：<span id="mWalkLbl">1F客厅</span>(划屏转头)</strong>
-        <div style="display:flex;gap:3px">
-          <button type="button" onclick="walkMove(0.55,0)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#16a34a;color:#fff;border:0;font-weight:800">▲前</button>
-          <button type="button" onclick="walkMove(-0.55,0)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#334155;color:#fff;border:0">▼后</button>
-          <button type="button" onclick="walkMove(0,-0.45)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#334155;color:#fff;border:0">◀左</button>
-          <button type="button" onclick="walkMove(0,0.45)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#334155;color:#fff;border:0">▶右</button>
-          <button type="button" onclick="toggleWalkMode()" style="padding:3px 6px;font-size:11px;border-radius:5px;background:#dc2626;color:#fff;border:0">退×</button>
-        </div>
+        <strong style="font-size:11px;color:#86efac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🚶1.65m·<span id="mWalkLbl">1F客厅望南阳台</span></strong>
+        <span id="mWalkZoomLbl" style="font-size:10.5px;color:#fde047;font-weight:800;white-space:nowrap">🔍1.0x 双指缩放</span>
       </div>
-      <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none">
-        <button type="button" onclick="teleportWalk('entry1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🚪1F进门</button>
-        <button type="button" onclick="teleportWalk('living1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🛋️1F客厅</button>
-        <button type="button" onclick="teleportWalk('kitchen1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🍳扩厨</button>
-        <button type="button" onclick="teleportWalk('master1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">👵父母房</button>
-        <button type="button" onclick="teleportWalk('sw2')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">💑2F主卧</button>
-        <button type="button" onclick="teleportWalk('se2')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">👧女儿房</button>
-        <button type="button" onclick="teleportWalk('terrace2')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a5f;color:#fde047;border:1px solid #facc15">🐢北露台</button>
+      <div style="display:flex;gap:3px;align-items:center;overflow-x:auto;scrollbar-width:none">
+        <button type="button" onclick="walkMove(0.55,0)" style="flex-shrink:0;padding:3px 6px;font-size:10.5px;border-radius:5px;background:#16a34a;color:#fff;border:0;font-weight:800">▲前</button>
+        <button type="button" onclick="walkMove(-0.55,0)" style="flex-shrink:0;padding:3px 6px;font-size:10.5px;border-radius:5px;background:#334155;color:#fff;border:0">▼后</button>
+        <button type="button" onclick="walkMove(0,-0.45)" style="flex-shrink:0;padding:3px 6px;font-size:10.5px;border-radius:5px;background:#334155;color:#fff;border:0">◀左</button>
+        <button type="button" onclick="walkMove(0,0.45)" style="flex-shrink:0;padding:3px 6px;font-size:10.5px;border-radius:5px;background:#334155;color:#fff;border:0">▶右</button>
+        <button type="button" onclick="setWalkZoom(94)" style="flex-shrink:0;padding:3px 5px;font-size:10.5px;border-radius:5px;background:#0f4c5c;color:#bae6fd;border:1px solid #38bdf8;font-weight:700">0.7x</button>
+        <button type="button" onclick="setWalkZoom(74)" style="flex-shrink:0;padding:3px 5px;font-size:10.5px;border-radius:5px;background:#0f4c5c;color:#fff;border:1px solid #38bdf8;font-weight:700">1x</button>
+        <button type="button" onclick="setWalkZoom(37)" style="flex-shrink:0;padding:3px 5px;font-size:10.5px;border-radius:5px;background:#0f4c5c;color:#fde047;border:1px solid #facc15;font-weight:700">2x</button>
+        <button type="button" onclick="toggleWalkMode()" style="flex-shrink:0;margin-left:auto;padding:3px 6px;font-size:10.5px;border-radius:5px;background:#d97706;color:#fff;border:0;font-weight:800">🦅鸟瞰</button>
       </div>
     </div>
 
@@ -1106,7 +1127,8 @@ const state = {
   lightsOn: false,
   realScene: false,
   walkMode: false,
-  walkPos: new THREE.Vector3(-1.85, 1.65, -2.1),
+  walkFov: 74,
+  walkPos: new THREE.Vector3(-0.88, 1.65, -4.25),
   sunActive: false,
   sunSeason: 'winter',
   sunHour: 10.5,
@@ -5328,7 +5350,10 @@ function requestRender() {
 
 function updateCamera() {
   if (state.walkMode) {
-    if (camera.fov !== 64) { camera.fov = 64; camera.updateProjectionMatrix(); }
+    const wf = Math.max(24, Math.min(96, state.walkFov || 74));
+    if (Math.abs(camera.fov - wf) > 0.05) { camera.fov = wf; camera.updateProjectionMatrix(); }
+    const zLbl = document.getElementById('mWalkZoomLbl');
+    if (zLbl) zLbl.textContent = '🔍' + (74 / wf).toFixed(1) + 'x 双指缩放';
     const yr = (state.yaw * Math.PI) / 180;
     const pr = (Math.max(-52, Math.min(52, state.pitch)) * Math.PI) / 180;
     const grp = state.floorView === '2f' ? g2F : g1F;
@@ -5396,10 +5421,14 @@ function applyBalconyMode(mode) {
 }
 
 function focusRoom(rk, viewOverride = null) {
+  const birdKeys = ['bird', 'splitv', 'top1', 'top2', 'compare2f'];
+  if (state.walkMode && !birdKeys.includes(rk) && !viewOverride && WALK_SPOTS[rk]) {
+    teleportWalk(rk);
+    return;
+  }
   if (state.walkMode) {
     state.walkMode = false;
-    const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = true;
-    const mb = document.getElementById('mBtnWalk'); if (mb) mb.textContent = '🚶漫游';
+    syncWalkUi();
   }
   const wasCmp = state.floorView === 'compare2f';
   state.roomKey = rk;
@@ -5417,6 +5446,7 @@ function focusRoom(rk, viewOverride = null) {
     top2:    { fv: '2f',    yaw: 180, pitch: 86, dist: portrait ? 22.0 : 19.0, tx: -0.1, ty: 0.2, tz: -4.8, wall: 28 },
     living1: { fv: '1f',    yaw: 142, pitch: 50, dist: portrait ? 10.8 : 8.8,  tx: -1.7, ty: 0.35, tz: -1.6, wall: 28 },
     dining1: { fv: '1f',    yaw: -145,pitch: 54, dist: portrait ? 11.2 : 9.2,  tx: -0.9, ty: 0.35, tz: -7.6, wall: 28 },
+    kitchen1:{ fv: '1f',    yaw: -150,pitch: 55, dist: portrait ? 10.4 : 8.6,  tx: -1.2, ty: 0.35, tz: -8.6, wall: 28 },
     master1: { fv: '1f',    yaw: 148, pitch: 52, dist: portrait ? 10.0 : 8.2,  tx: 1.9,  ty: 0.35, tz: -1.8, wall: 28 },
     bath1:   { fv: '1f',    yaw: 155, pitch: 58, dist: portrait ? 8.4 : 6.8,   tx: 1.3,  ty: 0.35, tz: -6.5, wall: 26 },
     north1:  { fv: '1f',    yaw: -42, pitch: 56, dist: portrait ? 9.2 : 7.4,   tx: 1.4,  ty: 0.35, tz: -9.4, wall: 28 },
@@ -5424,6 +5454,7 @@ function focusRoom(rk, viewOverride = null) {
     se2:     { fv: '2f',    yaw: -145,pitch: 52, dist: portrait ? 10.2 : 8.4,  tx: 1.9,  ty: 0.35, tz: -1.8, wall: 28 },
     bath2:   { fv: '2f',    yaw: 158, pitch: 60, dist: portrait ? 7.2 : 5.8,   tx: 1.76, ty: 0.35, tz: -6.68, wall: 26 },
     lounge2: { fv: '2f',    yaw: -155,pitch: 56, dist: portrait ? 13.0 : 11.2, tx: 0.0,  ty: 0.35, tz: -8.0, wall: 28 },
+    terrace2:{ fv: '2f',    yaw: -162,pitch: 52, dist: portrait ? 11.4 : 9.6,  tx: 0.2,  ty: 0.35, tz: -9.4, wall: 28 },
     entry1:  { fv: '1f',    yaw: 98,  pitch: 29, dist: portrait ? 7.6 : 6.5,   tx: -2.49,ty: 0.85, tz: -5.105, wall: 24 },
     entry2:  { fv: '2f',    yaw: 98,  pitch: 28, dist: portrait ? 7.4 : 6.4,   tx: -2.35,ty: 0.90, tz: -8.725, wall: 26 },
     stairs1: { fv: '1f',    yaw: 58,  pitch: 28, dist: portrait ? 8.0 : 6.7,   tx: 2.12, ty: 1.05, tz: -4.86, wall: 16 }
@@ -5450,12 +5481,18 @@ function setFloorView(fv) {
   selectObj(null);
   if (fv === 'split') focusRoom('splitv', 'split');
   else if (fv === 'stack') focusRoom('bird', 'stack');
-  else if (fv === '1f') focusRoom('living1', '1f');
-  else focusRoom('sw2', '2f');
+  else if (fv === '1f') { if (state.walkMode) teleportWalk('living1'); else focusRoom('living1', '1f'); }
+  else { if (state.walkMode) teleportWalk('sw2'); else focusRoom('sw2', '2f'); }
 }
 
-function fitCurrentView() { focusRoom(state.roomKey || 'bird', state.floorView); }
-function zoomBy(f) { state.dist = Math.max(2.5, Math.min(65, state.dist * f)); updateCamera(); }
+function fitCurrentView() {
+  if (state.walkMode) { state.walkFov = 74; state.pitch = -7; updateCamera(); return; }
+  focusRoom(state.roomKey || 'bird', state.floorView);
+}
+function zoomBy(f) {
+  if (state.walkMode) { state.walkFov = Math.max(24, Math.min(96, (state.walkFov || 74) * f)); updateCamera(); return; }
+  state.dist = Math.max(2.5, Math.min(65, state.dist * f)); updateCamera();
+}
 
 function setWallCut(v) {
   state.wallPct = Number(v);
@@ -6034,6 +6071,7 @@ function bindCanvasEvents() {
     }
     activeId = e.pointerId; lx = downX = e.clientX; ly = downY = e.clientY; moved = false;
     if (state.showMep) pickMepInfoAt(e.clientX, e.clientY, dom);
+    if (state.walkMode && state.mode !== 'drag') return;
     const rect = dom.getBoundingClientRect();
     mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -6062,6 +6100,13 @@ function bindCanvasEvents() {
     if (pointers.size >= 2) {
       const [p1, p2] = [...pointers.values()];
       const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      if (state.walkMode) {
+        if (pinchDist > 12 && dist > 12) state.walkFov = Math.max(24, Math.min(96, (state.walkFov || 74) * (pinchDist / dist)));
+        walkMove((my - pinchY) * 0.01, -(mx - pinchX) * 0.01);
+        pinchDist = dist; pinchX = mx; pinchY = my;
+        updateCamera();
+        return;
+      }
       if (pinchDist > 12 && dist > 12) state.dist = Math.max(2.5, Math.min(65, state.dist * (pinchDist / dist)));
       const dx = mx - pinchX, dy = my - pinchY, sp = state.dist * 0.0019, yr = (state.yaw * Math.PI) / 180;
       state.target.x -= (dx * Math.cos(yr) - dy * Math.sin(yr)) * sp;
@@ -6106,12 +6151,18 @@ function bindCanvasEvents() {
     if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
     if (!moved && !dragTarget && pointers.size === 0) {
-      // Tap empty background deselects active furniture cleanly
       const rect = dom.getBoundingClientRect();
       mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
-      if (raycaster.intersectObjects(draggableItems.filter(isObjVisible), true).length === 0) selectObj(null);
+      const hits = raycaster.intersectObjects(draggableItems.filter(isObjVisible), true);
+      if (state.walkMode) {
+        let root = hits.length ? hits[0].object : null;
+        while (root && !root.userData.draggable) root = root.parent;
+        selectObj(root || null);
+      } else if (hits.length === 0) {
+        selectObj(null);
+      }
     }
     if (dragTarget && dragStart && dragTarget.position.distanceTo(dragStart) > 0.01) {
       pushUndo({ type: 'move', obj: dragTarget, pos: dragStart.clone() });
@@ -6125,6 +6176,11 @@ function bindCanvasEvents() {
   dom.addEventListener('pointercancel', endPtr);
   dom.addEventListener('wheel', e => {
     e.preventDefault();
+    if (state.walkMode) {
+      state.walkFov = Math.max(24, Math.min(96, (state.walkFov || 74) * (e.deltaY > 0 ? 1.08 : 0.92)));
+      updateCamera();
+      return;
+    }
     state.dist = Math.max(2.5, Math.min(65, state.dist * (e.deltaY > 0 ? 1.09 : 0.91)));
     updateCamera();
   }, { passive: false });
@@ -6235,7 +6291,7 @@ function applySolarPosition() {
 function toggleSunSim() {
   state.sunActive = !state.sunActive;
   if (!state.sunActive && sunPlayTimer) { clearInterval(sunPlayTimer); sunPlayTimer = null; }
-  if (state.sunActive) { state.walkMode = false; const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = true; if (state.wallPct < 75) setWallCut(86); }
+  if (state.sunActive) { state.walkMode = false; syncWalkUi(); if (state.wallPct < 75) setWallCut(86); }
   const bar = document.getElementById('mSunBar'); if (bar) bar.hidden = !state.sunActive;
   const btn = document.getElementById('mBtnSun'); if (btn) btn.textContent = state.sunActive ? '☀️关日照' : '☀️日照';
   applySolarPosition();
@@ -6262,26 +6318,69 @@ function toggleSunPlay() {
 }
 
 const WALK_SPOTS = {
-  entry1:   { fv: '1f', x: -2.10, z: -5.20, yaw: 72,  pitch: -4, lbl: '1F进门玄关' },
-  living1:  { fv: '1f', x: -1.85, z: -2.40, yaw: 0,   pitch: -3, lbl: '1F客厅望阳台' },
-  kitchen1: { fv: '1f', x: -1.35, z: -8.35, yaw: 145, pitch: -5, lbl: '1F扩厨看零嵌' },
-  master1:  { fv: '1f', x: 1.85,  z: -2.95, yaw: 5,   pitch: -4, lbl: '1F父母房' },
-  sw2:      { fv: '2f', x: -1.85, z: -2.60, yaw: 0,   pitch: -3, lbl: '2F夫妻主卧' },
-  se2:      { fv: '2f', x: 1.80,  z: -2.90, yaw: -22, pitch: -5, lbl: '2F女儿房' },
-  terrace2: { fv: '2f', x: 0.25,  z: -8.85, yaw: 150, pitch: -8, lbl: '2F北露台看龟鱼' }
+  entry1:   { fv: '1f', x: -2.15, z: -5.25, yaw: 32,  pitch: -7,  lbl: '1F进门看客餐' },
+  entry2:   { fv: '2f', x: -2.05, z: -8.65, yaw: 112, pitch: -7,  lbl: '2F外廊进门' },
+  living1:  { fv: '1f', x: -0.78, z: -3.12, yaw: -32, pitch: -9,  lbl: '1F客厅全景' },
+  dining1:  { fv: '1f', x: -1.55, z: -4.25, yaw: 168, pitch: -7,  lbl: '1F餐厅望扩厨' },
+  kitchen1: { fv: '1f', x: -1.25, z: -8.15, yaw: 172, pitch: -9,  lbl: '1F扩厨零嵌柜' },
+  master1:  { fv: '1f', x: 0.78,  z: -3.55, yaw: 28,  pitch: -8,  lbl: '1F父母房飘窗' },
+  bath1:    { fv: '1f', x: 0.55,  z: -6.35, yaw: 118, pitch: -9,  lbl: '1F干湿卫浴' },
+  north1:   { fv: '1f', x: 0.88,  z: -7.95, yaw: 158, pitch: -8,  lbl: '1F北工作间' },
+  stairs1:  { fv: '1f', x: 0.85,  z: -4.55, yaw: 82,  pitch: 6,   lbl: '1F现浇楼梯' },
+  sw2:      { fv: '2f', x: -0.68, z: -3.65, yaw: -26, pitch: -8,  lbl: '2F夫妻主卧' },
+  se2:      { fv: '2f', x: 0.78,  z: -3.55, yaw: 28,  pitch: -8,  lbl: '2F女儿房书桌' },
+  bath2:    { fv: '2f', x: 0.95,  z: -6.05, yaw: 138, pitch: -9,  lbl: '2F明卫淋浴' },
+  lounge2:  { fv: '2f', x: -1.45, z: -4.65, yaw: 162, pitch: -7,  lbl: '2F起居厅' },
+  terrace2: { fv: '2f', x: -1.35, z: -8.25, yaw: 142, pitch: -10, lbl: '2F北露台龟鱼' }
 };
+function syncWalkUi() {
+  const on = !!state.walkMode;
+  document.body.classList.toggle('in-walk', on);
+  const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = !on;
+  const btn = document.getElementById('mBtnWalk'); if (btn) btn.textContent = on ? '🚶漫游中' : '🚶漫游';
+  const fab = document.getElementById('mBigWalkFab');
+  if (fab) {
+    fab.classList.toggle('bird-mode', !on);
+    const t = document.getElementById('mBigWalkTxt'); if (t) t.textContent = on ? '漫游中' : '真人漫游';
+    const s = document.getElementById('mBigWalkSub'); if (s) s.textContent = on ? '点看鸟瞰' : '点进房间';
+  }
+}
+function setWalkZoom(fov) {
+  state.walkFov = Math.max(24, Math.min(96, fov));
+  updateCamera();
+}
 function toggleWalkMode() {
   state.walkMode = !state.walkMode;
-  if (state.walkMode) { state.sunActive = false; const sb = document.getElementById('mSunBar'); if (sb) sb.hidden = true; selectObj(null); teleportWalk(state.floorView === '2f' ? 'sw2' : 'living1'); }
-  else { const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = true; focusRoom('bird'); }
-  const btn = document.getElementById('mBtnWalk'); if (btn) btn.textContent = state.walkMode ? '🚶退漫游' : '🚶漫游';
+  if (state.walkMode) {
+    state.sunActive = false;
+    const sb = document.getElementById('mSunBar'); if (sb) sb.hidden = true;
+    const sbtn = document.getElementById('mBtnSun'); if (sbtn) sbtn.textContent = '☀️日照';
+    selectObj(null);
+    teleportWalk(state.floorView === '2f' ? 'sw2' : 'living1');
+  } else {
+    syncWalkUi();
+    focusRoom('bird');
+  }
 }
 function teleportWalk(k) {
   const sp = WALK_SPOTS[k] || WALK_SPOTS.living1;
-  state.walkMode = true; state.floorView = sp.fv; syncBalconyBtns(); applyFloorTransforms(); setWallCut(96);
-  state.walkPos.set(sp.x, 1.65, sp.z); state.yaw = sp.yaw; state.pitch = sp.pitch;
+  state.walkMode = true;
+  state.roomKey = k;
+  state.floorView = sp.fv;
+  document.querySelectorAll('[data-rk]').forEach(b => {
+    const on = b.dataset.rk === k;
+    b.classList.toggle('active', on);
+    if (on) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  });
+  syncBalconyBtns();
+  applyFloorTransforms();
+  setWallCut(96);
+  state.walkPos.set(sp.x, 1.65, sp.z);
+  state.yaw = sp.yaw;
+  state.pitch = sp.pitch;
   const lbl = document.getElementById('mWalkLbl'); if (lbl) lbl.textContent = sp.lbl;
-  const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = false;
+  updateHudText();
+  syncWalkUi();
   updateCamera();
 }
 function walkMove(fwd, right) {
@@ -6862,6 +6961,7 @@ function locatePieceIn3D() {
   closePieceDetail();
   openSheet(null);
   if (!obj) return;
+  if (state.walkMode) { state.walkMode = false; syncWalkUi(); }
   const fl = obj.userData.fl;
   setFloorView(fl === 2 ? '2f' : '1f');
   state.target.set(obj.position.x, 0.5, obj.position.z);
@@ -6872,11 +6972,11 @@ function locatePieceIn3D() {
 
 function buildRoomStrip() {
   const chips = [
-    ['bird', '🏠双层叠合'], ['splitv', '🗺️双层平铺'],
-    ['entry1', '🚪1F大门'], ['entry2', '🚪2F进门'],
-    ['living1', '🛋️1F客厅'], ['dining1', '🍽️1F餐厨'], ['master1', '👵1F父母房'],
-    ['bath1', '🚿1F干湿卫'], ['north1', '💻1F北房'],
-    ['sw2', '💑2F夫妻卧'], ['se2', '👧2F女儿房'], ['bath2', '🚿2F卫浴'], ['lounge2', '🌿2F起居露台'],
+    ['bird', '🦅双层鸟瞰'], ['splitv', '🗺️双层平铺'],
+    ['living1', '🛋️1F客厅'], ['entry1', '🚪1F大门'], ['dining1', '🍽️1F餐厅'], ['kitchen1', '🍳1F扩厨'],
+    ['master1', '👵1F父母房'], ['bath1', '🚿1F干湿卫'], ['north1', '💻1F北房'],
+    ['sw2', '💑2F夫妻卧'], ['se2', '👧2F女儿房'], ['bath2', '🚿2F卫浴'],
+    ['lounge2', '🌿2F起居厅'], ['terrace2', '🐢2F北露台'], ['entry2', '🚪2F进门'],
     ['stairs1', '🪜楼梯'], ['top1', '📐1F顶视'], ['top2', '📐2F顶视']
   ];
   document.getElementById('mRoomBar').innerHTML = chips.map(([k, lbl]) =>
@@ -6940,7 +7040,8 @@ function initMobileApp() {
   buildRoomStrip();
   rebuildAll();
   if (state.floorView === 'compare2f') focusRoom('compare2f', 'compare2f');
-  else focusRoom('bird');
+  else if (qs.get('view') === 'bird' || state.showMep) focusRoom('bird');
+  else teleportWalk('living1');
   syncBalconyBtns();
   bindCanvasEvents();
   renderSchemeNotes();
