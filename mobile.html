@@ -37,6 +37,9 @@
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
+  html.on-netlify {
+    --safe-b: calc(env(safe-area-inset-bottom, 0px) + 52px);
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
@@ -227,7 +230,8 @@
   /* 5-Tab Native Bottom Navigation Bar */
   #mDock {
     flex-shrink: 0; height: calc(56px + var(--safe-b)); padding-bottom: var(--safe-b);
-    background: #ffffff; border-top: 1px solid #d8e1d6; z-index: 30;
+    background: linear-gradient(to bottom, #ffffff 56px, #eef2ee 56px);
+    border-top: 1px solid #d8e1d6; z-index: 30;
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   #mDock button {
@@ -245,7 +249,8 @@
   }
   #sheetMask.open { opacity: 1; pointer-events: auto; }
   .m-sheet {
-    position: fixed; left: 0; right: 0; bottom: calc(56px + var(--safe-b)); max-height: 82dvh;
+    position: fixed; left: 0; right: 0; bottom: calc(56px + var(--safe-b));
+    max-height: calc(100dvh - 64px - var(--safe-b));
     background: var(--paper); border-radius: 20px 20px 0 0; z-index: 26;
     display: flex; flex-direction: column; box-shadow: 0 -10px 35px rgba(0,0,0,0.28);
     transform: translateY(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -488,6 +493,7 @@
 </style>
 </head>
 <body>
+<script>if(/netlify/i.test(location.hostname)||location.search.includes('nf=1'))document.documentElement.classList.add('on-netlify');</script>
 <div id="bootSplash">
   <div class="bs-logo">🏠</div>
   <strong style="font-size:16px">暖木复式 · 手机 3D 看房台</strong>
@@ -791,7 +797,7 @@
 </div>
 
 <!-- Sheet 5: 6-in-1 All-in-One Renovation Cockpit + Family Sync + Official Excel Pack -->
-<section id="sh_hub" class="m-sheet" style="height:91dvh;max-height:91dvh" aria-label="6合1全屋装修总控舱">
+<section id="sh_hub" class="m-sheet" style="height:calc(100dvh - 64px - var(--safe-b))" aria-label="6合1全屋装修总控舱">
   <div class="sheet-hdr" style="padding:8px 12px">
     <strong>🎛️ 6合1装修总控舱（免跳页秒切）</strong>
     <div style="display:flex;gap:5px;align-items:center">

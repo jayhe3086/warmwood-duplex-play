@@ -166,6 +166,9 @@
     border-top: 2px solid #34d399; padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -8px 28px rgba(0,0,0,0.34);
   }
+  html.on-netlify #budgetDock {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  }
   .bd-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   .bd-main strong { font-size: 16.5px; color: #fde68a; }
   .bd-sub { font-size: 11.5px; color: #a7f3d0; }
@@ -180,6 +183,7 @@
 </style>
 </head>
 <body>
+<script>if(/netlify/i.test(location.hostname)&&!location.search.includes('embed=1'))document.documentElement.classList.add('on-netlify');</script>
 <div class="top-nav">
   <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
     <a id="back3d" class="back-btn" href="index.html">🏠 3D 看房台</a>
