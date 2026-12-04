@@ -235,7 +235,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
 .balc-seg button.active-enc{background:#d97706!important;color:#fff!important;box-shadow:0 2px 6px rgba(217,119,6,.32)}
 .balc-seg button.active-cmp{background:#0f766e!important;color:#fff!important;box-shadow:0 2px 7px rgba(15,118,110,.36)}
 #compareBanner{position:absolute;left:12px;top:10px;z-index:9;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:rgba(19,32,27,.92);backdrop-filter:blur(8px);border:1px solid #497660;border-radius:10px;padding:6px 10px;color:#ecfdf5;font-size:11.5px;max-width:min(680px,64vw);box-shadow:0 6px 20px rgba(0,0,0,.32)}
-#compareBanner[hidden]{display:none!important}
+#compareBanner[hidden],#sunHudBar[hidden],#walkHudBar[hidden]{display:none!important}
 #compareBanner button{padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;border:0}
 #mepBar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:15;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:7px 11px;border-radius:12px;background:rgba(15,26,23,.95);backdrop-filter:blur(10px);border:1.5px solid #2dd4bf;color:#ecfdf5;box-shadow:0 10px 28px rgba(0,0,0,.45);max-width:min(920px,92vw)}
 #mepBar[hidden]{display:none!important}
@@ -250,7 +250,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
 .quietView main{display:flex!important;flex:1;min-height:0}.quietView .center-stage{flex:1;min-width:0;width:100%}.quietView .hud-top{width:auto;justify-content:flex-end}.quietView .floor-pills button{min-height:38px}body:not(.quietView) #quickNav>:not(#qToggle):not(.balc-seg){display:none}body:not(.quietView) #quickNav{justify-content:space-between;padding-block:3px} @media(max-width:480px){#quickNav{gap:4px;padding:3px 5px}#quickNav b{display:none}#quickNav select{flex:1}#quickNav button{padding:4px 8px;font-size:12px}}
 </style></head>
 <body class="quietView">
-<nav id="quickNav" aria-label="看房导航"><b>暖木复式</b><div class="balc-seg" role="group" aria-label="封阳台与不封阳台同链接切换"><button id="qb_O" class="active-open" onclick="applyBalconyMode('O')" title="南北露台均不封闭 · 杜亚电动曲臂伸缩雨棚 + 取消衣帽间改2.4m大柜">🌿 不封阳台·伸缩棚</button><button id="qb_F" onclick="applyBalconyMode('F')" title="封2F南露台Low-E阳光房 · 21㎡夫妻大套房含4.2㎡步入式衣帽间">🏠 封南阳台·衣帽间</button><button id="qb_U" onclick="applyBalconyMode('U')" title="封2F南露台衣帽间 + 2F北侧800库独立入户门厅">🏡 封+800库</button><button id="qb_cmp" onclick="applyBalconyMode('compare')" title="同一画面左右并排对比：左不封阳台 vs 右封南阳台">⚖️ 封vs不封同屏</button></div><select id="qRoom" aria-label="跳到房间"></select><button id="qMep" onclick="toggleMep()" style="background:#fef2f2;border-color:#fca5a5;color:#b91c1c;font-weight:700">🔥 水电·地暖</button><button id="qReal" onclick="toggleRealScene()" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700">🖼️ 3D看实物</button><button id="qPins" onclick="flipPhotos()">📷 图钉</button><button id="qDoors" onclick="toggleDoors()">🚪 开柜门/窗</button><button id="qLights" onclick="toggleLights()">💡 开灯</button><button onclick="openPiece()" style="background:#ecfdf5;border-color:#86efac;font-weight:700">🖼️ 实物图册</button><button onclick="openMobQrModal()" style="background:#e8f3ed;border-color:#98c4ab;font-weight:700">📱 手机版</button><button id="qToggle" aria-expanded="false">更多工具</button></nav>
+<nav id="quickNav" aria-label="看房导航"><b>暖木复式</b><div class="balc-seg" role="group" aria-label="封阳台与不封阳台同链接切换"><button id="qb_O" class="active-open" onclick="applyBalconyMode('O')" title="南北露台均不封闭 · 杜亚电动曲臂伸缩雨棚 + 取消衣帽间改2.4m大柜">🌿 不封阳台·伸缩棚</button><button id="qb_F" onclick="applyBalconyMode('F')" title="封2F南露台Low-E阳光房 · 21㎡夫妻大套房含4.2㎡步入式衣帽间">🏠 封南阳台·衣帽间</button><button id="qb_U" onclick="applyBalconyMode('U')" title="封2F南露台衣帽间 + 2F北侧800库独立入户门厅">🏡 封+800库</button><button id="qb_cmp" onclick="applyBalconyMode('compare')" title="同一画面左右并排对比：左不封阳台 vs 右封南阳台">⚖️ 封vs不封同屏</button></div><select id="qRoom" aria-label="跳到房间"></select><button id="qMep" onclick="toggleMep()" style="background:#fef2f2;border-color:#fca5a5;color:#b91c1c;font-weight:700">🔥 水电·地暖</button><button id="qSun" onclick="toggleSunSim()" style="background:#fffbeb;border-color:#fcd34d;color:#b45309;font-weight:700">☀️ 日照模拟</button><button id="qWalk" onclick="toggleWalkMode()" style="background:#f0fdf4;border-color:#86efac;color:#15803d;font-weight:700">🚶 真人漫游</button><button id="qReal" onclick="toggleRealScene()" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700">🖼️ 3D看实物</button><button id="qPins" onclick="flipPhotos()">📷 图钉</button><button id="qDoors" onclick="toggleDoors()">🚪 开柜门/窗</button><button id="qLights" onclick="toggleLights()">💡 开灯</button><button onclick="openPiece()" style="background:#ecfdf5;border-color:#86efac;font-weight:700">🖼️ 实物图册</button><a href="catalog.html" style="padding:6px 9px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#1b5e40;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0">🛒 102选品</a><a href="drawings.html" style="padding:6px 9px;border:1px solid #7dd3fc;border-radius:9px;background:#f0f9ff;color:#0f4c5c;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0">📐 2D图</a><a href="boq.html" style="padding:6px 9px;border:1px solid #fdba74;border-radius:9px;background:#fffaf5;color:#9a3412;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0">🧾 工长比价</a><a href="ledger.html" style="padding:6px 9px;border:1px solid #6ee7b7;border-radius:9px;background:#ecfdf5;color:#065f46;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0">💰 记账&Excel</a><button onclick="openMobQrModal()" style="background:#e8f3ed;border-color:#98c4ab;font-weight:700">📱 手机版</button><button id="qToggle" aria-expanded="false">更多工具</button></nav>
 
 <header>
   <div class="brand">
@@ -269,6 +269,8 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
     <a href="drawings.html" class="catalog-link" style="color:#0f4c5c">📐 2D施工图</a>
     <a href="boq.html" class="catalog-link" style="color:#7c2d12">🧾 工长比价</a>
     <a href="smart.html" class="catalog-link" style="color:#c2410c">⚡ 米家智能</a>
+    <a href="ledger.html" class="catalog-link" style="color:#065f46">💰 现金流记账</a>
+    <a href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与102类采购总表.xlsx" class="catalog-link" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8">📥 Excel招标包</a>
   </div>
 </header>
 
@@ -319,7 +321,7 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
   <section class="center-stage">
     <div id="mobRoomStrip"></div>
     <div class="stage-toolbar">
-      <button onclick=" focusRoom('stairs1') ">1F 楼梯上行</button><button onclick="focusRoom('stairs2')">2F 梯口下望</button><button id="goEntry" onclick="visitEntry()">1F 大门</button><button id="goEntry2" onclick="visitEntry2()">2F 进门</button><a href="model-credits.txt" target="_blank" style="font-size:11px">模型来源</a><button onclick="toggleMep()" id="btnMep" style="background:#fef2f2;border-color:#fca5a5;color:#b91c1c;font-weight:700;white-space:nowrap">🔥 水电·地暖: 关</button><button id="btnReal" onclick="toggleRealScene()" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700;white-space:nowrap">🖼️ 3D看实物</button><button id="photoLayer" onclick="flipPhotos()" style="white-space:nowrap">📷 实物图钉</button><button id="showPhotos" onclick="openPiece()">🖼️ 全屋实物与交底</button><button onclick="toggleDoors()" id="btnDoors" style="white-space:nowrap">🚪 开柜门/窗</button><button onclick="toggleLights()" id="btnLights" style="white-space:nowrap">💡 开灯</button><div class="mode-pill">
+      <button onclick=" focusRoom('stairs1') ">1F 楼梯上行</button><button onclick="focusRoom('stairs2')">2F 梯口下望</button><button id="goEntry" onclick="visitEntry()">1F 大门</button><button id="goEntry2" onclick="visitEntry2()">2F 进门</button><a href="model-credits.txt" target="_blank" style="font-size:11px">模型来源</a><button onclick="toggleMep()" id="btnMep" style="background:#fef2f2;border-color:#fca5a5;color:#b91c1c;font-weight:700;white-space:nowrap">🔥 水电·地暖: 关</button><button onclick="toggleSunSim()" id="btnSun" style="background:#fffbeb;border-color:#fcd34d;color:#b45309;font-weight:700;white-space:nowrap">☀️ 日照模拟</button><button onclick="toggleWalkMode()" id="btnWalk" style="background:#f0fdf4;border-color:#86efac;color:#15803d;font-weight:700;white-space:nowrap">🚶 真人漫游</button><button id="btnReal" onclick="toggleRealScene()" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;font-weight:700;white-space:nowrap">🖼️ 3D看实物</button><button id="photoLayer" onclick="flipPhotos()" style="white-space:nowrap">📷 实物图钉</button><button id="showPhotos" onclick="openPiece()">🖼️ 全屋实物与交底</button><button onclick="toggleDoors()" id="btnDoors" style="white-space:nowrap">🚪 开柜门/窗</button><button onclick="toggleLights()" id="btnLights" style="white-space:nowrap">💡 开灯</button><div class="mode-pill">
         <button id="mOrbit" class="active" onclick="setMode('orbit')">🔄 转视角(选中即拖)</button>
         <button id="mDrag" onclick="setMode('drag')">✋ 单指拖家具</button>
         <button id="mPan" onclick="setMode('pan')">✥ 平移视角</button>
@@ -336,6 +338,46 @@ button:focus-visible,select:focus-visible,input:focus-visible { outline:3px soli
 
     <div id="viewport"><div id="entryHint" style="position:absolute;bottom:8px;left:8px;z-index:8;background:#fffef7;padding:8px;border-radius:10px;font-size:12px"><span id="entryHintLbl">入户大门 · 王力JD070</span> <button onclick="openProducts('door')">看门款</button> <button onclick="seeDoor=!seeDoor;if(entryMesh)entryMesh.visible=seeDoor;if(entryMesh2F)entryMesh2F.visible=seeDoor;if(entryMesh2FCmp)entryMesh2FCmp.visible=seeDoor;this.textContent=seeDoor?'看门洞':'看门面';requestRender()">看门洞</button></div>
       <div id="compareBanner" hidden><span style="color:#86efac;font-weight:700">🌿 左：南北不封·双伸缩棚(无衣帽间)</span><button style="background:#1f6f4a;color:#fff" onclick="applyBalconyMode('O')">单看不封</button><span style="opacity:.65">vs</span><span style="color:#fde68a;font-weight:700">🏠 右：封南阳台·阳光房(含4.2㎡衣帽间)</span><button style="background:#d97706;color:#fff" onclick="applyBalconyMode('F')">单看封阳台</button><small style="color:#cbd5e1;width:100%">💡 点顶部「🚪 开柜门/窗」可同时对比左侧伸缩棚收拢 vs 右侧阳光房与茶玻衣帽间开启</small></div>
+      <div id="sunHudBar" hidden style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:16;background:rgba(20,30,26,0.94);backdrop-filter:blur(10px);border:1.5px solid #fbbf24;color:#fef3c7;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;gap:6px;min-width:min(94%,620px);box-shadow:0 10px 28px rgba(0,0,0,0.38)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+          <strong style="font-size:12px;color:#fde047">☀️ 上海(31.2°N)真实太阳轨迹日照采光模拟：<span id="sunTimeLbl">12:00 · 高度角 35°</span></strong>
+          <div style="display:flex;gap:4px">
+            <button type="button" id="sun_winter" onclick="setSunSeason('winter')" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#f59e0b;color:#1e293b;border:0;font-weight:800">❄️冬至(深晒客厅)</button>
+            <button type="button" id="sun_equinox" onclick="setSunSeason('equinox')" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#e2e8f0;border:0;font-weight:700">🌸春秋分</button>
+            <button type="button" id="sun_summer" onclick="setSunSeason('summer')" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#e2e8f0;border:0;font-weight:700">☀️夏至(晒北露台南瓜)</button>
+            <button type="button" id="btnSunPlay" onclick="toggleSunPlay()" style="padding:3px 9px;font-size:11px;border-radius:6px;background:#16a34a;color:#fff;border:0;font-weight:800">▶ 播放全天</button>
+            <button type="button" onclick="toggleSunSim()" style="padding:3px 7px;font-size:11px;border-radius:6px;background:#475569;color:#fff;border:0">关闭×</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;color:#cbd5e1">05:30日出</span>
+          <input type="range" id="sunHourSlider" min="5.5" max="19.0" step="0.15" value="10.5" oninput="setSunHour(this.value)" style="flex:1;accent-color:#fbbf24">
+          <span style="font-size:11px;color:#cbd5e1">19:00日落</span>
+        </div>
+        <div id="sunDiagTxt" style="font-size:11px;color:#a7f3d0">✨ 拖动滑块可观察阳光穿过 1F 南客厅、三处卧室飘窗与 2F 北露台东侧贝贝南瓜架的真实阴影变化</div>
+      </div>
+      <div id="walkHudBar" hidden style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:16;background:rgba(16,36,28,0.95);backdrop-filter:blur(10px);border:1.5px solid #4ade80;color:#ecfdf5;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;gap:6px;min-width:min(94%,650px);box-shadow:0 10px 28px rgba(0,0,0,0.38)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+          <strong style="font-size:12px;color:#86efac">🚶 1.65m 真人平视漫游：<span id="walkSpotLbl">1F 客厅中心</span>（鼠标拖拽转头 · 键盘 WASD / 方向键行走）</strong>
+          <div style="display:flex;gap:4px">
+            <button type="button" onclick="walkMove(0.55,0)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#15803d;color:#fff;border:0;font-weight:800">▲前进</button>
+            <button type="button" onclick="walkMove(-0.55,0)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#fff;border:0">▼后退</button>
+            <button type="button" onclick="walkMove(0,-0.45)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#fff;border:0">◀左移</button>
+            <button type="button" onclick="walkMove(0,0.45)" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#334155;color:#fff;border:0">▶右移</button>
+            <button type="button" onclick="toggleWalkMode()" style="padding:3px 8px;font-size:11px;border-radius:6px;background:#dc2626;color:#fff;border:0;font-weight:700">退出漫游×</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">
+          <button type="button" onclick="teleportWalk('entry1')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🚪1F玄关进门</button>
+          <button type="button" onclick="teleportWalk('living1')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🛋️1F客厅看阳台</button>
+          <button type="button" onclick="teleportWalk('kitchen1')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🍳1F扩厨看零嵌</button>
+          <button type="button" onclick="teleportWalk('master1')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">👵1F父母房看飘窗</button>
+          <button type="button" onclick="teleportWalk('sw2')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">💑2F夫妻卧看露台</button>
+          <button type="button" onclick="teleportWalk('se2')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">👧2F女儿房书桌</button>
+          <button type="button" onclick="teleportWalk('lounge2')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">🌿2F起居厅</button>
+          <button type="button" onclick="teleportWalk('terrace2')" style="padding:3px 8px;font-size:11px;border-radius:99px;background:#1e3a5f;color:#fde047;border:1px solid #facc15">🐢2F北露台看龟鱼南瓜</button>
+        </div>
+      </div>
       <div id="piecePins" aria-label="场景商品参考图"></div><div id="canvasMount"></div>
       <div id="dimOverlay" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6"></div>
 
@@ -708,6 +750,11 @@ const state = {
   doorsOpen: false,
   lightsOn: false,
   realScene: false,
+  walkMode: false,
+  walkPos: new THREE.Vector3(-1.85, 1.65, -2.1),
+  sunActive: false,
+  sunSeason: 'winter',
+  sunHour: 10.5,
   snapMm: 50
 };
 
@@ -843,6 +890,24 @@ function requestRender() {
 }
 
 function updateCamera() {
+  if (state.walkMode) {
+    if (camera.fov !== 64) { camera.fov = 64; camera.updateProjectionMatrix(); }
+    const yr = (state.yaw * Math.PI) / 180;
+    const pr = (Math.max(-52, Math.min(52, state.pitch)) * Math.PI) / 180;
+    const grp = state.floorView === '2f' ? g2F : g1F;
+    const eyeY = (grp ? grp.position.y : 0) + 1.65;
+    const ox = grp ? grp.position.x : 0;
+    camera.position.set(ox + state.walkPos.x, eyeY, state.walkPos.z);
+    camera.lookAt(
+      ox + state.walkPos.x + Math.cos(pr) * Math.sin(yr),
+      eyeY + Math.sin(pr),
+      state.walkPos.z + Math.cos(pr) * Math.cos(yr)
+    );
+    for (const cf of ceilingFixtures) cf.visible = true;
+    requestRender();
+    return;
+  }
+  if (camera.fov !== 46) { camera.fov = 46; camera.updateProjectionMatrix(); }
   const yr = (state.yaw * Math.PI) / 180;
   const pr = (state.pitch * Math.PI) / 180;
   camera.position.set(
@@ -5056,6 +5121,11 @@ function setFloorView(fv) {
 }
 
 function focusRoom(rk, viewOverride=null) {
+  if (state.walkMode) {
+    state.walkMode = false;
+    const wb = document.getElementById('walkHudBar'); if (wb) wb.hidden = true;
+    const btn = document.getElementById('btnWalk'); if (btn) btn.textContent = '🚶 真人漫游';
+  }
   const wasCmp = state.floorView === 'compare2f';
   state.roomKey = rk;
   document.querySelectorAll('[data-rk]').forEach(b => b.classList.toggle('active', b.dataset.rk === rk));
@@ -5338,6 +5408,10 @@ function bindCanvasEvents() {
         showLiveHud(dragTarget);
         selectObj(dragTarget);
       }
+    } else if (state.walkMode) {
+      state.yaw -= dx * 0.28;
+      state.pitch = Math.max(-50, Math.min(50, state.pitch + dy * 0.24));
+      updateCamera();
     } else if (state.mode === 'pan' || btn !== 0 || e.shiftKey) {
       const sp = state.dist * 0.0018, yr = (state.yaw * Math.PI) / 180;
       state.target.x -= (dx * Math.cos(yr) - dy * Math.sin(yr)) * sp;
@@ -5591,6 +5665,194 @@ function mobNav(tab) {
     document.body.classList.add('drawer-open');
   }
 }
+
+// ==================== SHANGHAI 31.2°N SOLAR PATH & 1.65M WALKTHROUGH ENGINE ====================
+let sunOrb = null, sunPlayTimer = null;
+
+function ensureSunOrb() {
+  if (sunOrb || !scene) return;
+  const g = new THREE.Group();
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.65, 20, 20),
+    new THREE.MeshBasicMaterial({ color: 0xfde047 })
+  );
+  const halo = new THREE.Mesh(
+    new THREE.SphereGeometry(1.15, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.26, depthWrite: false })
+  );
+  g.add(sphere, halo);
+  g.visible = false;
+  scene.add(g);
+  sunOrb = g;
+}
+
+function applySolarPosition() {
+  if (!dirLight || !hemiLight || !scene) return;
+  ensureSunOrb();
+  if (!state.sunActive) {
+    if (sunOrb) sunOrb.visible = false;
+    dirLight.position.set(-9, 18, 11);
+    dirLight.color.setHex(0xfff6e9);
+    dirLight.intensity = 0.69;
+    hemiLight.intensity = 0.73;
+    scene.background.setHex(0xe9e6df);
+    requestRender();
+    return;
+  }
+  const lat = 31.23 * Math.PI / 180;
+  const declDeg = state.sunSeason === 'summer' ? 23.44 : (state.sunSeason === 'equinox' ? 0 : -23.44);
+  const decl = declDeg * Math.PI / 180;
+  const hr = Number(state.sunHour) || 12;
+  const omega = (hr - 12) * 15 * Math.PI / 180;
+
+  const east = -Math.cos(decl) * Math.sin(omega);
+  const up = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(omega);
+  const south = Math.sin(lat) * Math.cos(decl) * Math.cos(omega) - Math.cos(lat) * Math.sin(decl);
+
+  const altDeg = Math.round(Math.asin(Math.max(-1, Math.min(1, up))) * 180 / Math.PI);
+  const R = 21;
+  const cx = 0, cz = -4.5;
+  const sx = cx + R * east, sy = Math.max(0.6, R * Math.max(0.03, up)), sz = cz + R * south;
+  dirLight.position.set(sx, sy, sz);
+  dirLight.target.position.set(cx, 0, cz);
+  if (sunOrb) { sunOrb.position.set(sx * 0.82, sy * 0.82, sz * 0.82); sunOrb.visible = up > 0; }
+
+  const hh = Math.floor(hr), mm = String(Math.round((hr - hh) * 60)).padStart(2, '0');
+  const azTxt = Math.abs(east) < 0.12 ? (south >= 0 ? '正南' : '正北') : (east > 0 ? (south >= 0 ? '东南' : '东北') : (south >= 0 ? '西南' : '西北'));
+  const lbl = document.getElementById('sunTimeLbl');
+  if (lbl) lbl.textContent = hh + ':' + mm + ' · 太阳高度角 ' + Math.max(0, altDeg) + '°（方位' + azTxt + '）';
+
+  if (up <= 0.02) {
+    dirLight.intensity = 0.08;
+    hemiLight.intensity = 0.28;
+    scene.background.setHex(0x1b2638);
+    if (!state.lightsOn && typeof applyLightState === 'function') { state.lightsOn = true; applyLightState(true); }
+  } else if (up < 0.26) {
+    dirLight.color.setHex(0xffb36b);
+    dirLight.intensity = 0.88;
+    hemiLight.intensity = 0.52;
+    scene.background.setHex(0xead6c2);
+  } else {
+    dirLight.color.setHex(0xfff7e6);
+    dirLight.intensity = 1.05;
+    hemiLight.intensity = 0.72;
+    scene.background.setHex(0xdceaf4);
+  }
+
+  const diag = document.getElementById('sunDiagTxt');
+  if (diag) {
+    if (up <= 0.02) diag.textContent = '🌙 日落入夜：室内已自动点亮小米暖白主灯与氛围灯';
+    else if (state.sunSeason === 'summer' && hr < 9.5) diag.textContent = '🎃 夏至清早东北日出：阳光正无遮挡直晒 2F 北露台东侧「贝贝南瓜全日照爬藤架」与两明卫东窗！';
+    else if (state.sunSeason === 'winter' && hr >= 9.5 && hr <= 15.0) diag.textContent = '☀️ 冬至低角度暖阳（高度角' + altDeg + '°）：阳光深照进 1F 客厅沙发茶几、1F 父母房飘窗及 2F 夫妻主卧与女儿房！';
+    else if (hr > 15.0) diag.textContent = '🌇 午后偏西斜阳：1F 南阳台与 2F 西南套房采光充沛（夏季可联动米家智能窗帘 3 自动遮阳隔热）';
+    else diag.textContent = '✨ 全屋南向双面宽（7280mm）充沛正午日照：顶楼零前排楼栋遮挡，南北通透明亮';
+  }
+  requestRender();
+}
+
+function toggleSunSim() {
+  state.sunActive = !state.sunActive;
+  if (!state.sunActive && sunPlayTimer) { clearInterval(sunPlayTimer); sunPlayTimer = null; }
+  const bar = document.getElementById('sunHudBar');
+  if (bar) bar.hidden = !state.sunActive;
+  const btn = document.getElementById('btnSun');
+  if (btn) btn.textContent = state.sunActive ? '☀️ 日照: 开' : '☀️ 日照模拟';
+  if (state.sunActive && state.wallPct < 78) setWallCut(88);
+  applySolarPosition();
+}
+
+function setSunSeason(s) {
+  state.sunSeason = s;
+  ['winter', 'equinox', 'summer'].forEach(k => {
+    const b = document.getElementById('sun_' + k);
+    if (b) {
+      b.style.background = (k === s) ? '#f59e0b' : '#334155';
+      b.style.color = (k === s) ? '#1e293b' : '#e2e8f0';
+    }
+  });
+  applySolarPosition();
+}
+
+function setSunHour(v) {
+  state.sunHour = parseFloat(v);
+  const sl = document.getElementById('sunHourSlider');
+  if (sl && Math.abs(parseFloat(sl.value) - state.sunHour) > 0.01) sl.value = state.sunHour;
+  applySolarPosition();
+}
+
+function toggleSunPlay() {
+  const btn = document.getElementById('btnSunPlay');
+  if (sunPlayTimer) {
+    clearInterval(sunPlayTimer); sunPlayTimer = null;
+    if (btn) btn.textContent = '▶ 播放全天';
+    return;
+  }
+  if (btn) btn.textContent = '⏸ 暂停';
+  sunPlayTimer = setInterval(() => {
+    let next = (Number(state.sunHour) || 6) + 0.15;
+    if (next > 19.0) next = 5.6;
+    setSunHour(next);
+  }, 90);
+}
+
+const WALK_SPOTS = {
+  entry1:   { fv: '1f', x: -2.10, z: -5.20, yaw: 72,  pitch: -4, lbl: '1F 玄关进门看客餐' },
+  living1:  { fv: '1f', x: -1.85, z: -2.40, yaw: 0,   pitch: -3, lbl: '1F 客厅望南阳台' },
+  kitchen1: { fv: '1f', x: -1.35, z: -8.35, yaw: 145, pitch: -5, lbl: '1F 扩厨看508L零嵌高柜' },
+  master1:  { fv: '1f', x: 1.85,  z: -2.95, yaw: 5,   pitch: -4, lbl: '1F 父母房看南飘窗' },
+  sw2:      { fv: '2f', x: -1.85, z: -2.60, yaw: 0,   pitch: -3, lbl: '2F 夫妻主卧望南露台' },
+  se2:      { fv: '2f', x: 1.80,  z: -2.90, yaw: -22, pitch: -5, lbl: '2F 女儿房看学习桌与飘窗' },
+  lounge2:  { fv: '2f', x: -0.80, z: -5.95, yaw: 165, pitch: -3, lbl: '2F 起居厅望北露台' },
+  terrace2: { fv: '2f', x: 0.25,  z: -8.85, yaw: 150, pitch: -8, lbl: '2F 北露台看灵龟·锦鲤·南瓜' }
+};
+
+function toggleWalkMode() {
+  state.walkMode = !state.walkMode;
+  const bar = document.getElementById('walkHudBar');
+  if (bar) bar.hidden = !state.walkMode;
+  const btn = document.getElementById('btnWalk');
+  if (btn) btn.textContent = state.walkMode ? '🚶 漫游中(点此退出)' : '🚶 真人漫游';
+  if (state.walkMode) {
+    selectObj(null);
+    teleportWalk(state.floorView === '2f' ? 'sw2' : 'living1');
+  } else {
+    focusRoom(state.floorView === '2f' ? 'sw2' : 'bird');
+  }
+}
+
+function teleportWalk(key) {
+  const sp = WALK_SPOTS[key] || WALK_SPOTS.living1;
+  state.walkMode = true;
+  state.floorView = sp.fv;
+  syncBalconyBtns();
+  applyFloorTransforms();
+  setWallCut(96);
+  state.walkPos.set(sp.x, 1.65, sp.z);
+  state.yaw = sp.yaw;
+  state.pitch = sp.pitch;
+  const lbl = document.getElementById('walkSpotLbl');
+  if (lbl) lbl.textContent = sp.lbl;
+  const bar = document.getElementById('walkHudBar');
+  if (bar) bar.hidden = false;
+  updateCamera();
+}
+
+function walkMove(fwd, right) {
+  if (!state.walkMode) return;
+  const yr = (state.yaw * Math.PI) / 180;
+  state.walkPos.x = Math.max(-3.55, Math.min(3.48, state.walkPos.x + Math.sin(yr) * fwd - Math.cos(yr) * right));
+  state.walkPos.z = Math.max(-10.85, Math.min(1.45, state.walkPos.z + Math.cos(yr) * fwd + Math.sin(yr) * right));
+  updateCamera();
+}
+
+window.addEventListener('keydown', e => {
+  if (!state.walkMode || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp')    { e.preventDefault(); walkMove(0.38, 0); }
+  if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown')  { e.preventDefault(); walkMove(-0.38, 0); }
+  if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft')  { e.preventDefault(); walkMove(0, -0.32); }
+  if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') { e.preventDefault(); walkMove(0, 0.32); }
+  if (e.key === 'Escape') toggleWalkMode();
+});
 
 window.addEventListener('DOMContentLoaded', initEngine);
 </script>

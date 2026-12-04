@@ -149,7 +149,7 @@
     padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
     pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
   }
-  #dragLiveHud[hidden] { display: none !important; }
+  #dragLiveHud[hidden], #mSunBar[hidden], #mWalkBar[hidden], #mobSyncDrawer[hidden] { display: none !important; }
 
   /* Entry Door Quick Pill */
   #entryHint {
@@ -520,11 +520,48 @@
         <button id="fl_1f" onclick="setFloorView('1f')">1F</button>
         <button id="fl_2f" onclick="setFloorView('2f')">2F</button>
       </div>
-      <div style="display:flex;gap:4px;pointer-events:auto">
+      <div style="display:flex;gap:4px;pointer-events:auto;overflow-x:auto;scrollbar-width:none">
         <button id="mBtnReal" class="top-pill" style="background:#fff7ed;color:#9a3412;border-color:#fdba74" onclick="toggleRealScene()">🖼️实物</button>
+        <button id="mBtnSun" class="top-pill" style="background:#fffbeb;color:#b45309;border-color:#fcd34d" onclick="toggleSunSim()">☀️日照</button>
+        <button id="mBtnWalk" class="top-pill" style="background:#f0fdf4;color:#15803d;border-color:#86efac" onclick="toggleWalkMode()">🚶漫游</button>
+        <button id="mBtnMep" class="top-pill" onclick="toggleMep()">🔥水电</button>
         <button id="mBtnDoors" class="top-pill" onclick="toggleDoors()">🚪门</button>
-        <button id="mBtnLights" class="top-pill" onclick="toggleLights()">💡灯</button>
-        <button id="mBtnMep" class="top-pill" onclick="toggleMep()">🔥地暖水电</button>
+      </div>
+    </div>
+
+    <div id="mSunBar" hidden style="position:absolute;left:8px;right:8px;bottom:54px;z-index:16;background:rgba(20,30,26,0.95);backdrop-filter:blur(10px);border:1.5px solid #fbbf24;border-radius:12px;padding:7px 9px;color:#fef3c7;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 22px rgba(0,0,0,0.38)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+        <strong style="font-size:11.5px;color:#fde047">☀️ <span id="mSunLbl">10:30 · 冬至日照</span></strong>
+        <div style="display:flex;gap:3px">
+          <button type="button" id="ms_winter" onclick="setSunSeason('winter')" style="padding:2px 6px;font-size:10.5px;border-radius:5px;background:#f59e0b;color:#1e293b;border:0;font-weight:800">❄️冬至</button>
+          <button type="button" id="ms_summer" onclick="setSunSeason('summer')" style="padding:2px 6px;font-size:10.5px;border-radius:5px;background:#334155;color:#e2e8f0;border:0;font-weight:700">☀️夏至</button>
+          <button type="button" id="mBtnSunPlay" onclick="toggleSunPlay()" style="padding:2px 7px;font-size:10.5px;border-radius:5px;background:#16a34a;color:#fff;border:0;font-weight:800">▶播放</button>
+          <button type="button" onclick="toggleSunSim()" style="padding:2px 6px;font-size:10.5px;border-radius:5px;background:#475569;color:#fff;border:0">×</button>
+        </div>
+      </div>
+      <input type="range" id="mSunSlider" min="5.5" max="19.0" step="0.15" value="10.5" oninput="setSunHour(this.value)" style="width:100%;accent-color:#fbbf24">
+      <div id="mSunDiag" style="font-size:10.5px;color:#a7f3d0;line-height:1.35">✨ 拖动时间条观察客厅、飘窗与2F北露台南瓜区真实日照</div>
+    </div>
+
+    <div id="mWalkBar" hidden style="position:absolute;left:8px;right:8px;bottom:54px;z-index:16;background:rgba(16,36,28,0.95);backdrop-filter:blur(10px);border:1.5px solid #4ade80;border-radius:12px;padding:7px 9px;color:#ecfdf5;display:flex;flex-direction:column;gap:5px;box-shadow:0 8px 22px rgba(0,0,0,0.38)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+        <strong style="font-size:11.5px;color:#86efac">🚶1.65m平视：<span id="mWalkLbl">1F客厅</span>(划屏转头)</strong>
+        <div style="display:flex;gap:3px">
+          <button type="button" onclick="walkMove(0.55,0)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#16a34a;color:#fff;border:0;font-weight:800">▲前</button>
+          <button type="button" onclick="walkMove(-0.55,0)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#334155;color:#fff;border:0">▼后</button>
+          <button type="button" onclick="walkMove(0,-0.45)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#334155;color:#fff;border:0">◀左</button>
+          <button type="button" onclick="walkMove(0,0.45)" style="padding:3px 7px;font-size:11px;border-radius:5px;background:#334155;color:#fff;border:0">▶右</button>
+          <button type="button" onclick="toggleWalkMode()" style="padding:3px 6px;font-size:11px;border-radius:5px;background:#dc2626;color:#fff;border:0">退×</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none">
+        <button type="button" onclick="teleportWalk('entry1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🚪1F进门</button>
+        <button type="button" onclick="teleportWalk('living1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🛋️1F客厅</button>
+        <button type="button" onclick="teleportWalk('kitchen1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">🍳扩厨</button>
+        <button type="button" onclick="teleportWalk('master1')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a2f;color:#d1fae5;border:1px solid #34d399">👵父母房</button>
+        <button type="button" onclick="teleportWalk('sw2')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">💑2F主卧</button>
+        <button type="button" onclick="teleportWalk('se2')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf8">👧女儿房</button>
+        <button type="button" onclick="teleportWalk('terrace2')" style="flex-shrink:0;padding:3px 7px;font-size:10.5px;border-radius:99px;background:#1e3a5f;color:#fde047;border:1px solid #facc15">🐢北露台</button>
       </div>
     </div>
 
@@ -586,13 +623,13 @@
     </div>
   </div>
 
-  <!-- 5-Tab Native Bottom Navigation -->
+  <!-- 5-Tab Native Bottom Navigation (Upgraded with 6-in-1 Renovation Cockpit) -->
   <nav id="mDock" aria-label="底部导航">
     <button id="tab_3d" class="active" onclick="openSheet(null)"><span class="ico">🏠</span><span>3D看房</span></button>
     <button id="tab_scheme" onclick="openSheet('scheme')"><span class="ico">🔀</span><span>换方案</span></button>
     <button id="tab_pieces" onclick="openSheet('pieces')"><span class="ico">🖼️</span><span>实物库</span></button>
-    <button id="tab_dims" onclick="openSheet('dims')"><span class="ico">📐</span><span>尺寸工具</span></button>
     <button id="tab_cat" onclick="openSheet('cat')"><span class="ico">🛒</span><span>选品计价</span></button>
+    <button id="tab_hub" onclick="openSheet('hub')"><span class="ico">🎛️</span><span>总控舱</span></button>
   </nav>
 </div>
 
@@ -691,10 +728,12 @@
       </div>
     </div>
     <div style="display:flex;gap:5px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none">
-      <a href="drawings.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#f0f9ff;border:1px solid #7dd3fc;color:#0f4c5c;font-size:11.5px;font-weight:800;text-decoration:none">📐 2D施工图纸集</a>
-      <a href="boq.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#fffaf5;border:1px solid #fdba74;color:#9a3412;font-size:11.5px;font-weight:800;text-decoration:none">🧾 工长防增项比价</a>
-      <a href="smart.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#fff7ed;border:1px solid #fb923c;color:#c2410c;font-size:11.5px;font-weight:800;text-decoration:none">⚡ 米家智能18场景</a>
-      <a href="construction.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:11.5px;font-weight:800;text-decoration:none">🛠️ 8阶段验收台</a>
+      <button type="button" onclick="openSheet('hub')" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#7c3aed;border:1px solid #6d28d9;color:#fff;font-size:11.5px;font-weight:800">🎛️ 6合1总控舱+家人同步</button>
+      <a href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与102类采购总表.xlsx" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;font-size:11.5px;font-weight:800;text-decoration:none">📥 Excel招标包</a>
+      <a href="ledger.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:11.5px;font-weight:800;text-decoration:none">💰 现金流与记账</a>
+      <a href="drawings.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#f0f9ff;border:1px solid #7dd3fc;color:#0f4c5c;font-size:11.5px;font-weight:800;text-decoration:none">📐 2D施工图</a>
+      <a href="boq.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#fffaf5;border:1px solid #fdba74;color:#9a3412;font-size:11.5px;font-weight:800;text-decoration:none">🧾 工长比价</a>
+      <a href="smart.html?from=mobile" style="flex-shrink:0;padding:5px 10px;border-radius:99px;background:#fff7ed;border:1px solid #fb923c;color:#c2410c;font-size:11.5px;font-weight:800;text-decoration:none">⚡ 米家18场景</a>
     </div>
     <div class="m-cat-ctrl">
       <div class="m-cat-strip">
@@ -750,6 +789,38 @@
     <div id="pmBody" class="pm-body"></div>
   </div>
 </div>
+
+<!-- Sheet 5: 6-in-1 All-in-One Renovation Cockpit + Family Sync + Official Excel Pack -->
+<section id="sh_hub" class="m-sheet" style="height:91dvh;max-height:91dvh" aria-label="6合1全屋装修总控舱">
+  <div class="sheet-hdr" style="padding:8px 12px">
+    <strong>🎛️ 6合1装修总控舱（免跳页秒切）</strong>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button type="button" onclick="toggleMobSyncBox()" style="height:28px;padding:0 9px;border-radius:99px;background:#f5f3ff;border:1px solid #a78bfa;color:#5b21b6;font-size:11.5px;font-weight:800">👨‍👩‍👧家人同步</button>
+      <a href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与102类采购总表.xlsx" style="display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:99px;background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;font-size:11.5px;font-weight:800;text-decoration:none">📥Excel包</a>
+      <button onclick="openSheet(null)" style="height:28px;padding:0 9px">收起×</button>
+    </div>
+  </div>
+  <div id="mobSyncDrawer" hidden style="padding:8px 12px;background:#f5f3ff;border-bottom:1px solid #ddd6fe">
+    <div style="font-size:11.5px;font-weight:800;color:#4c1d95;margin-bottom:5px">👨‍👩‍👧 家人手机一键互传（打包102选品 + 工长报价 + 27项打卡 + 实付记账）：</div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <button type="button" onclick="mobGenSync()" style="flex:1;padding:6px;border-radius:8px;background:#7c3aed;color:#fff;border:0;font-size:11.5px;font-weight:800">📤 复制同步码发微信</button>
+      <button type="button" onclick="mobApplySync()" style="flex:1;padding:6px;border-radius:8px;background:#fff;color:#5b21b6;border:1px solid #8b5cf6;font-size:11.5px;font-weight:800">📥 粘贴口令恢复数据</button>
+    </div>
+    <textarea id="mobSyncInput" rows="2" style="width:100%;border-radius:6px;border:1px solid #a78bfa;padding:5px;font-size:11px" placeholder="点左键生成口令，或把家人微信发来的 WWSYNC:... 粘贴到此点右键恢复"></textarea>
+  </div>
+  <div style="display:flex;gap:5px;overflow-x:auto;padding:7px 10px;background:#f4f7f5;border-bottom:1px solid #d5e0d8;scrollbar-width:none;flex-shrink:0">
+    <button type="button" class="pill hub-tab active" data-htab="drawings.html" onclick="switchHubTab('drawings.html',this)" style="flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:11.8px;font-weight:800">📐 2D施工图</button>
+    <button type="button" class="pill hub-tab" data-htab="boq.html" onclick="switchHubTab('boq.html',this)" style="flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:11.8px;font-weight:800">🧾 工长比价</button>
+    <button type="button" class="pill hub-tab" data-htab="ledger.html" onclick="switchHubTab('ledger.html',this)" style="flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:11.8px;font-weight:800">💰 现金记账</button>
+    <button type="button" class="pill hub-tab" data-htab="construction.html" onclick="switchHubTab('construction.html',this)" style="flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:11.8px;font-weight:800">🛠️ 8阶段打卡</button>
+    <button type="button" class="pill hub-tab" data-htab="smart.html" onclick="switchHubTab('smart.html',this)" style="flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:11.8px;font-weight:800">⚡ 米家智能</button>
+    <button type="button" class="pill hub-tab" data-htab="dims_native" onclick="switchHubTab('dims_native',this)" style="flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:11.8px;font-weight:800">📏 尺寸墙高</button>
+    <a id="hubFullLink" href="drawings.html?from=mobile" style="flex-shrink:0;padding:5px 9px;border-radius:99px;background:#fff;border:1px solid #cbd5e1;color:#0f4c5c;font-size:11.5px;font-weight:800;text-decoration:none">↗全屏</a>
+  </div>
+  <div style="flex:1;min-height:0;position:relative;background:#f3f6f0">
+    <iframe id="hubFrame" title="总控舱内嵌工作台" src="about:blank" style="width:100%;height:100%;border:0;display:block"></iframe>
+  </div>
+</section>
 
 <!-- Full-Screen Single-Piece 360° & Deepening Spec Inspector -->
 <div id="mDetailModal" aria-hidden="true">
@@ -1028,6 +1099,11 @@ const state = {
   doorsOpen: false,
   lightsOn: false,
   realScene: false,
+  walkMode: false,
+  walkPos: new THREE.Vector3(-1.85, 1.65, -2.1),
+  sunActive: false,
+  sunSeason: 'winter',
+  sunHour: 10.5,
   snapMm: 50
 };
 
@@ -5245,6 +5321,25 @@ function requestRender() {
 }
 
 function updateCamera() {
+  if (state.walkMode) {
+    if (camera.fov !== 64) { camera.fov = 64; camera.updateProjectionMatrix(); }
+    const yr = (state.yaw * Math.PI) / 180;
+    const pr = (Math.max(-52, Math.min(52, state.pitch)) * Math.PI) / 180;
+    const grp = state.floorView === '2f' ? g2F : g1F;
+    const eyeY = (grp ? grp.position.y : 0) + 1.65;
+    const ox = grp ? grp.position.x : 0;
+    const oz = grp ? grp.position.z : 0;
+    camera.position.set(ox + state.walkPos.x, eyeY, oz + state.walkPos.z);
+    camera.lookAt(
+      ox + state.walkPos.x + Math.cos(pr) * Math.sin(yr),
+      eyeY + Math.sin(pr),
+      oz + state.walkPos.z + Math.cos(pr) * Math.cos(yr)
+    );
+    for (const cf of ceilingFixtures) cf.visible = true;
+    requestRender();
+    return;
+  }
+  if (camera.fov !== 48) { camera.fov = 48; camera.updateProjectionMatrix(); }
   const yr = (state.yaw * Math.PI) / 180;
   const pr = (state.pitch * Math.PI) / 180;
   camera.position.set(
@@ -5295,6 +5390,11 @@ function applyBalconyMode(mode) {
 }
 
 function focusRoom(rk, viewOverride = null) {
+  if (state.walkMode) {
+    state.walkMode = false;
+    const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = true;
+    const mb = document.getElementById('mBtnWalk'); if (mb) mb.textContent = '🚶漫游';
+  }
   const wasCmp = state.floorView === 'compare2f';
   state.roomKey = rk;
   document.querySelectorAll('[data-rk]').forEach(b => {
@@ -5984,6 +6084,10 @@ function bindCanvasEvents() {
         showLiveHud(dragTarget);
         requestRender();
       }
+    } else if (state.walkMode) {
+      state.yaw -= dx * 0.30;
+      state.pitch = Math.max(-50, Math.min(50, state.pitch + dy * 0.25));
+      updateCamera();
     } else {
       state.yaw += dx * 0.44;
       state.pitch = Math.max(14, Math.min(88, state.pitch + dy * 0.36));
@@ -6024,7 +6128,7 @@ function bindCanvasEvents() {
 function openSheet(name) {
   if (activeSheet === name) name = null;
   activeSheet = name;
-  ['scheme', 'pieces', 'dims', 'cat'].forEach(s => {
+  ['scheme', 'pieces', 'dims', 'cat', 'hub'].forEach(s => {
     document.getElementById('sh_' + s)?.classList.toggle('open', s === name);
     document.getElementById('tab_' + s)?.classList.toggle('active', s === name);
   });
@@ -6033,6 +6137,153 @@ function openSheet(name) {
   if (name === 'pieces') renderPieceSheet();
   if (name === 'dims') document.getElementById('mDimTableWrap').innerHTML = buildDimAuditHtml();
   if (name === 'cat') { ensureMobSlotsInit(); refreshSlots(true); }
+  if (name === 'hub') {
+    const fr = document.getElementById('hubFrame');
+    if (fr && fr.getAttribute('src') === 'about:blank') fr.src = 'drawings.html?embed=1&from=mobile';
+  }
+}
+
+function switchHubTab(target, btn) {
+  document.querySelectorAll('.hub-tab').forEach(b => b.classList.toggle('active', b === btn));
+  if (target === 'dims_native') {
+    openSheet('dims');
+    return;
+  }
+  const fr = document.getElementById('hubFrame');
+  if (fr) fr.src = target + '?embed=1&from=mobile';
+  const fl = document.getElementById('hubFullLink');
+  if (fl) fl.href = target + '?from=mobile';
+}
+
+const MOB_SYNC_KEYS = ['warmwood_slots_v4','warmwood_boq_v1','warmwood_constr_chk_v1','warmwood_constr_mode_v1','warmwood_smart_chk_v1','warmwood_ledger_v1'];
+function toggleMobSyncBox() {
+  const d = document.getElementById('mobSyncDrawer');
+  if (d) d.hidden = !d.hidden;
+}
+function mobGenSync() {
+  const pkg = { v: 1, ts: new Date().toISOString(), d: {} };
+  for (const k of MOB_SYNC_KEYS) { const v = localStorage.getItem(k); if (v !== null) pkg.d[k] = v; }
+  const code = 'WWSYNC:' + btoa(unescape(encodeURIComponent(JSON.stringify(pkg))));
+  const ta = document.getElementById('mobSyncInput');
+  if (ta) { ta.value = code; ta.select(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => alert('✅ 已复制【全家同步口令】！直接粘贴到微信发给家人手机即可同步全部选品、工长报价、打卡与记账。'));
+  }
+}
+function mobApplySync() {
+  const raw = (document.getElementById('mobSyncInput')?.value || '').trim();
+  if (!raw) { alert('请先把家人微信发来的 WWSYNC:... 同步码粘贴到输入框'); return; }
+  try {
+    const b64 = raw.startsWith('WWSYNC:') ? raw.slice(7).trim() : raw;
+    const pkg = JSON.parse(raw.startsWith('{') ? raw : decodeURIComponent(escape(atob(b64))));
+    let cnt = 0;
+    for (const [k, v] of Object.entries(pkg.d || {})) {
+      if (MOB_SYNC_KEYS.includes(k) && typeof v === 'string') { localStorage.setItem(k, v); cnt++; }
+    }
+    const fr = document.getElementById('hubFrame');
+    if (fr && fr.src && !fr.src.includes('about:blank')) fr.contentWindow.location.reload();
+    alert('✅ 成功同步 ' + cnt + ' 大模块数据！');
+  } catch (e) {
+    alert('❌ 口令无法识别，请确认完整复制了 WWSYNC:... 内容');
+  }
+}
+
+let sunOrb = null, sunPlayTimer = null;
+function applySolarPosition() {
+  if (!dirLight || !hemiLight || !scene) return;
+  if (!sunOrb) {
+    sunOrb = new THREE.Mesh(new THREE.SphereGeometry(0.65, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+    sunOrb.visible = false; scene.add(sunOrb);
+  }
+  if (!state.sunActive) {
+    sunOrb.visible = false;
+    dirLight.position.set(-9, 18, 11); dirLight.color.setHex(0xfff6e9); dirLight.intensity = 0.69;
+    hemiLight.intensity = 0.73; scene.background.setHex(0xe9e6df); requestRender(); return;
+  }
+  const lat = 31.23 * Math.PI / 180;
+  const decl = (state.sunSeason === 'summer' ? 23.44 : -23.44) * Math.PI / 180;
+  const hr = Number(state.sunHour) || 10.5;
+  const omega = (hr - 12) * 15 * Math.PI / 180;
+  const east = -Math.cos(decl) * Math.sin(omega);
+  const up = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(omega);
+  const south = Math.sin(lat) * Math.cos(decl) * Math.cos(omega) - Math.cos(lat) * Math.sin(decl);
+  const altDeg = Math.round(Math.asin(Math.max(-1, Math.min(1, up))) * 180 / Math.PI);
+  const sx = 21 * east, sy = Math.max(0.6, 21 * Math.max(0.03, up)), sz = -4.5 + 21 * south;
+  dirLight.position.set(sx, sy, sz); dirLight.target.position.set(0, 0, -4.5);
+  sunOrb.position.set(sx * 0.8, sy * 0.8, sz * 0.8); sunOrb.visible = up > 0;
+  const hh = Math.floor(hr), mm = String(Math.round((hr - hh) * 60)).padStart(2, '0');
+  const lbl = document.getElementById('mSunLbl');
+  if (lbl) lbl.textContent = hh + ':' + mm + ' · 高度角' + Math.max(0, altDeg) + '°(' + (state.sunSeason === 'summer' ? '夏至' : '冬至') + ')';
+  if (up <= 0.02) { dirLight.intensity = 0.08; hemiLight.intensity = 0.28; scene.background.setHex(0x1b2638); }
+  else if (up < 0.26) { dirLight.color.setHex(0xffb36b); dirLight.intensity = 0.88; hemiLight.intensity = 0.52; scene.background.setHex(0xead6c2); }
+  else { dirLight.color.setHex(0xfff7e6); dirLight.intensity = 1.05; hemiLight.intensity = 0.72; scene.background.setHex(0xdceaf4); }
+  const diag = document.getElementById('mSunDiag');
+  if (diag) {
+    if (up <= 0.02) diag.textContent = '🌙 入夜状态：可点💡开灯预览全屋暖光氛围';
+    else if (state.sunSeason === 'summer' && hr < 9.5) diag.textContent = '🎃 夏至清早东北日出：阳光正无遮挡直晒 2F 北露台东侧贝贝南瓜架！';
+    else if (state.sunSeason === 'winter' && hr >= 9.5 && hr <= 15.0) diag.textContent = '☀️ 冬至低角度暖阳：阳光深晒 1F 客厅沙发、父母房飘窗与 2F 双南卧！';
+    else diag.textContent = '✨ 顶楼无遮挡日照充沛：拖动时间条实时查看全天阴影轨迹';
+  }
+  requestRender();
+}
+function toggleSunSim() {
+  state.sunActive = !state.sunActive;
+  if (!state.sunActive && sunPlayTimer) { clearInterval(sunPlayTimer); sunPlayTimer = null; }
+  if (state.sunActive) { state.walkMode = false; const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = true; if (state.wallPct < 75) setWallCut(86); }
+  const bar = document.getElementById('mSunBar'); if (bar) bar.hidden = !state.sunActive;
+  const btn = document.getElementById('mBtnSun'); if (btn) btn.textContent = state.sunActive ? '☀️关日照' : '☀️日照';
+  applySolarPosition();
+}
+function setSunSeason(s) {
+  state.sunSeason = s;
+  ['winter', 'summer'].forEach(k => {
+    const b = document.getElementById('ms_' + k);
+    if (b) { b.style.background = (k === s) ? '#f59e0b' : '#334155'; b.style.color = (k === s) ? '#1e293b' : '#e2e8f0'; }
+  });
+  applySolarPosition();
+}
+function setSunHour(v) {
+  state.sunHour = parseFloat(v);
+  const sl = document.getElementById('mSunSlider');
+  if (sl && Math.abs(parseFloat(sl.value) - state.sunHour) > 0.01) sl.value = state.sunHour;
+  applySolarPosition();
+}
+function toggleSunPlay() {
+  const btn = document.getElementById('mBtnSunPlay');
+  if (sunPlayTimer) { clearInterval(sunPlayTimer); sunPlayTimer = null; if (btn) btn.textContent = '▶播放'; return; }
+  if (btn) btn.textContent = '⏸暂停';
+  sunPlayTimer = setInterval(() => { let n = (Number(state.sunHour) || 6) + 0.15; if (n > 19.0) n = 5.6; setSunHour(n); }, 95);
+}
+
+const WALK_SPOTS = {
+  entry1:   { fv: '1f', x: -2.10, z: -5.20, yaw: 72,  pitch: -4, lbl: '1F进门玄关' },
+  living1:  { fv: '1f', x: -1.85, z: -2.40, yaw: 0,   pitch: -3, lbl: '1F客厅望阳台' },
+  kitchen1: { fv: '1f', x: -1.35, z: -8.35, yaw: 145, pitch: -5, lbl: '1F扩厨看零嵌' },
+  master1:  { fv: '1f', x: 1.85,  z: -2.95, yaw: 5,   pitch: -4, lbl: '1F父母房' },
+  sw2:      { fv: '2f', x: -1.85, z: -2.60, yaw: 0,   pitch: -3, lbl: '2F夫妻主卧' },
+  se2:      { fv: '2f', x: 1.80,  z: -2.90, yaw: -22, pitch: -5, lbl: '2F女儿房' },
+  terrace2: { fv: '2f', x: 0.25,  z: -8.85, yaw: 150, pitch: -8, lbl: '2F北露台看龟鱼' }
+};
+function toggleWalkMode() {
+  state.walkMode = !state.walkMode;
+  if (state.walkMode) { state.sunActive = false; const sb = document.getElementById('mSunBar'); if (sb) sb.hidden = true; selectObj(null); teleportWalk(state.floorView === '2f' ? 'sw2' : 'living1'); }
+  else { const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = true; focusRoom('bird'); }
+  const btn = document.getElementById('mBtnWalk'); if (btn) btn.textContent = state.walkMode ? '🚶退漫游' : '🚶漫游';
+}
+function teleportWalk(k) {
+  const sp = WALK_SPOTS[k] || WALK_SPOTS.living1;
+  state.walkMode = true; state.floorView = sp.fv; syncBalconyBtns(); applyFloorTransforms(); setWallCut(96);
+  state.walkPos.set(sp.x, 1.65, sp.z); state.yaw = sp.yaw; state.pitch = sp.pitch;
+  const lbl = document.getElementById('mWalkLbl'); if (lbl) lbl.textContent = sp.lbl;
+  const wb = document.getElementById('mWalkBar'); if (wb) wb.hidden = false;
+  updateCamera();
+}
+function walkMove(fwd, right) {
+  if (!state.walkMode) return;
+  const yr = (state.yaw * Math.PI) / 180;
+  state.walkPos.x = Math.max(-3.55, Math.min(3.48, state.walkPos.x + Math.sin(yr) * fwd - Math.cos(yr) * right));
+  state.walkPos.z = Math.max(-10.85, Math.min(1.45, state.walkPos.z + Math.cos(yr) * fwd + Math.sin(yr) * right));
+  updateCamera();
 }
 
 function setMobPieceFilter(f) { pieceFilter = f; renderPieceSheet(); }
@@ -6688,6 +6939,7 @@ function initMobileApp() {
   bindCanvasEvents();
   renderSchemeNotes();
   if (qs.get('tab') === 'cat') openSheet('cat');
+  else if (qs.get('tab') === 'hub') openSheet('hub');
 
   new ResizeObserver(() => {
     if (!mount.clientWidth || !mount.clientHeight) return;

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>暖木复式 · 装修现金流排期、国补省钱测算与实付记账总账本（支持家人同步）</title>
+<style>
+  :root {
+    --green: #1b5e40;
+    --green-lt: #eaf6f0;
+    --teal: #0f4c5c;
+    --amber: #c2410c;
+    --gold: #b45309;
+    --ink: #15281e;
+    --sub: #4b6155;
+    --line: #cddbd1;
+    --bg: #f3f6f1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0 auto; max-width: 1260px; padding: 12px 14px 96px;
+    background: var(--bg); color: var(--ink);
+    font: 13.5px/1.56 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  a { color: var(--green); text-decoration: none; font-weight: 700; }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+
+  .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 99px;
+    background: #fff; border: 1px solid #c3d5c8; color: var(--green); font-weight: 700; font-size: 12px;
+  }
+  .nav-btn.active-page { background: #065f46; color: #fff; border-color: #065f46; }
+  .nav-btn.xlsx { background: #1d4ed8; color: #fff; border-color: #1e40af; }
+  .nav-btn.sync { background: #7c3aed; color: #fff; border-color: #6d28d9; }
+
+  .hero {
+    background: linear-gradient(135deg, #064e3b 0%, #0f4c5c 55%, #1e3a8a 100%);
+    color: #ecfdf5; border-radius: 18px; padding: 17px 20px; margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(6, 78, 59, 0.18);
+  }
+  .hero h1 { margin: 0 0 5px; font-size: 20px; color: #fff; }
+  .hero p { margin: 0 0 12px; font-size: 12.8px; color: #a7f3d0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; }
+  .kpi {
+    background: rgba(255,255,255,0.11); border: 1px solid rgba(167,243,208,0.28);
+    border-radius: 12px; padding: 9px 12px;
+  }
+  .kpi small { display: block; font-size: 11px; color: #a7f3d0; }
+  .kpi strong { display: block; font-size: 16.5px; color: #fde047; margin-top: 2px; }
+  .kpi span { display: block; font-size: 11px; color: #e0f2fe; margin-top: 1px; }
+
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    margin-bottom: 14px; box-shadow: 0 4px 14px rgba(15, 35, 25, 0.04);
+  }
+  .card-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 8px; margin-bottom: 11px; border-bottom: 2px solid #e6efe9;
+  }
+  .card-hdr h2 { margin: 0; font-size: 16px; color: #133625; }
+
+  .cf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr)); gap: 10px; }
+  .cf-box {
+    background: #f8fbf9; border: 1px solid #cfe0d5; border-left: 4px solid var(--green);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .cf-box.warn { border-left-color: #d97706; background: #fffcf7; }
+  .cf-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .cf-top b { font-size: 13.5px; color: #0f291e; }
+  .cf-amt { font-size: 15px; font-weight: 900; color: #b45309; }
+
+  .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
+  .sub-item { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+  .sub-item b { color: #166534; display: block; }
+
+  .tbl-wrap { overflow-x: auto; border: 1px solid #d5e2d9; border-radius: 10px; }
+  table.lg-tbl { width: 100%; border-collapse: collapse; font-size: 12.2px; min-width: 860px; }
+  table.lg-tbl th, table.lg-tbl td { padding: 7px 8px; border-bottom: 1px solid #e4ede7; text-align: left; vertical-align: middle; }
+  table.lg-tbl th { background: #ebf4ee; color: #15402b; font-weight: 800; white-space: nowrap; }
+  .inp { padding: 5px 7px; border: 1px solid #b8cebf; border-radius: 6px; font-size: 12px; background: #fff; }
+  .inp-num { width: 84px; text-align: right; font-weight: 700; }
+
+  .add-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: #f4faf6; border: 1px dashed #86efac; border-radius: 10px; padding: 9px 10px; margin-bottom: 10px;
+  }
+
+  .sync-box {
+    background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+    border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 13px 15px;
+  }
+  .sync-ta {
+    width: 100%; height: 74px; margin-top: 8px; padding: 8px; border-radius: 8px;
+    border: 1px solid #a78bfa; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; background: #fff;
+  }
+
+  #lToast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px); z-index: 60;
+    background: rgba(16, 44, 32, 0.96); color: #ecfdf5; border: 1.5px solid #34d399; border-radius: 99px;
+    padding: 8px 16px; font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: 0.2s;
+  }
+  #lToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media print {
+    body { max-width: none; padding: 0; background: #fff; }
+    .top-bar, .add-bar, .no-print, #lToast { display: none !important; }
+    .hero { background: #064e3b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="nav-pills">
+    <a id="back3d" class="nav-btn" href="index.html">🏠 3D 看房台</a>
+    <a class="nav-btn" href="catalog.html">🛒 102大类选品</a>
+    <a class="nav-btn" href="construction.html">🛠️ 8阶段施工验收</a>
+    <a class="nav-btn" href="drawings.html">📐 2D 施工图纸集</a>
+    <a class="nav-btn" href="boq.html">🧾 工长防增项比价</a>
+    <a class="nav-btn" href="smart.html">⚡ 米家智能方案</a>
+    <a class="nav-btn active-page" href="ledger.html">💰 现金流与记账</a>
+  </div>
+  <div class="nav-pills">
+    <a class="nav-btn xlsx" href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与102类采购总表.xlsx">📥 下载正式 Excel(.xlsx) 招标总包</a>
+    <button type="button" class="nav-btn sync" onclick="document.getElementById('syncSec').scrollIntoView({behavior:'smooth'})">👨‍👩‍👧 家人手机一键同步</button>
+  </div>
+</div>
+<script>if(location.search.includes('embed=1'))document.querySelector('.top-bar')?.setAttribute('style','display:none');</script>
+
+<header class="hero">
+  <h1>💰 暖木复式 · 全屋现金流备款日历、国补省钱测算与实付记账总账本</h1>
+  <p>自动串联「102类选品总价 + 工长半包施工费 + 国家以旧换新补贴」，设定计划开工日即可算出每个自然月需准备多少流动资金，并逐笔追踪定金、尾款与可退押金！</p>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <small>🏡 拎包入住动态总预算（含施工+5%备金）</small>
+      <strong id="kpiAllBudget">¥--</strong>
+      <span id="kpiAllSub">选品主材家电 + 工长施工费 + 备用金</span>
+    </div>
+    <div class="kpi">
+      <small>🎁 一级能效国补预计可省（直减现金）</small>
+      <strong id="kpiSubsidy">¥--</strong>
+      <span>小米5空调/冰箱/洗烘/烟灶/威能炉15%-20%补贴</span>
+    </div>
+    <div class="kpi">
+      <small>💸 账本累计已实付金额</small>
+      <strong id="kpiPaid">¥0</strong>
+      <span id="kpiPaidSub">待付合同尾款与押金提醒自动统计</span>
+    </div>
+    <div class="kpi">
+      <small>🏦 扣减已付与国补后还需备款</small>
+      <strong id="kpiRemain">¥--</strong>
+      <span id="kpiDepNote">含可退物业装修押金追踪</span>
+    </div>
+  </div>
+</header>
+
+<!-- 1. Official Excel Download + Start-Date Cashflow Calendar -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>📅 按开工日期自动推算：6 大阶段现金流备款时间表</h2>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <label style="font-size:12.5px;font-weight:800;color:#14532d">📌 计划开工日期：
+        <input type="date" id="startDateInp" class="inp" value="2027-02-22" onchange="updStartDate(this.value)">
+      </label>
+      <a class="nav-btn xlsx" href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与102类采购总表.xlsx">📊 下载 4 工作表 Excel(.xlsx) 招标包</a>
+    </div>
+  </div>
+  <div class="cf-grid" id="cfMount"></div>
+</section>
+
+<!-- 2. National Green Appliance Subsidy Calculator -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>🎁 国家以旧换新 / 一级能效补贴自动测算清单（买前必领券立减 15%–20%）</h2>
+    <span style="font-size:12px;font-weight:800;color:#15803d">夫妻双方云闪付/京东/小米商城实名各领一套资格券，突破单人件数限制！</span>
+  </div>
+  <div class="sub-grid" id="subMount"></div>
+</section>
+
+<!-- 3. Actual Payment & Deposit Ledger -->
+<section class="card">
+  <div class="card-hdr">
+    <h2>📝 装修实付记账本 & 待结尾款/可退押金追踪表</h2>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="nav-btn" onclick="exportLedgerCsv()">📄 导出当前记账 CSV</button>
+      <button type="button" class="nav-btn" onclick="window.print()">🖨️ 打印对账单</button>
+    </div>
+  </div>
+
+  <div class="add-bar no-print">
+    <b style="color:#14532d;font-size:12.5px">➕ 记一笔新支出：</b>
+    <input id="nDate" class="inp" style="width:118px" placeholder="日期(如3月5日)">
+    <select id="nStage" class="inp">
+      <option>① 开工报备与定尺</option>
+      <option>② 水电与干式地暖</option>
+      <option>③ 门窗泥瓦防水</option>
+      <option>④ 木油与全屋定制</option>
+      <option>⑤ 大促囤小米家电</option>
+      <option>⑥ 软装保洁与尾款</option>
+    </select>
+    <input id="nPayee" class="inp" style="width:135px" placeholder="收款商家/工长">
+    <select id="nType" class="inp">
+      <option>定金/预付款</option>
+      <option>阶段进度款</option>
+      <option>全款结清</option>
+      <option>可退押金</option>
+      <option>尾款结清</option>
+    </select>
+    <input id="nItem" class="inp" style="flex:1;min-width:160px" placeholder="款项内容与合同质保说明">
+    <input id="nPaid" type="number" class="inp inp-num" placeholder="实付(元)">
+    <input id="nDue" type="number" class="inp inp-num" placeholder="待付尾款">
+    <button type="button" class="nav-btn active-page" onclick="addTx()">＋ 添加记账</button>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="lg-tbl">
+      <thead>
+        <tr>
+          <th>日期/节点</th><th>所属阶段</th><th>收款方</th><th>性质</th><th>款项明细与质保备忘</th>
+          <th>已实付(元)</th><th>待付尾款(元)</th><th>国补已省(元)</th><th class="no-print">操作</th>
+        </tr>
+      </thead>
+      <tbody id="txBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Cross-Device Family Sync Hub -->
+<section class="card sync-box" id="syncSec">
+  <div class="card-hdr" style="border-bottom-color:#ddd6fe">
+    <h2 style="color:#4c1d95">👨‍👩‍👧 家人手机 / 电脑一键同步备份中心（选品 + 工长比价 + 验收打卡 + 记账全打包）</h2>
+    <span style="font-size:12px;font-weight:800;color:#6d28d9">无需注册账号 · 微信转发同步码即可全家共享最新进度</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <button type="button" class="nav-btn sync" onclick="genSyncCode()">📤 生成并复制【全家同步口令】发微信</button>
+    <button type="button" class="nav-btn" style="border-color:#8b5cf6;color:#5b21b6" onclick="applySyncCode()">📥 粘贴家人口令 → 一键恢复全站数据</button>
+    <button type="button" class="nav-btn" onclick="downloadBackupJson()">💾 下载 .json 完整备份文件</button>
+    <label class="nav-btn" style="cursor:pointer">📂 从备份文件恢复 <input type="file" accept=".json" hidden onchange="uploadBackupJson(this)"></label>
+  </div>
+  <textarea id="syncBox" class="sync-ta" placeholder="点上方「生成并复制全家同步口令」，或把家人微信发来的 WWSYNC:... 同步码粘贴到这里点「一键恢复全站数据」..."></textarea>
+</section>
+
+<div id="lToast" role="status" aria-live="polite"></div>
+
+<script>
+if (location.search.includes('from=mobile') || (window.innerWidth <= 760 && window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) {
+  const b = document.getElementById('back3d');
+  if (b) { b.href = 'mobile.html'; b.textContent = '📱 手机3D看房'; }
+}
+
+const SLOTS_LITE = [{"id":"S01","cat":"地面砖石","title":"全屋干区地暖专用木地板主材（强化/多层/三层/纯实木）","qty":62,"unit":"㎡","defIdx":2,"opts":[{"n":"圣象/大自然 ENF级 12mm 地暖专用强化复合地板","p":138},{"n":"兔宝宝/生活家 ENF级 15mm 多层实木复合地暖地板","p":238},{"n":"圣象 KB5121 好奇蜡 14.5mm 三层实木复合地暖地板","p":338},{"n":"天格 番龙眼/橡木 锁扣纯实木地暖地板(18mm)","p":468},{"n":"书香门地 / 必美欧洲进口 F4星 三层实木大独幅白橡地板","p":560}]},{"id":"S02","cat":"地面砖石","title":"全屋踢脚线 + 地暖专用静音防潮垫 + 极窄金属压条/扣条","qty":68,"unit":"延米","defIdx":2,"opts":[{"n":"地板配套高分子PVC踢脚线(6cm) + 普通防潮膜 + 铝合金扣条","p":22},{"n":"4cm极窄哑光暖白/香槟铝合金明装踢脚线 + 地暖打孔导热防潮垫","p":38},{"n":"实木多层烤漆同色/暖白踢脚线(5cm) + 专业地暖高导热静音垫 + 极窄铜/铝平压条","p":52},{"n":"极简内嵌式暗装铝合金踢脚线(含墙底开槽预埋型材)","p":88}]},{"id":"S03","cat":"地面砖石","title":"1F 客餐厅及过道公区大地砖（750×1500 / 800×800）","qty":34,"unit":"㎡","defIdx":2,"opts":[{"n":"广东佛山 800×800 双零吸水率浅暖灰通体柔光砖","p":78},{"n":"马可波罗 / 冠珠 750×1500 暖浅咖柔光大理石瓷砖","p":138},{"n":"东鹏 净奢石系列 750×1500 意大利浅咖防滑柔光砖(地暖导热佳)","p":178},{"n":"简一 GANi 750×1500 0.5mm密缝连纹大理石瓷砖","p":360}]},{"id":"S04","cat":"地面砖石","title":"1F+2F 两卫湿区高防滑地砖（R10/R11 防滑哑光砖）","qty":10,"unit":"㎡","defIdx":2,"opts":[{"n":"佛山 300×300 / 400×400 小规格哑光防滑地砖","p":68},{"n":"箭牌 / 蒙娜丽莎 600×600 R10级微水泥防滑哑光砖","p":128},{"n":"东鹏 净奢石/止滑砖 600×600 R11级适老高防滑哑光地砖","p":168},{"n":"诺贝尔 / 进口莱姆石 600×600 哑光全通体防滑地砖","p":248}]},{"id":"S05","cat":"地面砖石","title":"1F+2F 两卫易洁墙砖（400×800 / 600×1200）","qty":34,"unit":"㎡","defIdx":2,"opts":[{"n":"佛山 400×800 奶油暖白通体亮面/柔光墙砖","p":62},{"n":"冠珠 / 马可波罗 400×800 暖米白微纹理亮釉墙砖","p":108},{"n":"诺贝尔 600×1200 阿玛尼暖灰/奶油微石纹易洁墙砖","p":158},{"n":"简一 / 蒙娜丽莎 600×1200 蛋壳面连纹微水泥墙砖","p":258}]},{"id":"S06","cat":"地面砖石","title":"1F 厨房防油污易洁墙砖 + 防滑地砖（共22㎡）","qty":22,"unit":"㎡","defIdx":2,"opts":[{"n":"佛山 400×800 亮面防油白墙砖 + 600×600 防滑地砖","p":72},{"n":"东鹏 / 冠珠 400×800 易洁奶油亮光墙砖 + 浅灰防滑地砖","p":118},{"n":"诺贝尔 / 东鹏 600×1200 极简暖白亮釉大板墙砖 + 净奢石防滑地砖","p":158},{"n":"蒙娜丽莎 800×2600 极简防油岩板墙面 + 通体防滑地砖","p":298}]},{"id":"S07","cat":"地面砖石","title":"1F 南阳台 + 2F 南北露台户外防冻防滑砖（共24㎡）","qty":24,"unit":"㎡","defIdx":2,"opts":[{"n":"佛山 300×300 / 600×600 户外通体防滑粗糙面地砖","p":68},{"n":"马可波罗 200×1000 户外耐磨防腐木纹瓷砖","p":118},{"n":"东鹏 / 冠珠 600×600 莱姆石质感 R11 户外防冻防滑石英砖","p":148},{"n":"20mm加厚户外园林级通体石英石生态铺石砖","p":228}]},{"id":"S08","cat":"地面砖石","title":"全屋过门石 + 飘窗/窗台 20mm 石英石台板 + 淋浴挡水条","qty":1,"unit":"整套","defIdx":1,"opts":[{"n":"人造大理石/浅灰岗石飘窗台板(3处) + 窗台板(4处) + 过门石挡水条","p":1680},{"n":"中迅/赛凯隆 20mm高密纯白/暖米石英石台板(3飘窗+4外窗) + 黑金沙/浅咖花岗岩过门石 + 预埋挡水条","p":2880},{"n":"进口级 20mm 无缝拼接岩板飘窗台板 + 天然大理石过门石套装","p":4680}]},{"id":"S09","cat":"地面砖石","title":"全屋瓷砖胶 + 强力背胶 + 环氧彩砂美缝剂 + 金属阳角条","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"东方雨虹 C1瓷砖胶 + 亮光双组份美缝剂 + 阳角收边条全屋包","p":2480},{"n":"德高DAVCO TTB大板瓷砖胶 + 强力背胶 + 黑金刚/哑光环氧彩砂美缝 + 极窄海棠/不锈钢阳角条","p":3980},{"n":"德国马贝MAPEI C2TES1重型抗滑移胶 + 全屋马贝进口环氧彩砂(包施工)","p":6800}]},{"id":"S10","cat":"地面砖石","title":"现浇水泥楼梯实木踏步覆面 + 连续实木扶手整套","qty":1,"unit":"整套","defIdx":2,"opts":[{"n":"橡胶木指接板踏步(16级) + 铁艺木扶手","p":8800},{"n":"圣象/大自然 多层实木复合楼梯踏步覆面整套","p":12800},{"n":"MOBO美步 FAS级白橡/白蜡木整拼踏步(16级)+实木扶手","p":19600},{"n":"美步/捷步 北美FAS级黑胡桃整木包梯+玻璃护栏","p":29800}]},{"id":"S11","cat":"墙顶辅材","title":"厨卫双层柔韧防水 + 南北露台外露抗裂防水涂料全套","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"东方雨虹 柔韧200室内防水 + 露台外露防水涂料套装","p":2180},{"n":"德高DAVCO K11超柔Ⅱ型厨卫防水(墙刚地柔) + 外露抗UV聚氨酯弹性防水(18KG×2) + 水不漏堵漏王","p":3480},{"n":"德国马贝MAPEI 柔性防水浆料 + 聚氨酯外露屋面防水体系","p":5600}]},{"id":"S12","cat":"墙顶辅材","title":"全屋耐水腻子冲筋找平 + 抗碱防霉底漆 + 网格布护角条","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"美巢 易呱平YGP800耐水腻子(约30袋) + 立邦抗碱底漆 + 墙固/网格布","p":2180},{"n":"立邦净味防碱底层找平腻子 + 德高S100耐水面层腻子 + 立邦防霉抗碱底漆 + 全屋防裂网格布","p":3180},{"n":"圣戈班伟伯 环保耐水找平石膏+耐水腻子 + 进口抗碱封闭底漆体系","p":4680}]},{"id":"S13","cat":"墙顶辅材","title":"全屋室内面漆（净味抗甲醛乳胶漆 / 蛋壳光 / 艺术漆）","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"立邦 净味五合一防霉内墙乳胶漆(18L×2桶+5L×1桶)","p":1580},{"n":"立邦 净味120竹炭抗甲醛防潮易擦洗乳胶漆(可调珍珠白/杏子灰)","p":2680},{"n":"芬琳 / 都芳 德国蓝天使环保认证进口内墙乳胶漆全屋套","p":4880},{"n":"挪威佐敦Jotun 淑女系列进口蛋壳光面漆(客餐厅可局部微水泥艺术漆)","p":7800}]},{"id":"S14","cat":"墙顶辅材","title":"客餐厅局部轻钢龙骨石膏板边吊 + 全屋暗藏窗帘盒（约28㎡）","qty":28,"unit":"㎡","defIdx":1,"opts":[{"n":"泰山国标石膏板 + 国标轻钢龙骨局部边吊","p":135},{"n":"北新建材 龙牌净醛石膏板 + 龙牌加厚双面镀锌轻钢龙骨(转角L整板防裂)","p":185},{"n":"圣戈班 杰科分解甲醛石膏板 + 全套圣戈班重型龙骨体系","p":255}]},{"id":"S15","cat":"墙顶辅材","title":"厨房 + 两卫耐潮铝扣板 / 蜂窝大板集成吊顶（约14㎡）","qty":14,"unit":"㎡","defIdx":1,"opts":[{"n":"友邦 / 奥普 300×300 / 300×600 抗油污覆膜铝扣板(0.7mm厚)","p":118},{"n":"奥普 / 欧普 600×1200 极简哑光白大板铝扣板/蜂窝大板(含线性检修口与平板灯)","p":218},{"n":"耐水石膏板+防潮漆厨卫一体极简平顶(含线性风暖隐形检修口)","p":320}]},{"id":"S16","cat":"墙顶辅材","title":"全屋防霉中性玻璃胶 + 美容收边胶 + 门窗发泡胶小件辅料包","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"三棵树 / 潜水艇 0级防霉中性硅酮玻璃胶×10支 + 收边美容胶 + 发泡胶","p":268},{"n":"德国瓦克WACKER DA/GM 0级防霉厨卫玻璃胶×8 + 瓦克耐候外窗密封胶×6 + 聚氨酯微膨胀发泡胶","p":498},{"n":"西卡/道康宁 MS高分子环保防霉密封胶 + 耐候结构胶全屋顶配包","p":798}]},{"id":"S17","cat":"墙顶辅材","title":"局部木饰面护墙板 / 实木格栅 / 极简石膏线造型（选配）","qty":1,"unit":"整套","defIdx":0,"opts":[{"n":"全屋极简大白墙/暖白乳胶漆（不做多余护墙板，省钱显大环保！）","p":0},{"n":"全屋极简PU/石膏双眼皮边线 + 客厅电视墙实木长城格栅点缀(3㎡)","p":1480},{"n":"兔宝宝/索菲亚 ENF暖橡木饰面床头半墙护墙板 + 客厅局部木格栅(12㎡)","p":4200}]},{"id":"S18","cat":"门窗雨棚","title":"非卧室区外窗更换（阳台/厨房/两卫/楼梯间 · 默认选便宜实用款）","qty":14,"unit":"㎡","defIdx":0,"opts":[{"n":"凤铝 75系列 断桥铝平开窗","p":680},{"n":"伟业/坚美 85系列 断桥系统窗","p":980},{"n":"新豪轩 致轩100pro 断桥隔热系统窗（已1:1按实窗洞建模）","p":1480},{"n":"皇派门窗 108系列 三玻两腔静音系统窗","p":1980},{"n":"旭格 Schüco / 森鹰 AWS系统窗","p":2980}]},{"id":"S19","cat":"门窗雨棚","title":"三间卧室三面正侧断桥隔热系统凸飘窗（90°加强转角柱 · 共3樘）","qty":3,"unit":"樘","defIdx":2,"opts":[{"n":"凤铝 80断桥铝三面飘窗(不含台板)","p":2800},{"n":"伟业 95系列断桥系统飘窗","p":4100},{"n":"新豪轩 致轩100pro 三面系统飘窗(正面全景大固定+两翼内开内倒纱扇)","p":5600},{"n":"皇派 110系列夹胶中空安全三面飘窗","p":7900}]},{"id":"S20","cat":"门窗雨棚","title":"两层露台出入口重型断桥隔热系统推拉玻璃门（含2F主卧南落地门）","qty":15,"unit":"㎡","defIdx":2,"opts":[{"n":"凤铝 重型88断桥铝推拉门","p":880},{"n":"轩尼斯 95系列防台风重型断桥推拉门","p":1380},{"n":"新豪轩 埃森100 重型三轨断桥系统推拉门(配独立304纱门)","p":1850},{"n":"皇派 120系列重型气密提升推拉系统门","p":2680}]},{"id":"S21","cat":"门窗雨棚","title":"1F 厨房隔油烟极窄三扇联动系统吊轨玻璃门","qty":1,"unit":"樘","defIdx":2,"opts":[{"n":"本地品牌 极窄黑框双扇普通推拉玻门","p":1580},{"n":"德技优品 极窄三联动超薄平轨移门","p":2580},{"n":"新豪轩 极窄双向缓冲三联动系统厨房吊轨移门","p":3480},{"n":"欧派铂尼思 无下轨重型吊轨全景三联动门","p":4880}]},{"id":"S22","cat":"门窗雨棚","title":"1F+2F 双入户甲级防盗安全门（含全自动智能锁 · 共2樘）","qty":2,"unit":"樘","defIdx":0,"opts":[{"n":"盼盼 甲级防盗门 + 小米全自动指纹锁","p":2680},{"n":"步阳 精雕甲级安全门 + 德施曼3D人脸锁","p":3880},{"n":"王力安防 JD070 安全门2.0(含A7-3全自动智能锁)","p":5600},{"n":"王力/日上 精雕铸铝复合隔音装甲门","p":8800}]},{"id":"S23","cat":"门窗雨棚","title":"四间卧室静音降噪室内平开木门（共4樘）","qty":4,"unit":"樘","defIdx":2,"opts":[{"n":"盼盼/美心 免漆实木复合静音门","p":1280},{"n":"江山欧派 ENF级实木复合烤漆/肌肤膜木门","p":1780},{"n":"TATA木门 PB001 45°斜口软磁吸降噪静音门","p":2580},{"n":"梦天木门 水性漆全实木芯极简通顶门","p":3680}]},{"id":"S24","cat":"门窗雨棚","title":"两卫断桥全包套静音隔臭系统磨砂玻璃门（共2樘）","qty":2,"unit":"樘","defIdx":3,"opts":[{"n":"本地品牌 钛镁合金双层磨砂玻璃卫浴门","p":880},{"n":"轩尼斯 16极窄枪灰铝框油砂玻璃平开门","p":1480},{"n":"TATA木门 LB303P 耐潮极窄铝玻卫浴门","p":1980},{"n":"新豪轩 断桥全包套静音隔臭系统卫浴玻璃门(双层超白长虹夹油砂)","p":2680}]},{"id":"S25","cat":"门窗雨棚","title":"【不封阳台专用】南北全盒式铝合金双曲臂电动伸缩雨棚（2套）","qty":2,"unit":"套","defIdx":3,"opts":[{"n":"暂不安装伸缩雨棚（或已选封南阳台方案）","p":0},{"n":"铝合金加厚曲臂手摇伸缩遮阳防雨棚(3.4m宽)","p":1280},{"n":"绿源/威仕达 管状电机半盒式遥控伸缩棚","p":1980},{"n":"杜亚DOOYA电机 全盒式铝合金双曲臂电动伸缩雨棚","p":2880},{"n":"法国尚飞Somfy电机 + 西班牙Sauleda进口亚克力布全盒棚","p":4980}]},{"id":"S26","cat":"门窗雨棚","title":"【封南阳台专用】南露台夹胶玻璃阳光房+立面窗+电动天棚帘+北PC棚","qty":1,"unit":"整套","defIdx":0,"opts":[{"n":"采用「不封阳台·双伸缩棚方案」（不建固定阳光房）","p":0},{"n":"伟业断桥铝阳光房(8.8㎡夹胶顶+14.5㎡窗+手动遮阳+北PC棚)","p":32800},{"n":"新豪轩系统阳光房 + 南玻Low-E夹胶安全顶 + 杜亚电动天棚帘 + 北PC棚","p":46800},{"n":"皇派重型隔热阳光房 + 三玻Low-E顶 + 智能风光雨联动天窗","p":65000}]},{"id":"S27","cat":"水暖水电","title":"全屋超薄干式均热铝板水地暖 9 回路系统（约80㎡零高差）","qty":1,"unit":"全屋","defIdx":2,"opts":[{"n":"暂不铺水地暖（仅靠5台变频空调冬季制热）","p":0},{"n":"日丰/联塑 PE-RT管 + 25mm国标挤塑铝板模块 + 铜分水器","p":14800},{"n":"伟星VASEN Ø16五层阻氧管 + 高密XPS纯铝板模块 + 丹佛斯/伟星智能分水器","p":21800},{"n":"德国瑞好REHAU PE-Xa红管 + 原装进口丹佛斯不锈钢分集水器","p":31800}]},{"id":"S28","cat":"水暖水电","title":"采暖 + 生活热水两用冷凝壁挂炉（或单独燃气热水器）","qty":1,"unit":"台","defIdx":3,"opts":[{"n":"海尔 云溪16L恒温零冷水燃气热水器 JSQ31-16KL7(仅生活热水)","p":3299},{"n":"美的 Midea R53 24kW 一级能效全预混冷凝两用壁挂炉","p":7299},{"n":"博世 Bosch 欧洲贵族 Condens 7100W 24kW 全预混冷凝炉","p":10999},{"n":"德国威能 Vaillant ecoTEC plus 24/28kW 全预混冷凝两用炉","p":13600},{"n":"德国威能 ecoTEC exclusive 28kW 德国原装进口旗舰冷凝炉","p":17800}]},{"id":"S29","cat":"水暖水电","title":"全屋 6 温区房间独立液晶地暖温控器面板（共6只）","qty":6,"unit":"只","defIdx":2,"opts":[{"n":"不装地暖无需温控面板","p":0},{"n":"曼瑞德 Menred 86型按键液晶地暖温控器","p":199},{"n":"海林 HaiLin / 米家联动 WiFi智控大屏液晶地暖温控器","p":329},{"n":"丹佛斯 Danfoss Icon 极简无框触控温控面板","p":520}]},{"id":"S30","cat":"水暖水电","title":"全屋入户 40μm 自动反冲洗黄铜前置过滤器","qty":1,"unit":"台","defIdx":0,"opts":[{"n":"小米米家 40μm 隔铅黄铜反冲洗前置过滤器(带水压表)","p":349},{"n":"海尔 6T/h大通量双虹吸自动刮洗前置过滤器","p":499},{"n":"倍世 BWT 40μm 德国技术反冲洗黄铜前置过滤器(带水压表)","p":699},{"n":"霍尼韦尔 / 汉斯希尔SYR 定时全自动电动排污前置","p":1399}]},{"id":"S31","cat":"水暖水电","title":"全屋冷热 PPR 给水 + 零冷水回水管 + 静音排污管材配件","qty":85,"unit":"延米","defIdx":2,"opts":[{"n":"联塑 家装抗菌PPR冷热水管 + 联塑PVC排水管配件","p":42},{"n":"日丰 瓷芯抗菌PPR管 + 橡塑保温棉(厂家双质保)","p":58},{"n":"伟星 绿色家园NA-PPR纳米抗菌管 + 20mm露台加厚防冻保温 + 静音螺旋立管","p":72},{"n":"德国洁水 Aquatherm 原装进口Fusiotherm绿管体系","p":128}]},{"id":"S32","cat":"水暖水电","title":"全屋低烟无卤阻燃铜芯电线 + 超六类 Cat6A 屏蔽网线暗管整包","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"正泰 国标BV铜芯线(1.5/2.5/4平方) + 六类网线 + PVC线管","p":3200},{"n":"起帆/熊猫 WDZ-BYJ低烟无卤阻燃铜线(含6平方2F主馈+4平方专线) + 泛达/日线Cat6A万兆屏蔽网线","p":5200},{"n":"耐克森 Nexans 阻燃家装电线 + 康普CommScope万兆屏蔽网线","p":8200}]},{"id":"S33","cat":"水暖水电","title":"一二楼双强电配电箱 + 分路 30mA 漏保断路器 + 400 加深弱电箱","qty":2,"unit":"套","defIdx":2,"opts":[{"n":"正泰 NXB系列断路器+漏保 + 金属暗装双配电箱","p":1180},{"n":"ABB SH200系列断路器 + 分路漏电保护双箱","p":1880},{"n":"施耐德电气 Resi9 断路器+全回路独立30mA漏保 + 天朗配电箱 + 加深散热弱电箱","p":2580},{"n":"施耐德 Acti9 / 鸿雁智慧用电计量监控断路器双箱","p":4200}]},{"id":"S34","cat":"水暖水电","title":"全屋 86 型开关插座面板（含床头 Type-C 快充与 IP55 防水盒）","qty":68,"unit":"只","defIdx":2,"opts":[{"n":"公牛 G18 大板无边框开关插座面板(含北阳台IP55防溅盒)","p":24},{"n":"西门子 远景Pro 超薄哑光白开关插座面板","p":38},{"n":"罗格朗 逸景K8 超薄肤感无边框面板(含床头30W快充+IP55防雨盒)","p":54},{"n":"绿米 Aqara E1/Z1 Pro 全屋零火智能语音开关面板套装","p":96}]},{"id":"S35","cat":"水暖水电","title":"餐边/厨房电力轨道插座(2条) + 楼梯 6 只人体感应地脚灯","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"公牛 60cm明装电力轨道插座×2(含8只适配头) + 公牛LED地脚灯×6","p":780},{"n":"罗格朗 逸景嵌入式轨道插座×2(8000W防触电) + V6C人体光敏感应楼梯地脚灯×6","p":1480},{"n":"施耐德/公牛 嵌入式超薄暗装铝轨道×2 + 极简深杯防眩楼梯洗墙感应灯×6","p":2280}]},{"id":"S36","cat":"网络智能","title":"全屋双层 Wi-Fi 7 主路由 + Mesh 子路由 / AC+AP 无线组网","qty":1,"unit":"全屋","defIdx":2,"opts":[{"n":"小米路由器 BE3600 (2.5G网口版) × 2台(1F+2F有线Mesh)","p":349},{"n":"小米路由器 BE5000 (2.5G版) × 2台(或TP-LINK 7DR5130易展×2)","p":549},{"n":"小米 BE6500 Pro(全4×2.5G网口+内置中枢网关) + BE3600 2.5G子路由","p":699},{"n":"华硕 RT-BE86U/BE88U + TUF小旋风Pro Wi-Fi 7 万兆Mesh套装","p":2198},{"n":"锐捷/华为坤灵 全屋2.5G PoE一体机 + Wi-Fi 7 超薄吸顶/面板AP × 4只","p":2980}]},{"id":"S37","cat":"网络智能","title":"2.5G / 万兆多口交换机 + Cat6A 成品跳线 / 模块 / 水晶头小件包","qty":1,"unit":"套","defIdx":2,"opts":[{"n":"兮克/腾达 5口2.5G金属交换机 + 绿联Cat6A成品跳线×8 + 免打模块","p":199},{"n":"TP-LINK TL-SH1005 (5口全2.5G铁壳交换机) + 绿联Cat6A屏蔽跳线×10 + 模块","p":289},{"n":"TP-LINK TL-SH1008 (8口全2.5G铁壳交换机) + 绿联Cat6A屏蔽跳线×12 + 安普免打模块×12","p":629},{"n":"兮克/TP-LINK 8口2.5G PoE+双10G光口轻量网管交换机 + 康普跳线包","p":969}]},{"id":"S38","cat":"网络智能","title":"全屋智能家居中枢网关 + 人体存在传感器 + 门窗传感器套件","qty":1,"unit":"套","defIdx":2,"opts":[{"n":"仅用传统物理开关，暂不购置智能传感器","p":0},{"n":"领普ES1/米家人体存在传感器×3 + 门窗磁×2 + 无线开关×2(复用BE6500Pro内置中枢)","p":329},{"n":"小米中枢网关(¥229) + 领普/米家毫米波人体存在传感器×4 + 门窗磁×4 + 无线场景开关×2","p":669},{"n":"绿米 Aqara M3中枢网关(Matter/Apple Home) + FP2毫米波存在传感器×4 + 无线开关组","p":1899}]},{"id":"S39","cat":"网络智能","title":"居家安全报警三件套（天然气报警 + 烟雾报警 + 水浸漏水传感器）","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"小米天然气卫士(¥175) + 小米烟感卫士2(¥169) + 小米水浸卫士2 × 3只(¥237)","p":581},{"n":"米家天然气卫士(配电动关气机械手) + 烟感卫士2×2 + 水浸卫士2×4(厨下/双分水器/洗衣机)","p":869},{"n":"上述全套 + 厨下智能电动总水阀(检测到漏水1秒自动断水防泡地板)","p":1398}]},{"id":"S40","cat":"网络智能","title":"全屋桌面插线板 + 氮化镓魔方插座 + 理线槽/绑线小件包","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"公牛 新国标防雷抗电涌总控排插×4 + 桌面理线盒×2 + 魔术贴扎带包","p":249},{"n":"公牛/绿联 65W氮化镓桌面魔方快充插座×3 + 防浪涌8位大间距排插×3 + 桌下免打孔理线槽×2 + 弱电理线包","p":499},{"n":"施耐德/倍思 100W氮化镓桌面充电站×3 + 施耐德专业防浪涌排插×3 + 金属理线槽","p":899}]},{"id":"S41","cat":"网络智能","title":"家庭私有云 NAS + UPS 不间断电源（影音备份/极客角选配）","qty":1,"unit":"套","defIdx":0,"opts":[{"n":"暂不购置家庭NAS（已有Mac mini + Tailscale可兼职家庭服务器）","p":0},{"n":"绿联 DXP4800 四盘位2.5G NAS(无盘空机) + 山特TG-BOX 600 UPS","p":2298},{"n":"极空间 Z4Pro 四盘位NAS(含8TB×2红盘) + 山特UPS不间断电源","p":4698},{"n":"群晖 Synology DS923+ 四盘位NAS(含16TB×2企业盘) + APC BK650M2 UPS","p":7898}]},{"id":"S42","cat":"全屋定制","title":"1F 厨房 L 形防潮地柜+吊柜+蒸烤冰箱高柜+石英石台面（不含电器）","qty":1,"unit":"全厨","defIdx":2,"opts":[{"n":"本地品牌工厂 兔宝宝多层防潮板橱柜 + 15mm石英石台面","p":7200},{"n":"志邦 / 金牌厨柜 ENF防潮板全厨定制套餐(含石英石台面)","p":11200},{"n":"欧派橱柜 ENF净醛防潮板全厨定制 + 食品级高密石英石高低台面","p":13800},{"n":"欧派铂尼思 / 博洛尼 肤感烤漆/岩板门板 + 全套奥地利百隆五金橱柜","p":22800}]},{"id":"S43","cat":"全屋定制","title":"1F 父母主卧北墙一门到顶静音大衣柜","qty":1,"unit":"组","defIdx":2,"opts":[{"n":"IKEA 宜家 PAX帕克思 / GRIMO推拉门成品大衣柜(2000宽)","p":3499},{"n":"本地大厂 兔宝宝ENF级实木芯生态板一门到顶定制衣柜","p":5200},{"n":"索菲亚 ENF无醛添加康纯板一门到顶静音移门/平开门大衣柜","p":6800},{"n":"奥地利爱格板 Egger F4星饰面 + 百隆阻尼铰链高定衣柜","p":10500}]},{"id":"S44","cat":"全屋定制","title":"2F 夫妻主卧衣柜（不封版2.4m大衣柜 / 封阳台版茶玻衣帽间双排组）","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"IKEA 宜家 PAX帕克思 2.36m组合大衣柜(适合不封版省预算)","p":4299},{"n":"【不封阳台选】索菲亚 ENF康纯板北墙2.4m一门到顶大衣柜(投影5.8㎡)","p":6900},{"n":"【封南阳台选】索菲亚 4.2㎡步入式衣帽间20极窄铝框茶玻双排衣柜(带感应灯)","p":12600},{"n":"爱格板 + 全景灰玻灯光岛台步入式衣帽间双排高定组","p":19800}]},{"id":"S45","cat":"全屋定制","title":"2F 女儿房静音移门衣柜 + 门后次净衣格 + 1360定制学习桌组合","qty":1,"unit":"整房","defIdx":2,"opts":[{"n":"宜家 PAX1500衣柜 + MICKE/MITTZON成品书桌组合","p":3299},{"n":"兔宝宝 ENF实木多层板女儿房衣柜+连体书桌定制","p":4980},{"n":"索菲亚 青少年房ENF康纯板静音衣柜(2080宽) + 1360×560浅学习桌","p":6200},{"n":"源氏木语/爱格板 纯实木/进口板女儿房衣柜书桌一体化定制","p":9600}]},{"id":"S46","cat":"全屋定制","title":"1F 入户悬空藏灯到顶玄关鞋柜 + 餐厅西墙200mm悬挑岩板水吧导台","qty":1,"unit":"组合","defIdx":2,"opts":[{"n":"宜家 STÄLL四门翻斗薄鞋柜(¥799) + PRAKTSPORRE岩板餐边柜(¥2,499)","p":3298},{"n":"兔宝宝 ENF生态板到顶鞋柜(含换鞋壁龛) + 岩板悬挑水吧台","p":4980},{"n":"索菲亚 ENF康纯板圆弧壁龛到顶玄关鞋柜 + 200深悬挑岩板咖啡水吧导台","p":6800},{"n":"欧派高定 弧形肤感烤漆玄关柜 + 进口岩板灯光水吧岛台","p":10800}]},{"id":"S47","cat":"全屋定制","title":"1F 客厅悬浮电视低柜（含路由器散热隐线格）","qty":1,"unit":"组","defIdx":2,"opts":[{"n":"IKEA 宜家 HEMNES / BESTÅ 成品电视柜(1800mm宽)","p":1499},{"n":"源氏木语 北美白橡木全实木落地/高脚电视柜(2000mm)","p":2499},{"n":"索菲亚 圆弧防撞悬浮电视低柜(2200mm · 内藏路由器散热格+Ø50暗管零明线)","p":3800},{"n":"天然白橡木皮圆弧悬浮电视柜 + 岩板台面高定款","p":6200}]},{"id":"S48","cat":"全屋定制","title":"1F 南阳台防潮洗烘高柜壳 + 2F 西北凹位隐形储藏柜","qty":1,"unit":"两柜组","defIdx":2,"opts":[{"n":"太空铝成品阳台洗烘框架 + 宜家PAX二楼凹位成品柜","p":3400},{"n":"兔宝宝 多层防潮阳台洗烘柜 + 2F西北凹位内嵌杂物柜","p":4800},{"n":"索菲亚 阳台抗UV多层防潮洗烘塔高柜 + 2F康纯板通顶凹位储藏柜","p":6200},{"n":"悍高全铝石英石阳台家政高柜 + 2F爱格板内嵌储藏柜","p":9200}]},{"id":"S49","cat":"全屋定制","title":"橱柜功能拉篮五金套装（碗碟拉篮+调味拉篮+水槽拉篮+墙面挂杆）","qty":1,"unit":"全厨","defIdx":1,"opts":[{"n":"九牧/京东京造 304不锈钢双层碗碟拉篮 + 调味拉篮 + 免打孔墙面刀架挂杆","p":680},{"n":"悍高HIGOLD 希勒4.0 阻尼碗碟锅具双拉篮 + 窄调味拉篮 + 水槽下U型抽拉篮 + 枪灰墙面挂件杆","p":1480},{"n":"诺米/德国凯斯宝玛 高柜联动拉篮 + 全厨抽屉阻尼碗碟分隔五金全套","p":3280}]},{"id":"S50","cat":"大家电","title":"1F 厨房大容量风冷无霜零嵌冰箱","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"小米米家 303L 三门风冷无霜自动制冰冰箱 BCD-303WMSA(宽600mm)","p":2399},{"n":"小米米家 508L 分储超薄平嵌十字四门冰箱(598mm超薄)","p":3499},{"n":"海尔 Haier 麦浪/和景 505L 超薄零嵌全空间保鲜十字冰箱","p":4899},{"n":"美的 M60系列 508L 双系统双循环自动制冰零嵌冰箱","p":6299},{"n":"卡萨帝 Casarte 505L 原石系列原创平嵌细胞级养鲜十字冰箱","p":9999}]},{"id":"S51","cat":"大家电","title":"1F 南阳台 10kg 滚筒洗衣机 + 10kg 热泵干衣机洗烘叠放塔","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"仅买海尔云溪376直驱10kg超薄洗衣机(自然晾晒免干衣机)","p":3299},{"n":"小米米家 10kg直驱滚筒 + 10kg热泵烘干洗烘套装","p":4699},{"n":"小天鹅 小乌梅2.0 10kg超薄全嵌水魔方热泵洗烘套装","p":6999},{"n":"海尔 云溪376直驱精华洗10kg洗衣机 + 376双擎1:1正反转热泵干衣机(含原厂连接架)","p":7899},{"n":"卡萨帝 中子F2 12kg洗干护理一体集成机(1.5m黄金高度免弯腰)","p":12999}]},{"id":"S52","cat":"大家电","title":"2F 北露台第二台洗衣机 / 内衣迷你机（免抱衣物下楼选配）","qty":1,"unit":"台","defIdx":0,"opts":[{"n":"暂不增配第二台（一二楼共用1F洗烘塔 · 留好北阳台水电口备日后加装）","p":0},{"n":"小米米家 3kg儿童/内衣高温除菌迷你洗衣机","p":1099},{"n":"小米米家 10kg超薄直驱变频滚筒洗衣机(配户外防晒机罩)","p":1699},{"n":"海尔 云溪376直驱10kg超薄滚筒洗衣机(配原厂防晒防水罩)","p":3299}]},{"id":"S53","cat":"大家电","title":"1F 厨房大吸力油烟机 + 5.2kW 猛火防干烧天然气灶套装","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"美的 23m³/min挥手智控侧吸烟机 + 5.0kW钢化黑玻燃气灶套装","p":2199},{"n":"小米米家 智能净烟机 P1/S2 + 5.2kW定时防干烧燃气灶套装","p":2799},{"n":"华帝 理想家超薄近吸烟机(25m³/min) + 5.2kW聚能猛火灶套装","p":2999},{"n":"海尔 有效风恒风量侧吸烟机C1908 + 5.2kW防干烧天然气灶Q2BE6","p":3498},{"n":"老板 / 方太 玥影超薄顶侧双吸油烟机 + 5.2kW烟灶联动旗舰套装","p":5999}]},{"id":"S54","cat":"大家电","title":"1F 厨房嵌入式微蒸烤炸一体机","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"暂不买嵌入式蒸烤箱（高柜留活动层板放现有微波炉/电饭煲）","p":0},{"n":"小米米家 嵌入式微蒸烤炸一体机 S1 (52L大容量)","p":2499},{"n":"美的 寻味Pro / 凯度 TD Pro 双热风陶瓷内胆微蒸烤一体机","p":3699},{"n":"博世 Bosch / 方太 72L嵌入式精准温控蒸烤一体机","p":6299}]},{"id":"S55","cat":"大家电","title":"1F 厨房嵌入式 16 套大容量洗碗机（选配）","qty":1,"unit":"台","defIdx":0,"opts":[{"n":"暂不装洗碗机（保留大单槽手洗与双层锅碗拉篮）","p":0},{"n":"小米米家 16套独嵌两用智能开门速干洗碗机 N1","p":2799},{"n":"美的 GX1000S / 万家乐 一级水效16套五星消毒双热风烘干洗碗机","p":4299},{"n":"西门子 极净魔盒/黑魔方 16套嵌入式洗碗机 SJ636","p":6699}]},{"id":"S56","cat":"大家电","title":"四间卧室 1.5 匹新一级变频冷暖壁挂空调（共4套）","qty":4,"unit":"套","defIdx":0,"opts":[{"n":"小米 巨省电Pro 1.5匹超一级能效变频挂机 KFR-35GW/V1A1","p":2199},{"n":"美的 酷省电Pro / 风尊二代 1.5匹新一级防直吹变频挂机","p":2699},{"n":"海尔 小红花净省电 1.5匹新一级双导风翼防直吹挂机 E1-1Plus","p":3499},{"n":"格力 云锦III 1.5匹新一级双排铜管冷暖变频挂机","p":3799},{"n":"三菱电机 菱尚 1.5匹全直流变频超静音挂机 MSZ-WG12VA","p":5199}]},{"id":"S57","cat":"大家电","title":"1F 客餐厅 3 匹新一级变频立式圆柱柜机","qty":1,"unit":"套","defIdx":0,"opts":[{"n":"小米 巨省电 3匹新一级变频防直吹圆柱柜机","p":4799},{"n":"美的 酷省电 / 锐云 3匹新一级大风口变频圆柱柜机","p":5899},{"n":"海尔 小红花净省电 3匹超一级能效大循环风量柜机 KFR-72LW/E1-1Plus","p":7199},{"n":"格力 云颜 / 京致 3匹新一级上下分段送风旗舰柜机","p":8999}]},{"id":"S58","cat":"大家电","title":"1F 客厅 65–75 英寸 4K 超高清主电视","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"小米 REDMI A Pro 65英寸 120Hz金属全面屏电视","p":2499},{"n":"小米电视 S Pro Mini LED 65英寸 千级分区高刷电视","p":4299},{"n":"TCL Q10K / 海信 E8N Pro 75英寸低反光旗舰MiniLED电视","p":6999},{"n":"索尼 SONY BRAVIA XR70 65英寸 MiniLED旗舰电视","p":9999}]},{"id":"S59","cat":"大家电","title":"卧室 / 2F 起居壁挂全面屏电视（含伸缩挂架 · 默认3台）","qty":3,"unit":"台","defIdx":2,"opts":[{"n":"卧室暂不挂电视（预埋好Ø50穿线暗管留白墙面）","p":0},{"n":"小米 REDMI A43 / A50 金属全面屏电视(含固定挂架)","p":1199},{"n":"小米 REDMI A Pro 2026款 4K高色域全面屏(50\"/43\"混配 + 旋转伸缩壁挂架)","p":1799},{"n":"小米 S55 Mini LED / 雷鸟鹤6 Pro 壁挂护眼高刷款","p":2699}]},{"id":"S60","cat":"生活小家电","title":"厨下大通量双核直饮 RO 反渗透净水器","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"小米米家 净水器 N800G (3秒接满一杯水)","p":1099},{"n":"小米米家 双核净水器 1200G Pro (零陈水纯水回流)","p":1899},{"n":"美的白泽 / 史密斯佳尼特 1000G厨下即热直饮净热一体机","p":3299}]},{"id":"S61","cat":"生活小家电","title":"餐边水吧台面 / 壁挂即热直饮管线机（3秒沸腾选配）","qty":1,"unit":"台","defIdx":0,"opts":[{"n":"暂不装管线机（用厨房恒温水壶或净热一体龙头）","p":0},{"n":"小米米家 即热壁挂管线机 / 台式即热饮水机(3秒沸腾多档调温)","p":799},{"n":"小米/沁园 超薄壁挂冷热双温UV杀菌真沸腾管线机","p":1399},{"n":"碧云泉 / 惠尔顿 冷热制冰一体旗舰管线机","p":2499}]},{"id":"S62","cat":"生活小家电","title":"厨下大马力静音厨余垃圾处理器（选配）","qty":1,"unit":"台","defIdx":0,"opts":[{"n":"暂不装垃圾处理器（水槽下空间留给1200G净水与收纳篮）","p":0},{"n":"贝克巴斯 F3 Pro / E40 直流静音无线开关厨余垃圾处理器(接入米家)","p":1299},{"n":"贝克巴斯 E60 Pro / 爱适易 E100 大马力自动反转防卡机垃圾处理器","p":1999}]},{"id":"S63","cat":"生活小家电","title":"全能双机械臂防缠毛扫拖洗烘一体机器人（水箱基站）","qty":1,"unit":"台","defIdx":2,"opts":[{"n":"暂不买扫拖机器人（靠无线吸尘器/人工清洁）","p":0},{"n":"小米米家 M30S 机械臂热水洗自动集尘扫拖机器人(水箱版)","p":2199},{"n":"小米米家 M40S 双机械臂实时割毛防缠扫拖水箱基站","p":2799},{"n":"石头 P20 Pro 扫拖旗舰 × 2台(1F+2F每层各驻守1台免上下搬运)","p":6598}]},{"id":"S64","cat":"生活小家电","title":"手持无线吸尘器 / 除螨洗地机（复式楼梯死角必备）","qty":1,"unit":"台","defIdx":0,"opts":[{"n":"小米米家 无线吸尘器 3C / 2 Pro(含床褥除螨刷+缝隙扁吸)","p":799},{"n":"追觅 Z20 / 添可芙万 Stretch 180°平躺防缠毛无线吸尘/洗地机","p":1699},{"n":"戴森 Dyson V12 Detect Slim 光学探测轻量化无绳吸尘器","p":3299}]},{"id":"S65","cat":"生活小家电","title":"新房除甲醛空气净化器 / 梅雨季大抽湿除湿机","qty":1,"unit":"台","defIdx":1,"opts":[{"n":"暂不购置（开全屋系统窗自然通风+空调除湿）","p":0},{"n":"小米米家 空气净化器 5 Pro 除甲醛增强版(或德业T22A3 22L静音除湿机)","p":1499},{"n":"352 X88C全效除醛空气净化器 + 德业D50A3顶复双层大除湿机两台套","p":4898}]},{"id":"S66","cat":"生活小家电","title":"厨房台面小家电套装（IH电饭煲 + 静音破壁机 + 恒温烧水壶）","qty":1,"unit":"套","defIdx":0,"opts":[{"n":"小米米家 4L IH电饭煲 + 柔音破壁机 + 恒温电水壶三件套","p":999},{"n":"美的/苏泊尔 4L 0涂层316L钛钢IH电饭煲 + 九阳太空低音免洗破壁机 + 北鼎/小米恒温壶","p":1899},{"n":"象印/虎牌 压力IH电饭煲 + 德龙半自动意式咖啡机 + 破壁机组合","p":4999}]},{"id":"S67","cat":"生活小家电","title":"1F 南阳台超薄隐形电动智能升降晾衣架（LED照明/烘干）","qty":1,"unit":"套","defIdx":2,"opts":[{"n":"好太太 航空铝双杆手摇升降晾衣架(免接线)","p":369},{"n":"小米米家 智能晾衣机青春/基础版(直流静音升降+大屏LED灯·包安装)","p":649},{"n":"小米米家 智能晾衣机3 超薄隐形款(9cm贴顶不挡系统窗内开·包安装)","p":1099},{"n":"邦先生 星空2.0 / M66PRO 极窄嵌入式UV除菌热风烘干智能晾衣架","p":1999}]},{"id":"S68","cat":"卫浴五金","title":"两卫太空铝防雾美妆镜柜 + 一体陶瓷盆浴室柜（含龙头 · 共2套）","qty":2,"unit":"套","defIdx":1,"opts":[{"n":"箭牌/四季沐歌 太空铝基础镜柜陶瓷盆浴柜(含龙头)","p":1180},{"n":"九牧 JOMOO A2750 太空铝三门美妆除雾镜柜浴柜 + 32680精铜抽拉龙头","p":1980},{"n":"恒洁 / 瑞尔特 进口橡木多层防潮柜+无缝一体陶瓷盆+智能除雾美妆镜柜","p":3280}]},{"id":"S69","cat":"卫浴五金","title":"1F+2F 两卫超漩虹吸马桶 / 零水压智能一体马桶（共2台）","qty":2,"unit":"台","defIdx":1,"opts":[{"n":"箭牌 喷射虹吸连体大冲力马桶(一级水效)","p":799},{"n":"九牧 JOMOO T3(11396KD) 双旋超漩虹吸连体马桶","p":1050},{"n":"瑞尔特 / 九牧 ZS500 脚感冲水泡沫盾座圈加热智能一体马桶(零水压限制)","p":2299},{"n":"恒洁 Q8 / TOTO 卫洗丽全功能烘干除臭智能一体马桶","p":4299}]},{"id":"S70","cat":"卫浴五金","title":"两卫 8mm 防爆钢化清玻静音移门淋浴隔断（共2套）","qty":2,"unit":"套","defIdx":1,"opts":[{"n":"箭牌/四季沐歌 一字/转角钢化玻淋浴屏(贴防爆膜)","p":1480},{"n":"九牧 E17(M1E171S) 304不锈钢极窄静音双滑轮转角移门淋浴房","p":2280},{"n":"德立 极窄全景304不锈钢纳米易洁防爆淋浴房","p":3680}]},{"id":"S71","cat":"卫浴五金","title":"两卫精铜增压 / 恒温琴键淋浴花洒套装（共2套）","qty":2,"unit":"套","defIdx":1,"opts":[{"n":"箭牌/四季沐歌 精铜主体三功能空气增压大顶喷花洒","p":599},{"n":"九牧 36718 精铜大置物平台四键独立琴键增压花洒套装","p":1099},{"n":"汉斯格雅 Hansgrohe 境雨 / 飞雨 E240 40℃安全锁恒温花洒","p":2499}]},{"id":"S72","cat":"卫浴五金","title":"两卫吸顶双电机 PTC 风暖换气浴霸（共2台）","qty":2,"unit":"台","defIdx":0,"opts":[{"n":"小米米家 智能双核无线开关风暖浴霸 Pro","p":599},{"n":"奥普 Q360C 热能环360°环抱风暖浴霸","p":999},{"n":"松下 FV-RB20Y1-W 双电机PTC风暖强力换气浴霸","p":1499},{"n":"松下 nanoeX 纳诺怡除菌语音旗舰风暖浴霸","p":2399}]},{"id":"S73","cat":"卫浴五金","title":"两卫智能恒温电热毛巾架（烘干浴巾 + 卫浴辅热 · 共2台）","qty":2,"unit":"台","defIdx":1,"opts":[{"n":"暂不装电热毛巾架（改普通毛巾杆 · 墙面留暗线盒备装）","p":0},{"n":"小米米家 低碳钢智能恒温定时电热毛巾架","p":499},{"n":"艾芬达 GD22 智能碳纤维数显恒温电热毛巾架(IPX4防溅·隐藏暗装走线)","p":899},{"n":"卡迪欧 全304不锈钢拉丝免维护智能恒温电热毛巾架","p":1399}]},{"id":"S74","cat":"卫浴五金","title":"1F 厨房 304 台下大单槽 + 抽拉飞雨龙头套装","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"九牧/箭牌 加厚3.0mm 304拉丝大单槽(680×450) + 抽拉龙头","p":799},{"n":"宜家VRESJÖN 54×44不锈钢台下单槽+ÄLMAREN抽拉龙头(或九牧纳米微晶抗油大单槽)","p":1399},{"n":"德国铂浪高 BLANCO 石英花岗岩大单槽 + 抽拉龙头套装","p":3299}]},{"id":"S75","cat":"卫浴五金","title":"1F 南阳台 + 2F 北阳台防晒全铝陶瓷搓衣拖把池柜（共2套）","qty":2,"unit":"套","defIdx":1,"opts":[{"n":"太空铝防晒柜体 + 不锈钢/基础陶瓷搓衣盆(含冷热龙头)","p":790},{"n":"蜂窝全铝防晒柜体 + 高温陶瓷斜纹搓衣深台盆 + 360°万向抽拉龙头","p":1290},{"n":"全铝定制柜 + 高定石英石一体高低搓衣台盆套装","p":2180}]},{"id":"S76","cat":"卫浴五金","title":"全屋防臭地漏套装（干区/淋浴/洗衣机防反水专用 · 共7只）","qty":7,"unit":"只","defIdx":1,"opts":[{"n":"九牧 全铜/304不锈钢 T型自封防臭地漏(含洗衣机三通)","p":48},{"n":"潜水艇 Submarine 枪灰/拉丝全铜磁吸T芯+深水封组合地漏(含洗烘专用防反水盖)","p":88},{"n":"潜水艇/吉博力 30cm隐形嵌入瓷砖长条防臭地漏组合","p":188}]},{"id":"S77","cat":"卫浴五金","title":"全屋精铜加厚冷热角阀(18只) + 304 防爆编织软管 + 防臭下水器","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"九牧 加厚精铜冷热角阀×18 + 304防爆软管×10 + 防臭下水器×3","p":599},{"n":"伟星/潜水艇 304不锈钢/无铅加厚全铜止水角阀×18 + 304防爆高压软管×12 + 潜水艇防臭下水器×3","p":980},{"n":"潜水艇 枪灰/拉丝高颜精铸角阀(带自动止水防爆阀) + 硅胶防臭下水全屋包","p":1580}]},{"id":"S78","cat":"卫浴五金","title":"厨房油烟机公共烟道止逆阀 + 双卫排气防串味止逆阀（共3只）","qty":3,"unit":"只","defIdx":1,"opts":[{"n":"潜水艇 ABS防油烟公共烟道止逆阀(Ø160/180) + 卫生间止逆阀","p":68},{"n":"潜水艇/邦哥 不锈钢加厚防火密封止逆阀(3C消防温感熔断+防油密封硅胶圈)","p":118},{"n":"电动全自动气密型公共烟道止逆阀(与烟机/浴霸联动开关)","p":268}]},{"id":"S79","cat":"卫浴五金","title":"两卫五金挂件套装（浴巾架/纸巾盒/马桶喷枪/角落置物架 · 2卫）","qty":2,"unit":"卫","defIdx":1,"opts":[{"n":"九牧/京东京造 枪灰太空铝卫浴挂件五件套 + 马桶高压喷枪","p":249},{"n":"九牧/箭牌 枪灰加厚全铝/304不锈钢卫浴六件套(折叠浴巾架+封闭防水纸巾盒+三角置物篮+马桶增压喷枪)","p":429},{"n":"科勒/摩恩 全铜镀铬/拉丝枪灰卫浴挂件全套","p":899}]},{"id":"S80","cat":"卫浴五金","title":"全屋隐形静音门吸 + 304 静音合页 + 柜门阻尼拉手升级小件包","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"固特/顶固 304不锈钢强磁静音门吸×6 + 液压防撞门挡","p":199},{"n":"顶固/悍高 极简地面隐形磁吸门吸×6(扫拖机零绊脚) + 胡桃木/黄铜衣柜长拉手升级包","p":480},{"n":"德国海福乐/海蒂诗 阻尼缓冲液压闭门器/隐形门吸 + 实心黄铜拉手全屋套","p":980}]},{"id":"S81","cat":"卫浴五金","title":"5 台空调 304 不锈钢高空支架 + 加长铜管 + 防雨外机罩预留","qty":5,"unit":"套","defIdx":1,"opts":[{"n":"品牌售后标准高空作业费 + 镀锌支架 + 1米加长铜管预留","p":280},{"n":"加厚304不锈钢防风支架 + 11-12楼高空费 + 紫铜加长管/冷凝水管 + 减震垫","p":420},{"n":"重型304加厚支架 + 加长铜管(按3米/台计) + 打孔防水泥密封全包预留","p":620}]},{"id":"S82","cat":"家具灯帘生态","title":"全屋低眩光护眼吸顶主灯(7盏) + 餐厅氛围吊灯","qty":1,"unit":"全屋","defIdx":0,"opts":[{"n":"小米米家 超薄智能吸顶灯全屋7盏套餐(Ra95) + 简约餐厅吊灯","p":1680},{"n":"欧普照明 天境系列超薄上下光环吸顶灯×7 + 北欧暖木奶油餐厅吊灯","p":3280},{"n":"德国柏曼Paulmann / 松下 全光谱Ra98类自然光护眼主灯+餐吊灯套餐","p":6800}]},{"id":"S83","cat":"家具灯帘生态","title":"过道防眩深杯筒射灯(12只) + 橱柜/衣柜/床底人体感应线性灯带","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"雷士/欧普 防眩深杯筒射灯×12 + 充电式免布线感应灯带×6条","p":680},{"n":"欧普/西顿 防眩深杯小山丘射灯(Ra95·3500K)×12 + 24V低压恒流铝槽切菜/玄关/衣柜/床底起夜感应灯带全套","p":1480},{"n":"易来 Yeelight / 绿米 智能无极调光防眩射灯×12 + 智能联动线性灯带全套","p":2880}]},{"id":"S84","cat":"家具灯帘生态","title":"全屋高温定型抗菌遮光布帘 + 透景纱帘（共16米窗宽）","qty":16,"unit":"米(窗宽)","defIdx":2,"opts":[{"n":"京东京造 高克重雪尼尔95%遮光布帘 + 透光不透人白纱","p":185},{"n":"金蝉 抗菌防晒高温记忆定型98%遮光布帘 + 金刚纱","p":310},{"n":"如鱼得水 深睡大师2 西装工艺定型遮光帘 + 柔光防勾丝幻影纱","p":480},{"n":"高克重亚麻混纺记忆定型高定遮光布 + 竖百叶梦幻帘组合","p":680}]},{"id":"S85","cat":"家具灯帘生态","title":"全屋静音窗帘轨道 / 智能电动窗帘电机套装（共5窗）","qty":5,"unit":"窗","defIdx":2,"opts":[{"n":"加厚铝合金纳米消音双滑轨(包安装 · 顺滑无声)","p":148},{"n":"小米米家窗帘伴侣(轨道版 · 免留电源即挂即用)","p":279},{"n":"米家隐藏式智能窗帘3 / 杜亚DT98米家版(含定制静音轨包安装)","p":589},{"n":"绿米 Aqara C3 / 杜亚旗舰 超静音布纱双电机双轨套装(支持Apple Home)","p":1098}]},{"id":"S86","cat":"家具灯帘生态","title":"父母房与夫妻主卧窄外框双人床架（1500/1800宽 · 共2张）","qty":2,"unit":"张","defIdx":1,"opts":[{"n":"IKEA 宜家 SLATTUM 斯拉图 窄外框软包双人床架(805.712.46)","p":799},{"n":"源氏木语 北美FAS级白橡木全实木静音排骨架双人床(带起夜感应灯带)","p":1899},{"n":"喜临门 头层牛皮齐边软包实木框架静音双人床","p":2899},{"n":"慕思 DeRUCCI 意式极简真皮软包悬浮床架","p":5299}]},{"id":"S87","cat":"家具灯帘生态","title":"父母房与夫妻主卧独立袋装弹簧护脊床垫（共2张）","qty":2,"unit":"张","defIdx":1,"opts":[{"n":"喜临门 白骑士 抗菌防螨黄麻+独立袋簧双面睡感床垫","p":1699},{"n":"IKEA 宜家 VÅGSTRANDA 沃斯棠 双层袋装弹簧加硬支撑床垫(504.507.50)","p":2499},{"n":"大自然 植物山棕护脊垫(父母房) + 舒达妙而扣护脊垫(夫妻房)组合","p":3699}]},{"id":"S88","cat":"家具灯帘生态","title":"2F 东南女儿房 1200/1500 床架 + 青少年护脊床垫整套","qty":1,"unit":"整套","defIdx":0,"opts":[{"n":"IKEA 宜家 SLATTUM窄框床架(¥699) + VALEVÅG独立袋簧加硬床垫(¥1,499)","p":2198},{"n":"【方案3电竞书房选】宜家 FRIHETEN 弗瑞顿三人抽拉储物沙发床(303.411.49)","p":3499},{"n":"源氏木语 FAS级白橡木单人/1.5m床 + 喜临门菠萝斑马青少年护脊垫","p":3699}]},{"id":"S89","cat":"家具灯帘生态","title":"1F 北工作间 1000×2000 储物坐卧小床 + 定制护脊床垫整套","qty":1,"unit":"整套","defIdx":1,"opts":[{"n":"IKEA 宜家 VIHALS维哈斯 / HEMNES 坐卧两用抽拉床(含床垫)","p":2399},{"n":"索菲亚 1000×2000侧翻/抽屉储物单人床定制 + 喜临门1000宽非标护脊床垫","p":4200},{"n":"源氏木语 北美白橡木1.0m高箱储物单人床 + 大自然天然棕乳床垫","p":4980}]},{"id":"S90","cat":"家具灯帘生态","title":"三间卧室极简窄款实木/圆角床头柜（共5只）","qty":5,"unit":"只","defIdx":1,"opts":[{"n":"IKEA 宜家 VIKHAMMER / MALM 窄款双抽床头柜(宽40cm)","p":299},{"n":"源氏木语 北美白橡木全实木圆角窄款床头柜(35–40cm宽 · 带静音双抽)","p":599},{"n":"林氏/顾家 头层超纤皮包覆实木圆弧静音床头柜(带无线充电)","p":899}]},{"id":"S91","cat":"家具灯帘生态","title":"1F 客厅主沙发（全拆洗布艺 / 贵妃转角 / 头层真皮）","qty":1,"unit":"组","defIdx":1,"opts":[{"n":"IKEA 宜家 LINANÄS 利纳内斯 三人布艺沙发","p":1699},{"n":"IKEA 宜家 EKTORP 爱克托 全拆洗布套三人沙发(s79318190)","p":2799},{"n":"IKEA 宜家 VIMLE 维姆勒 带储物贵妃椅转角大沙发","p":5999},{"n":"顾家家居 / 芝华仕 头层牛皮零靠墙电动功能三人沙发","p":7999}]},{"id":"S92","cat":"家具灯帘生态","title":"1F 客厅白蜡木茶几 + 沙发边几 + 落地阅读灯/床头台灯氛围组","qty":1,"unit":"套","defIdx":1,"opts":[{"n":"宜家 LACK茶几 + 极简小边几 + 简约阅读落地灯","p":599},{"n":"宜家 ÖRTRÄSK白蜡木茶几(¥699) + LAUTERS白蜡木落地阅读灯(¥399) + 护眼床头台灯/壁灯×2(¥360)","p":1458},{"n":"源氏木语 北美白橡实木大小圆套几 + 全铜实木落地灯 + 实木护眼台灯×2","p":2880}]},{"id":"S93","cat":"家具灯帘生态","title":"1F 餐厅圆餐桌（或方桌）+ 4 把实木餐椅全套","qty":1,"unit":"一桌四椅","defIdx":1,"opts":[{"n":"宜家 HAUGA豪嘉四人木方桌(¥699) + STEFAN实木餐椅×4把(¥796)","p":1495},{"n":"宜家 LISABO利萨伯 Ø1050白蜡木圆餐桌(¥1,299) + STEFAN实木餐椅×4把(¥796)","p":2095},{"n":"源氏木语 北美FAS级白橡木 Ø1100全实木圆餐桌 + 4把白橡软包温莎餐椅","p":3880}]},{"id":"S94","cat":"家具灯帘生态","title":"1F 工作间办公桌椅 + 2F 女儿学习椅 + 2F 起居厅玻门书柜","qty":1,"unit":"四件套","defIdx":1,"opts":[{"n":"宜家 LAGKAPTEN书桌 + MILLBERGET转椅 + 宜家学习椅 + BILLY开放书架","p":1899},{"n":"宜家 MITTZON桦木调高办公桌(¥999) + HATTEFJÄLL工学椅(¥1,799) + GUNRIK儿童调高学习椅(¥999) + BILLY/OXBERG玻门书柜(¥899)","p":4696},{"n":"乐歌 E5双电机电动升降桌 + 保友金豪B2人体工学椅 + 护眼调节学习椅 + 实木玻门书柜","p":7800}]},{"id":"S95","cat":"家具灯帘生态","title":"1F 父母房(800窄款) + 2F 夫妻房(1000宽款) 翻盖隐藏镜梳妆台（共2张）","qty":2,"unit":"张","defIdx":1,"opts":[{"n":"林氏家居 现代简约翻盖隐藏镜首饰格梳妆台(含妆凳)","p":699},{"n":"源氏木语FAS白橡木800窄款翻盖藏镜妆台(1F) + 宜家SYVDE/现代1000宽翻盖妆台(2F)","p":1399},{"n":"源氏木语 / 吱音 北美黑胡桃/樱桃木全实木翻盖美妆灯梳妆台","p":2399}]},{"id":"S96","cat":"家具灯帘生态","title":"全身穿衣镜 + 客厅/卧室地毯 + 入户除尘/厨卫防油吸水脚垫包","qty":1,"unit":"全屋","defIdx":1,"opts":[{"n":"宜家 NISSEDAL全身镜 + 客厅耐磨短绒地毯 + 入户/厨房/两卫脚垫4件套","p":699},{"n":"源氏木语白橡木框防爆全身穿衣镜(含壁挂/落地两用) + 客厅防滑剑麻/丙纶易洗地毯 + 3M入户除尘垫 + 厨房防疲劳垫 + 两卫硅藻泥速干垫","p":1399},{"n":"极窄实木拱形全身镜 + 进口纯羊毛手工编织客厅地毯 + 全屋高定防滑垫","p":3299}]},{"id":"S97","cat":"家具灯帘生态","title":"实木佛龛 + 藤编屏风 + 绿植盆栽 + 入住日用小件包（梯子/工具箱/灭火器/垃圾桶）","qty":1,"unit":"全屋","defIdx":2,"opts":[{"n":"宜家TOLKNING藤编屏风 + 3盆散尾葵绿植 + 折叠人字梯/博世工具箱/水基灭火器/分类垃圾桶(不设佛龛)","p":2480},{"n":"白橡木立式佛龛柜 + 藤编屏风 + 3盆绿植 + 入住日用安全小件包","p":4160},{"n":"北美黑胡桃实木礼敬佛龛柜(含24V圆相暖光) + 宜家藤编屏风 + 3盆散尾葵 + 铝合金折叠人字梯/家用工具箱/家用灭火器/全屋垃圾桶","p":5460},{"n":"北美FAS级黑胡桃榫卯精雕佛龛 + 实木竹编屏风 + 大型真绿植 + 轻奢装饰挂画与全套入住百货","p":8200}]},{"id":"S98","cat":"家具灯帘生态","title":"2F 起居厅紧凑双人沙发 + 2F 北阳台户外防锈折叠桌椅套装","qty":1,"unit":"两处组合","defIdx":0,"opts":[{"n":"宜家 GLOSTAD格罗斯塔双人沙发(¥699) + SUNDSÖ户外圆桌(¥249) + 折叠椅×2(¥358)","p":1306},{"n":"宜家 LINANÄS沙发(¥1,499) + SUNDSÖ户外桌椅 + KOLBJÖRN户外防锈工具柜(¥699)","p":2805},{"n":"源氏木语科技布小三人沙发 + 悍高HIGOLD户外防腐木铸铝藤编一桌四椅","p":4680}]},{"id":"S99","cat":"家具灯帘生态","title":"2F 北部阳台 950 原墙加高碳化防腐木竖格护栏（总高1450mm）","qty":10.2,"unit":"延米","defIdx":1,"opts":[{"n":"樟子松基础防腐木栅栏模块(高500mm·含不锈钢固定码)","p":220},{"n":"百年木业 ACQ加压防腐芬兰木/200℃深度碳化木竖格栅栏 + 304不锈钢加厚法兰底座","p":360},{"n":"氟碳深灰铝合金耐候竖杆安全护栏(与系统窗同色免刷油)","p":520},{"n":"户外高耐重竹 / 印尼菠萝格硬木高定防腐护栏","p":680}]},{"id":"S100","cat":"家具灯帘生态","title":"2F 北阳台「养1只乌龟」水陆两栖晒背箱 + 防腐木免蹲高架 + 静音过滤","qty":1,"unit":"整套","defIdx":1,"opts":[{"n":"暂不购置乌龟箱","p":0},{"n":"卡诺Carno 800×560加厚PP底排阀晒台龟箱(含防鸟网盖) + 碳化木高脚架 + 创星AT-302低水位过滤泵","p":456},{"n":"溪流风超白玻璃防腐木包边水陆生态造景龟缸 + 变频底滤桶套装","p":1180}]},{"id":"S101","cat":"家具灯帘生态","title":"2F 北阳台「养6尾锦鲤」防腐木框HDPE地上生态鱼池 + 沼泽瀑布过滤","qty":1,"unit":"整套","defIdx":1,"opts":[{"n":"暂不购置户外鱼池","p":0},{"n":"森森SUNSUN 1050×680×620碳化防腐木框(含0.8mm抗穿刺HDPE防水内胆) + 森森火山石铜钱草沼泽过滤水泵套装","p":928},{"n":"加厚防腐实木带正面钢化玻璃观景窗生态鱼池 + 森森UV杀菌变频过滤桶","p":1880}]},{"id":"S102","cat":"家具灯帘生态","title":"2F 北阳台「种贝贝南瓜」加深防腐木高脚果蔬箱 + 拱顶爬藤网架 + 有机土","qty":1,"unit":"整套","defIdx":1,"opts":[{"n":"暂不购置南瓜种植箱","p":0},{"n":"爱丽思/朵拉 1400×550×总高1680加深防腐木果蔬箱(配防泥沙接水盘) + PE包塑防烫钢管爬藤架 + 美乐棵果蔬土50L×3袋 + 贝贝南瓜苗与吊瓜网兜","p":528},{"n":"铝合金防腐木组合加深菜园箱 + 拱形花架 + 米家太阳能定时自动微滴灌系统","p":980}]}];
+const SUBSIDY_RULES = [{"id":"S56","rate":0.2,"capPerUnit":2000,"tag":"一级能效空调20%国补(每台封顶2000)"},{"id":"S57","rate":0.2,"capPerUnit":2000,"tag":"一级能效3P柜机20%国补(封顶2000)"},{"id":"S50","rate":0.2,"capPerUnit":2000,"tag":"一级能效零嵌冰箱20%国补"},{"id":"S51","rate":0.2,"capPerUnit":2000,"tag":"一级洗烘套装20%国补"},{"id":"S53","rate":0.2,"capPerUnit":2000,"tag":"一级净烟机+燃气灶20%国补"},{"id":"S28","rate":0.15,"capPerUnit":2000,"tag":"一级冷凝壁挂炉15%节能国补"},{"id":"S58","rate":0.2,"capPerUnit":2000,"tag":"一级MiniLED主电视20%国补"},{"id":"S60","rate":0.15,"capPerUnit":1500,"tag":"一级水效净水器15%换新补贴"},{"id":"S63","rate":0.15,"capPerUnit":1500,"tag":"智能家装扫拖机器人15%补贴"}];
+const DEFAULT_TX = [{"id":"T1","date":"开工前3天","stage":"① 开工报备与定尺","payee":"小区物业管理处","type":"可退押金","item":"装修施工押金（完工验收退还！）","paid":0,"dueLeft":3000,"subSaved":0,"note":"保留收据原件，完工无违规全额退回"},{"id":"T2","date":"开工第3天","stage":"① 开工报备与定尺","payee":"新豪轩+凤铝门窗服务商","type":"50%排产定金","item":"卧室系统飘窗+露台系统门+凤铝75初测排产","paid":0,"dueLeft":26000,"subSaved":0,"note":"框扇到场淋水试验合格后再付剩余50%"},{"id":"T3","date":"开工第7天","stage":"② 水电与干式地暖","payee":"签约施工工长","type":"30%水电首款","item":"半包闭口合同首期款（按3-3-3.5-0.5节点）","paid":0,"dueLeft":20400,"subSaved":0,"note":"签妥10条零增项闭口补充协议后支付"},{"id":"T4","date":"开工第22天","stage":"② 水电与干式地暖","payee":"威能+伟星地暖授权商","type":"地暖设备款","item":"威能24kW冷凝炉 + 9路超薄干式铝板地暖铺装","paid":0,"dueLeft":31000,"subSaved":2000,"note":"0.6MPa带压交付，留20%点火调试完付清"},{"id":"T5","date":"开工第44天","stage":"④ 木油与全屋定制","payee":"欧派橱柜 / 索菲亚定制","type":"复尺投产款","item":"厨房L柜+零嵌高柜+三卧衣柜+玄关鞋柜复尺下单","paid":0,"dueLeft":48000,"subSaved":0,"note":"核准838冰箱腔与634洗烘腔签字后再排产"}];
+const LEDGER_KEY = 'warmwood_ledger_v1';
+const SYNC_KEYS = [
+  'warmwood_slots_v4',
+  'warmwood_boq_v1',
+  'warmwood_constr_chk_v1',
+  'warmwood_constr_mode_v1',
+  'warmwood_smart_chk_v1',
+  'warmwood_ledger_v1'
+];
+
+let lState = { startDate: '2027-02-22', tx: DEFAULT_TX.slice() };
+let toastT = null;
+
+function showToast(msg) {
+  const el = document.getElementById('lToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function loadLedger() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || 'null');
+    if (raw && Array.isArray(raw.tx)) lState = raw;
+  } catch (_) {}
+  const inp = document.getElementById('startDateInp');
+  if (inp && lState.startDate) inp.value = lState.startDate;
+}
+function saveLedger() {
+  try { localStorage.setItem(LEDGER_KEY, JSON.stringify(lState)); } catch (_) {}
+}
+
+function getSlotMap() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('warmwood_slots_v4') || 'null'); } catch (_) {}
+  let catSum = 0;
+  const resolved = {};
+  for (const s of SLOTS_LITE) {
+    const sv = saved && saved[s.id];
+    const qty = (sv && Number.isFinite(sv.qty)) ? sv.qty : s.qty;
+    const opts = (sv && sv.custom) ? [...s.opts, { n: sv.custom.name, p: sv.custom.price }] : s.opts;
+    const oi = (sv && Number.isFinite(sv.oi) && opts[sv.oi]) ? sv.oi : s.defIdx;
+    const sel = sv ? !!sv.sel : (opts[oi].p > 0);
+    const sub = (sel && opts[oi].p > 0 && qty > 0) ? Math.round(opts[oi].p * qty) : 0;
+    catSum += sub;
+    resolved[s.id] = { name: opts[oi].n, unitP: opts[oi].p, qty, sub, sel };
+  }
+  return { catSum, resolved };
+}
+
+function getContractorEstimate() {
+  try {
+    const boq = JSON.parse(localStorage.getItem('warmwood_boq_v1') || 'null');
+    // Default precision dedup labor+sand/cement benchmark = 68114
+    if (!boq) return 68114;
+  } catch (_) {}
+  return 68114;
+}
+
+function addDays(baseStr, days) {
+  const d = new Date(baseStr + 'T00:00:00');
+  if (isNaN(d.getTime())) return 'D+' + days;
+  d.setDate(d.getDate() + days);
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+
+function renderAll() {
+  const { catSum, resolved } = getSlotMap();
+  const labor = getContractorEstimate();
+  const contingency = Math.round((catSum + labor) * 0.05);
+  const totalBudget = catSum + labor + contingency;
+
+  // 1. Subsidy calculation
+  let totalSub = 0;
+  const subHtml = SUBSIDY_RULES.map(r => {
+    const item = resolved[r.id];
+    if (!item || !item.sel || item.sub <= 0) return '';
+    const perSave = Math.min(r.capPerUnit, Math.round(item.unitP * r.rate));
+    const save = perSave * item.qty;
+    totalSub += save;
+    return '<div class="sub-item"><b>' + r.tag + ' → 立省 ¥' + save.toLocaleString('zh-CN') + '</b>' +
+      '<span>当前所选：' + item.name.slice(0, 22) + '（×' + item.qty + '）｜ 折后实付约 ¥' + (item.sub - save).toLocaleString('zh-CN') + '</span></div>';
+  }).join('');
+  document.getElementById('subMount').innerHTML = subHtml;
+
+  // 2. Cashflow stages
+  const sd = lState.startDate || '2027-02-22';
+  const stages = [
+    { name: '阶段1 · 开工报备与门窗排产定金', span: addDays(sd, -3) + ' ～ ' + addDays(sd, 6), pct: 0.15, warn: false, desc: '物业可退押金 + 13处门窗50%排产定金 + 橱柜衣柜初测意向金' },
+    { name: '阶段2 · 水电进场与威能干式地暖', span: addDays(sd, 7) + ' ～ ' + addDays(sd, 29), pct: 0.25, warn: true,  desc: '工长30%首款 + 电线PPR管 + 威能壁挂炉与9路干式铝板地暖（打压合格付款）' },
+    { name: '阶段3 · 门窗到场淋水与泥瓦防水', span: addDays(sd, 30) + ' ～ ' + addDays(sd, 48), pct: 0.20, warn: false, desc: '门窗50%尾款 + 全屋瓷砖/德高防水 + 工长30%泥木进度款（双48h闭水签字）' },
+    { name: '阶段4 · 定制柜复尺投产与木门地板', span: addDays(sd, 49) + ' ～ ' + addDays(sd, 62), pct: 0.20, warn: true,  desc: '欧派橱柜 + 索菲亚衣柜投产款 + TATA静音门 + 圣象地板 + 美步实木楼梯' },
+    { name: '阶段5 · 大促叠加国补购齐小米家电', span: addDays(sd, 63) + ' ～ ' + addDays(sd, 75), pct: 0.17, warn: false, desc: '5台小米空调+508L冰箱+洗烘塔+4电视+灯帘卫浴家具 + 工长35%安装完款' },
+    { name: '阶段6 · 过冬采暖验证后结5%质保金', span: addDays(sd, 180) + ' 后', pct: 0.03, warn: false, desc: '工长5%合同质保尾款（经历1个采暖季+梅雨季零渗漏开裂后再付）' }
+  ];
+  document.getElementById('cfMount').innerHTML = stages.map(s => {
+    const amt = Math.round(totalBudget * s.pct);
+    return '<div class="cf-box' + (s.warn ? ' warn' : '') + '">' +
+      '<div class="cf-top"><b>' + s.name + '</b><span class="cf-amt">¥' + (amt / 10000).toFixed(2) + ' 万</span></div>' +
+      '<div style="font-size:11.5px;font-weight:700;color:#0f4c5c;margin-bottom:3px">🗓️ 备款时间窗：' + s.span + '（占总盘 ' + Math.round(s.pct * 100) + '% · ¥' + amt.toLocaleString('zh-CN') + '）</div>' +
+      '<div style="font-size:11.8px;color:#475569">' + s.desc + '</div></div>';
+  }).join('');
+
+  // 3. Transactions table
+  let sumPaid = 0, sumDue = 0, sumSubActual = 0, depositPaid = 0;
+  document.getElementById('txBody').innerHTML = lState.tx.map((t, idx) => {
+    const p = Number(t.paid) || 0, d = Number(t.dueLeft) || 0, sb = Number(t.subSaved) || 0;
+    sumPaid += p; sumDue += d; sumSubActual += sb;
+    if (t.type && t.type.includes('押金')) depositPaid += p;
+    return '<tr>' +
+      '<td><input class="inp" style="width:96px" value="' + esc(t.date) + '" onchange="editTx(' + idx + ',\'date\',this.value)"></td>' +
+      '<td>' + esc(t.stage) + '</td>' +
+      '<td><input class="inp" style="width:125px" value="' + esc(t.payee) + '" onchange="editTx(' + idx + ',\'payee\',this.value)"></td>' +
+      '<td><span style="padding:2px 6px;border-radius:5px;background:' + (t.type.includes('押金') ? '#dbeafe;color:#1e40af' : '#fef3c7;color:#92400e') + ';font-weight:700;font-size:11px">' + esc(t.type) + '</span></td>' +
+      '<td><input class="inp" style="width:100%;min-width:180px" value="' + esc(t.item) + '" onchange="editTx(' + idx + ',\'item\',this.value)"></td>' +
+      '<td><input type="number" class="inp inp-num" style="background:#f0fdf4" value="' + p + '" onchange="editTx(' + idx + ',\'paid\',this.value)"></td>' +
+      '<td><input type="number" class="inp inp-num" style="background:#fffbeb" value="' + d + '" onchange="editTx(' + idx + ',\'dueLeft\',this.value)"></td>' +
+      '<td><input type="number" class="inp inp-num" value="' + sb + '" onchange="editTx(' + idx + ',\'subSaved\',this.value)"></td>' +
+      '<td class="no-print"><button type="button" style="border:0;background:#fee2e2;color:#b91c1c;border-radius:5px;padding:3px 7px;font-weight:800" onclick="delTx(' + idx + ')">×</button></td>' +
+    '</tr>';
+  }).join('');
+
+  // 4. Update Hero KPIs
+  document.getElementById('kpiAllBudget').textContent = '¥' + (totalBudget / 10000).toFixed(2) + ' 万（¥' + totalBudget.toLocaleString('zh-CN') + '）';
+  document.getElementById('kpiAllSub').textContent = '选品 ¥' + (catSum / 10000).toFixed(2) + '万 + 施工 ¥' + (labor / 10000).toFixed(2) + '万 + 5%备金';
+  document.getElementById('kpiSubsidy').textContent = '立省 ¥' + totalSub.toLocaleString('zh-CN');
+  document.getElementById('kpiPaid').textContent = '¥' + sumPaid.toLocaleString('zh-CN') + '（' + Math.round(sumPaid / totalBudget * 100) + '%）';
+  document.getElementById('kpiPaidSub').textContent = '已登记待结尾款：¥' + sumDue.toLocaleString('zh-CN');
+  const netNeed = Math.max(0, totalBudget - totalSub - sumPaid);
+  document.getElementById('kpiRemain').textContent = '¥' + (netNeed / 10000).toFixed(2) + ' 万（¥' + netNeed.toLocaleString('zh-CN') + '）';
+  document.getElementById('kpiDepNote').textContent = depositPaid > 0 ? ('含已交可退押金 ¥' + depositPaid.toLocaleString('zh-CN') + ' 完工记得退！') : '完工后记得凭收据退回物业押金';
+}
+
+function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+function updStartDate(v) { lState.startDate = v; saveLedger(); renderAll(); }
+function editTx(idx, field, val) {
+  if (!lState.tx[idx]) return;
+  lState.tx[idx][field] = ['paid', 'dueLeft', 'subSaved'].includes(field) ? (parseFloat(val) || 0) : val;
+  saveLedger();
+  renderAll();
+}
+function addTx() {
+  const paid = parseFloat(document.getElementById('nPaid').value) || 0;
+  const dueLeft = parseFloat(document.getElementById('nDue').value) || 0;
+  const item = document.getElementById('nItem').value.trim() || '新增装修款项';
+  lState.tx.unshift({
+    id: 'T' + Date.now(),
+    date: document.getElementById('nDate').value.trim() || new Date().toISOString().slice(5, 10),
+    stage: document.getElementById('nStage').value,
+    payee: document.getElementById('nPayee').value.trim() || '商家/工长',
+    type: document.getElementById('nType').value,
+    item, paid, dueLeft, subSaved: 0, note: ''
+  });
+  document.getElementById('nItem').value = '';
+  document.getElementById('nPaid').value = '';
+  document.getElementById('nDue').value = '';
+  saveLedger();
+  renderAll();
+  showToast('✅ 已添加记账流水并自动保存到本地！');
+}
+function delTx(idx) {
+  lState.tx.splice(idx, 1);
+  saveLedger();
+  renderAll();
+}
+
+function exportLedgerCsv() {
+  const rows = [['日期节点', '阶段', '收款方', '性质', '款项说明', '已实付(元)', '待付尾款(元)', '国补立省(元)']];
+  for (const t of lState.tx) rows.push([t.date, t.stage, t.payee, t.type, t.item, t.paid, t.dueLeft, t.subSaved]);
+  const csv = '\uFEFF' + rows.map(r => r.map(c => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = '暖木复式_装修实付记账单.csv';
+  a.click();
+}
+
+// ==================== CROSS-DEVICE FAMILY SYNC ENGINE ====================
+function packAllData() {
+  const pkg = { v: 1, ts: new Date().toISOString(), d: {} };
+  for (const k of SYNC_KEYS) {
+    const val = localStorage.getItem(k);
+    if (val !== null) pkg.d[k] = val;
+  }
+  return pkg;
+}
+function genSyncCode() {
+  const json = JSON.stringify(packAllData());
+  const code = 'WWSYNC:' + btoa(unescape(encodeURIComponent(json)));
+  const ta = document.getElementById('syncBox');
+  if (ta) { ta.value = code; ta.select(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => showToast('📤 已生成并复制【全家同步口令】，直接粘贴到微信发给家人即可！'));
+  } else {
+    showToast('📤 已生成同步口令，请全选复制下方文本框发给家人！');
+  }
+}
+function applySyncCode() {
+  const raw = (document.getElementById('syncBox')?.value || '').trim();
+  if (!raw) { showToast('⚠️ 请先粘贴家人发来的 WWSYNC:... 同步口令'); return; }
+  try {
+    const b64 = raw.startsWith('WWSYNC:') ? raw.slice(7).trim() : raw;
+    const json = raw.startsWith('{') ? raw : decodeURIComponent(escape(atob(b64)));
+    const pkg = JSON.parse(json);
+    if (!pkg || !pkg.d) throw new Error('bad format');
+    let cnt = 0;
+    for (const [k, v] of Object.entries(pkg.d)) {
+      if (SYNC_KEYS.includes(k) && typeof v === 'string') { localStorage.setItem(k, v); cnt++; }
+    }
+    loadLedger();
+    renderAll();
+    showToast('✅ 成功恢复 ' + cnt + ' 大模块全屋数据（选品/工长报价/打卡/记账已同步）！');
+  } catch (e) {
+    showToast('❌ 口令格式无法识别，请确认完整复制了 WWSYNC:... 内容');
+  }
+}
+function downloadBackupJson() {
+  const blob = new Blob([JSON.stringify(packAllData(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'warmwood_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+}
+function uploadBackupJson(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    document.getElementById('syncBox').value = String(rd.result || '');
+    applySyncCode();
+  };
+  rd.readAsText(f);
+}
+
+loadLedger();
+renderAll();
+</script>
+</body>
+</html>
