@@ -157,7 +157,7 @@
 <div class="top-bar">
   <div class="nav-pills">
     <a id="back3d" class="nav-btn" href="index.html">🏠 3D 看房台</a>
-    <a class="nav-btn" href="catalog.html">🛒 102大类选品</a>
+    <a class="nav-btn" href="catalog.html">🛒 108大类选品</a>
     <a class="nav-btn" href="construction.html">🛠️ 8阶段施工验收</a>
     <a class="nav-btn active-page" href="drawings.html">📐 2D 施工图纸集</a>
     <a class="nav-btn" href="boq.html">🧾 工长防增项比价</a>
@@ -165,7 +165,7 @@
     <a class="nav-btn" href="ledger.html">💰 现金流与记账</a>
   </div>
   <div class="nav-pills">
-    <a class="nav-btn" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8" href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与102类采购总表.xlsx">📥 下载 Excel 招标包</a>
+    <a class="nav-btn" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8" href="warmwood-tender-pack.xlsx" download="暖木复式_全套工程招标与108类采购总表.xlsx">📥 下载 Excel 招标包</a>
     <button type="button" class="nav-btn pri" onclick="window.print()">🖨️ A3/A4 横版打印全套施工蓝图</button>
   </div>
 </div>
@@ -173,7 +173,7 @@
 
 <header class="hero">
   <h1>📐 暖木复式 · 全套 2D CAD 级矢量施工平面与立面图纸集（共 5 大图幅）</h1>
-  <p>100% 基于激光实测毫米坐标（X: -3790～+3730mm，Y: -1655～+11630mm）矢量绘制，与 3D 模型、9 路超薄干式地暖及 102 类小米优先选品方案完全同源。支持工地放大看细节或直接导出 PDF 贴墙交底。</p>
+  <p>100% 基于激光实测毫米坐标（X: -3790～+3730mm，Y: -1655～+11630mm）矢量绘制，与 3D 模型、9 路超薄干式地暖及 108 类小米优先选品方案完全同源。支持工地放大看细节或直接导出 PDF 贴墙交底。</p>
   <div class="hero-badges">
     <span class="h-badge">DW-01 拆砌墙红蓝定位 & 13洞口分级图</span>
     <span class="h-badge">DW-02 家具家电尺寸与通道净距图</span>
@@ -1028,7 +1028,7 @@ try {
     document.getElementById('dm_open')?.classList.toggle('active', dwMode === 'open');
     document.getElementById('dm_enc')?.classList.toggle('active', dwMode === 'enc');
   } else {
-    const slots = JSON.parse(localStorage.getItem('warmwood_slots_v4') || 'null');
+    const slots = JSON.parse(localStorage.getItem('warmwood_slots_v5') || 'null');
     if (slots && slots.S26 && slots.S26.sel && slots.S26.oi > 0) setDwMode('enc');
   }
 } catch (_) {}
