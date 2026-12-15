@@ -1128,7 +1128,7 @@ const state = {
   realScene: false,
   walkMode: false,
   walkFov: 74,
-  walkPos: new THREE.Vector3(-0.88, 1.65, -4.25),
+  walkPos: new THREE.Vector3(-0.68, 1.65, -3.23),
   sunActive: false,
   sunSeason: 'winter',
   sunHour: 10.5,
@@ -1215,12 +1215,13 @@ function addSlab(parent, x1, y1, x2, y2, hex) {
  for(let i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)+(x1+x2)/2000)/tile,(pos.getZ(i)-(y1+y2)/2000)/tile);
  }
  m.receiveShadow=true; parent.add(m);
+ const showWf=!!state.walkMode&&state.wallPct>=90;
  if(y1>=0 && hex!==PAL.slabTerrace && !(parent===g2F && y1>=7580)){
    const roof=new THREE.Mesh(new THREE.PlaneGeometry(w+.12,d+.12),new THREE.MeshBasicMaterial({color:0xf3ecdf,toneMapped:false}));
-   roof.rotation.x=Math.PI/2;roof.position.set(m.position.x,2.68,m.position.z);roof.raycast=()=>{};roof.userData.walkFinish=true;parent.add(roof);
+   roof.rotation.x=Math.PI/2;roof.position.set(m.position.x,2.68,m.position.z);roof.raycast=()=>{};roof.visible=showWf;roof.userData.walkFinish=true;parent.add(roof);
  }
  if(parent===g1F && x1===-3670 && y1===0){
-   const art=new THREE.Group();art.rotation.y=Math.PI/2;art.position.set(-3.649,1.56,-1.36);art.userData.walkFinish=true;parent.add(art);
+   const art=new THREE.Group();art.rotation.y=Math.PI/2;art.position.set(-3.649,1.56,-1.36);art.visible=showWf;art.userData.walkFinish=true;parent.add(art);
    const box=(w,h,d,x,y,z,c)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),matStd(c));o.position.set(x,y,z);art.add(o);return o};
    box(1.72,.81,.035,0,0,0,0x664b38);box(1.694,.784,.008,0,0,.019,0xf8f1e1);
    const cv=document.createElement('canvas');cv.width=1024;cv.height=420;const ctx=cv.getContext('2d');
@@ -1231,7 +1232,7 @@ function addSlab(parent, x1, y1, x2, y2, hex) {
      const cloth=new THREE.PlaneGeometry(.30,2.50,48,1),pos=cloth.attributes.position;
      for(let i=0;i<pos.count;i++)pos.setZ(i,.027*Math.cos(pos.getX(i)*104.72));cloth.computeVertexNormals();
      const fabric=matStd(0xd8c9b0,.96);fabric.side=THREE.DoubleSide;fabric.bumpMap=linenMap();fabric.bumpScale=.001;
-     const fold=new THREE.Mesh(cloth,fabric);fold.position.set(-1.835+side*1.66,1.30,.023);fold.userData.walkFinish=true;parent.add(fold);
+     const fold=new THREE.Mesh(cloth,fabric);fold.position.set(-1.835+side*1.66,1.30,.023);fold.visible=showWf;fold.userData.walkFinish=true;parent.add(fold);
    }
  }
 }
@@ -4380,8 +4381,11 @@ function addFurn(parent, fl, spec) {
   grp.position.set(x / 1000, (spec.mountY || 0) / 1000, -y / 1000);
   grp.rotation.y = (rot * Math.PI) / 180;
   if(['sofa','bed','lsofa','wardrobe','cabinet','shrine'].includes(kind)&&!spec.mountY){
-    const c=document.createElement('canvas');c.width=c.height=64;const t=c.getContext('2d'),g=t.createRadialGradient(32,32,4,32,32,32);g.addColorStop(0,'rgba(51,34,19,.42)');g.addColorStop(.68,'rgba(51,34,19,.26)');g.addColorStop(1,'rgba(51,34,19,0)');t.fillStyle=g;t.fillRect(0,0,64,64);
-    const contact=new THREE.Mesh(new THREE.PlaneGeometry(wm,dm),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.y=.006;contact.raycast=()=>{};grp.add(contact);
+    if(!finishMaps.has('contactShadow')){
+      const c=document.createElement('canvas');c.width=c.height=64;const t=c.getContext('2d'),g=t.createRadialGradient(32,32,4,32,32,32);g.addColorStop(0,'rgba(51,34,19,.42)');g.addColorStop(.68,'rgba(51,34,19,.26)');g.addColorStop(1,'rgba(51,34,19,0)');t.fillStyle=g;t.fillRect(0,0,64,64);
+      finishMaps.set('contactShadow',new THREE.CanvasTexture(c));
+    }
+    const contact=new THREE.Mesh(new THREE.PlaneGeometry(wm,dm),new THREE.MeshBasicMaterial({map:finishMaps.get('contactShadow'),transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.y=.006;contact.raycast=()=>{};grp.add(contact);
   }
   grp.userData = { id, fl, kind, draggable: true, title, w, d, h, mountY: spec.mountY || 0, note };
   if (state.doorsOpen) applyDoorState(grp, true);
@@ -5372,7 +5376,11 @@ function requestRender() {
   });
 }
 
-function syncFinishes(){for(const fl of [g1F,g2F])if(fl)for(const obj of fl.children)if(obj.userData.walkFinish)obj.visible=!!state.walkMode&&state.wallPct>=90;}
+function syncFinishes() {
+  const show = !!state.walkMode && state.wallPct >= 90;
+  for (const fl of [g1F, g2F, g2FCmp]) if (fl) for (const obj of fl.children) if (obj.userData.walkFinish) obj.visible = show;
+}
+
 function updateCamera() {
   syncFinishes();
   if (state.walkMode) {
@@ -6347,7 +6355,7 @@ function toggleSunPlay() {
 const WALK_SPOTS = {
   entry1:   { fv: '1f', x: -2.15, z: -5.25, yaw: 32,  pitch: -7,  lbl: '1F进门看客餐' },
   entry2:   { fv: '2f', x: -2.05, z: -8.65, yaw: 112, pitch: -7,  lbl: '2F外廊进门' },
-  living1:  { fv: '1f', x: -0.68, z: -3.23, yaw: -46, pitch: -12,  lbl: '1F客厅全景' },
+  living1:  { fv: '1f', x: -0.68, z: -3.23, yaw: -46, pitch: -12, lbl: '1F客厅全景' },
   dining1:  { fv: '1f', x: -1.55, z: -4.25, yaw: 168, pitch: -7,  lbl: '1F餐厅望扩厨' },
   kitchen1: { fv: '1f', x: -1.25, z: -8.15, yaw: 172, pitch: -9,  lbl: '1F扩厨零嵌柜' },
   master1:  { fv: '1f', x: 0.78,  z: -3.55, yaw: 28,  pitch: -8,  lbl: '1F父母房飘窗' },
