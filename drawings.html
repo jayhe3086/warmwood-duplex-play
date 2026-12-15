@@ -789,8 +789,17 @@ function buildSheetDW04() {
     g += rect2(-3520, -1355, -3200, -415, 'fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2"');
     g += calloutTag(fx2(-2450), fy(-880), '备选A位:6P外机(仅不封版)', '#0369a1', '#e0f2fe');
   }
-  g += calloutTag(fx2(-1150), fy(10980) - 22, '❄️首选B位:大金6P外机 940×320×1430 (左余370/右距龟350/朝北直排)', '#0369a1', '#fef08a');
-  g += calloutTag(fx1(-1550), fy(10920) - 24, '✅改用燃气:已省大金空气能水力模块(450×790)', '#065f46', '#d1fae5');
+  // GB-Yellow Gas Pipe (G4 Meter -> Vaillant Boiler + Hob) + 6P Defrost Drain + 3x6mm² Power + Condensate Drains + Exhaust Arrows
+  g += poly(fx1, [[-2150, 10800], [-265, 10800]], 'stroke="#eab308" stroke-width="2.6"'); // Yellow gas to boiler
+  g += poly(fx1, [[-2150, 10800], [-2150, 9380]], 'stroke="#eab308" stroke-width="2.2"'); // Yellow gas to hob
+  g += poly(fx1, [[-2358, 7860], [-290, 7600]], 'stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2"'); // 6mm² 40A power trunk 1F
+  g += poly(fx1, [[-3410, 1450], [-3610, -1080]], 'stroke="#38bdf8" stroke-width="1.8"'); // 1F living condensate
+  g += poly(fx2, [[-1150, 10580], [-2180, 10820]], 'stroke="#0ea5e9" stroke-width="2"'); // 6P defrost drain -> rain drain
+  g += poly(fx2, [[-290, 7600], [-620, 10580]], 'stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2"'); // 6mm² 40A power trunk 2F
+  g += poly(fx2, [[-2110, 5560], [-2320, 10820], [-2180, 10820]], 'stroke="#38bdf8" stroke-width="1.6"'); // 2F lounge condensate
+  g += poly(fx2, [[-1040, 10740], [-1040, 11380]], 'stroke="#ef4444" stroke-width="2.4"'); // Hot exhaust arrow North
+  g += calloutTag(fx2(-1150), fy(10980) - 22, '❄️首选B位:大金6P外机(380加高+45°导风罩+隔热板/朝北直排)', '#0369a1', '#fef08a');
+  g += calloutTag(fx1(-1550), fy(10920) - 24, '🟡G4黄管煤气(仅接威能/灶) · ✅已省空气能水力模块', '#854d0e', '#fef08a');
 
   // Key Equipment Badges & Loop Labels
   g += calloutTag(fx1(-330), fy(10920) - 10, '🔥威能24kW冷凝炉(东垛530净宽/余45)+1F五路分水器', '#991b1b', '#fde047');
@@ -822,7 +831,9 @@ function buildSheetDW04() {
     ['#0284c7', '伟星 PPR 冷热水顶面走管（「水走天」零地面交叉，北露台包 20mm 保温棉）'],
     ['#9333ea', '紫色虚线：全屋零冷水回水循环管（2F 龙头 5 秒出热水）'],
     ['#0d9488', '青色虚线：2F 北露台洗衣/龟箱/鱼池废水专管接入东侧污水地漏（雨污严格分流）'],
-    ['#0284c7', '蓝色实框/青虚线：大金 6P VRV 室外机（首选B位 2F北露台西段）及 11F↔12F 跨层双保温冷媒铜管']
+    ['#0284c7', '蓝色实框/青虚线：大金 6P VRV 外机（380加高+45°导风罩）及双保温冷媒铜管 + Ø25冷凝/化霜排水'],
+    ['#eab308', '黄色实线：国标 Ø20/15 304 波纹燃气管（G4表→三通双自闭阀→威能炉&灶，大金不接煤气）'],
+    ['#e11d48', '玫红虚线：大金 6P 独立 3×6mm² 40A 强电专线（1F总箱→2F外机IP65隔离开关盒）']
   ]);
 }
 

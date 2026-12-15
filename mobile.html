@@ -615,12 +615,13 @@
       <div id="mMepHoverInfo" class="mep-mob-tip">👆 点任意盘管/水管/插座看规格（零文字挡管）</div>
       <div class="mep-mob-row">
         <button id="mmf_all" class="active" onclick="setMepFilter('all')">🔥全部</button>
+        <button id="mmf_hvac" onclick="setMepFilter('hvac')" style="border-color:#38bdf8;color:#bae6fd">❄️大金管路</button>
         <button id="mmf_heat" onclick="setMepFilter('heat')">♨️地暖9路</button>
-        <button id="mmf_plumb" onclick="setMepFilter('plumb')">💧冷排水</button>
+        <button id="mmf_plumb" onclick="setMepFilter('plumb')">💧水+煤气</button>
         <button id="mmf_elec" onclick="setMepFilter('elec')">⚡强弱电</button>
         <button id="mBtnMepGhost" class="ghost-btn" onclick="toggleMepGhost()">👻隐家具</button>
         <button id="mBtnMepLbl" class="lbl-btn" onclick="toggleMepLabels()">🏷️微标</button>
-        <button onclick="location.href='drawings.html?from=mobile'" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc">📐2D蓝图</button>
+        <button onclick="openHvacMeasure()" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc">📐实测</button>
       </div>
     </div>
 
@@ -1906,7 +1907,7 @@ function syncMepBtns() {
   }
   const bar = document.getElementById('mepBar');
   if (bar) bar.hidden = !on;
-  for (const k of ['all', 'heat', 'plumb', 'elec']) {
+  for (const k of ['all', 'hvac', 'heat', 'plumb', 'elec']) {
     document.getElementById('mf_' + k)?.classList.toggle('active', f === k);
     document.getElementById('mmf_' + k)?.classList.toggle('active', f === k);
   }
@@ -1928,9 +1929,12 @@ function syncMepBtns() {
 
 function applyMepLayerVis() {
   const on = !!state.showMep, f = state.mepFilter || 'all';
+  const isDk = (state.hvacMode || 'daikin') === 'daikin';
   for (const mg of [gMep1F, gMep2F, gMep2FCmp]) {
     if (!mg) continue;
     mg.visible = on;
+    if (mg.userData.gHvac) mg.userData.gHvac.visible = on && isDk && (f === 'all' || f === 'hvac');
+    if (mg.userData.gGas)  mg.userData.gGas.visible  = on && (f === 'all' || f === 'hvac' || f === 'heat' || f === 'plumb');
     if (mg.userData.gHeat) mg.userData.gHeat.visible = on && (f === 'all' || f === 'heat');
     if (mg.userData.gPlumb) mg.userData.gPlumb.visible = on && (f === 'all' || f === 'plumb');
     if (mg.userData.gElec) mg.userData.gElec.visible = on && (f === 'all' || f === 'elec');
@@ -1942,6 +1946,7 @@ function applyMepLayerVis() {
     if (!it || it.userData.fixedArch) continue;
     it.visible = !(on && state.hideFurnForMep);
   }
+  if (typeof syncFinishes === 'function') syncFinishes();
   if (state.selected && !isObjVisible(state.selected)) selectObj(null);
   syncMepBtns();
 }
@@ -2005,9 +2010,9 @@ function toggleMep(forceVal) {
 }
 
 function initMepSubGroups(mepRoot) {
-  const gHeat = new THREE.Group(), gPlumb = new THREE.Group(), gElec = new THREE.Group(), gFootprints = new THREE.Group();
-  mepRoot.add(gHeat, gPlumb, gElec, gFootprints);
-  mepRoot.userData = { gHeat, gPlumb, gElec, gFootprints };
+  const gHeat = new THREE.Group(), gPlumb = new THREE.Group(), gElec = new THREE.Group(), gHvac = new THREE.Group(), gGas = new THREE.Group(), gFootprints = new THREE.Group();
+  mepRoot.add(gHeat, gPlumb, gElec, gHvac, gGas, gFootprints);
+  mepRoot.userData = { gHeat, gPlumb, gElec, gHvac, gGas, gFootprints };
   return mepRoot.userData;
 }
 
@@ -4500,8 +4505,8 @@ function addDaikinSoffit(parent, fl, sp) {
 }
 
 function addDaikinOutdoor6P(parent, sp) {
-  // 1:1 Daikin 6P VRV Dual-Fan Outdoor Unit: 940W × 320D × 1430H mm (+80mm 304 steel plinth)
-  const w = 0.94, d = 0.32, h = 1.43, plinth = 0.08;
+  // 1:1 Daikin 6P VRV Dual-Fan Outdoor Unit: 940W × 320D × 1430H mm (+380mm elevated 304 steel plinth + 45° lower-fan baffle!)
+  const w = 0.94, d = 0.32, h = 1.43, plinth = sp.isAlt ? 0.12 : 0.38;
   const grp = new THREE.Group();
   grp.position.set(sp.x / 1000, 0, -sp.y / 1000);
   grp.rotation.y = ((sp.rot || 0) * Math.PI) / 180;
@@ -4511,14 +4516,20 @@ function addDaikinOutdoor6P(parent, sp) {
     const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), new THREE.LineBasicMaterial({ color: 0x0284c7 }));
     wire.position.y = plinth + h / 2; grp.add(wire);
   } else {
-    // 304 stainless steel vibration-isolation plinth rails
-    const stMat = matStd(0x94a3b8, 0.32, 0.72);
-    for (const sx of [-0.36, 0.36]) {
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.08, plinth, d + 0.08), stMat);
-      foot.position.set(sx, plinth / 2, 0); foot.castShadow = true; grp.add(foot);
-      const rub = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.018, d + 0.10), matStd(0x1f2937, 0.9));
-      rub.position.set(sx, 0.009, 0); grp.add(rub);
+    // 380mm elevated 304 stainless steel framed vibration-isolation stand (lifts lower fan clear of 900mm parapet!)
+    const stMat = matStd(0x94a3b8, 0.30, 0.78);
+    for (const sx of [-0.38, 0.38]) {
+      for (const sz of [-0.14, 0.14]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.048, plinth, 0.048), stMat);
+        leg.position.set(sx, plinth / 2, sz); leg.castShadow = true; grp.add(leg);
+        const rub = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.020, 0.072), matStd(0x1f2937, 0.9));
+        rub.position.set(sx, 0.010, sz); grp.add(rub);
+      }
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.045, d + 0.08), stMat);
+      rail.position.set(sx, plinth - 0.022, 0); grp.add(rail);
     }
+    const cross = new THREE.Mesh(new THREE.BoxGeometry(w - 0.12, 0.036, 0.036), stMat);
+    cross.position.set(0, plinth * 0.45, 0); grp.add(cross);
     // Powder-coated ivory-grey chassis
     const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matStd(0xdcd9d0, 0.46, 0.22));
     body.position.y = plinth + h / 2; body.castShadow = true; body.receiveShadow = true; grp.add(body);
@@ -4543,21 +4554,62 @@ function addDaikinOutdoor6P(parent, sp) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.012, 8, 28), matStd(0x475569, 0.4, 0.5));
       ring.position.set(-0.11, fy, d / 2 + 0.012); grp.add(ring);
     }
+    // 45° upward-angled Daikin wind deflector hood on lower fan (guides hot exhaust OVER 900mm solid parapet!)
+    const hoodMat = matStd(0xcbd5e1, 0.35, 0.62);
+    const hoodTop = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.014, 0.22), hoodMat);
+    hoodTop.position.set(-0.11, plinth + 0.66, d / 2 + 0.08); hoodTop.rotation.x = -0.45; grp.add(hoodTop);
+    for (const hs of [-0.28, 0.28]) {
+      const sideP = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.50, 0.18), hoodMat);
+      sideP.position.set(-0.11 + hs, plinth + 0.42, d / 2 + 0.08); grp.add(sideP);
+    }
+    for (let l = -1; l <= 2; l++) {
+      const louv = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.010, 0.075), hoodMat);
+      louv.position.set(-0.11, plinth + 0.30 + l * 0.10, d / 2 + 0.15); louv.rotation.x = -0.68; grp.add(louv);
+    }
+    // Left side (rot=180 -> East toward turtle pond!) 304 heat-shield baffle plate shielding turtle habitat!
+    const shield = new THREE.Mesh(new THREE.BoxGeometry(0.018, h + 0.10, d + 0.36), matStd(0xb0b8c1, 0.38, 0.65, 0.88));
+    shield.position.set(-w / 2 - 0.16, plinth + h / 2, 0.06); grp.add(shield);
     // Rear louvered aluminum condenser coil fin block (-Z)
     const fin = new THREE.Mesh(new THREE.BoxGeometry(w - 0.16, h - 0.18, 0.016), matStd(0x9aa3ad, 0.52, 0.65));
     fin.position.set(-0.04, plinth + h / 2, -d / 2 - 0.004); grp.add(fin);
-    // Translucent airflow/maintenance clearance footprint (left 150, right 300, back 150, front 600 indicator)
+    // Defrost condensate drain pan funnel underneath unit
+    const pan = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.025, d - 0.04), stMat);
+    pan.position.set(0, plinth - 0.045, 0); grp.add(pan);
+    // Translucent airflow/maintenance clearance footprint
     const clrW = w + 0.45, clrD = d + 0.75;
-    const clr = new THREE.Mesh(new THREE.PlaneGeometry(clrW, clrD), new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }));
+    const clr = new THREE.Mesh(new THREE.PlaneGeometry(clrW, clrD), new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
     clr.rotation.x = -Math.PI / 2; clr.position.set(0.075, 0.012, 0.225); clr.raycast = () => {}; grp.add(clr);
-    const clrEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(clrW, clrD)), new THREE.LineBasicMaterial({ color: 0x0284c7 }));
-    clrEdge.rotation.x = -Math.PI / 2; clrEdge.position.set(0.075, 0.014, 0.225); grp.add(clrEdge);
   }
   grp.visible = (state.hvacMode || 'daikin') === 'daikin';
-  grp.userData = { id: sp.id, fl: 2, kind: 'daikin_odu', hvacKind: 'daikin', walkFinish: false, draggable: true, fixedArch: true, title: sp.title, w: 940, d: 320, h: 1510, mountY: 0 };
+  grp.userData = { id: sp.id, fl: 2, kind: 'daikin_odu', hvacKind: 'daikin', walkFinish: false, draggable: true, fixedArch: true, title: sp.title, w: 940, d: 320, h: Math.round((h + plinth) * 1000), mountY: 0 };
   parent.add(grp);
   draggableItems.push(grp);
   return grp;
+}
+
+function addAirflowArrow(parent, fromMm, toMm, hexCol, info = '') {
+  const a = new THREE.Vector3(fromMm[0] / 1000, fromMm[2] / 1000, -fromMm[1] / 1000);
+  const b = new THREE.Vector3(toMm[0] / 1000, toMm[2] / 1000, -toMm[1] / 1000);
+  const dir = b.clone().sub(a), len = dir.length();
+  if (len < 0.05) return;
+  const g = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color: hexCol, transparent: true, opacity: 0.86 });
+  const shaftLen = Math.max(0.05, len - 0.14);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, shaftLen, 10), mat);
+  shaft.position.y = shaftLen / 2; g.add(shaft);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.16, 12), mat);
+  cone.position.y = shaftLen + 0.08; g.add(cone);
+  g.position.copy(a);
+  g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  if (info) { g.userData.mepInfo = info; mepPickables.push(g); }
+  parent.add(g);
+}
+
+function addRefnetJoint(parent, xMm, yMm, zMm, info) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.055, 0.065), matStd(0x0e7490, 0.35, 0.4));
+  m.position.set(xMm / 1000, zMm / 1000, -yMm / 1000);
+  m.userData.mepInfo = info; mepPickables.push(m);
+  parent.add(m);
 }
 
 function addHydroCompareBox(parent) {
@@ -4576,6 +4628,7 @@ function addHydroCompareBox(parent) {
 function applyHvac3D() {
   const isDk = (state.hvacMode || 'daikin') === 'daikin';
   if (typeof syncFinishes === 'function') syncFinishes();
+  if (typeof applyMepLayerVis === 'function') applyMepLayerVis();
   for (const id of ['qHvac', 'btnHvac']) {
     const b = document.getElementById(id);
     if (b) {
@@ -4622,6 +4675,14 @@ function getHvacMeasureHtml() {
         '• <b>威能 ecoTEC plus 24/28kW 尺寸</b>：<b>440W × 338D × 720H mm</b> → 左右各余 <b>45mm</b>（满足威能单侧 ≥15mm 检修要求✅）。<br>' +
         '• <b>1F 5路分集水器</b>：藏于水槽柜右侧底柜（净宽 <b>500–520mm</b> × 高 600mm✅）；<b>2F 4路分集水器</b>：藏于 2F 起居厅西墙/凹位柜底（480×450×120mm✅）。<br>' +
         '• <b>✅ 为什么省掉空气能水力模块？</b> 若装空气能需同时挂水力模块(450W+左右管阀=750mm) + 燃气热水器(350W) = <b>需 ≥1150mm 墙宽</b>，1F厨房 530mm 东垛根本挂不下，只能去挤占1F南阳台洗衣区！改用威能燃气炉后<b>该模块已取消（3D厨房左侧绿虚线框为对比对照）</b>。' +
+      '</div></div>' +
+    '<div><h4 style="margin:0 0 6px;color:#0f766e">🔌 三、电 / 水 / 煤气 / 散热全管路铺设清单（3D 已按国标色1:1绘出）</h4>' +
+      '<div style="padding:9px 11px;border-radius:10px;background:#f0fdfa;border:1px solid #5eead4;font-size:11.8px;line-height:1.6">' +
+        '• <b>🩵 冷媒双管</b>：粗气管 <b>Ø19.1</b>（青色）+ 细液管 <b>Ø9.5</b>（深蓝）并行保温，配原厂 Y 型分歧管（水平±15°），经 <code>X=-200, Y=7600</code> <b>Ø90</b> 跨层套管穿楼板（4.0MPa 氮气保压 24h）。<br>' +
+        '• <b>💧 水路（冷凝/化霜）</b>：6 台风管机独立 <b>Ø25/32</b> 冷凝水管（<b>1% 坡度</b> + 10mm 防结露保温棉 + 存水弯）分别就近排入 1F 南阳台 / 1F 卫 / 2F 卫 / 2F 北露台地漏；6P 外机底盘增设 <b>Ø25 化霜排水管</b>接北露台西侧雨水地漏防结冰。<br>' +
+        '• <b>⚡ 电路（专线/信号）</b>：1F 施耐德总箱单独拉 <b>3×6mm² 国标铜芯专线 + 40A 漏保空开</b> → 2F 外机旁 <b>IP65 防雨隔离开关盒</b>；内外机 <b>F1/F2 屏蔽信号线</b>（RVVP 2×1.0mm²）手拉手串联（严禁星型接法）。<br>' +
+        '• <b>🟡 煤气 & 排烟（仅接威能/灶！）</b>：<b>大金 VRV 不接煤气！</b> 1F 燃气总表升级 <b>G4</b> → 国标黄色 <b>Ø20/15 304 不锈钢波纹管</b>（三通 + 双自闭阀）→ 威能炉 & 燃气灶；威能 <b>Ø60/100 同轴烟道</b>穿北墙东垛外排（外高内低倾 2°），酸性冷凝水排入厨下 Ø50 下水。<br>' +
+        '• <b>🌬️ 散热（避 900mm 女儿墙）</b>：6P 外机配 <b>380mm 加厚 304 防震加高支架 + 下风扇 45° 向上导风罩</b>（热风越过 900mm 实心墙穿木栅栏直排户外天空），外机东侧加装 <b>304 隔热挡风侧板</b> 隔绝热风与灵龟/锦鲤池！' +
       '</div></div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:2px">' +
       '<button type="button" onclick="closeHvacMeasure();if(state.hvacMode!==\'daikin\')toggleHvacMode(\'daikin\');focusRoom(\'hvac_odu\')" style="flex:1;min-width:130px;padding:9px 12px;border-radius:10px;background:#0284c7;color:#fff;border:0;font-weight:800;cursor:pointer">📍 飞去3D看 2F 外机位(B位)</button>' +
@@ -5136,7 +5197,7 @@ function buildFloor2F(rawS) {
 
 function buildMep1F(s) {
   const isPlan3 = (s === '3' || s === 'U');
-  const { gHeat, gPlumb, gElec, gFootprints } = initMepSubGroups(gMep1F);
+  const { gHeat, gPlumb, gElec, gHvac, gGas, gFootprints } = initMepSubGroups(gMep1F);
   addFloorFootprints(gFootprints, 1, false);
 
   // ==================== 1. 1F UNDERFLOOR HEATING (5 Double-Spiral Counterflow Loops · Dry Aluminum XPS Module 38mm) ====================
@@ -5146,10 +5207,43 @@ function buildMep1F(s) {
   buildSmoothTube(gHeat, [[-340, 10860, 1120], [-340, 10860, 360], [-80, 10860, 45], [-80, 7660, 45], [-80, 7660, 2820]], 0.015, 0xef4444, 0.06, 0xdc2626);
   buildSmoothTube(gHeat, [[-280, 10860, 1120], [-280, 10860, 300], [-35, 10860, 35], [-35, 7660, 35], [-35, 7660, 2820]], 0.015, 0xf59e0b, 0.06, 0xd97706);
   addDimTag(gHeat, -60, 7660, 1.65, '♨️ 1F→2F DN25采暖保温主立管(直通二楼分集水器)', '#fed7aa', 'rgba(124,45,18,0.92)');
-  // Daikin VRV 1F Insulated Twin Copper Refrigerant Lines (Cyan #06b6d4, from 2F riser at X=-200, Y=7600)
-  buildSmoothTube(gHeat, [[-200, 7600, 2820], [-200, 7600, 2500], [-200, 3950, 2500], [-3410, 3950, 2500], [-3410, 1450, 2500]], 0.016, 0x06b6d4, 0.06, 0x0891b2);
-  buildSmoothTube(gHeat, [[-200, 3950, 2500], [790, 3950, 2500], [790, 3680, 2500]], 0.014, 0x06b6d4, 0.05, 0x0891b2);
-  buildSmoothTube(gHeat, [[-200, 7600, 2500], [1350, 7600, 2500], [1350, 8060, 2500]], 0.014, 0x06b6d4, 0.05, 0x0891b2);
+  // ==================== 1B. DAIKIN VRV 1F FULL UTILITIES (REFRIGERANT TWIN + CONDENSATE + 6mm² POWER + F1/F2 SIGNAL + AIRFLOW) ====================
+  // 11F↔12F Ø90 Floor Penetration Sleeve at X=-200, Y=7600
+  const sleeve1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.22, 16), matStd(0x475569, 0.35, 0.65));
+  sleeve1.position.set(-0.20, 2.72, -7.60); sleeve1.userData.mepInfo = '🔩 Ø90 跨层冷媒+信号套管(11F↔12F · 穿楼板避主筋+防火泥封堵)'; mepPickables.push(sleeve1); gHvac.add(sleeve1);
+  // Twin Insulated Copper Refrigerant Lines: Gas Ø19.1 (cyan #06b6d4) + Liquid Ø9.5 (blue #0284c7)
+  buildSmoothTube(gHvac, [[-200, 7600, 2820], [-200, 7600, 2540], [-200, 3950, 2540], [-3410, 3950, 2540], [-3410, 1450, 2540]], 0.017, 0x06b6d4, 0.05, 0x0891b2, '❄️ 大金VRV 1F冷媒粗气管(Ø19.1紫铜+20mm保温 · 4.0MPa氮气保压)');
+  buildSmoothTube(gHvac, [[-248, 7600, 2820], [-248, 7600, 2500], [-248, 3902, 2500], [-3362, 3902, 2500], [-3362, 1450, 2500]], 0.012, 0x0284c7, 0.05, 0x0369a1, '❄️ 大金VRV 1F冷媒细液管(Ø9.5紫铜+15mm保温)');
+  buildSmoothTube(gHvac, [[-200, 3950, 2540], [790, 3950, 2540], [790, 3680, 2540]], 0.014, 0x06b6d4, 0.04, 0x0891b2, '❄️ 1F父母房冷媒气管支管(Ø12.7+保温)');
+  buildSmoothTube(gHvac, [[-248, 3902, 2500], [742, 3902, 2500], [742, 3680, 2500]], 0.010, 0x0284c7, 0.04, 0x0369a1, '❄️ 1F父母房冷媒液管支管(Ø6.4+保温)');
+  buildSmoothTube(gHvac, [[-200, 7600, 2540], [1350, 7600, 2540], [1350, 8060, 2540]], 0.013, 0x06b6d4, 0.04, 0x0891b2, '❄️ 1F北工作间冷媒气管支管(Ø12.7+保温)');
+  buildSmoothTube(gHvac, [[-248, 7552, 2500], [1302, 7552, 2500], [1302, 8060, 2500]], 0.009, 0x0284c7, 0.04, 0x0369a1, '❄️ 1F北工作间冷媒液管支管(Ø6.4+保温)');
+  addRefnetJoint(gHvac, -220, 7600, 2520, '🔀 大金原厂Y型分歧管 KHRP26A22T(1F主支分叉·水平安装±15°)');
+  addRefnetJoint(gHvac, -220, 3930, 2520, '🔀 大金原厂Y型分歧管 KHRP26A22T(1F客厅/父母房分叉)');
+  // 1F Condensate PVC-U Drains (Ø25/32, 1% slope + 10mm anti-condensation foam + P-trap)
+  buildSmoothTube(gHvac, [[-3410, 1450, 2430], [-3610, 1450, 2420], [-3610, -1080, 2390], [-3610, -1080, 40]], 0.014, 0x38bdf8, 0.04, 0x0ea5e9, '💧 1F客厅风管机Ø25冷凝水排水管(1%坡度+保温棉→1F南阳台地漏)');
+  buildSmoothTube(gHvac, [[790, 3680, 2430], [790, 5850, 2405], [1360, 5850, 2395], [1360, 6420, 2385], [1360, 6420, 120]], 0.013, 0x38bdf8, 0.04, 0x0ea5e9, '💧 1F父母房风管机Ø25冷凝水管(1%坡度+存水弯→1F卫生间地漏)');
+  buildSmoothTube(gHvac, [[1350, 8060, 2430], [1350, 7420, 2420], [1350, 7420, 120]], 0.013, 0x38bdf8, 0.04, 0x0ea5e9, '💧 1F北工作间风管机Ø25冷凝水管(→1F卫生间地漏)');
+  // 1F Dedicated 3×6mm² 40A Power Trunk (1F Main Schneider Panel -> 2F Riser -> 2F ODU Isolator!)
+  const pY1 = isPlan3 ? 7860 : 8820;
+  buildSmoothTube(gHvac, [[-2358, pY1, 1720], [-2358, pY1, 2620], [-290, 7600, 2620], [-290, 7600, 2820]], 0.013, 0xe11d48, 0.05, 0xbe123c, '⚡ 大金6P外机独立强电专线(3×6mm²国标铜芯 + 40A漏保空开 · 从1F总箱直上2F)');
+  // 1F F1/F2 Daisy-Chained Shielded Signal Wire (RVVP 2×1.0mm², violet #a855f7)
+  buildSmoothTube(gHvac, [[-160, 7600, 2820], [-160, 7600, 2580], [-160, 3980, 2580], [-3440, 3980, 2580], [-3440, 1450, 2580]], 0.008, 0xa855f7, 0.04, 0x9333ea, '📡 大金F1/F2屏蔽双绞信号线(RVVP 2×1.0mm² · 严禁星型接法/须手拉手串联)');
+  buildSmoothTube(gHvac, [[-160, 3980, 2580], [790, 3980, 2580], [790, 3680, 2580]], 0.007, 0xa855f7, 0.04, 0x9333ea, '📡 1F父母房F1/F2联机信号线');
+  buildSmoothTube(gHvac, [[-160, 7600, 2580], [1350, 7600, 2580], [1350, 8060, 2580]], 0.007, 0xa855f7, 0.04, 0x9333ea, '📡 1F北工作间F1/F2联机信号线');
+  // 1F Indoor Supply Airflow Arrows (gentle horizontal throw away from pillows/faces)
+  addAirflowArrow(gHvac, [-3120, 1450, 2520], [-2100, 1450, 2420], 0x38bdf8, '🌬️ 1F客厅风管机侧出风(2.5-3P · 沿顶平送不直吹沙发)');
+  addAirflowArrow(gHvac, [790, 3380, 2520], [790, 2450, 2420], 0x38bdf8, '🌬️ 1F父母房风管机出风(避开东墙床头枕头)');
+  // ==================== 1C. GB-YELLOW GAS PIPE + G4 METER + VAILLANT COAXIAL FLUE (NOT DAIKIN!) ====================
+  const gMeter = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.16), matStd(0xd4d4d8, 0.4, 0.55));
+  gMeter.position.set(-2.15, 1.68, -10.80); gMeter.userData.mepInfo = '🔥 1F厨房燃气总表(须向燃气公司申请免费升级G4大流量表 · 保障威能炉+猛火灶同开)'; mepPickables.push(gMeter); gGas.add(gMeter);
+  buildSmoothTube(gGas, [[-2150, 10800, 1520], [-2150, 10800, 1180], [-265, 10800, 1180], [-265, 10860, 1280]], 0.015, 0xfacc15, 0.04, 0xeab308, '🟡 国标黄管·Ø20 304不锈钢波纹燃气管(含三通+自闭阀 → 威能壁挂炉，大金不接煤气！)');
+  buildSmoothTube(gGas, [[-2150, 10800, 1180], [-2150, 9380, 1180], [-2150, 9380, 720]], 0.013, 0xfacc15, 0.04, 0xeab308, '🟡 国标黄管·Ø15 304不锈钢波纹燃气管(含自闭阀 → 5.2kW燃气灶)');
+  // Vaillant Ø60/100 Coaxial Balanced Flue (silver metallic, penetrating North wall pier, 2° inward condensate tilt)
+  buildSmoothTube(gGas, [[-265, 10860, 1880], [-265, 10860, 2080], [-265, 11420, 2100]], 0.052, 0xe2e8f0, 0.06, 0x94a3b8, '⚪ 威能Ø60/100同轴平衡烟道(穿北墙东垛外排·外高内低倾2°让酸性冷凝水回流！)');
+  // Vaillant Acidic Condensate Drain Tube (emerald #10b981 -> under-sink Ø50 drain)
+  buildSmoothTube(gGas, [[-230, 10860, 1180], [-230, 10860, 420], [-740, 10860, 280]], 0.011, 0x10b981, 0.04, 0x059669, '🧪 威能冷凝炉酸性冷凝水排放管(排入厨下Ø50下水·严禁外淌腐蚀外墙！)');
+  addDimTag(gGas, -1200, 10800, 1.38, '🟡黄管煤气(304波纹+双自闭阀·仅接威能/灶)', '#fef08a', 'rgba(133,77,14,0.95)');
   addDimTag(gHeat, -1580, 10740, 1.98, '✅改用燃气:已省掉大金空气能水力模块(450×350×790)', '#d1fae5', 'rgba(6,95,70,0.95)');
 
   const dyMax = isPlan3 ? 7820 : 8650;
@@ -5419,11 +5513,45 @@ function buildMep2F(rawS) {
   if (hasEcoNorth) {
     addMepPoint(gElec, 820, 10945, 680, 0, 'socket16', '🔌北阳台养龟+养鱼循环泵IP55防雨双插座 H680(接30mA漏保)');
   }
-  // Daikin VRV 2F Insulated Twin Copper Refrigerant Trunk from Bay B 6P Outdoor Unit -> 1F/2F Indoor Units
-  buildSmoothTube(gHeat, [[-1150, 10420, 420], [-200, 10420, 420], [-200, 7600, 2500], [-200, 7600, -10]], 0.018, 0x06b6d4, 0.06, 0x0891b2);
-  buildSmoothTube(gHeat, [[-200, 7600, 2500], [-200, 3920, 2500], [-670, 3920, 2500]], 0.014, 0x06b6d4, 0.05, 0x0891b2);
-  buildSmoothTube(gHeat, [[-200, 3920, 2500], [790, 3920, 2500], [790, 3680, 2500]], 0.014, 0x06b6d4, 0.05, 0x0891b2);
-  buildSmoothTube(gHeat, [[-200, 7600, 2500], [-2110, 7600, 2500], [-2110, 5560, 2500]], 0.014, 0x06b6d4, 0.05, 0x0891b2);
+  // Daikin VRV 2F Full Utilities (Twin Copper Refrigerant + Condensate + Defrost Drain + 6mm² 40A Power + F1/F2 Signal + 3D Airflow!)
+  const { gHvac: gH2 } = gMep2F.userData;
+  if (gH2) {
+    // IP65 Weatherproof Outdoor Isolator Box beside 6P ODU
+    const iso = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.09), matStd(0xe2e8f0, 0.4, 0.3));
+    iso.position.set(-0.62, 1.25, -10.58); iso.userData.mepInfo = '⚡ 大金6P外机旁 IP65 防雨检修隔离开关盒(40A · 3×6mm²独立专线)'; mepPickables.push(iso); gH2.add(iso);
+    // Twin Refrigerant Copper Trunk (Real-world 90° orthogonal wall-hugging weatherproof trunking — ZERO mid-air diagonals!)
+    // Exits ODU left -> along North parapet base (Z=260) -> hugs West terrace wall -> rises along solid South exterior wall (Y=7860) -> enters ceiling at X=-200
+    buildSmoothTube(gH2, [[-1460, 10520, 560], [-1460, 10520, 260], [-2320, 10520, 260], [-2320, 9320, 260], [-2320, 9320, 2060], [-2320, 7860, 2060], [-200, 7860, 2060], [-200, 7600, 2540], [-200, 7600, -10]], 0.019, 0x06b6d4, 0.05, 0x0891b2, '❄️ 大金VRV主冷媒粗气管(Ø19.1紫铜+20mm保温+户外PVC槽盒 · 沿墙横平竖直)');
+    buildSmoothTube(gH2, [[-1460, 10470, 500], [-1460, 10470, 215], [-2275, 10470, 215], [-2275, 9320, 215], [-2275, 9320, 2015], [-2275, 7905, 2015], [-248, 7905, 2015], [-248, 7600, 2500], [-248, 7600, -10]], 0.013, 0x0284c7, 0.05, 0x0369a1, '❄️ 大金VRV主冷媒细液管(Ø9.5紫铜+15mm保温 · 沿墙横平竖直)');
+    const swY = swMerged ? 3680 : 3920;
+    buildSmoothTube(gH2, [[-200, 7600, 2540], [-200, swY, 2540], [-670, swY, 2540]], 0.014, 0x06b6d4, 0.04, 0x0891b2, '❄️ 2F主卧冷媒气管支管(Ø12.7+保温)');
+    buildSmoothTube(gH2, [[-248, 7552, 2500], [-248, swY - 48, 2500], [-670, swY - 48, 2500]], 0.010, 0x0284c7, 0.04, 0x0369a1, '❄️ 2F主卧冷媒液管支管(Ø6.4+保温)');
+    buildSmoothTube(gH2, [[-200, 3920, 2540], [790, 3920, 2540], [790, 3680, 2540]], 0.014, 0x06b6d4, 0.04, 0x0891b2, '❄️ 2F女儿房冷媒气管支管(Ø12.7+保温)');
+    buildSmoothTube(gH2, [[-248, 3872, 2500], [742, 3872, 2500], [742, 3680, 2500]], 0.010, 0x0284c7, 0.04, 0x0369a1, '❄️ 2F女儿房冷媒液管支管(Ø6.4+保温)');
+    buildSmoothTube(gH2, [[-200, 7600, 2540], [-2110, 7600, 2540], [-2110, 5560, 2540]], 0.014, 0x06b6d4, 0.04, 0x0891b2, '❄️ 2F起居厅冷媒气管支管(1拖6选配)');
+    buildSmoothTube(gH2, [[-248, 7552, 2500], [-2062, 7552, 2500], [-2062, 5560, 2500]], 0.010, 0x0284c7, 0.04, 0x0369a1, '❄️ 2F起居厅冷媒液管支管(1拖6选配)');
+    addRefnetJoint(gH2, -220, 7600, 2520, '🔀 大金原厂Y型分歧管 KHRP26A22T(2F总分叉·水平安装±15°)');
+    addRefnetJoint(gH2, -220, 3910, 2520, '🔀 大金原厂Y型分歧管 KHRP26A22T(2F主卧/女儿房分叉)');
+    // 2F Condensate Drains + Outdoor Defrost Pan Drain
+    buildSmoothTube(gH2, [[-670, swY, 2430], [-670, 5600, 2405], [900, 5600, 2390], [900, 6420, 2380], [900, 6420, 120]], 0.013, 0x38bdf8, 0.04, 0x0ea5e9, '💧 2F主卧风管机Ø25冷凝水管(1%坡度+保温棉→2F卫生间地漏)');
+    buildSmoothTube(gH2, [[790, 3680, 2430], [790, 5650, 2405], [1300, 5650, 2395], [1300, 6220, 2385], [1300, 6220, 120]], 0.013, 0x38bdf8, 0.04, 0x0ea5e9, '💧 2F女儿房风管机Ø25冷凝水管(→2F卫生间地漏)');
+    buildSmoothTube(gH2, [[-2110, 5560, 2430], [-2320, 7700, 2400], [-2320, 10820, 2360], [-2180, 10820, 40]], 0.014, 0x38bdf8, 0.04, 0x0ea5e9, '💧 2F起居厅风管机Ø25冷凝水管(→2F北露台雨水地漏)');
+    buildSmoothTube(gH2, [[-1150, 10580, 320], [-2180, 10580, 180], [-2180, 10820, 20]], 0.015, 0x0ea5e9, 0.04, 0x0284c7, '💧 大金6P外机底盘化霜排水管(Ø25防冻坡向北露台西侧雨水地漏·防冬季结冰滑倒！)');
+    // 2F Dedicated 3×6mm² 40A Power Line (Orthogonal wall-hugging PVC conduit -> 2F ODU IP65 isolator)
+    buildSmoothTube(gH2, [[-290, 7600, -10], [-290, 7600, 2600], [-290, 7840, 2105], [-2355, 7840, 2105], [-2355, 9320, 2105], [-2355, 9320, 310], [-2355, 10560, 310], [-620, 10560, 310], [-620, 10580, 1250]], 0.013, 0xe11d48, 0.04, 0xbe123c, '⚡ 大金6P外机3×6mm²强电专线(40A漏保·沿墙穿防水PVC管→IP65隔离开关)');
+    // 2F F1/F2 Shielded Signal Bus (Orthogonal along trunking)
+    buildSmoothTube(gH2, [[-1460, 10520, 610], [-1460, 10520, 305], [-2295, 10520, 305], [-2295, 9320, 305], [-2295, 9320, 2085], [-2295, 7880, 2085], [-160, 7880, 2085], [-160, 7600, 2580], [-160, 7600, -10]], 0.008, 0xa855f7, 0.04, 0x9333ea, '📡 大金F1/F2屏蔽信号主干(RVVP 2×1.0mm²手拉手串联·穿管沿墙)');
+    buildSmoothTube(gH2, [[-160, 7600, 2580], [-160, swY + 25, 2580], [-670, swY + 25, 2580]], 0.007, 0xa855f7, 0.04, 0x9333ea, '📡 2F主卧F1/F2信号线');
+    buildSmoothTube(gH2, [[-160, 3920, 2580], [790, 3920, 2580], [790, 3680, 2580]], 0.007, 0xa855f7, 0.04, 0x9333ea, '📡 2F女儿房F1/F2信号线');
+    // 3D Heat-Dissipation Airflow Arrows around 6P ODU (Blue South intake -> Orange-Red North exhaust OVER 900mm parapet!)
+    addAirflowArrow(gH2, [-1040, 9650, 950], [-1040, 10360, 950], 0x3b82f6, '🌬️ 6P外机南侧自然冷风吸入(距圆桌775mm ≥ 150mm ✅)');
+    addAirflowArrow(gH2, [-1040, 9650, 1420], [-1040, 10360, 1420], 0x3b82f6, '🌬️ 6P外机上段进风口');
+    addAirflowArrow(gH2, [-1040, 10820, 1400], [-1040, 12150, 1520], 0xef4444, '🔥 上风扇热风穿木栅栏直排12F户外天空(无遮挡 ≥ 1000mm ✅)');
+    addAirflowArrow(gH2, [-1040, 10880, 820], [-1040, 11980, 1560], 0xf97316, '🔥 下风扇经45°向上导风罩越过900mm实心女儿墙排散(防热风回流！)');
+    // 2F Indoor Airflow Arrows
+    addAirflowArrow(gH2, [-670, swY - 300, 2520], [-670, swY - 1250, 2420], 0x38bdf8, '🌬️ 2F主卧风管机侧出风(避开西墙枕头)');
+    addAirflowArrow(gH2, [790, 3380, 2520], [790, 2450, 2420], 0x38bdf8, '🌬️ 2F女儿房风管机出风');
+  }
 }
 
 
@@ -5764,6 +5892,9 @@ function focusRoom(rk, viewOverride = null) {
     state.showDims = true;
     if (gDims1F) gDims1F.visible = true;
     if (gDims2F) gDims2F.visible = true;
+    state.showMep = true;
+    state.mepFilter = 'hvac';
+    applyMepLayerVis();
   }
   state.yaw = p.yaw; state.pitch = p.pitch; state.dist = p.dist;
   state.target.set(p.tx, p.ty, p.tz);
