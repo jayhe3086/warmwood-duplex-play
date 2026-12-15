@@ -777,8 +777,23 @@ function buildSheetDW04() {
   // North Terrace Sewage Drain Line (Teal -> Ø110 Soil Stack, NEVER rainwater!)
   g += poly(fx2, [[180, 10580], [1180, 10550], [1980, 8220], [2520, 7550], [2520, 6080]], 'stroke="#0d9488" stroke-width="2.3" stroke-dasharray="5 2"');
 
+  // Daikin 6P VRV Outdoor Unit (Measured Bay B: 2F North Terrace W-North Parapet, 940W×320D×1430H) + Refrigerant Trunk + Saved Hydro-Module Ghost
+  g += rect2(-1620, 10420, -680, 10740, 'fill="#0284c7" stroke="#e0f2fe" stroke-width="1.8"');
+  g += rect2(-1920, 10200, -380, 10980, 'fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 2"');
+  g += poly(fx2, [[-1150, 10420], [-200, 10420], [-200, 7600], [-200, 4240], [720, 3955]], 'stroke="#06b6d4" stroke-width="2" stroke-dasharray="6 2"');
+  g += poly(fx2, [[-200, 4240], [-720, 4240]], 'stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="6 2"');
+  g += poly(fx1, [[-200, 7600], [-200, 3955], [-200, 2100]], 'stroke="#06b6d4" stroke-width="2" stroke-dasharray="6 2"');
+  g += poly(fx1, [[-200, 3955], [760, 3955]], 'stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="6 2"');
+  g += poly(fx1, [[-200, 7600], [820, 7700]], 'stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="6 2"');
+  if (!enc) {
+    g += rect2(-3520, -1355, -3200, -415, 'fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2"');
+    g += calloutTag(fx2(-2450), fy(-880), '备选A位:6P外机(仅不封版)', '#0369a1', '#e0f2fe');
+  }
+  g += calloutTag(fx2(-1150), fy(10980) - 22, '❄️首选B位:大金6P外机 940×320×1430 (左余370/右距龟350/朝北直排)', '#0369a1', '#fef08a');
+  g += calloutTag(fx1(-1550), fy(10920) - 24, '✅改用燃气:已省大金空气能水力模块(450×790)', '#065f46', '#d1fae5');
+
   // Key Equipment Badges & Loop Labels
-  g += calloutTag(fx1(-330), fy(10920) - 10, '🔥威能24kW冷凝炉+1F五路分水器', '#991b1b', '#fde047');
+  g += calloutTag(fx1(-330), fy(10920) - 10, '🔥威能24kW冷凝炉(东垛530净宽/余45)+1F五路分水器', '#991b1b', '#fde047');
   g += calloutTag(fx1(-60), fy(7660), 'DN25采暖立管↑2F', '#7c2d12', '#fed7aa');
   g += calloutTag(fx1(2520), fy(6080), 'Ø110同轴排污立管', '#1e293b', '#f8fafc');
   g += calloutTag(fx1(-1190), fy(6100), '1F-L1 餐玄(150)', '#7f1d1d', '#fff');
@@ -806,7 +821,8 @@ function buildSheetDW04() {
     ['#94a3b8', '灰色阴影禁铺区：定制衣柜底 / 两卫湿区（改米家电热毛巾架）/ 敞开露台'],
     ['#0284c7', '伟星 PPR 冷热水顶面走管（「水走天」零地面交叉，北露台包 20mm 保温棉）'],
     ['#9333ea', '紫色虚线：全屋零冷水回水循环管（2F 龙头 5 秒出热水）'],
-    ['#0d9488', '青色虚线：2F 北露台洗衣/龟箱/鱼池废水专管接入东侧污水地漏（雨污严格分流）']
+    ['#0d9488', '青色虚线：2F 北露台洗衣/龟箱/鱼池废水专管接入东侧污水地漏（雨污严格分流）'],
+    ['#0284c7', '蓝色实框/青虚线：大金 6P VRV 室外机（首选B位 2F北露台西段）及 11F↔12F 跨层双保温冷媒铜管']
   ]);
 }
 
